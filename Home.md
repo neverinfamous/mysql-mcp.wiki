@@ -5,22 +5,25 @@
 [![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp)
 [![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/mysql-mcp)](https://hub.docker.com/r/writenotenow/mysql-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-![Version](https://img.shields.io/badge/version-1.0.0-green)
+![Version](https://img.shields.io/badge/version-2.0.0-green)
 
 ---
 
 ## What is mysql-mcp?
 
-A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol. It provides **106 specialized tools** for database operations, performance analysis, and administration.
+A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol. It provides **191 specialized tools**, **18 resources**, and **19 AI-powered prompts** for database operations, performance analysis, and administration.
 
 ## 🚀 Quick Links
 
 | Resource | Description |
 |----------|-------------|
 | [[Installation]] | Prerequisites and setup guide |
-| [[Configuration]] | Environment variables, MCP client configs, connection scenarios |
+| [[Configuration]] | Environment variables, MCP client configs |
 | [[Tool-Filtering]] | Reduce tool count for IDE limits |
-| [[Tool-Reference]] | Complete list of all 106 tools |
+| [[Tool-Reference]] | Complete list of all 191 tools |
+| [[Resources]] | Database observability (18 resources) |
+| [[Prompts]] | AI-powered workflows (19 prompts) |
+| [Python Notebook](https://github.com/neverinfamous/mysql-mcp/blob/master/examples/notebooks/quickstart.ipynb) | Interactive Python SDK Cookbook |
 
 ## 📦 Deployment Options
 
@@ -29,11 +32,13 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 ## 🔥 Core Features
 
-- **106 MySQL Tools** across 15 categories
-- **4 AI-Powered Prompts** for guided workflows
+- **191 MySQL Tools** across 24 categories
+- **18 Resources** for database observability
+- **19 AI-Powered Prompts** for guided workflows
+- **Tool Filtering Shortcuts** (starter, dev-power, dba-monitor, etc.)
 - **Connection Pooling** via mysql2
-- **Tool Filtering** to stay within IDE limits
 - **OAuth 2.0** enterprise authentication support
+- **Advanced Encryption** (TLS/SSL, masking, compliance tools)
 - **Docker Deployment** with multi-arch images
 
 ## 🛠️ Tool Categories
@@ -42,7 +47,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 |----------|-------|-------------|
 | Core | 8 | CRUD, schema, tables, indexes |
 | Transactions | 7 | BEGIN, COMMIT, ROLLBACK, savepoints |
-| JSON | 12 | JSON_EXTRACT, JSON_SET, etc. |
+| JSON | 17 | JSON functions + merge, diff, stats |
 | Text | 6 | REGEXP, LIKE, SOUNDEX |
 | FULLTEXT | 4 | Natural language search |
 | Performance | 8 | EXPLAIN, query analysis |
@@ -55,14 +60,26 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | Router | 9 | MySQL Router REST API |
 | ProxySQL | 12 | Proxy management |
 | Shell | 10 | MySQL Shell utilities |
+| **Schema** | 10 | Views, procedures, triggers, constraints |
+| **Events** | 6 | Event Scheduler management |
+| **sys Schema** | 8 | MySQL sys schema diagnostics |
+| **Statistics** | 8 | Statistical analysis tools |
+| **Spatial/GIS** | 12 | Geometry operations, distance, GeoJSON |
+| **Security** | 9 | Audit, SSL, encryption, masking |
+| **Cluster** | 10 | Group Replication, InnoDB Cluster |
+| **Roles** | 8 | MySQL 8.0 role management |
+| **Document Store** | 9 | JSON document collections |
 
 ## 📚 Advanced Topics
 
 | Topic | Description |
 |-------|-------------|
+| [[OAuth]] | OAuth 2.0 enterprise authentication |
+| [[HTTP-Transport]] | HTTP/SSE server deployment guide |
 | [[MySQL-Router]] | Configure MySQL Router tool access |
 | [[ProxySQL]] | Configure ProxySQL admin access |
 | [[MySQL-Shell]] | Configure MySQL Shell integration |
+| [[MCP-Inspector]] | Visual debugging guide |
 
 ## 🔗 External Links
 
@@ -73,4 +90,4 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 ---
 
-*Last updated: December 2025 • Version 1.0.0*
+*Last updated: December 2025 • Version 2.0.0*

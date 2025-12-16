@@ -10,11 +10,16 @@
 **Tools**
 * [[Tool-Filtering]]
 * [[Tool-Reference]]
+* [[Resources]]
+* [[Prompts]]
 
 **Advanced Topics**
+* [[OAuth]]
+* [[HTTP-Transport]]
 * [[MySQL-Router]]
 * [[ProxySQL]]
 * [[MySQL-Shell]]
+* [[MCP-Inspector]]
 
 ---
 

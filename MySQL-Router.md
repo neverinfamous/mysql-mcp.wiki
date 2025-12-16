@@ -127,7 +127,7 @@ If you only want Router tools (e.g., for a dedicated monitoring agent):
   "args": [
     "--transport", "stdio",
     "--mysql", "mysql://user:password@localhost:3306/database",
-    "--tool-filter", "-core,-json,-text,-fulltext,-performance,-optimization,-admin,-monitoring,-backup,-replication,-partitioning,-transactions,-proxysql,-shell"
+    "--tool-filter", "router"
   ]
 }
 ```

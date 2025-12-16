@@ -16,7 +16,8 @@ This page covers MCP client configuration, environment variables, and database c
       "args": [
         "C:/path/to/mysql-mcp/dist/cli.js",
         "--transport", "stdio",
-        "--mysql", "mysql://user:password@localhost:3306/database"
+        "--mysql", "mysql://user:password@localhost:3306/database",
+        "--tool-filter", "starter"
       ]
     }
   }
@@ -59,6 +60,31 @@ This page covers MCP client configuration, environment variables, and database c
 ```
 
 > **Note:** Use `host.docker.internal` to connect to MySQL running on your host machine from Docker.
+
+---
+
+## HTTP/SSE Transport (Advanced)
+
+For remote deployments, you can run `mysql-mcp` as an HTTP server instead of using stdio:
+
+```bash
+# Local installation
+node dist/cli.js --transport http --port 3000 --mysql mysql://user:password@localhost:3306/database
+
+# Docker with port mapping
+docker run -p 3000:3000 writenotenow/mysql-mcp \
+  --transport http \
+  --port 3000 \
+  --mysql mysql://user:password@host.docker.internal:3306/database
+```
+
+**When to use HTTP mode:**
+- Deploying to cloud platforms (AWS, GCP, Azure)
+- Multiple AI clients connecting to one database
+- Enabling OAuth 2.0 authentication
+- Running as a standalone network service
+
+> **💡 Tip:** Most users should use stdio mode for local development. See [[HTTP-Transport]] for complete HTTP deployment guide.
 
 ---
 
@@ -191,6 +217,8 @@ MySQL benefits from connection pooling. Configure via environment variables:
 
 ## See Also
 
+- [[HTTP-Transport]] - HTTP/SSE server deployment
+- [[OAuth]] - OAuth 2.0 authentication setup
 - [[Tool-Filtering]] - Reduce tool count for IDE limits
 - [[MySQL-Router]] - Configure Router tool access
 - [[ProxySQL]] - Configure ProxySQL tool access

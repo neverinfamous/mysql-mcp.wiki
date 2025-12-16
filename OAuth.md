@@ -1,0 +1,159 @@
+# OAuth 2.0 Authentication
+
+mysql-mcp supports OAuth 2.0 authentication for enterprise deployments. This page covers configuration, scopes, and integration with identity providers like Keycloak.
+
+---
+
+## Quick Start
+
+Enable OAuth with CLI arguments:
+
+```bash
+mysql-mcp --mysql mysql://root:pass@localhost/db \
+          --oauth-enabled \
+          --oauth-issuer http://localhost:8080/realms/myrealm \
+          --oauth-audience mysql-mcp
+```
+
+Or with environment variables:
+
+```bash
+export OAUTH_ENABLED=true
+export OAUTH_ISSUER=http://localhost:8080/realms/myrealm
+export OAUTH_AUDIENCE=mysql-mcp
+mysql-mcp --mysql mysql://root:pass@localhost/db
+```
+
+---
+
+## Configuration Options
+
+| Option | Environment | Description |
+|--------|-------------|-------------|
+| `--oauth-enabled` | `OAUTH_ENABLED` | Enable OAuth 2.0 authentication |
+| `--oauth-issuer` | `OAUTH_ISSUER` | Authorization server URL (issuer) |
+| `--oauth-audience` | `OAUTH_AUDIENCE` | Expected token audience |
+| `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | JWKS URI (auto-discovered if not set) |
+| `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | Clock tolerance in seconds (default: 60) |
+
+### MCP Client Configuration
+
+```json
+{
+  "mcpServers": {
+    "mysql-mcp": {
+      "command": "node",
+      "args": [
+        "C:/path/to/mysql-mcp/dist/cli.js",
+        "--transport", "stdio",
+        "--mysql", "mysql://user:password@localhost:3306/database",
+        "--oauth-enabled",
+        "--oauth-issuer", "http://localhost:8080/realms/myrealm",
+        "--oauth-audience", "mysql-mcp"
+      ]
+    }
+  }
+}
+```
+
+---
+
+## Scopes
+
+mysql-mcp uses scopes to control access to tools:
+
+| Scope | Description | Tool Groups |
+|-------|-------------|-------------|
+| `read` | Read-only database queries | core, json, text, fulltext, performance, optimization, monitoring, router, proxysql, schema, sysschema, stats, spatial, cluster |
+| `write` | Read and write operations | transactions, docstore |
+| `admin` | Administrative operations | admin, backup, replication, partitioning, shell, events, security, roles |
+| `full` | All operations | All tool groups |
+
+### Scope Hierarchy
+
+Scopes follow a hierarchy - having a higher scope grants access to lower scopes:
+
+```
+full → admin → write → read
+```
+
+### Pattern Scopes
+
+Fine-grained access with pattern scopes:
+
+| Pattern | Example | Description |
+|---------|---------|-------------|
+| `db:{name}` | `db:mydb` | Access to specific database |
+| `table:{db}:{table}` | `table:mydb:users` | Access to specific table |
+
+---
+
+## Keycloak Setup
+
+### Prerequisites
+
+Download Keycloak from [keycloak.org](https://www.keycloak.org/downloads) and extract to a folder (e.g., `C:\keycloak-26.4.7`).
+
+### 1. Start Keycloak
+
+```powershell
+cd C:\keycloak-26.4.7\bin
+.\kc.bat start-dev
+```
+
+Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8080`
+
+### 2. Create Admin Account
+
+1. Open http://localhost:8080
+2. Create an admin user on first access
+
+### 3. Create Realm and Client (CLI)
+
+```powershell
+# Login to admin CLI
+.\kcadm.bat config credentials --server http://localhost:8080 --realm master --user admin --password YOUR_PASSWORD
+
+# Create mysql-mcp realm
+.\kcadm.bat create realms -s realm=mysql-mcp -s enabled=true
+
+# Create client with client_credentials grant
+.\kcadm.bat create clients -r mysql-mcp -s clientId=mysql-mcp -s enabled=true -s clientAuthenticatorType=client-secret -s secret=test-secret -s serviceAccountsEnabled=true -s directAccessGrantsEnabled=true
+
+# Create scopes
+.\kcadm.bat create client-scopes -r mysql-mcp -s name=read -s protocol=openid-connect
+.\kcadm.bat create client-scopes -r mysql-mcp -s name=write -s protocol=openid-connect
+.\kcadm.bat create client-scopes -r mysql-mcp -s name=admin -s protocol=openid-connect
+.\kcadm.bat create client-scopes -r mysql-mcp -s name=full -s protocol=openid-connect
+```
+
+### 4. Verify Token Endpoint
+
+```bash
+curl -X POST http://localhost:8080/realms/mysql-mcp/protocol/openid-connect/token \
+  -d "client_id=mysql-mcp" \
+  -d "client_secret=test-secret" \
+  -d "grant_type=client_credentials"
+```
+
+### 5. Issuer URL
+
+Your issuer URL is: `http://localhost:8080/realms/mysql-mcp`
+
+---
+
+## Standards Compliance
+
+mysql-mcp implements:
+
+- **RFC 9728** - OAuth 2.0 Protected Resource Metadata
+- **RFC 8414** - OAuth 2.0 Authorization Server Metadata Discovery
+- **RFC 7591** - OAuth 2.0 Dynamic Client Registration
+
+---
+
+## See Also
+
+- [[Configuration]] - General server configuration
+- [[Tool-Filtering]] - Control which tools are exposed
+- [[Tool-Reference]] - Complete tool documentation

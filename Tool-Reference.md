@@ -1,6 +1,6 @@
 # Tool Reference
 
-Complete list of all **106 tools** across 15 categories.
+Complete list of all **191 tools** across 24 categories.
 
 ---
 
@@ -19,6 +19,23 @@ Complete list of all **106 tools** across 15 categories.
 
 ---
 
+## Schema Management (10 tools)
+
+| Tool | Description |
+|------|-------------|
+| `mysql_list_schemas` | List databases/schemas |
+| `mysql_create_schema` | CREATE DATABASE |
+| `mysql_drop_schema` | DROP DATABASE |
+| `mysql_list_views` | List views in schema |
+| `mysql_create_view` | CREATE OR REPLACE VIEW |
+| `mysql_list_stored_procedures` | List stored procedures |
+| `mysql_list_functions` | List stored functions |
+| `mysql_list_triggers` | List triggers |
+| `mysql_list_constraints` | List foreign keys and checks |
+| `mysql_list_events` | List scheduled events |
+
+---
+
 ## Transactions (7 tools)
 
 | Tool | Description |
@@ -33,7 +50,7 @@ Complete list of all **106 tools** across 15 categories.
 
 ---
 
-## JSON Operations (12 tools)
+## JSON Operations (17 tools)
 
 | Tool | Description |
 |------|-------------|
@@ -49,6 +66,29 @@ Complete list of all **106 tools** across 15 categories.
 | `mysql_json_update` | Update JSON field by path |
 | `mysql_json_search` | Search JSON for string value |
 | `mysql_json_validate` | Validate JSON structure |
+| `mysql_json_merge` | JSON_MERGE_PATCH / PRESERVE |
+| `mysql_json_diff` | Compare two JSON documents |
+| `mysql_json_normalize` | Normalize keys and formats |
+| `mysql_json_stats` | Calculate depth, keys count, size |
+| `mysql_json_index_suggest` | Suggest generated columns for indexing |
+
+---
+
+## Document Store (9 tools)
+
+> Treat MySQL like a NoSQL document database (MySQL 5.7+).
+
+| Tool | Description |
+|------|-------------|
+| `mysql_doc_list_collections` | List JSON collections |
+| `mysql_doc_create_collection` | Create new collection |
+| `mysql_doc_drop_collection` | Drop collection |
+| `mysql_doc_find` | Find documents (NoSQL-style criteria) |
+| `mysql_doc_add` | Add documents to collection |
+| `mysql_doc_modify` | Modify documents matching criteria |
+| `mysql_doc_remove` | Remove documents matching criteria |
+| `mysql_doc_create_index` | Create index on JSON path |
+| `mysql_doc_collection_info` | Get collection stats |
 
 ---
 
@@ -73,6 +113,40 @@ Complete list of all **106 tools** across 15 categories.
 | `mysql_fulltext_search` | MATCH...AGAINST natural language |
 | `mysql_fulltext_boolean` | Boolean mode search |
 | `mysql_fulltext_expand` | WITH QUERY EXPANSION |
+
+---
+
+## Spatial / GIS (12 tools)
+
+| Tool | Description |
+|------|-------------|
+| `mysql_spatial_create_column` | Add POINT/POLYGON column with SRID |
+| `mysql_spatial_create_index` | Create SPATIAL index |
+| `mysql_spatial_point` | Create POINT from coords |
+| `mysql_spatial_polygon` | Create POLYGON from points |
+| `mysql_spatial_distance` | ST_Distance (Cartesian) |
+| `mysql_spatial_distance_sphere` | ST_Distance_Sphere (Earth) |
+| `mysql_spatial_contains` | ST_Contains check |
+| `mysql_spatial_within` | ST_Within check |
+| `mysql_spatial_intersection` | Get geometry intersection |
+| `mysql_spatial_buffer` | Create buffer around geometry |
+| `mysql_spatial_transform` | Transform SRID (CS conversion) |
+| `mysql_spatial_geojson` | Import/Export GeoJSON |
+
+---
+
+## Statistics (8 tools)
+
+| Tool | Description |
+|------|-------------|
+| `mysql_stats_descriptive` | Mean, median, stddev, variance |
+| `mysql_stats_percentiles` | Calculate percentiles (p50, p90, p99) |
+| `mysql_stats_correlation` | Pearson correlation coefficient |
+| `mysql_stats_distribution` | Frequency distribution |
+| `mysql_stats_time_series` | Time-bucketed aggregation |
+| `mysql_stats_regression` | Simple linear regression |
+| `mysql_stats_sampling` | Random row sampling |
+| `mysql_stats_histogram` | Generate histogram buckets |
 
 ---
 
@@ -115,6 +189,39 @@ Complete list of all **106 tools** across 15 categories.
 
 ---
 
+## Security (9 tools)
+
+| Tool | Description |
+|------|-------------|
+| `mysql_security_audit` | Audit user privileges and settings |
+| `mysql_security_firewall_status` | Firewall status (Enterprise/MariaDB) |
+| `mysql_security_firewall_rules` | List firewall rules |
+| `mysql_security_mask_data` | Mask PII data patterns |
+| `mysql_security_password_validate` | check password strength policy |
+| `mysql_security_ssl_status` | SSL/TLS connection status |
+| `mysql_security_user_privileges` | List privileges for user |
+| `mysql_security_sensitive_tables` | Scan for sensitive table names |
+| `mysql_security_encryption_status` | TDE/Encryption-at-rest status |
+
+---
+
+## Roles (8 tools)
+
+> MySQL 8.0+ Role Management
+
+| Tool | Description |
+|------|-------------|
+| `mysql_role_list` | List defined roles |
+| `mysql_role_create` | CREATE ROLE |
+| `mysql_role_drop` | DROP ROLE |
+| `mysql_role_grants` | SHOW GRANTS FOR role |
+| `mysql_role_grant` | GRANT privileges TO role |
+| `mysql_role_assign` | GRANT role TO user |
+| `mysql_role_revoke` | REVOKE role FROM user |
+| `mysql_user_roles` | List active roles for user |
+
+---
+
 ## Monitoring (7 tools)
 
 | Tool | Description |
@@ -126,6 +233,21 @@ Complete list of all **106 tools** across 15 categories.
 | `mysql_replication_status` | SHOW SLAVE STATUS |
 | `mysql_pool_stats` | Connection pool statistics |
 | `mysql_server_health` | Server health check |
+
+---
+
+## sys Schema (8 tools)
+
+| Tool | Description |
+|------|-------------|
+| `mysql_sys_user_summary` | Resource usage by user |
+| `mysql_sys_io_summary` | I/O usage by thread/file |
+| `mysql_sys_statement_summary` | Statement analysis |
+| `mysql_sys_wait_summary` | Wait events analysis |
+| `mysql_sys_innodb_lock_waits` | Blocked transactions info |
+| `mysql_sys_schema_stats` | Table/index sizes and bloat |
+| `mysql_sys_host_summary` | Metrics by source host |
+| `mysql_sys_memory_summary` | Memory usage breakdown |
 
 ---
 
@@ -152,6 +274,25 @@ Complete list of all **106 tools** across 15 categories.
 
 ---
 
+## Cluster (10 tools)
+
+> Group Replication / InnoDB Cluster
+
+| Tool | Description |
+|------|-------------|
+| `mysql_gr_status` | Group Replication status |
+| `mysql_gr_members` | List cluster members |
+| `mysql_gr_primary` | Get/Set primary member |
+| `mysql_gr_transactions` | Check distributed transactions |
+| `mysql_gr_flow_control` | Tuning flow control |
+| `mysql_cluster_status` | InnoDB Cluster overall status |
+| `mysql_cluster_instances` | List instance details |
+| `mysql_cluster_topology` | View cluster topology map |
+| `mysql_cluster_router_status` | Connected Routers |
+| `mysql_cluster_switchover` | Validates switchover readiness |
+
+---
+
 ## Partitioning (4 tools)
 
 | Tool | Description |
@@ -160,6 +301,21 @@ Complete list of all **106 tools** across 15 categories.
 | `mysql_add_partition` | ADD PARTITION |
 | `mysql_drop_partition` | DROP PARTITION |
 | `mysql_reorganize_partition` | REORGANIZE PARTITION |
+
+---
+
+## Events (6 tools)
+
+> MySQL Event Scheduler
+
+| Tool | Description |
+|------|-------------|
+| `mysql_event_create` | CREATE EVENT |
+| `mysql_event_alter` | ALTER EVENT |
+| `mysql_event_drop` | DROP EVENT |
+| `mysql_event_list` | SHOW EVENTS |
+| `mysql_event_status` | Check event last run/status |
+| `mysql_scheduler_status` | Check if scheduler is ON/OFF |
 
 ---
 
@@ -220,19 +376,6 @@ Complete list of all **106 tools** across 15 categories.
 | `mysqlsh_dump_tables` | Dump specific tables |
 | `mysqlsh_load_dump` | Load MySQL Shell dump |
 | `mysqlsh_run_script` | Execute JS/Python/SQL script via MySQL Shell |
-
----
-
-## AI-Powered Prompts (4 prompts)
-
-In addition to tools, the server provides guided prompts:
-
-| Prompt | Description |
-|--------|-------------|
-| `mysql_query_builder` | Construct SQL queries with security best practices |
-| `mysql_schema_design` | Design table schemas with indexes and relationships |
-| `mysql_performance_analysis` | Analyze slow queries with optimization recommendations |
-| `mysql_migration` | Generate migration scripts with rollback options |
 
 ---
 
