@@ -9,7 +9,7 @@ This page explains how to run `mysql-mcp` as an HTTP server using Server-Sent Ev
 **Use HTTP mode when:**
 - Deploying the server to a remote location (cloud, Docker container)
 - Multiple AI clients need to connect to the same database
-- You need OAuth 2.0 authentication for enterprise security
+- You need OAuth 2.1 authentication for enterprise security
 - Running the server as a standalone service accessible over a network
 
 **Use stdio mode (default) when:**
@@ -52,7 +52,7 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 | `/sse` | GET | Establish MCP connection via Server-Sent Events |
 | `/messages` | POST | Send JSON-RPC messages to the server |
 | `/health` | GET | Health check endpoint (returns `{"status":"healthy"}`) |
-| `/.well-known/oauth-protected-resource` | GET | OAuth 2.0 metadata (when OAuth is enabled) |
+| `/.well-known/oauth-protected-resource` | GET | OAuth 2.1 metadata (when OAuth is enabled) |
 
 ---
 
@@ -80,9 +80,9 @@ node dist/cli.js \
 
 ---
 
-## Using with OAuth 2.0
+## Using with OAuth 2.1
 
-HTTP mode supports OAuth 2.0 authentication for enterprise deployments:
+HTTP mode supports OAuth 2.1 authentication for enterprise deployments:
 
 ```bash
 node dist/cli.js \
@@ -267,6 +267,6 @@ az container create \
 ## See Also
 
 - [[Configuration]] - General configuration options
-- [[OAuth]] - OAuth 2.0 authentication setup
+- [[OAuth]] - OAuth 2.1 authentication setup
 - [[MCP-Inspector]] - Testing with MCP Inspector
 - [MCP Protocol Specification](https://modelcontextprotocol.io/docs/specification) - Official MCP docs

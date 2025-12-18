@@ -1,6 +1,6 @@
 # MySQL MCP Server
 
-*Enterprise-grade MySQL MCP Server with OAuth 2.0 authentication, connection pooling & tool filtering – TypeScript Edition*
+*Enterprise-grade MySQL MCP Server with OAuth 2.1 authentication, connection pooling & tool filtering – TypeScript Edition*
 
 [![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp)
 [![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/mysql-mcp)](https://hub.docker.com/r/writenotenow/mysql-mcp)
@@ -37,7 +37,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 - **19 AI-Powered Prompts** for guided workflows
 - **Tool Filtering Shortcuts** (starter, dev-power, dba-monitor, etc.)
 - **Connection Pooling** via mysql2
-- **OAuth 2.0** enterprise authentication support
+- **OAuth 2.1** enterprise authentication support
 - **Advanced Encryption** (TLS/SSL, masking, compliance tools)
 - **Docker Deployment** with multi-arch images
 
@@ -74,7 +74,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 | Topic | Description |
 |-------|-------------|
-| [[OAuth]] | OAuth 2.0 enterprise authentication |
+| [[OAuth]] | OAuth 2.1 enterprise authentication |
 | [[HTTP-Transport]] | HTTP/SSE server deployment guide |
 | [[MySQL-Router]] | Configure MySQL Router tool access |
 | [[ProxySQL]] | Configure ProxySQL admin access |

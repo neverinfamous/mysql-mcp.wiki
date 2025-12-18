@@ -1,6 +1,6 @@
-# OAuth 2.0 Authentication
+# OAuth 2.1 Authentication
 
-mysql-mcp supports OAuth 2.0 authentication for enterprise deployments. This page covers configuration, scopes, and integration with identity providers like Keycloak.
+mysql-mcp supports OAuth 2.1 authentication for enterprise deployments. This page covers configuration, scopes, and integration with identity providers like Keycloak.
 
 ---
 
@@ -30,7 +30,7 @@ mysql-mcp --mysql mysql://root:pass@localhost/db
 
 | Option | Environment | Description |
 |--------|-------------|-------------|
-| `--oauth-enabled` | `OAUTH_ENABLED` | Enable OAuth 2.0 authentication |
+| `--oauth-enabled` | `OAUTH_ENABLED` | Enable OAuth 2.1 authentication |
 | `--oauth-issuer` | `OAUTH_ISSUER` | Authorization server URL (issuer) |
 | `--oauth-audience` | `OAUTH_AUDIENCE` | Expected token audience |
 | `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | JWKS URI (auto-discovered if not set) |
@@ -146,9 +146,9 @@ Your issuer URL is: `http://localhost:8080/realms/mysql-mcp`
 
 mysql-mcp implements:
 
-- **RFC 9728** - OAuth 2.0 Protected Resource Metadata
-- **RFC 8414** - OAuth 2.0 Authorization Server Metadata Discovery
-- **RFC 7591** - OAuth 2.0 Dynamic Client Registration
+- **RFC 9728** - OAuth 2.1 Protected Resource Metadata
+- **RFC 8414** - OAuth 2.1 Authorization Server Metadata Discovery
+- **RFC 7591** - OAuth 2.1 Dynamic Client Registration
 
 ---
 

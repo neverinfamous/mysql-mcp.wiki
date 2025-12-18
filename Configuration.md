@@ -81,7 +81,7 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 **When to use HTTP mode:**
 - Deploying to cloud platforms (AWS, GCP, Azure)
 - Multiple AI clients connecting to one database
-- Enabling OAuth 2.0 authentication
+- Enabling OAuth 2.1 authentication
 - Running as a standalone network service
 
 > **💡 Tip:** Most users should use stdio mode for local development. See [[HTTP-Transport]] for complete HTTP deployment guide.
@@ -218,7 +218,7 @@ MySQL benefits from connection pooling. Configure via environment variables:
 ## See Also
 
 - [[HTTP-Transport]] - HTTP/SSE server deployment
-- [[OAuth]] - OAuth 2.0 authentication setup
+- [[OAuth]] - OAuth 2.1 authentication setup
 - [[Tool-Filtering]] - Reduce tool count for IDE limits
 - [[MySQL-Router]] - Configure Router tool access
 - [[ProxySQL]] - Configure ProxySQL tool access
