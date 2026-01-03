@@ -90,4 +90,4 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 ---
 
-*Last updated: December 2025 • Version 2.0.0*
+*Last updated: January 2026 • Version 2.0.0*

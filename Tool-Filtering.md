@@ -46,7 +46,7 @@ Shortcuts are predefined groups designed to fit specific roles while staying und
 | `dba-secure` | 42 | DBA Security | Core, security, roles, cluster |
 | `base-core` | 48 | Base Ops | Core, JSON, trans, text, schema |
 | `base-advanced` | 39 | Advanced Features | DocStore, spatial, stats, fulltext, events |
-| `ecosystem` | 31 | External Tools | Router, ProxySQL, Shell |
+| `ecosystem` | 31 | External Tools | Router, ProxySQL, Shell (requires InnoDB Cluster for Router) |
 
 ---
 

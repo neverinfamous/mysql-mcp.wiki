@@ -37,12 +37,6 @@ docker run -i --rm writenotenow/mysql-mcp:latest \
 
 For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/writenotenow/mysql-mcp).
 
-## Interactive Quickstart
- 
- Prefer to learn by doing? We provide a comprehensive **Jupyter Notebook** that demonstrates how to use the `mysql-mcp` Python SDK for everything from basic queries to RAG and Spatial Search.
- 
- - [View Quickstart Notebook](https://github.com/neverinfamous/mysql-mcp/blob/master/examples/notebooks/quickstart.ipynb)
- 
  ## Verifying Installation
 
 Test the server responds to MCP initialization:

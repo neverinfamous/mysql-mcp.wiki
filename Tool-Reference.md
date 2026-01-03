@@ -321,19 +321,19 @@ Complete list of all **191 tools** across 24 categories.
 
 ## MySQL Router (9 tools)
 
-> **Note:** Requires MySQL Router 8.0.17+ with REST API enabled. See [[MySQL-Router]].
+> **Note:** Requires MySQL Router 8.0.17+ with REST API enabled. For InnoDB Cluster deployments, the cluster must be running for REST API authentication. See [[MySQL-Router]].
 
-| Tool | Description |
-|------|-------------|
-| `mysql_router_status` | Get Router process status and version |
-| `mysql_router_routes` | List all configured routes |
-| `mysql_router_route_status` | Get status of a specific route |
-| `mysql_router_route_health` | Check health/liveness of a route |
-| `mysql_router_route_connections` | List active connections on route |
-| `mysql_router_route_destinations` | List backend MySQL server destinations |
-| `mysql_router_route_blocked_hosts` | List blocked IP addresses for a route |
-| `mysql_router_metadata_status` | InnoDB Cluster metadata cache status ⚠️ |
-| `mysql_router_pool_status` | Connection pool statistics ⚠️ |
+| Tool | Description | Parameters |
+|------|-------------|------------|
+| `mysql_router_status` | Get Router process status and version | None |
+| `mysql_router_routes` | List all configured routes | None |
+| `mysql_router_route_status` | Get status of a specific route | `routeName` |
+| `mysql_router_route_health` | Check health/liveness of a route | `routeName` |
+| `mysql_router_route_connections` | List active connections on route | `routeName` |
+| `mysql_router_route_destinations` | List backend MySQL server destinations | `routeName` |
+| `mysql_router_route_blocked_hosts` | List blocked IP addresses for a route | `routeName` |
+| `mysql_router_metadata_status` | InnoDB Cluster metadata cache status ⚠️ | `metadataName` (typically `bootstrap`) |
+| `mysql_router_pool_status` | Connection pool statistics ⚠️ | `poolName` |
 
 ⚠️ = Requires InnoDB Cluster
 

@@ -125,6 +125,15 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_POOL_SIZE` | `10` | Max connections in pool |
 | `MYSQL_POOL_TIMEOUT` | `10000` | Connection timeout (ms) |
 
+### Performance Tuning Variables
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `METADATA_CACHE_TTL_MS` | `30000` | Cache TTL for schema metadata (ms) |
+| `LOG_LEVEL` | `info` | Log verbosity: `debug`, `info`, `warning`, `error` |
+
+> **Tip:** Lower `METADATA_CACHE_TTL_MS` for development (e.g., `5000`), or increase for production with stable schemas (e.g., `300000` = 5 min).
+
 ---
 
 ## Database Connection Scenarios
@@ -212,6 +221,37 @@ MySQL benefits from connection pooling. Configure via environment variables:
   }
 }
 ```
+
+---
+
+---
+
+## Ecosystem Configuration (Router, ProxySQL, Shell)
+
+For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
+
+```json
+{
+  "env": {
+    "MYSQL_HOST": "localhost",
+    "MYSQL_PORT": "3307",
+    "MYSQL_USER": "cluster_admin",
+    "MYSQL_PASSWORD": "cluster_password",
+    "MYSQL_DATABASE": "mysql",
+    "MYSQL_ROUTER_URL": "https://localhost:8443",
+    "MYSQL_ROUTER_USER": "rest_api",
+    "MYSQL_ROUTER_PASSWORD": "router_password",
+    "MYSQL_ROUTER_INSECURE": "true",
+    "PROXYSQL_HOST": "localhost",
+    "PROXYSQL_PORT": "6032",
+    "PROXYSQL_USER": "radmin",
+    "PROXYSQL_PASSWORD": "radmin",
+    "MYSQLSH_PATH": "/usr/local/bin/mysqlsh"
+  }
+}
+```
+
+> **Important:** Router REST API requires the InnoDB Cluster to be running for authentication (uses `metadata_cache` backend). See [[MySQL-Router]] for troubleshooting.
 
 ---
 
