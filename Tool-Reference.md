@@ -369,12 +369,12 @@ Complete list of all **191 tools** across 24 categories.
 | `mysqlsh_version` | Get MySQL Shell version and installation status |
 | `mysqlsh_check_upgrade` | Check server upgrade compatibility |
 | `mysqlsh_export_table` | Export table to file (CSV, TSV, JSON) |
-| `mysqlsh_import_table` | Parallel table import from file |
+| `mysqlsh_import_table` | Parallel table import. **v2.1:** `updateServerSettings` auto-enables `local_infile` |
 | `mysqlsh_import_json` | Import JSON documents to collection or table |
 | `mysqlsh_dump_instance` | Dump entire MySQL instance |
-| `mysqlsh_dump_schemas` | Dump selected schemas |
-| `mysqlsh_dump_tables` | Dump specific tables |
-| `mysqlsh_load_dump` | Load MySQL Shell dump |
+| `mysqlsh_dump_schemas` | Dump selected schemas. **v2.1:** `ddlOnly` dumps only DDL |
+| `mysqlsh_dump_tables` | Dump specific tables. **v2.1:** `all` controls trigger inclusion |
+| `mysqlsh_load_dump` | Load MySQL Shell dump. **v2.1:** `updateServerSettings` auto-enables `local_infile` |
 | `mysqlsh_run_script` | Execute JS/Python/SQL script via MySQL Shell |
 
 ---

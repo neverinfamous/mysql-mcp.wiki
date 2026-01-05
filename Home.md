@@ -5,7 +5,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp)
 [![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/mysql-mcp)](https://hub.docker.com/r/writenotenow/mysql-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-![Version](https://img.shields.io/badge/version-2.0.0-green)
+![Version](https://img.shields.io/badge/version-2.1.0-green)
 
 ---
 
@@ -23,7 +23,6 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | [[Tool-Reference]] | Complete list of all 191 tools |
 | [[Resources]] | Database observability (18 resources) |
 | [[Prompts]] | AI-powered workflows (19 prompts) |
-| [Python Notebook](https://github.com/neverinfamous/mysql-mcp/blob/master/examples/notebooks/quickstart.ipynb) | Interactive Python SDK Cookbook |
 
 ## 📦 Deployment Options
 
@@ -90,4 +89,4 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 ---
 
-*Last updated: January 2026 • Version 2.0.0*
+*Last updated: January 2026 • Version 2.1.0*
