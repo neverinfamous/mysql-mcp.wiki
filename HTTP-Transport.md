@@ -158,8 +158,6 @@ docker run -d \
 ### Docker Compose
 
 ```yaml
-version: '3.8'
-
 services:
   mysql-mcp:
     image: writenotenow/mysql-mcp:latest
