@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- **Node.js 18+** - Required for running the MCP server
+- **Node.js 24+** - Required for running the MCP server
 - **MySQL 5.7+ or 8.0+** - Server to connect to
 - **npm or yarn** - Package manager
 
