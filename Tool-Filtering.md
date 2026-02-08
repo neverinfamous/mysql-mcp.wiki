@@ -43,10 +43,10 @@ Shortcuts are predefined groups designed to fit specific roles while staying und
 | `ai-spatial` | 43 | AI Spatial Analyst | Core, spatial, stats, perf |
 | `dba-monitor` | 35 | DBA Monitoring | Core, monitor, perf, sysschema, opt |
 | `dba-manage` | 33 | DBA Management | Core, admin, backup, repl, parts, events |
-| `dba-secure` | 42 | DBA Security | Core, security, roles, cluster |
+| `dba-secure` | 32 | DBA Security | Core, security, roles |
 | `base-core` | 48 | Base Ops | Core, JSON, trans, text, schema |
 | `base-advanced` | 39 | Advanced Features | DocStore, spatial, stats, fulltext, events |
-| `ecosystem` | 31 | External Tools | Router, ProxySQL, Shell (requires InnoDB Cluster for Router) |
+| `ecosystem` | 41 | External Tools | Router, ProxySQL, Shell, Cluster (requires InnoDB Cluster for Router/Cluster) |
 
 ---
 
