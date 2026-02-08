@@ -1,6 +1,6 @@
 # Tool Filtering
 
-With **191 tools**, you need to filter tools to stay within AI IDE limits (Cursor warns at ~80 tools).
+With **192 tools**, you need to filter tools to stay within AI IDE limits (Cursor warns at ~80 tools).
 
 ---
 
@@ -38,14 +38,14 @@ Shortcuts are predefined groups designed to fit specific roles while staying und
 |----------|-------|----------|-----------------|
 | `starter` | **38** | 🌟 **Recommended** | Core, JSON, trans, text |
 | `essential` | 15 | Minimal footprint | Only core + transactions |
-| `dev-power` | 45 | Power Developer | Core, schema, perf, stats, fulltext |
-| `ai-data` | 44 | AI Data Analyst | Core, JSON, docstore, text, fulltext |
+| `dev-power` | 46 | Power Developer | Core, schema, perf, stats, fulltext |
+| `ai-data` | 45 | AI Data Analyst | Core, JSON, docstore, text, fulltext |
 | `ai-spatial` | 43 | AI Spatial Analyst | Core, spatial, stats, perf |
 | `dba-monitor` | 35 | DBA Monitoring | Core, monitor, perf, sysschema, opt |
 | `dba-manage` | 33 | DBA Management | Core, admin, backup, repl, parts, events |
 | `dba-secure` | 32 | DBA Security | Core, security, roles |
 | `base-core` | 48 | Base Ops | Core, JSON, trans, text, schema |
-| `base-advanced` | 39 | Advanced Features | DocStore, spatial, stats, fulltext, events |
+| `base-advanced` | 40 | Advanced Features | DocStore, spatial, stats, fulltext, events |
 | `ecosystem` | 41 | External Tools | Router, ProxySQL, Shell, Cluster (requires InnoDB Cluster for Router/Cluster) |
 
 ---
@@ -54,7 +54,7 @@ Shortcuts are predefined groups designed to fit specific roles while staying und
 
 Start with a shortcut and add individual groups as needed:
 
-**Starter + Fulltext (__42__ tools):**
+**Starter + Fulltext (__43__ tools):**
 ```json
 "--tool-filter", "starter,+fulltext"
 ```
@@ -78,7 +78,7 @@ Start with a shortcut and add individual groups as needed:
    - `starter,+spatial` → Enables starter AND spatial tools.
 
 2. **Legacy/Exclusion Mode:** Start with `-group`.
-   - `-ecosystem` → Enables ALL 191 tools, then removes ecosystem.
+   - `-ecosystem` → Enables ALL 192 tools, then removes ecosystem.
    - **Warning:** This will exceed tool limits in most IDEs.
 
 **Syntax Reference:**
@@ -103,7 +103,7 @@ If you need fine-grained control, use individual groups:
 | `transactions` | 7 | BEGIN, COMMIT, ROLLBACK, savepoints |
 | `json` | 17 | JSON functions + merge, diff, stats |
 | `text` | 6 | REGEXP, LIKE, SOUNDEX |
-| `fulltext` | 4 | Natural language search |
+| `fulltext` | 5 | Natural language search |
 | `performance` | 8 | EXPLAIN, query analysis |
 | `optimization` | 4 | Index hints, recommendations |
 | `admin` | 6 | OPTIMIZE, ANALYZE, CHECK |
@@ -128,5 +128,5 @@ If you need fine-grained control, use individual groups:
 
 ## See Also
 
-- [[Tool-Reference]] - Complete list of all 191 tools
+- [[Tool-Reference]] - Complete list of all 192 tools
 - [[Configuration]] - MCP client configuration

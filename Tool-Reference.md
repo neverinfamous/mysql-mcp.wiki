@@ -1,6 +1,6 @@
 # Tool Reference
 
-Complete list of all **191 tools** across 24 categories.
+Complete list of all **192 tools** across 24 categories.
 
 ---
 
@@ -105,14 +105,15 @@ Complete list of all **191 tools** across 24 categories.
 
 ---
 
-## FULLTEXT Search (4 tools)
+## FULLTEXT Search (5 tools)
 
 | Tool | Description |
 |------|-------------|
 | `mysql_fulltext_create` | Create FULLTEXT index |
-| `mysql_fulltext_search` | MATCH...AGAINST natural language |
-| `mysql_fulltext_boolean` | Boolean mode search |
-| `mysql_fulltext_expand` | WITH QUERY EXPANSION |
+| `mysql_fulltext_drop` | Drop FULLTEXT index |
+| `mysql_fulltext_search` | MATCH...AGAINST natural language. **v2.2:** `maxLength` parameter |
+| `mysql_fulltext_boolean` | Boolean mode search. **v2.2:** `maxLength` parameter |
+| `mysql_fulltext_expand` | WITH QUERY EXPANSION. **v2.2:** `maxLength` parameter |
 
 ---
 
@@ -154,12 +155,12 @@ Complete list of all **191 tools** across 24 categories.
 
 | Tool | Description |
 |------|-------------|
-| `mysql_explain` | EXPLAIN query execution plan |
+| `mysql_explain` | EXPLAIN query execution plan. **v2.2:** JSON/TREE/TRADITIONAL formats |
 | `mysql_explain_analyze` | EXPLAIN ANALYZE (MySQL 8.0) |
 | `mysql_slow_queries` | Query slow query log |
 | `mysql_query_stats` | Performance schema stats |
 | `mysql_index_usage` | Index usage statistics |
-| `mysql_table_stats` | Table statistics |
+| `mysql_table_stats` | Table statistics. **v2.2:** P154 existence check |
 | `mysql_buffer_pool_stats` | InnoDB buffer pool info |
 | `mysql_thread_stats` | Thread activity stats |
 
@@ -172,7 +173,7 @@ Complete list of all **191 tools** across 24 categories.
 | `mysql_index_recommendation` | Suggest missing indexes |
 | `mysql_query_rewrite` | Query optimization hints |
 | `mysql_force_index` | Generate FORCE INDEX hints |
-| `mysql_optimizer_trace` | View optimizer decisions |
+| `mysql_optimizer_trace` | View optimizer decisions. **v2.2:** `summary` mode |
 
 ---
 
@@ -199,7 +200,7 @@ Complete list of all **191 tools** across 24 categories.
 | `mysql_security_mask_data` | Mask PII data patterns |
 | `mysql_security_password_validate` | check password strength policy |
 | `mysql_security_ssl_status` | SSL/TLS connection status |
-| `mysql_security_user_privileges` | List privileges for user |
+| `mysql_security_user_privileges` | List privileges for user. **v2.2:** `summary` mode |
 | `mysql_security_sensitive_tables` | Scan for sensitive table names |
 | `mysql_security_encryption_status` | TDE/Encryption-at-rest status |
 
@@ -229,7 +230,7 @@ Complete list of all **191 tools** across 24 categories.
 | `mysql_show_processlist` | SHOW PROCESSLIST |
 | `mysql_show_status` | SHOW STATUS variables |
 | `mysql_show_variables` | SHOW VARIABLES |
-| `mysql_innodb_status` | SHOW ENGINE INNODB STATUS |
+| `mysql_innodb_status` | SHOW ENGINE INNODB STATUS. **v2.2:** `summary` mode |
 | `mysql_replication_status` | SHOW SLAVE STATUS |
 | `mysql_pool_stats` | Connection pool statistics |
 | `mysql_server_health` | Server health check |
@@ -255,7 +256,7 @@ Complete list of all **191 tools** across 24 categories.
 
 | Tool | Description |
 |------|-------------|
-| `mysql_export_table` | Export table to SQL/CSV |
+| `mysql_export_table` | Export table to SQL/CSV. **v2.2:** `limit` parameter (default: 100) |
 | `mysql_import_data` | LOAD DATA INFILE |
 | `mysql_create_dump` | mysqldump command generation |
 | `mysql_restore_dump` | Restore from dump |
@@ -285,10 +286,10 @@ Complete list of all **191 tools** across 24 categories.
 | `mysql_gr_primary` | Get/Set primary member |
 | `mysql_gr_transactions` | Check distributed transactions |
 | `mysql_gr_flow_control` | Tuning flow control |
-| `mysql_cluster_status` | InnoDB Cluster overall status |
-| `mysql_cluster_instances` | List instance details |
-| `mysql_cluster_topology` | View cluster topology map |
-| `mysql_cluster_router_status` | Connected Routers |
+| `mysql_cluster_status` | InnoDB Cluster overall status. **v2.2:** `summary` mode |
+| `mysql_cluster_instances` | List instance details. **v2.2:** offline node reporting |
+| `mysql_cluster_topology` | View cluster topology map. **v2.2:** offline instance visibility |
+| `mysql_cluster_router_status` | Connected Routers. **v2.2:** `summary` mode |
 | `mysql_cluster_switchover` | Validates switchover readiness |
 
 ---
@@ -345,15 +346,15 @@ Complete list of all **191 tools** across 24 categories.
 
 | Tool | Description |
 |------|-------------|
-| `proxysql_status` | Get ProxySQL version, uptime, and runtime stats |
+| `proxysql_status` | Get ProxySQL version, uptime, and runtime stats. **v2.2:** `summary` mode |
 | `proxysql_servers` | List configured backend MySQL servers |
 | `proxysql_hostgroups` | List hostgroup configurations |
 | `proxysql_query_rules` | List query routing rules |
 | `proxysql_query_digest` | Get query digest statistics (top queries) |
 | `proxysql_connection_pool` | Get connection pool statistics per server |
 | `proxysql_users` | List configured MySQL users |
-| `proxysql_global_variables` | Get global variables (mysql-* and admin-*) |
-| `proxysql_runtime_status` | Get runtime configuration status |
+| `proxysql_global_variables` | Get global variables (mysql-* and admin-*). **v2.2:** `limit`, `like` params; credential redaction |
+| `proxysql_runtime_status` | Get runtime configuration status. **v2.2:** `summary` mode; credential redaction |
 | `proxysql_memory_stats` | Get memory usage metrics |
 | `proxysql_commands` | Execute LOAD/SAVE admin commands |
 | `proxysql_process_list` | Get active sessions |
@@ -368,7 +369,7 @@ Complete list of all **191 tools** across 24 categories.
 |------|-------------|
 | `mysqlsh_version` | Get MySQL Shell version and installation status |
 | `mysqlsh_check_upgrade` | Check server upgrade compatibility |
-| `mysqlsh_export_table` | Export table to file (CSV, TSV, JSON) |
+| `mysqlsh_export_table` | Export table to file (CSV, TSV) |
 | `mysqlsh_import_table` | Parallel table import. **v2.1:** `updateServerSettings` auto-enables `local_infile` |
 | `mysqlsh_import_json` | Import JSON documents to collection or table |
 | `mysqlsh_dump_instance` | Dump entire MySQL instance |
@@ -383,3 +384,7 @@ Complete list of all **191 tools** across 24 categories.
 
 - [[Tool-Filtering]] - Reduce tool count for IDE limits
 - [[Configuration]] - MCP client configuration
+
+---
+
+*Updated for v2.2.0 — February 2026*

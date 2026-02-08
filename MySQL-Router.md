@@ -204,6 +204,15 @@ mysqlsh --uri cluster_admin:password@localhost:3307 --js \
 
 ---
 
+
+
+## v2.2.0 Changes
+
+- **Graceful error handling** — All 9 `mysql_router_*` tools now return `{ available: false, reason: "..." }` with descriptive error messages when the Router REST API is unreachable, instead of throwing raw errors. Improved messages for common issues: connection refused, timeout, TLS certificate errors.
+- **`mysql_router_pool_status`** — Fixed description to accurately reflect actual API response fields (`idleServerConnections`, `stashedServerConnections`).
+
+---
+
 ## See Also
 
 - [[Tool-Reference]] - Complete tool list

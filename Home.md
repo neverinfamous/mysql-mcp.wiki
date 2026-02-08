@@ -5,13 +5,13 @@
 [![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp)
 [![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/mysql-mcp)](https://hub.docker.com/r/writenotenow/mysql-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-![Version](https://img.shields.io/badge/version-2.1.0-green)
+![Version](https://img.shields.io/badge/version-2.2.0-green)
 
 ---
 
 ## What is mysql-mcp?
 
-A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol. It provides **191 specialized tools**, **18 resources**, and **19 AI-powered prompts** for database operations, performance analysis, and administration.
+A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol. It provides **192 specialized tools**, **18 resources**, and **19 AI-powered prompts** for database operations, performance analysis, and administration.
 
 ## 🚀 Quick Links
 
@@ -20,7 +20,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | [[Installation]] | Prerequisites and setup guide |
 | [[Configuration]] | Environment variables, MCP client configs |
 | [[Tool-Filtering]] | Reduce tool count for IDE limits |
-| [[Tool-Reference]] | Complete list of all 191 tools |
+| [[Tool-Reference]] | Complete list of all 192 tools |
 | [[Resources]] | Database observability (18 resources) |
 | [[Prompts]] | AI-powered workflows (19 prompts) |
 
@@ -31,7 +31,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 ## 🔥 Core Features
 
-- **191 MySQL Tools** across 24 categories
+- **192 MySQL Tools** across 24 categories
 - **18 Resources** for database observability
 - **19 AI-Powered Prompts** for guided workflows
 - **Tool Filtering Shortcuts** (starter, dev-power, dba-monitor, etc.)
@@ -48,7 +48,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | Transactions | 7 | BEGIN, COMMIT, ROLLBACK, savepoints |
 | JSON | 17 | JSON functions + merge, diff, stats |
 | Text | 6 | REGEXP, LIKE, SOUNDEX |
-| FULLTEXT | 4 | Natural language search |
+| FULLTEXT | 5 | Natural language search |
 | Performance | 8 | EXPLAIN, query analysis |
 | Optimization | 4 | Index hints, recommendations |
 | Admin | 6 | OPTIMIZE, ANALYZE, CHECK |
@@ -89,4 +89,4 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 ---
 
-*Last updated: January 2026 • Version 2.1.0*
+*Last updated: February 2026 • Version 2.2.0*

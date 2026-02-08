@@ -104,6 +104,18 @@ This exposes only the 12 ProxySQL management tools.
 
 ---
 
+
+
+## v2.2.0 Changes
+
+- **`proxysql_status`** — New `summary` mode returns only key metrics (uptime, queries, connections, buffer sizes) instead of all ~77 status variables. Reduces payload from ~4KB to ~500B.
+- **`proxysql_global_variables`** — New `limit` parameter (default: 50, was 200) and `like` filter for LIKE pattern matching. Variables containing `password` or `credentials` are automatically redacted. Response includes `totalVarsAvailable` count.
+- **`proxysql_runtime_status`** — New `summary` mode. Credential redaction for admin variables. Full admin variable listing (removed 20-row truncation).
+- **`proxysql_hostgroups`** — Added `count` field to response.
+- **`proxysql_memory_stats`** — Added `count` field to response.
+
+---
+
 ## See Also
 
 - [[Tool-Reference]] - Complete tool list

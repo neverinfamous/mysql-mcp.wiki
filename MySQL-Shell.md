@@ -20,7 +20,7 @@ MySQL Shell tools provide advanced data operations using MySQL Shell 8.0+.
 |------|-------------|
 | `mysqlsh_version` | Get MySQL Shell version and installation status |
 | `mysqlsh_check_upgrade` | Check server upgrade compatibility |
-| `mysqlsh_export_table` | Export table to file (CSV, TSV, JSON) |
+| `mysqlsh_export_table` | Export table to file (CSV, TSV) |
 | `mysqlsh_import_table` | Parallel table import from file. **v2.1:** `updateServerSettings` auto-enables `local_infile` |
 | `mysqlsh_import_json` | Import JSON documents to collection or table |
 | `mysqlsh_dump_instance` | Dump entire MySQL instance |
@@ -35,7 +35,7 @@ MySQL Shell tools provide advanced data operations using MySQL Shell 8.0+.
 
 | Tool | Requirements |
 |------|--------------| 
-| `mysqlsh_import_json` | Requires X Protocol (port 33060) for collection imports |
+| `mysqlsh_import_json` | Requires X Protocol (port 33060) for collection imports. **v2.2:** NDJSON format only |
 | `mysqlsh_load_dump` | Requires `local_infile=ON` in MySQL Server config |
 | `mysqlsh_check_upgrade` | User needs RELOAD, PROCESS, SELECT privileges |
 | `mysqlsh_dump_*` / `mysqlsh_load_dump` | Shell version should match server version |
@@ -78,6 +78,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 | `MYSQLSH_PATH` | `mysqlsh` | Path to MySQL Shell binary |
 | `MYSQLSH_WORK_DIR` | Current directory | Working directory for dump/load operations |
 | `MYSQLSH_TIMEOUT` | `300000` | Command timeout in milliseconds (5 min) |
+| `MYSQL_XPORT` | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 
 > ⚠️ **MySQL Shell commands execute as subprocesses.** Ensure proper file system permissions for dump/load operations.
 
@@ -133,3 +134,14 @@ This exposes only the 10 MySQL Shell management tools.
 - [[Tool-Reference]] - Complete tool list
 - [[Tool-Filtering]] - Custom tool filtering
 - [[Configuration]] - General configuration
+
+---
+
+## v2.2.0 Changes
+
+- **Graceful error handling** — All 8 shell tools now return `{ success: false, error }` for operational failures instead of raw exceptions. Privilege, `local_infile`, and X Protocol errors include a `hint` field with remediation guidance.
+- **`mysqlsh_check_upgrade`** — Now returns structured results (`errorCount`, `warningCount`, `noticeCount`, `checksPerformed`, `serverVersion`, `targetVersion`) instead of `{ success: true }`.
+- **`mysqlsh_run_script`** — SQL scripts with comments now execute correctly (uses `--file` instead of `-e`).
+- **`mysqlsh_export_table`** — JSON format removed; only CSV and TSV are supported by MySQL Shell's `util.exportTable()`.
+- **`mysqlsh_import_json`** — Requires NDJSON format (one JSON object per line), not JSON arrays.
+- **`mysqlsh_import_table`** — Target tables must have a PRIMARY KEY when importing to InnoDB Cluster environments.

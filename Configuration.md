@@ -122,6 +122,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_USER` | - | MySQL username |
 | `MYSQL_PASSWORD` | - | MySQL password |
 | `MYSQL_DATABASE` | - | Default database |
+| `MYSQL_XPORT` | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 | `MYSQL_POOL_SIZE` | `10` | Max connections in pool |
 | `MYSQL_POOL_TIMEOUT` | `10000` | Connection timeout (ms) |
 
@@ -238,6 +239,7 @@ For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
     "MYSQL_USER": "cluster_admin",
     "MYSQL_PASSWORD": "cluster_password",
     "MYSQL_DATABASE": "mysql",
+    "MYSQL_XPORT": "6448",
     "MYSQL_ROUTER_URL": "https://localhost:8443",
     "MYSQL_ROUTER_USER": "rest_api",
     "MYSQL_ROUTER_PASSWORD": "router_password",

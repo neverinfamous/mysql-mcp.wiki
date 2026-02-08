@@ -131,5 +131,5 @@ Lock contention analysis:
 
 ## See Also
 
-- [[Tool-Reference]] - Complete list of all 191 tools
+- [[Tool-Reference]] - Complete list of all 192 tools
 - [[Tool-Filtering]] - Reduce tool count for IDE limits
