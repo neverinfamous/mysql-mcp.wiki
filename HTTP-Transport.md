@@ -30,7 +30,7 @@ This page explains how to run `mysql-mcp` as an HTTP server using Server-Sent Ev
 npm run build
 
 # Start HTTP server on port 3000
-node dist/cli.js --transport http --port 3000 --mysql mysql://user:password@localhost:3306/database
+node dist/cli.js --transport http --port 3000 --server-host 0.0.0.0 --mysql mysql://user:password@localhost:3306/database
 ```
 
 ### Docker
@@ -40,6 +40,7 @@ node dist/cli.js --transport http --port 3000 --mysql mysql://user:password@loca
 docker run -p 3000:3000 writenotenow/mysql-mcp \
   --transport http \
   --port 3000 \
+  --server-host 0.0.0.0 \
   --mysql mysql://user:password@host.docker.internal:3306/database
 ```
 
@@ -64,7 +65,7 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 |----------|---------------------|---------|-------------|
 | `--transport` | - | `stdio` | Transport type (`stdio`, `http`, or `sse`) |
 | `--port` | `PORT` | `3000` | HTTP server port |
-| `--host` | `HOST` | `localhost` | HTTP server host |
+| `--server-host` | `MCP_HOST` | `localhost` | Host to bind HTTP transport to |
 | `--cors-origins` | `CORS_ORIGINS` | - | Comma-separated allowed origins |
 
 ### Example with CORS
@@ -73,7 +74,7 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 node dist/cli.js \
   --transport http \
   --port 3000 \
-  --host 0.0.0.0 \
+  --server-host 0.0.0.0 \
   --cors-origins "https://example.com,https://app.example.com" \
   --mysql mysql://user:password@localhost:3306/database
 ```
@@ -152,6 +153,7 @@ docker run -d \
   mysql-mcp \
   --transport http \
   --port 3000 \
+  --server-host 0.0.0.0 \
   --mysql mysql://user:password@host.docker.internal:3306/database
 ```
 
@@ -238,7 +240,7 @@ az container create \
 **Solutions:**
 - Verify server is running: `curl http://localhost:3000/health`
 - Check firewall rules allow port 3000
-- Ensure `--host 0.0.0.0` if connecting from another machine
+- Ensure `--server-host 0.0.0.0` if connecting from another machine
 - Check Docker port mapping: `-p 3000:3000`
 
 ### CORS Errors

@@ -69,12 +69,13 @@ For remote deployments, you can run `mysql-mcp` as an HTTP server instead of usi
 
 ```bash
 # Local installation
-node dist/cli.js --transport http --port 3000 --mysql mysql://user:password@localhost:3306/database
+node dist/cli.js --transport http --port 3000 --server-host 0.0.0.0 --mysql mysql://user:password@localhost:3306/database
 
 # Docker with port mapping
 docker run -p 3000:3000 writenotenow/mysql-mcp \
   --transport http \
   --port 3000 \
+  --server-host 0.0.0.0 \
   --mysql mysql://user:password@host.docker.internal:3306/database
 ```
 
@@ -125,6 +126,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_XPORT` | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 | `MYSQL_POOL_SIZE` | `10` | Max connections in pool |
 | `MYSQL_POOL_TIMEOUT` | `10000` | Connection timeout (ms) |
+| `MCP_HOST` | `localhost` | Host to bind HTTP transport to |
 
 ### Performance Tuning Variables
 
