@@ -139,7 +139,7 @@ This exposes only the 10 MySQL Shell management tools.
 
 ## v2.2.0 Changes
 
-- **Graceful error handling** — All 8 shell tools now return `{ success: false, error }` for operational failures instead of raw exceptions. Privilege, `local_infile`, and X Protocol errors include a `hint` field with remediation guidance.
+- **Graceful error handling** — All 10 shell tools now return `{ success: false, error }` for operational failures instead of raw exceptions. Privilege, `local_infile`, and X Protocol errors include a `hint` field with remediation guidance.
 - **`mysqlsh_check_upgrade`** — Now returns structured results (`errorCount`, `warningCount`, `noticeCount`, `checksPerformed`, `serverVersion`, `targetVersion`) instead of `{ success: true }`.
 - **`mysqlsh_run_script`** — SQL scripts with comments now execute correctly (uses `--file` instead of `-e`).
 - **`mysqlsh_export_table`** — JSON format removed; only CSV and TSV are supported by MySQL Shell's `util.exportTable()`.

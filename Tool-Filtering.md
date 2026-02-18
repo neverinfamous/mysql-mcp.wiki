@@ -1,6 +1,6 @@
 # Tool Filtering
 
-With **192 tools**, you need to filter tools to stay within AI IDE limits (Cursor warns at ~80 tools).
+With **193 tools**, you need to filter tools to stay within AI IDE limits (Cursor warns at ~80 tools).
 
 ---
 
@@ -8,7 +8,7 @@ With **192 tools**, you need to filter tools to stay within AI IDE limits (Curso
 
 The easiest way to filter is using **whitelist mode** — simply specify the group you want, and everything else is automatically disabled.
 
-**Recommended Default (~38 tools):**
+**Recommended Default (~39 tools):**
 
 ```json
 {
@@ -32,21 +32,21 @@ The easiest way to filter is using **whitelist mode** — simply specify the gro
 
 ## Shortcuts (Meta-Groups)
 
-Shortcuts are predefined groups designed to fit specific roles while staying under the 50-tool limit.
+Shortcuts are predefined groups designed to fit specific roles while staying under the 50-tool limit. Code Mode is **included in all presets** by default for 70-90% token savings.
 
 | Shortcut | Tools | Use Case | What's Included |
 |----------|-------|----------|-----------------|
-| `starter` | **38** | 🌟 **Recommended** | Core, JSON, trans, text |
-| `essential` | 15 | Minimal footprint | Only core + transactions |
-| `dev-power` | 46 | Power Developer | Core, schema, perf, stats, fulltext |
-| `ai-data` | 45 | AI Data Analyst | Core, JSON, docstore, text, fulltext |
-| `ai-spatial` | 43 | AI Spatial Analyst | Core, spatial, stats, perf |
-| `dba-monitor` | 35 | DBA Monitoring | Core, monitor, perf, sysschema, opt |
-| `dba-manage` | 33 | DBA Management | Core, admin, backup, repl, parts, events |
-| `dba-secure` | 32 | DBA Security | Core, security, roles |
-| `base-core` | 48 | Base Ops | Core, JSON, trans, text, schema |
-| `base-advanced` | 40 | Advanced Features | DocStore, spatial, stats, fulltext, events |
-| `ecosystem` | 41 | External Tools | Router, ProxySQL, Shell, Cluster (requires InnoDB Cluster for Router/Cluster) |
+| `starter` | **39** | 🌟 **Recommended** | core, json, transactions, text, codemode |
+| `essential` | 16 | Minimal footprint | core, transactions, codemode |
+| `dev-power` | 47 | Power Developer | core, schema, perf, stats, fulltext, transactions, codemode |
+| `ai-data` | 46 | AI Data Analyst | core, json, docstore, text, fulltext, codemode |
+| `ai-spatial` | 44 | AI Spatial Analyst | core, spatial, stats, perf, transactions, codemode |
+| `dba-monitor` | 36 | DBA Monitoring | core, monitor, perf, sysschema, opt, codemode |
+| `dba-manage` | 34 | DBA Management | core, admin, backup, repl, parts, events, codemode |
+| `dba-secure` | 33 | DBA Security | core, security, roles, transactions, codemode |
+| `base-core` | 49 | Base Ops | core, json, trans, text, schema, codemode |
+| `base-advanced` | 41 | Advanced Features | docstore, spatial, stats, fulltext, events, codemode |
+| `ecosystem` | 42 | External Tools | cluster, proxysql, router, shell, codemode |
 
 ---
 
@@ -54,17 +54,17 @@ Shortcuts are predefined groups designed to fit specific roles while staying und
 
 Start with a shortcut and add individual groups as needed:
 
-**Starter + Fulltext (__43__ tools):**
+**Starter + Fulltext (__44__ tools):**
 ```json
 "--tool-filter", "starter,+fulltext"
 ```
 
-**Starter + Performance Analysis (__46__ tools):**
+**Starter + Performance Analysis (__47__ tools):**
 ```json
 "--tool-filter", "starter,+performance"
 ```
 
-**Starter + Spatial/GIS (__50__ tools):**
+**Starter + Spatial/GIS (__51__ tools):**
 ```json
 "--tool-filter", "starter,+spatial"
 ```
@@ -74,11 +74,11 @@ Start with a shortcut and add individual groups as needed:
 ## How Filtering Works
 
 1. **Whitelist Mode (Recommended):** simpler and safer. Start with `+group` or just `group`.
-   - `starter` → Enables ONLY starter tools (38).
+   - `starter` → Enables ONLY starter tools (39).
    - `starter,+spatial` → Enables starter AND spatial tools.
 
 2. **Legacy/Exclusion Mode:** Start with `-group`.
-   - `-ecosystem` → Enables ALL 192 tools, then removes ecosystem.
+   - `-ecosystem` → Enables ALL 193 tools, then removes ecosystem.
    - **Warning:** This will exceed tool limits in most IDEs.
 
 **Syntax Reference:**
@@ -93,7 +93,7 @@ Start with a shortcut and add individual groups as needed:
 
 ---
 
-## All Tool Groups (24 groups)
+## All Tool Groups (25 groups)
 
 If you need fine-grained control, use individual groups:
 
@@ -123,10 +123,12 @@ If you need fine-grained control, use individual groups:
 | **`cluster`** | 10 | Group Replication, InnoDB Cluster |
 | **`roles`** | 8 | MySQL 8.0 role management |
 | **`docstore`** | 9 | JSON document collections |
+| **`codemode`** | 1 | Sandboxed code execution |
 
 ---
 
 ## See Also
 
-- [[Tool-Reference]] - Complete list of all 192 tools
+- [[Tool-Reference]] - Complete list of all 193 tools
+- [[Code-Mode]] - Code Mode API documentation
 - [[Configuration]] - MCP client configuration

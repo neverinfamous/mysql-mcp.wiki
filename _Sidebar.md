@@ -10,6 +10,7 @@
 **Tools**
 * [[Tool-Filtering]]
 * [[Tool-Reference]]
+* [[Code-Mode]]
 * [[Resources]]
 * [[Prompts]]
 

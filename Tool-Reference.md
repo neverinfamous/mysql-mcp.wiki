@@ -1,6 +1,6 @@
 # Tool Reference
 
-Complete list of all **192 tools** across 24 categories.
+Complete list of all **193 tools** across 25 categories.
 
 ---
 
@@ -377,6 +377,16 @@ Complete list of all **192 tools** across 24 categories.
 | `mysqlsh_dump_tables` | Dump specific tables. **v2.1:** `all` controls trigger inclusion |
 | `mysqlsh_load_dump` | Load MySQL Shell dump. **v2.1:** `updateServerSettings` auto-enables `local_infile` |
 | `mysqlsh_run_script` | Execute JS/Python/SQL script via MySQL Shell |
+
+---
+
+## Code Mode (1 tool)
+
+> Execute JavaScript/TypeScript in a sandboxed VM with access to all MySQL tools. See [[Code-Mode]] for full API documentation.
+
+| Tool | Description |
+|------|-------------|
+| `mysql_execute_code` | Execute code with access to all `mysql.*` APIs. 70-90% token savings |
 
 ---
 

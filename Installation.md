@@ -8,7 +8,20 @@
 
 ## Installation Methods
 
-### Method 1: Clone from GitHub (Recommended)
+### Method 1: NPM (Recommended)
+
+```bash
+# Install globally
+npm install -g @neverinfamous/mysql-mcp
+
+# Run
+mysql-mcp --transport stdio --mysql mysql://user:password@localhost:3306/database
+
+# Or use npx without installing
+npx @neverinfamous/mysql-mcp --transport stdio --mysql mysql://user:password@localhost:3306/database
+```
+
+### Method 2: Clone from GitHub
 
 ```bash
 # Clone the repository
@@ -27,7 +40,7 @@ npm run build
 node dist/cli.js --transport stdio --mysql mysql://user:password@localhost:3306/database
 ```
 
-### Method 2: Docker
+### Method 3: Docker
 
 ```bash
 docker run -i --rm writenotenow/mysql-mcp:latest \

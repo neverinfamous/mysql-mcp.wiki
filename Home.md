@@ -11,7 +11,7 @@
 
 ## What is mysql-mcp?
 
-A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol. It provides **192 specialized tools**, **18 resources**, and **19 AI-powered prompts** for database operations, performance analysis, and administration.
+A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol. It provides **193 specialized tools**, **18 resources**, and **19 AI-powered prompts** for database operations, performance analysis, and administration.
 
 ## 🚀 Quick Links
 
@@ -20,7 +20,8 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | [[Installation]] | Prerequisites and setup guide |
 | [[Configuration]] | Environment variables, MCP client configs |
 | [[Tool-Filtering]] | Reduce tool count for IDE limits |
-| [[Tool-Reference]] | Complete list of all 192 tools |
+| [[Tool-Reference]] | Complete list of all 193 tools |
+| [[Code-Mode]] | Code Mode for 70-90% token savings |
 | [[Resources]] | Database observability (18 resources) |
 | [[Prompts]] | AI-powered workflows (19 prompts) |
 
@@ -31,7 +32,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 ## 🔥 Core Features
 
-- **192 MySQL Tools** across 24 categories
+- **193 MySQL Tools** across 25 categories
 - **18 Resources** for database observability
 - **19 AI-Powered Prompts** for guided workflows
 - **Tool Filtering Shortcuts** (starter, dev-power, dba-monitor, etc.)
@@ -68,6 +69,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | **Cluster** | 10 | Group Replication, InnoDB Cluster |
 | **Roles** | 8 | MySQL 8.0 role management |
 | **Document Store** | 9 | JSON document collections |
+| **Code Mode** | 1 | Sandboxed code execution |
 
 ## 📚 Advanced Topics
 

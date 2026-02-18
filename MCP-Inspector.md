@@ -27,7 +27,7 @@ Open **http://localhost:6274** in your browser.
 
 | Tab | Capability |
 |-----|------------|
-| **Tools** | Browse all 192 tools, view schemas, test with custom inputs |
+| **Tools** | Browse all 193 tools, view schemas, test with custom inputs |
 | **Resources** | View all 18 resources and their current content |
 | **Prompts** | Test all 19 prompts with custom arguments |
 | **Notifications** | View server logs and notifications in real-time |
@@ -67,14 +67,13 @@ npx @modelcontextprotocol/inspector --cli node dist/cli.js \
 Test with specific tool subsets:
 
 ```bash
-# Test with starter tools only (38 tools)
+# Test with starter tools only (39 tools)
 npx @modelcontextprotocol/inspector node dist/cli.js \
   --transport stdio \
   --mysql mysql://user:pass@localhost:3306/db \
-  --mysql mysql://user:pass@localhost:3306/db \
   --tool-filter "starter"
 
-# Test with DBA Monitoring tools (35 tools)
+# Test with DBA Monitoring tools (36 tools)
 npx @modelcontextprotocol/inspector node dist/cli.js \
   --transport stdio \
   --mysql mysql://user:pass@localhost:3306/db \
