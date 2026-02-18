@@ -19,14 +19,14 @@ The easiest way to filter is using **whitelist mode** — simply specify the gro
         "C:/path/to/mysql-mcp/dist/cli.js",
         "--transport", "stdio",
         "--mysql", "mysql://user:password@localhost:3306/database",
-        "--tool-filter", "+starter"
+        "--tool-filter", "starter"
       ]
     }
   }
 }
 ```
 
-> **Note:** If you provide no `--tool-filter` argument, it defaults to `+starter` automatically.
+> **Note:** If you provide no `--tool-filter` argument, it defaults to `starter` automatically.
 
 ---
 

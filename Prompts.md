@@ -93,7 +93,7 @@ Index optimization workflow:
 
 ### mysql_sys_schema_guide
 
-Diagostics using the MySQL sys schema:
+Diagnostics using the MySQL sys schema:
 - Analyze I/O usage
 - Find most expensive statements
 - Check for full table scans
