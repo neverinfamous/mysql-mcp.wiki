@@ -1,6 +1,6 @@
 # Tool Reference
 
-Complete list of all **193 tools** across 25 categories.
+Complete list of all **192 tools** across 25 categories.
 
 > Every tool returns structured `{success, error}` responses — no raw exceptions, no silent failures. See the README for details.
 
@@ -342,7 +342,7 @@ Complete list of all **193 tools** across 25 categories.
 
 ---
 
-## ProxySQL (12 tools)
+## ProxySQL (11 tools)
 
 > **Note:** Requires access to ProxySQL admin interface. See [[ProxySQL]].
 
@@ -350,7 +350,6 @@ Complete list of all **193 tools** across 25 categories.
 | --------------------------- | -------------------------------------------------------------------------------------------------- |
 | `proxysql_status`           | Get ProxySQL version, uptime, and runtime stats. **v2.2:** `summary` mode                          |
 | `proxysql_servers`          | List configured backend MySQL servers                                                              |
-| `proxysql_hostgroups`       | List hostgroup configurations                                                                      |
 | `proxysql_query_rules`      | List query routing rules                                                                           |
 | `proxysql_query_digest`     | Get query digest statistics (top queries)                                                          |
 | `proxysql_connection_pool`  | Get connection pool statistics per server                                                          |

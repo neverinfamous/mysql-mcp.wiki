@@ -12,13 +12,12 @@ ProxySQL tools allow monitoring and management of ProxySQL proxy instances via t
 
 ---
 
-## Available Tools (12)
+## Available Tools (11)
 
 | Tool | Description |
 |------|-------------|
 | `proxysql_status` | Get ProxySQL version, uptime, and runtime stats |
 | `proxysql_servers` | List configured backend MySQL servers |
-| `proxysql_hostgroups` | List hostgroup configurations and connection stats |
 | `proxysql_query_rules` | List query routing rules |
 | `proxysql_query_digest` | Get query digest statistics (top queries) |
 | `proxysql_connection_pool` | Get connection pool statistics per server |
@@ -100,7 +99,7 @@ If you only want ProxySQL tools:
 }
 ```
 
-This exposes only the 12 ProxySQL management tools.
+This exposes only the 11 ProxySQL management tools.
 
 ---
 
@@ -111,7 +110,6 @@ This exposes only the 12 ProxySQL management tools.
 - **`proxysql_status`** — New `summary` mode returns only key metrics (uptime, queries, connections, buffer sizes) instead of all ~77 status variables. Reduces payload from ~4KB to ~500B.
 - **`proxysql_global_variables`** — New `limit` parameter (default: 50, was 200) and `like` filter for LIKE pattern matching. Variables containing `password` or `credentials` are automatically redacted. Response includes `totalVarsAvailable` count.
 - **`proxysql_runtime_status`** — New `summary` mode. Credential redaction for admin variables. Full admin variable listing (removed 20-row truncation).
-- **`proxysql_hostgroups`** — Added `count` field to response.
 - **`proxysql_memory_stats`** — Added `count` field to response.
 
 ---

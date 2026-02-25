@@ -1,6 +1,6 @@
 # Tool Filtering
 
-With **193 tools**, you need to filter tools to stay within AI IDE limits (Cursor warns at ~80 tools).
+With **192 tools**, you need to filter tools to stay within AI IDE limits (Cursor warns at ~80 tools).
 
 ---
 
@@ -46,7 +46,7 @@ Shortcuts are predefined groups designed to fit specific roles while staying und
 | `dba-secure` | 33 | DBA Security | core, security, roles, transactions, codemode |
 | `base-core` | 49 | Base Ops | core, json, trans, text, schema, codemode |
 | `base-advanced` | 41 | Advanced Features | docstore, spatial, stats, fulltext, events, codemode |
-| `ecosystem` | 42 | External Tools | cluster, proxysql, router, shell, codemode |
+| `ecosystem` | 41 | External Tools | cluster, proxysql, router, shell, codemode |
 
 ---
 
@@ -78,7 +78,7 @@ Start with a shortcut and add individual groups as needed:
    - `starter,+spatial` → Enables starter AND spatial tools.
 
 2. **Legacy/Exclusion Mode:** Start with `-group`.
-   - `-ecosystem` → Enables ALL 193 tools, then removes ecosystem.
+   - `-ecosystem` → Enables ALL 192 tools, then removes ecosystem.
    - **Warning:** This will exceed tool limits in most IDEs.
 
 **Syntax Reference:**
@@ -112,7 +112,7 @@ If you need fine-grained control, use individual groups:
 | `replication` | 5 | Master/slave, binlog |
 | `partitioning` | 4 | Partition management |
 | `router` | 9 | MySQL Router REST API |
-| `proxysql` | 12 | Proxy management |
+| `proxysql` | 11 | Proxy management |
 | `shell` | 10 | MySQL Shell utilities |
 | **`schema`** | 10 | Views, procedures, triggers, constraints |
 | **`events`** | 6 | Event Scheduler management |
@@ -129,6 +129,6 @@ If you need fine-grained control, use individual groups:
 
 ## See Also
 
-- [[Tool-Reference]] - Complete list of all 193 tools
+- [[Tool-Reference]] - Complete list of all 192 tools
 - [[Code-Mode]] - Code Mode API documentation
 - [[Configuration]] - MCP client configuration
