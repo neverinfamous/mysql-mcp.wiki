@@ -59,7 +59,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | Replication        | 5     | Master/slave, binlog                     |
 | Partitioning       | 4     | Partition management                     |
 | Router             | 9     | MySQL Router REST API                    |
-| ProxySQL           | 12    | Proxy management                         |
+| ProxySQL           | 11    | Proxy management                         |
 | Shell              | 10    | MySQL Shell utilities                    |
 | **Schema**         | 10    | Views, procedures, triggers, constraints |
 | **Events**         | 6     | Event Scheduler management               |

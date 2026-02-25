@@ -57,7 +57,7 @@ The `mysql` object exposes all other **24 tool groups** via the API:
 | `mysql.roles` | `roleCreate`, `roleGrant`, `roleAssign`, `roleList` | `mysql.roles.roleList()` |
 | `mysql.docstore` | `docCreateCollection`, `docFind`, `docAdd`, `docModify` | `mysql.docstore.docFind({...})` |
 | `mysql.router` | `routerStatus`, `routerRoutes`, `routerRouteHealth` | `mysql.router.routerStatus()` |
-| `mysql.proxysql` | `status`, `servers`, `hostgroups`, `queryRules` | `mysql.proxysql.status()` |
+| `mysql.proxysql` | `status`, `servers`, `queryRules`, `queryDigest` | `mysql.proxysql.status()` |
 | `mysql.shell` | `version`, `checkUpgrade`, `dumpInstance`, `runScript` | `mysql.shell.version()` |
 
 ### Method Naming Convention
