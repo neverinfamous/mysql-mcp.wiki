@@ -1,6 +1,6 @@
 # Code Mode
 
-Code Mode (`mysql_execute_code`) lets you run JavaScript/TypeScript in a sandboxed VM with access to all MySQL tools via the `mysql.*` API. It dramatically reduces token usage (70–90%) by batching multi-step operations into a single tool call.
+Code Mode (`mysql_execute_code`) lets you run JavaScript/TypeScript in a worker-thread sandbox with access to all MySQL tools via the `mysql.*` API. It dramatically reduces token usage (70–90%) by batching multi-step operations into a single tool call.
 
 ---
 
@@ -102,14 +102,21 @@ mysql.json.help();
 | `readonly` | boolean | `false` | Restrict to read-only operations |
 | `timeout` | number | `30000` | Execution timeout in milliseconds (max 30000) |
 
+> **Environment variable:** Set `CODEMODE_ISOLATION` to control the sandbox mode. Default is `worker` (separate V8 isolate via `worker_threads`). Set to `vm` to fall back to the in-process `vm` module sandbox.
+
 ---
 
 ## Security
 
-- Code runs in an **isolated VM sandbox**
-- Blocked patterns: `require`, `import`, `process`, `eval`, `Function`, filesystem/network access
-- Rate-limited to prevent abuse
-- Any uncommitted transactions are automatically rolled back on completion
+Code Mode runs in a **worker-thread sandbox** — a separate V8 isolate with its own memory space. All `mysql.*` API calls are forwarded to the main thread via a `MessagePort`-based RPC bridge, where actual database operations execute. User code never touches the database connection directly.
+
+- **Worker-thread isolation** — each execution spawns a fresh `Worker` with enforced V8 heap limits (`resourceLimits`)
+- **MessagePort RPC bridge** — `mysql.*` calls send `{ id, group, method, args }` over a `MessagePort`; the main thread dispatches to real API functions and returns `{ id, result }` or `{ id, error }`
+- **Readonly enforcement** — when `readonly: true`, write methods are replaced with stubs returning `{ success: false, error }` with descriptive messages
+- **Hard timeouts** — worker is terminated if execution exceeds the configured limit
+- **Blocked patterns** — `require`, `import`, `process`, `eval`, `Function`, filesystem/network access
+- **Rate-limited** to prevent abuse
+- **Transaction safety** — any uncommitted transactions are automatically rolled back on completion
 - Requires `admin` scope (when OAuth is enabled)
 
 ---
