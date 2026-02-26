@@ -32,7 +32,7 @@ The easiest way to filter is using **whitelist mode** — simply specify the gro
 
 ## Shortcuts (Meta-Groups)
 
-Shortcuts are predefined groups designed to fit specific roles while staying under the 50-tool limit. Code Mode is **included in all presets** by default for 70-90% token savings.
+Shortcuts are predefined groups designed to fit specific roles while staying under the 50-tool limit. Code Mode is **included in all presets** by default for 70-90% token savings. You can also run with **only Code Mode** via `--tool-filter codemode` — see [[Code-Mode]] for details.
 
 | Shortcut | Tools | Use Case | What's Included |
 |----------|-------|----------|-----------------|
@@ -47,6 +47,7 @@ Shortcuts are predefined groups designed to fit specific roles while staying und
 | `base-core` | 49 | Base Ops | core, json, trans, text, schema, codemode |
 | `base-advanced` | 41 | Advanced Features | docstore, spatial, stats, fulltext, events, codemode |
 | `ecosystem` | 41 | External Tools | cluster, proxysql, router, shell, codemode |
+| `codemode` | 1 | Code Mode Only | codemode (single tool, full API access) |
 
 ---
 

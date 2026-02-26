@@ -21,7 +21,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | [[Configuration]]  | Environment variables, MCP client configs |
 | [[Tool-Filtering]] | Reduce tool count for IDE limits          |
 | [[Tool-Reference]] | Complete list of all 192 tools            |
-| [[Code-Mode]]      | Code Mode for 70-90% token savings        |
+| [[Code-Mode]]      | Sandboxed code execution (70-90% token savings) |
 | [[Resources]]      | Database observability (18 resources)     |
 | [[Prompts]]        | AI-powered workflows (19 prompts)         |
 
@@ -36,6 +36,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 - **Deterministic Error Handling** — structured `{success, error}` on every tool
 - **18 Resources** for database observability
 - **19 AI-Powered Prompts** for guided workflows
+- **Worker Sandbox Isolation** — Code Mode executes in a separate V8 isolate via `worker_threads` with RPC bridge, enforced heap limits, and hard timeouts
 - **Tool Filtering Shortcuts** (starter, dev-power, dba-monitor, etc.)
 - **Connection Pooling** via mysql2
 - **OAuth 2.1** enterprise authentication support
@@ -70,7 +71,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | **Cluster**        | 10    | Group Replication, InnoDB Cluster        |
 | **Roles**          | 8     | MySQL 8.0 role management                |
 | **Document Store** | 9     | JSON document collections                |
-| **Code Mode**      | 1     | Sandboxed code execution                 |
+| **Code Mode**      | 1     | Sandboxed code execution (worker-thread V8 isolate) |
 
 ## 📚 Advanced Topics
 

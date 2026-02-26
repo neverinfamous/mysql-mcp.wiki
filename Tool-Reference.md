@@ -383,7 +383,7 @@ Complete list of all **192 tools** across 25 categories.
 
 ## Code Mode (1 tool)
 
-> Execute JavaScript/TypeScript in a sandboxed VM with access to all MySQL tools. See [[Code-Mode]] for full API documentation.
+> Execute JavaScript in a worker-thread sandbox (separate V8 isolate) with access to all MySQL tools via `mysql.*` API. See [[Code-Mode]] for full API documentation.
 
 | Tool                 | Description                                                          |
 | -------------------- | -------------------------------------------------------------------- |
