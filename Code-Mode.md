@@ -1,8 +1,8 @@
 # Code Mode
 
-Code Mode (`mysql_execute_code`) dramatically reduces token usage (70–90%) and is included by default in all presets.
+**Code Mode** (`mysql_execute_code`) is a revolutionary approach that provides access to all 192 tools through a single JavaScript sandbox, eliminating the massive token overhead of multi-step tool calls. It dramatically reduces token usage (up to 90%) and is included by default in all presets.
 
-Code executes in a **worker-thread sandbox** — a separate V8 isolate with its own memory space. All `mysql.*` API calls are forwarded to the main thread via a `MessagePort`-based RPC bridge, where the actual database operations execute. This provides:
+Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a **worker-thread sandbox** — a separate V8 isolate with its own memory space. All `mysql.*` API calls are forwarded to the main thread via a `MessagePort`-based RPC bridge, where the actual database operations execute. This provides:
 
 - **Process-level isolation** — user code runs in a separate V8 instance with enforced heap limits
 - **Readonly enforcement** — when `readonly: true`, write methods return structured errors instead of executing
@@ -130,7 +130,7 @@ Code Mode runs in a **worker-thread sandbox** — a separate V8 isolate with its
 
 ---
 
-## Token Savings
+## Massive Token Savings
 
 Code Mode replaces multiple sequential tool calls with a single execution:
 
