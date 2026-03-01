@@ -15,9 +15,12 @@ This page covers MCP client configuration, environment variables, and database c
       "command": "node",
       "args": [
         "C:/path/to/mysql-mcp/dist/cli.js",
-        "--transport", "stdio",
-        "--mysql", "mysql://user:password@localhost:3306/database",
-        "--tool-filter", "starter"
+        "--transport",
+        "stdio",
+        "--mysql",
+        "mysql://user:password@localhost:3306/database",
+        "--tool-filter",
+        "starter"
       ]
     }
   }
@@ -33,8 +36,10 @@ This page covers MCP client configuration, environment variables, and database c
       "command": "node",
       "args": [
         "/path/to/mysql-mcp/dist/cli.js",
-        "--transport", "stdio",
-        "--mysql", "mysql://user:password@localhost:3306/database"
+        "--transport",
+        "stdio",
+        "--mysql",
+        "mysql://user:password@localhost:3306/database"
       ]
     }
   }
@@ -49,10 +54,14 @@ This page covers MCP client configuration, environment variables, and database c
     "mysql-mcp": {
       "command": "docker",
       "args": [
-        "run", "-i", "--rm",
+        "run",
+        "-i",
+        "--rm",
         "writenotenow/mysql-mcp:latest",
-        "--transport", "stdio",
-        "--mysql", "mysql://user:password@host.docker.internal:3306/database"
+        "--transport",
+        "stdio",
+        "--mysql",
+        "mysql://user:password@host.docker.internal:3306/database"
       ]
     }
   }
@@ -80,6 +89,7 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 ```
 
 **When to use HTTP mode:**
+
 - Deploying to cloud platforms (AWS, GCP, Azure)
 - Multiple AI clients connecting to one database
 - Enabling OAuth 2.1 authentication
@@ -98,10 +108,7 @@ For security, use environment variables instead of connection strings:
   "mcpServers": {
     "mysql-mcp": {
       "command": "node",
-      "args": [
-        "C:/path/to/mysql-mcp/dist/cli.js",
-        "--transport", "stdio"
-      ],
+      "args": ["C:/path/to/mysql-mcp/dist/cli.js", "--transport", "stdio"],
       "env": {
         "MYSQL_HOST": "localhost",
         "MYSQL_PORT": "3306",
@@ -116,25 +123,25 @@ For security, use environment variables instead of connection strings:
 
 ### Available Variables
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `MYSQL_HOST` | - | MySQL server hostname |
-| `MYSQL_PORT` | `3306` | MySQL server port |
-| `MYSQL_USER` | - | MySQL username |
-| `MYSQL_PASSWORD` | - | MySQL password |
-| `MYSQL_DATABASE` | - | Default database |
-| `MYSQL_XPORT` | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
-| `MYSQL_POOL_SIZE` | `10` | Max connections in pool |
-| `MYSQL_POOL_TIMEOUT` | `10000` | Connection timeout (ms) |
-| `MCP_HOST` | `localhost` | Host to bind HTTP transport to |
+| Variable             | Default     | Description                                                    |
+| -------------------- | ----------- | -------------------------------------------------------------- |
+| `MYSQL_HOST`         | -           | MySQL server hostname                                          |
+| `MYSQL_PORT`         | `3306`      | MySQL server port                                              |
+| `MYSQL_USER`         | -           | MySQL username                                                 |
+| `MYSQL_PASSWORD`     | -           | MySQL password                                                 |
+| `MYSQL_DATABASE`     | -           | Default database                                               |
+| `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
+| `MYSQL_POOL_SIZE`    | `10`        | Max connections in pool                                        |
+| `MYSQL_POOL_TIMEOUT` | `10000`     | Connection timeout (ms)                                        |
+| `MCP_HOST`           | `localhost` | Host to bind HTTP transport to                                 |
 
 ### Performance Tuning Variables
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `METADATA_CACHE_TTL_MS` | `30000` | Cache TTL for schema metadata (ms) |
-| `LOG_LEVEL` | `info` | Log verbosity: `debug`, `info`, `warning`, `error` |
-| `CODEMODE_ISOLATION` | `worker` | Sandbox mode: `worker` (separate V8 isolate) or `vm` (in-process sandbox) |
+| Variable                | Default  | Description                                                               |
+| ----------------------- | -------- | ------------------------------------------------------------------------- |
+| `METADATA_CACHE_TTL_MS` | `30000`  | Cache TTL for schema metadata (ms)                                        |
+| `LOG_LEVEL`             | `info`   | Log verbosity: `debug`, `info`, `warning`, `error`                        |
+| `CODEMODE_ISOLATION`    | `worker` | Sandbox mode: `worker` (separate V8 isolate) or `vm` (in-process sandbox) |
 
 > **Tip:** Lower `METADATA_CACHE_TTL_MS` for development (e.g., `5000`), or increase for production with stable schemas (e.g., `300000` = 5 min).
 
@@ -161,6 +168,7 @@ For security, use environment variables instead of connection strings:
 **Option 1: Port Mapping (Recommended)**
 
 If MySQL container uses `-p 3306:3306`:
+
 ```json
 {
   "env": {
@@ -171,10 +179,12 @@ If MySQL container uses `-p 3306:3306`:
 ```
 
 **Option 2: Container IP**
+
 ```bash
 # Find container IP
 docker inspect mysql-container | grep IPAddress
 ```
+
 ```json
 {
   "env": {
@@ -189,20 +199,21 @@ docker inspect mysql-container | grep IPAddress
 ```json
 {
   "args": [
-    "--mysql", "mysql://admin:password@your-db.us-east-1.rds.amazonaws.com:3306/production"
+    "--mysql",
+    "mysql://admin:password@your-db.us-east-1.rds.amazonaws.com:3306/production"
   ]
 }
 ```
 
 **Common cloud hostnames:**
 
-| Provider | Example Hostname |
-|----------|------------------|
-| AWS RDS | `your-instance.xxxx.us-east-1.rds.amazonaws.com` |
-| Google Cloud SQL | `project:region:instance` (via Cloud SQL Proxy) |
-| Azure MySQL | `your-server.mysql.database.azure.com` |
-| PlanetScale | `aws.connect.psdb.cloud` (SSL required) |
-| DigitalOcean | `your-cluster-do-user-xxx.db.ondigitalocean.com` |
+| Provider         | Example Hostname                                 |
+| ---------------- | ------------------------------------------------ |
+| AWS RDS          | `your-instance.xxxx.us-east-1.rds.amazonaws.com` |
+| Google Cloud SQL | `project:region:instance` (via Cloud SQL Proxy)  |
+| Azure MySQL      | `your-server.mysql.database.azure.com`           |
+| PlanetScale      | `aws.connect.psdb.cloud` (SSL required)          |
+| DigitalOcean     | `your-cluster-do-user-xxx.db.ondigitalocean.com` |
 
 > **Tip:** Remote connections may require SSL. Check your provider's documentation.
 
@@ -225,8 +236,6 @@ MySQL benefits from connection pooling. Configure via environment variables:
   }
 }
 ```
-
----
 
 ---
 

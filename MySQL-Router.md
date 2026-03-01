@@ -17,17 +17,17 @@ MySQL Router tools allow monitoring and management of MySQL Router instances via
 
 ## Available Tools (9)
 
-| Tool | Description | Parameters |
-|------|-------------|------------|
-| `mysql_router_status` | Get Router process status and version | None |
-| `mysql_router_routes` | List all configured routes | None |
-| `mysql_router_route_status` | Get status of a specific route | `routeName` (e.g., `bootstrap_rw`) |
-| `mysql_router_route_health` | Check health/liveness of a route | `routeName` |
-| `mysql_router_route_connections` | List active connections on route | `routeName` |
-| `mysql_router_route_destinations` | List backend MySQL server destinations | `routeName` |
-| `mysql_router_route_blocked_hosts` | List blocked IP addresses for a route | `routeName` |
-| `mysql_router_metadata_status` | InnoDB Cluster metadata cache status ⚠️ | `metadataName` (typically `bootstrap`) |
-| `mysql_router_pool_status` | Connection pool statistics ⚠️ | `poolName` |
+| Tool                               | Description                             | Parameters                             |
+| ---------------------------------- | --------------------------------------- | -------------------------------------- |
+| `mysql_router_status`              | Get Router process status and version   | None                                   |
+| `mysql_router_routes`              | List all configured routes              | None                                   |
+| `mysql_router_route_status`        | Get status of a specific route          | `routeName` (e.g., `bootstrap_rw`)     |
+| `mysql_router_route_health`        | Check health/liveness of a route        | `routeName`                            |
+| `mysql_router_route_connections`   | List active connections on route        | `routeName`                            |
+| `mysql_router_route_destinations`  | List backend MySQL server destinations  | `routeName`                            |
+| `mysql_router_route_blocked_hosts` | List blocked IP addresses for a route   | `routeName`                            |
+| `mysql_router_metadata_status`     | InnoDB Cluster metadata cache status ⚠️ | `metadataName` (typically `bootstrap`) |
+| `mysql_router_pool_status`         | Connection pool statistics ⚠️           | `poolName`                             |
 
 ⚠️ = Requires InnoDB Cluster configuration
 
@@ -52,9 +52,9 @@ mysqlrouter_passwd set /tmp/rest_api.pwd rest_api
 
 # Insert into cluster metadata (on PRIMARY node)
 mysql -h localhost -P 3307 -u cluster_admin -p -e "
-INSERT INTO mysql_innodb_cluster_metadata.router_rest_accounts 
+INSERT INTO mysql_innodb_cluster_metadata.router_rest_accounts
 (cluster_id, user, authentication_method, authentication_string, description)
-SELECT cluster_id, 'rest_api', 'modular_crypt_format', 
+SELECT cluster_id, 'rest_api', 'modular_crypt_format',
        '<hash_from_mysqlrouter_passwd>', 'REST API user'
 FROM mysql_innodb_cluster_metadata.clusters LIMIT 1;"
 ```
@@ -102,13 +102,13 @@ mysqlrouter_passwd set /path/to/mysqlrouter.pwd router_admin
 
 ## Environment Variables
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `MYSQL_ROUTER_URL` | `https://localhost:8443` | Router REST API base URL |
-| `MYSQL_ROUTER_USER` | - | Router API username |
-| `MYSQL_ROUTER_PASSWORD` | - | Router API password |
-| `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | API version path |
-| `MYSQL_ROUTER_INSECURE` | `false` | Skip TLS verification (for self-signed certs) |
+| Variable                   | Default                  | Description                                   |
+| -------------------------- | ------------------------ | --------------------------------------------- |
+| `MYSQL_ROUTER_URL`         | `https://localhost:8443` | Router REST API base URL                      |
+| `MYSQL_ROUTER_USER`        | -                        | Router API username                           |
+| `MYSQL_ROUTER_PASSWORD`    | -                        | Router API password                           |
+| `MYSQL_ROUTER_API_VERSION` | `/api/20190715`          | API version path                              |
+| `MYSQL_ROUTER_INSECURE`    | `false`                  | Skip TLS verification (for self-signed certs) |
 
 > ⚠️ **Never commit Router credentials to version control.** Use environment variables or secure secrets management.
 
@@ -123,8 +123,10 @@ mysqlrouter_passwd set /path/to/mysqlrouter.pwd router_admin
       "command": "node",
       "args": [
         "C:/path/to/mysql-mcp/dist/cli.js",
-        "--transport", "stdio",
-        "--mysql", "mysql://user:password@localhost:3306/database"
+        "--transport",
+        "stdio",
+        "--mysql",
+        "mysql://user:password@localhost:3306/database"
       ],
       "env": {
         "MYSQL_HOST": "localhost",
@@ -151,16 +153,17 @@ If you only want Router tools (e.g., for a dedicated monitoring agent):
 ```json
 {
   "args": [
-    "--transport", "stdio",
-    "--mysql", "mysql://user:password@localhost:3306/database",
-    "--tool-filter", "router"
+    "--transport",
+    "stdio",
+    "--mysql",
+    "mysql://user:password@localhost:3306/database",
+    "--tool-filter",
+    "router"
   ]
 }
 ```
 
 This exposes only the 9 Router management tools.
-
----
 
 ---
 
@@ -171,6 +174,7 @@ This exposes only the 9 Router management tools.
 **Cause:** Router REST API is unreachable or TLS handshake failed.
 
 **Solutions:**
+
 1. Verify Router is running: `docker ps | grep router`
 2. Check Router logs: `docker logs mysql-router`
 3. Test API manually: `curl -k -u rest_api:router_api https://localhost:8443/api/20190715/router/status`
@@ -181,6 +185,7 @@ This exposes only the 9 Router management tools.
 **Cause:** Authentication failed. For `metadata_cache` backend, this usually means the InnoDB Cluster is not running.
 
 **Solutions:**
+
 1. Start the InnoDB Cluster: `docker compose -f innodb-cluster.yml up -d`
 2. Reboot cluster from outage if needed: `dba.rebootClusterFromCompleteOutage()`
 3. Restart Router to reconnect: `docker restart mysql-router`
@@ -191,6 +196,7 @@ This exposes only the 9 Router management tools.
 **Cause:** Cluster nodes are running but Group Replication is not active.
 
 **Solution:** Reboot cluster from complete outage using MySQL Shell:
+
 ```bash
 mysqlsh --uri cluster_admin:password@localhost:3307 --js \
   -e "dba.rebootClusterFromCompleteOutage('clusterName', {force: true})"
@@ -203,8 +209,6 @@ mysqlsh --uri cluster_admin:password@localhost:3307 --js \
 **Solution:** This is expected if Router doesn't have connection pooling configured. The tool itself is working correctly.
 
 ---
-
-
 
 ## v2.2.0 Changes
 

@@ -14,19 +14,19 @@ ProxySQL tools allow monitoring and management of ProxySQL proxy instances via t
 
 ## Available Tools (11)
 
-| Tool | Description |
-|------|-------------|
-| `proxysql_status` | Get ProxySQL version, uptime, and runtime stats |
-| `proxysql_servers` | List configured backend MySQL servers |
-| `proxysql_query_rules` | List query routing rules |
-| `proxysql_query_digest` | Get query digest statistics (top queries) |
-| `proxysql_connection_pool` | Get connection pool statistics per server |
-| `proxysql_users` | List configured MySQL users |
-| `proxysql_global_variables` | Get global variables (mysql-* and admin-*) |
-| `proxysql_runtime_status` | Get runtime configuration status |
-| `proxysql_memory_stats` | Get memory usage metrics |
-| `proxysql_commands` | Execute LOAD/SAVE admin commands |
-| `proxysql_process_list` | Get active sessions like SHOW PROCESSLIST |
+| Tool                        | Description                                     |
+| --------------------------- | ----------------------------------------------- |
+| `proxysql_status`           | Get ProxySQL version, uptime, and runtime stats |
+| `proxysql_servers`          | List configured backend MySQL servers           |
+| `proxysql_query_rules`      | List query routing rules                        |
+| `proxysql_query_digest`     | Get query digest statistics (top queries)       |
+| `proxysql_connection_pool`  | Get connection pool statistics per server       |
+| `proxysql_users`            | List configured MySQL users                     |
+| `proxysql_global_variables` | Get global variables (mysql-_ and admin-_)      |
+| `proxysql_runtime_status`   | Get runtime configuration status                |
+| `proxysql_memory_stats`     | Get memory usage metrics                        |
+| `proxysql_commands`         | Execute LOAD/SAVE admin commands                |
+| `proxysql_process_list`     | Get active sessions like SHOW PROCESSLIST       |
 
 ---
 
@@ -44,12 +44,12 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ## Environment Variables
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `PROXYSQL_HOST` | `localhost` | ProxySQL admin interface host |
-| `PROXYSQL_PORT` | `6032` | ProxySQL admin port |
-| `PROXYSQL_USER` | `admin` | Admin username (often `radmin` for remote admin) |
-| `PROXYSQL_PASSWORD` | `admin` | Admin password |
+| Variable            | Default     | Description                                      |
+| ------------------- | ----------- | ------------------------------------------------ |
+| `PROXYSQL_HOST`     | `localhost` | ProxySQL admin interface host                    |
+| `PROXYSQL_PORT`     | `6032`      | ProxySQL admin port                              |
+| `PROXYSQL_USER`     | `admin`     | Admin username (often `radmin` for remote admin) |
+| `PROXYSQL_PASSWORD` | `admin`     | Admin password                                   |
 
 > ⚠️ **Change default ProxySQL admin credentials in production.** Use environment variables or secure secrets management.
 
@@ -64,8 +64,10 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
       "command": "node",
       "args": [
         "C:/path/to/mysql-mcp/dist/cli.js",
-        "--transport", "stdio",
-        "--mysql", "mysql://user:password@localhost:3306/database"
+        "--transport",
+        "stdio",
+        "--mysql",
+        "mysql://user:password@localhost:3306/database"
       ],
       "env": {
         "MYSQL_HOST": "localhost",
@@ -92,9 +94,12 @@ If you only want ProxySQL tools:
 ```json
 {
   "args": [
-    "--transport", "stdio",
-    "--mysql", "mysql://user:password@localhost:3306/database",
-    "--tool-filter", "proxysql"
+    "--transport",
+    "stdio",
+    "--mysql",
+    "mysql://user:password@localhost:3306/database",
+    "--tool-filter",
+    "proxysql"
   ]
 }
 ```
@@ -102,8 +107,6 @@ If you only want ProxySQL tools:
 This exposes only the 11 ProxySQL management tools.
 
 ---
-
-
 
 ## v2.2.0 Changes
 

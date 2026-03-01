@@ -15,19 +15,19 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 ## 🚀 Quick Links
 
-| Resource           | Description                               |
-| ------------------ | ----------------------------------------- |
-| [[Installation]]   | Prerequisites and setup guide             |
-| [[Configuration]]  | Environment variables, MCP client configs |
-| [[Tool-Filtering]] | Reduce tool count for IDE limits          |
-| [[Tool-Reference]] | Complete list of all 192 tools            |
+| Resource           | Description                                     |
+| ------------------ | ----------------------------------------------- |
+| [[Installation]]   | Prerequisites and setup guide                   |
+| [[Configuration]]  | Environment variables, MCP client configs       |
+| [[Tool-Filtering]] | Reduce tool count for IDE limits                |
+| [[Tool-Reference]] | Complete list of all 192 tools                  |
 | [[Code-Mode]]      | Sandboxed code execution (70-90% token savings) |
-| [[Resources]]      | Database observability (18 resources)     |
-| [[Prompts]]        | AI-powered workflows (19 prompts)         |
+| [[Resources]]      | Database observability (18 resources)           |
+| [[Prompts]]        | AI-powered workflows (19 prompts)               |
 
 ## 📦 Deployment Options
 
-- **NPM/Local**: Clone and build from source
+- **NPM**: `npm install -g @neverinfamous/mysql-mcp` (recommended)
 - **Docker**: `docker run -i --rm writenotenow/mysql-mcp:latest`
 
 ## 🔥 Core Features
@@ -45,32 +45,32 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 ## 🛠️ Tool Categories
 
-| Category           | Tools | Description                              |
-| ------------------ | ----- | ---------------------------------------- |
-| Core               | 8     | CRUD, schema, tables, indexes            |
-| Transactions       | 7     | BEGIN, COMMIT, ROLLBACK, savepoints      |
-| JSON               | 17    | JSON functions + merge, diff, stats      |
-| Text               | 6     | REGEXP, LIKE, SOUNDEX                    |
-| FULLTEXT           | 5     | Natural language search                  |
-| Performance        | 8     | EXPLAIN, query analysis                  |
-| Optimization       | 4     | Index hints, recommendations             |
-| Admin              | 6     | OPTIMIZE, ANALYZE, CHECK                 |
-| Monitoring         | 7     | PROCESSLIST, status variables            |
-| Backup             | 4     | Export, import, mysqldump                |
-| Replication        | 5     | Master/slave, binlog                     |
-| Partitioning       | 4     | Partition management                     |
-| Router             | 9     | MySQL Router REST API                    |
-| ProxySQL           | 11    | Proxy management                         |
-| Shell              | 10    | MySQL Shell utilities                    |
-| **Schema**         | 10    | Views, procedures, triggers, constraints |
-| **Events**         | 6     | Event Scheduler management               |
-| **sys Schema**     | 8     | MySQL sys schema diagnostics             |
-| **Statistics**     | 8     | Statistical analysis tools               |
-| **Spatial/GIS**    | 12    | Geometry operations, distance, GeoJSON   |
-| **Security**       | 9     | Audit, SSL, encryption, masking          |
-| **Cluster**        | 10    | Group Replication, InnoDB Cluster        |
-| **Roles**          | 8     | MySQL 8.0 role management                |
-| **Document Store** | 9     | JSON document collections                |
+| Category           | Tools | Description                                         |
+| ------------------ | ----- | --------------------------------------------------- |
+| Core               | 8     | CRUD, schema, tables, indexes                       |
+| Transactions       | 7     | BEGIN, COMMIT, ROLLBACK, savepoints                 |
+| JSON               | 17    | JSON functions + merge, diff, stats                 |
+| Text               | 6     | REGEXP, LIKE, SOUNDEX                               |
+| FULLTEXT           | 5     | Natural language search                             |
+| Performance        | 8     | EXPLAIN, query analysis                             |
+| Optimization       | 4     | Index hints, recommendations                        |
+| Admin              | 6     | OPTIMIZE, ANALYZE, CHECK                            |
+| Monitoring         | 7     | PROCESSLIST, status variables                       |
+| Backup             | 4     | Export, import, mysqldump                           |
+| Replication        | 5     | Master/slave, binlog                                |
+| Partitioning       | 4     | Partition management                                |
+| Router             | 9     | MySQL Router REST API                               |
+| ProxySQL           | 11    | Proxy management                                    |
+| Shell              | 10    | MySQL Shell utilities                               |
+| **Schema**         | 10    | Views, procedures, triggers, constraints            |
+| **Events**         | 6     | Event Scheduler management                          |
+| **sys Schema**     | 8     | MySQL sys schema diagnostics                        |
+| **Statistics**     | 8     | Statistical analysis tools                          |
+| **Spatial/GIS**    | 12    | Geometry operations, distance, GeoJSON              |
+| **Security**       | 9     | Audit, SSL, encryption, masking                     |
+| **Cluster**        | 10    | Group Replication, InnoDB Cluster                   |
+| **Roles**          | 8     | MySQL 8.0 role management                           |
+| **Document Store** | 9     | JSON document collections                           |
 | **Code Mode**      | 1     | Sandboxed code execution (worker-thread V8 isolate) |
 
 ## 📚 Advanced Topics
@@ -88,8 +88,8 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 - [GitHub Repository](https://github.com/neverinfamous/mysql-mcp)
 - [Docker Hub](https://hub.docker.com/r/writenotenow/mysql-mcp)
-- [Changelog](https://github.com/neverinfamous/mysql-mcp/blob/master/CHANGELOG.md)
-- [Security Policy](https://github.com/neverinfamous/mysql-mcp/blob/master/SECURITY.md)
+- [Changelog](https://github.com/neverinfamous/mysql-mcp/blob/main/CHANGELOG.md)
+- [Security Policy](https://github.com/neverinfamous/mysql-mcp/blob/main/SECURITY.md)
 
 ---
 
