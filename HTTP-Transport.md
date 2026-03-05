@@ -1,18 +1,20 @@
-# HTTP/SSE Transport
+# HTTP Transport
 
-This page explains how to run `mysql-mcp` as an HTTP server using Server-Sent Events (SSE) for MCP protocol communication.
+This page explains how to run `mysql-mcp` as an HTTP server supporting **two MCP transport protocols simultaneously** — Streamable HTTP for modern clients and legacy SSE for backward compatibility.
 
 ---
 
 ## When to Use HTTP Mode
 
 **Use HTTP mode when:**
+
 - Deploying the server to a remote location (cloud, Docker container)
 - Multiple AI clients need to connect to the same database
 - You need OAuth 2.1 authentication for enterprise security
-- Running the server as a standalone service accessible over a network
+- Running the server as a standalone network service
 
 **Use stdio mode (default) when:**
+
 - Running locally with Claude Desktop or Cursor IDE
 - Single-user development environment
 - Simplest setup with no network configuration needed
@@ -46,14 +48,114 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 
 ---
 
-## Available Endpoints
+## Transport Protocols
 
-| Endpoint | Method | Purpose |
-|----------|--------|---------|
-| `/sse` | GET | Establish MCP connection via Server-Sent Events |
-| `/messages` | POST | Send JSON-RPC messages to the server |
-| `/health` | GET | Health check endpoint (returns `{"status":"healthy"}`) |
-| `/.well-known/oauth-protected-resource` | GET | OAuth 2.1 metadata (when OAuth is enabled) |
+The HTTP transport supports two MCP protocol versions simultaneously, allowing both modern and legacy clients to connect to the same server.
+
+### Streamable HTTP (Recommended)
+
+Modern protocol (MCP 2025-03-26) — single endpoint, session-based:
+
+| Method   | Endpoint | Purpose                                          |
+| -------- | -------- | ------------------------------------------------ |
+| `POST`   | `/mcp`   | JSON-RPC requests (initialize, tools/list, etc.) |
+| `GET`    | `/mcp`   | SSE stream for server notifications              |
+| `DELETE` | `/mcp`   | Session termination                              |
+
+Sessions are managed via the `Mcp-Session-Id` header. The server returns a session ID in the response to `initialize`, and clients must include it in subsequent requests.
+
+**Example — Initialize a session:**
+
+```bash
+curl -X POST http://localhost:3000/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"my-client","version":"1.0.0"}}}'
+```
+
+**Example — List tools (with session):**
+
+```bash
+curl -X POST http://localhost:3000/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "Mcp-Session-Id: <session-id-from-initialize>" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
+```
+
+> **Important:** Streamable HTTP requests must include `Accept: application/json, text/event-stream` — the server may respond with either format.
+
+### Legacy SSE (Backward Compatibility)
+
+Legacy protocol (MCP 2024-11-05) — for older MCP clients:
+
+| Method | Endpoint                   | Purpose                                                       |
+| ------ | -------------------------- | ------------------------------------------------------------- |
+| `GET`  | `/sse`                     | Opens SSE stream, returns `/messages?sessionId=<id>` endpoint |
+| `POST` | `/messages?sessionId=<id>` | Send JSON-RPC messages to the session                         |
+
+**Example:**
+
+```bash
+# Establish SSE connection (will stream events)
+curl -N http://localhost:3000/sse
+
+# Send a message (in another terminal, using the sessionId from the SSE stream)
+curl -X POST "http://localhost:3000/messages?sessionId=<id>" \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"my-client","version":"1.0.0"}}}'
+```
+
+### Cross-Protocol Guard
+
+Sessions are bound to their transport protocol. An SSE session ID cannot be used on the `/mcp` endpoint and vice versa — the server returns `400 Bad Request` with a descriptive error.
+
+### Utility Endpoints
+
+| Method | Endpoint                                | Purpose                                       |
+| ------ | --------------------------------------- | --------------------------------------------- |
+| `GET`  | `/health`                               | Health check (returns `{"status":"healthy"}`) |
+| `GET`  | `/.well-known/oauth-protected-resource` | OAuth 2.1 metadata (when OAuth is enabled)    |
+
+---
+
+## Security Features
+
+All HTTP responses include security headers:
+
+| Header                      | Value                                        |
+| --------------------------- | -------------------------------------------- |
+| `X-Content-Type-Options`    | `nosniff`                                    |
+| `X-Frame-Options`           | `DENY`                                       |
+| `Cache-Control`             | `no-store, no-cache, must-revalidate`        |
+| `Content-Security-Policy`   | `default-src 'none'; frame-ancestors 'none'` |
+| `Permissions-Policy`        | `camera=(), microphone=(), geolocation=()`   |
+| `Strict-Transport-Security` | Configurable (opt-in for HTTPS deployments)  |
+
+### CORS
+
+Configure allowed origins with `--cors-origins`:
+
+```bash
+# Allow specific origins
+node dist/cli.js --transport http --cors-origins "https://example.com,https://app.example.com" --mysql ...
+
+# Allow all origins (default)
+node dist/cli.js --transport http --mysql ...
+```
+
+### Rate Limiting
+
+Per-IP request throttling is enabled by default to prevent abuse. The rate limiter uses a sliding window approach with deterministic cleanup.
+
+### Body Size Enforcement
+
+Request body size is enforced with two layers:
+
+1. **Content-Length header check** — fast rejection for well-behaved clients
+2. **Streaming byte tracking** — catches missing/spoofed headers and chunked encoding
+
+Default maximum body size: **1 MB** (1,048,576 bytes).
 
 ---
 
@@ -61,23 +163,12 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 
 ### CLI Arguments
 
-| Argument | Environment Variable | Default | Description |
-|----------|---------------------|---------|-------------|
-| `--transport` | - | `stdio` | Transport type (`stdio`, `http`, or `sse`) |
-| `--port` | `PORT` | `3000` | HTTP server port |
-| `--server-host` | `MCP_HOST` | `localhost` | Host to bind HTTP transport to |
-| `--cors-origins` | `CORS_ORIGINS` | - | Comma-separated allowed origins |
-
-### Example with CORS
-
-```bash
-node dist/cli.js \
-  --transport http \
-  --port 3000 \
-  --server-host 0.0.0.0 \
-  --cors-origins "https://example.com,https://app.example.com" \
-  --mysql mysql://user:password@localhost:3306/database
-```
+| Argument         | Environment Variable | Default     | Description                                |
+| ---------------- | -------------------- | ----------- | ------------------------------------------ |
+| `--transport`    | `MCP_TRANSPORT`      | `stdio`     | Transport type (`stdio`, `http`, or `sse`) |
+| `--port`         | `PORT`               | `3000`      | HTTP server port                           |
+| `--server-host`  | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to             |
+| `--cors-origins` | `CORS_ORIGINS`       | `*`         | Comma-separated allowed origins            |
 
 ---
 
@@ -113,27 +204,11 @@ node dist/cli.js --transport http --port 3000 --mysql mysql://...
 npx @modelcontextprotocol/inspector http://localhost:3000/sse
 ```
 
-### Custom Client Implementation
-
-To connect a custom MCP client to your HTTP server:
-
-1. **Establish SSE connection**: Send a GET request to `/sse`
-2. **Receive messages**: Listen for Server-Sent Events on the connection
-3. **Send messages**: POST JSON-RPC messages to `/messages`
-
-Example using `curl`:
+### Health Check
 
 ```bash
-# Health check
 curl http://localhost:3000/health
-
-# Establish SSE connection (will stream events)
-curl -N http://localhost:3000/sse
-
-# Send a message (in another terminal)
-curl -X POST http://localhost:3000/messages \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+# {"status":"healthy","timestamp":"2026-03-05T..."}
 ```
 
 ---
@@ -235,28 +310,53 @@ az container create \
 
 ### Connection Refused
 
-**Problem:** Client cannot connect to `/sse` endpoint
+**Problem:** Client cannot connect to the server
 
 **Solutions:**
+
 - Verify server is running: `curl http://localhost:3000/health`
 - Check firewall rules allow port 3000
 - Ensure `--server-host 0.0.0.0` if connecting from another machine
 - Check Docker port mapping: `-p 3000:3000`
+
+### 406 Not Acceptable (Streamable HTTP)
+
+**Problem:** `POST /mcp` returns 406
+
+**Solution:** Include the required `Accept` header:
+
+```
+Accept: application/json, text/event-stream
+```
+
+The `StreamableHTTPServerTransport` requires clients to accept both JSON and SSE response formats.
 
 ### CORS Errors
 
 **Problem:** Browser-based clients show CORS errors
 
 **Solution:** Add allowed origins:
+
 ```bash
 --cors-origins "https://your-client-domain.com"
 ```
+
+### Session Not Found
+
+**Problem:** Requests return `400 Bad Request` or `404 Not Found` with session-related errors
+
+**Solutions:**
+
+- Ensure you're sending the `Mcp-Session-Id` header from the `initialize` response
+- SSE sessions cannot be used on `/mcp` and vice versa (cross-protocol guard)
+- Sessions expire when the client disconnects
 
 ### OAuth Authentication Failures
 
 **Problem:** Requests return 401 Unauthorized
 
 **Solutions:**
+
 - Verify OAuth issuer URL is correct
 - Check token audience matches `--oauth-audience`
 - Ensure JWKS URI is accessible from the server

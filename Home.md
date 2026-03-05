@@ -75,14 +75,14 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 ## 📚 Advanced Topics
 
-| Topic              | Description                         |
-| ------------------ | ----------------------------------- |
-| [[OAuth]]          | OAuth 2.1 enterprise authentication |
-| [[HTTP-Transport]] | HTTP/SSE server deployment guide    |
-| [[MySQL-Router]]   | Configure MySQL Router tool access  |
-| [[ProxySQL]]       | Configure ProxySQL admin access     |
-| [[MySQL-Shell]]    | Configure MySQL Shell integration   |
-| [[MCP-Inspector]]  | Visual debugging guide              |
+| Topic              | Description                          |
+| ------------------ | ------------------------------------ |
+| [[OAuth]]          | OAuth 2.1 enterprise authentication  |
+| [[HTTP-Transport]] | Dual HTTP transport deployment guide |
+| [[MySQL-Router]]   | Configure MySQL Router tool access   |
+| [[ProxySQL]]       | Configure ProxySQL admin access      |
+| [[MySQL-Shell]]    | Configure MySQL Shell integration    |
+| [[MCP-Inspector]]  | Visual debugging guide               |
 
 ## 🔗 External Links
 
@@ -93,4 +93,4 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 ---
 
-_Last updated: February 2026 • Version 2.2.0_
+_Last updated: March 2026 • Version 2.2.0_

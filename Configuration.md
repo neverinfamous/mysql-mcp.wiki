@@ -72,7 +72,7 @@ This page covers MCP client configuration, environment variables, and database c
 
 ---
 
-## HTTP/SSE Transport (Advanced)
+## HTTP Transport (Advanced)
 
 For remote deployments, you can run `mysql-mcp` as an HTTP server instead of using stdio:
 
@@ -271,7 +271,7 @@ For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
 
 ## See Also
 
-- [[HTTP-Transport]] - HTTP/SSE server deployment
+- [[HTTP-Transport]] - HTTP transport deployment
 - [[OAuth]] - OAuth 2.1 authentication setup
 - [[Tool-Filtering]] - Reduce tool count for IDE limits
 - [[MySQL-Router]] - Configure Router tool access
