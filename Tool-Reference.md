@@ -398,4 +398,4 @@ Complete list of all **192 tools** across 25 categories.
 
 ---
 
-_Updated for v2.2.0 — February 2026_
+_Updated for v2.2.0 — March 10, 2026_

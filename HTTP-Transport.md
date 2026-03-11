@@ -121,7 +121,9 @@ Sessions are bound to their transport protocol. An SSE session ID cannot be used
 
 ## Security Features
 
-All HTTP responses include security headers:
+### Security Headers
+
+All HTTP responses include the following headers (6 base, 7 with HSTS):
 
 | Header                      | Value                                        |
 | --------------------------- | -------------------------------------------- |
@@ -130,7 +132,18 @@ All HTTP responses include security headers:
 | `Cache-Control`             | `no-store, no-cache, must-revalidate`        |
 | `Content-Security-Policy`   | `default-src 'none'; frame-ancestors 'none'` |
 | `Permissions-Policy`        | `camera=(), microphone=(), geolocation=()`   |
-| `Strict-Transport-Security` | Configurable (opt-in for HTTPS deployments)  |
+| `Referrer-Policy`           | `no-referrer`                                |
+| `Strict-Transport-Security` | Opt-in via `enableHSTS` (for HTTPS)          |
+
+### Server Timeouts (Slowloris Protection)
+
+The HTTP server applies three timeout layers to prevent slow-connection DoS attacks:
+
+| Timeout            | Value   | Purpose                                       |
+| ------------------ | ------- | --------------------------------------------- |
+| `requestTimeout`   | 120,000 ms | Maximum time for the entire request lifecycle |
+| `keepAliveTimeout` | 65,000 ms  | Idle time before closing keep-alive connections |
+| `headersTimeout`   | 66,000 ms  | Maximum time to receive complete headers      |
 
 ### CORS
 
@@ -140,13 +153,26 @@ Configure allowed origins with `--cors-origins`:
 # Allow specific origins
 node dist/cli.js --transport http --cors-origins "https://example.com,https://app.example.com" --mysql ...
 
+# Wildcard subdomain pattern
+node dist/cli.js --transport http --cors-origins "*.example.com" --mysql ...
+
 # Allow all origins (default)
 node dist/cli.js --transport http --mysql ...
 ```
 
+Wildcard subdomain patterns (e.g., `*.example.com`) match any subdomain (`app.example.com`, `staging.example.com`) but not the bare domain (`example.com`).
+
+### Trust Proxy
+
+When running behind a reverse proxy (nginx, ALB, Cloudflare, etc.), enable `trustProxy` to read the client IP from `X-Forwarded-For` instead of the socket address. This ensures rate limiting and logging use the real client IP.
+
 ### Rate Limiting
 
 Per-IP request throttling is enabled by default to prevent abuse. The rate limiter uses a sliding window approach with deterministic cleanup.
+
+- **`/health` bypass** — Health check requests are served before rate limiting is checked, ensuring monitoring probes always succeed regardless of per-IP quotas
+- **`Retry-After` header** — Rate-limited responses (`429 Too Many Requests`) include a `Retry-After` header indicating seconds until the window resets
+- **Environment override** — Set `MCP_RATE_LIMIT_MAX` to customize the per-IP request limit (default: 100 requests/minute)
 
 ### Body Size Enforcement
 
