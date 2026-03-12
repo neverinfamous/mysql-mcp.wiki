@@ -37,6 +37,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 - **18 Resources** for database observability
 - **19 AI-Powered Prompts** for guided workflows
 - **Worker Sandbox Isolation** — Code Mode executes in a separate V8 isolate via `worker_threads` with RPC bridge, enforced heap limits, and hard timeouts
+- **Token-Optimized Payloads** — Tools with large responses offer optional `summary`, `limit`, and `compact` flags to reduce token usage
 - **Tool Filtering Shortcuts** (starter, dev-power, dba-monitor, etc.)
 - **Connection Pooling** via mysql2
 - **OAuth 2.1** enterprise authentication support

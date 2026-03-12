@@ -145,6 +145,18 @@ For security, use environment variables instead of connection strings:
 
 > **Tip:** Lower `METADATA_CACHE_TTL_MS` for development (e.g., `5000`), or increase for production with stable schemas (e.g., `300000` = 5 min).
 
+### Token-Optimized Payloads
+
+Many tools support optional parameters to reduce response size and token usage:
+
+| Flag | Effect | Tool Groups |
+| --- | --- | --- |
+| `summary: true` | Return parsed metrics or key decisions instead of raw output | monitoring (`innodb_status`), optimization (`optimizer_trace`), performance (`buffer_pool_stats`) |
+| `limit: N` | Cap the number of returned rows/items | sysschema, stats, spatial, security, monitoring (`show_status`, `show_variables`), cluster, docstore |
+| `compact: true` | Omit verbose fields from results | Applicable to tools that return large metadata objects |
+
+> **Tip:** When tools support `limit`, they also return a `limited: true` flag and `totalAvailable` count so you know if results were truncated.
+
 ---
 
 ## Database Connection Scenarios
