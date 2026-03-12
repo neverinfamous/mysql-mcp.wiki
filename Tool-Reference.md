@@ -2,7 +2,7 @@
 
 Complete list of all **192 tools** across 25 categories.
 
-> Every tool returns structured `{success, error}` responses — no raw exceptions, no silent failures. See the README for details.
+> Every tool returns structured `{success, error, code, category, suggestion, recoverable}` responses — no raw exceptions, no silent failures. See the README for details.
 
 ---
 

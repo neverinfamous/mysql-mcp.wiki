@@ -33,7 +33,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 ## 🔥 Core Features
 
 - **192 MySQL Tools** across 25 categories
-- **Deterministic Error Handling** — structured `{success, error}` on every tool
+- **Deterministic Error Handling** — structured `{success, error, code, category, suggestion, recoverable}` on every tool
 - **18 Resources** for database observability
 - **19 AI-Powered Prompts** for guided workflows
 - **Worker Sandbox Isolation** — Code Mode executes in a separate V8 isolate via `worker_threads` with RPC bridge, enforced heap limits, and hard timeouts
