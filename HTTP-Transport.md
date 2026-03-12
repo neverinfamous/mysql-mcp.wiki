@@ -12,6 +12,7 @@ This page explains how to run `mysql-mcp` as an HTTP server supporting **two MCP
 - Multiple AI clients need to connect to the same database
 - You need OAuth 2.1 authentication for enterprise security
 - Running the server as a standalone network service
+- Serverless/stateless deployments (`--stateless`)
 
 **Use stdio mode (default) when:**
 
@@ -46,6 +47,18 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
   --mysql mysql://user:password@host.docker.internal:3306/database
 ```
 
+### With Simple Bearer Auth
+
+```bash
+node dist/cli.js --transport http --port 3000 --auth-token my-secret --mysql mysql://user:password@localhost:3306/database
+```
+
+### Stateless Mode
+
+```bash
+node dist/cli.js --transport http --port 3000 --stateless --mysql mysql://user:password@localhost:3306/database
+```
+
 ---
 
 ## Transport Protocols
@@ -61,6 +74,8 @@ Modern protocol (MCP 2025-03-26) — single endpoint, session-based:
 | `POST`   | `/mcp`   | JSON-RPC requests (initialize, tools/list, etc.) |
 | `GET`    | `/mcp`   | SSE stream for server notifications              |
 | `DELETE` | `/mcp`   | Session termination                              |
+
+In **stateless mode** (`--stateless`): `GET /mcp` returns 405, `DELETE /mcp` returns 204, `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport with no session persistence.
 
 Sessions are managed via the `Mcp-Session-Id` header. The server returns a session ID in the response to `initialize`, and clients must include it in subsequent requests.
 
@@ -194,6 +209,9 @@ Default maximum body size: **1 MB** (1,048,576 bytes).
 | `--transport`    | `MCP_TRANSPORT`      | `stdio`     | Transport type (`stdio`, `http`, or `sse`) |
 | `--port`         | `PORT`               | `3000`      | HTTP server port                           |
 | `--server-host`  | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to             |
+| `--auth-token`   | `MCP_AUTH_TOKEN`     | —           | Simple bearer token for HTTP auth          |
+| `--stateless`    | —                    | `false`     | Stateless HTTP mode (no sessions, no SSE)  |
+| `--trust-proxy`  | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP        |
 | `--cors-origins` | `CORS_ORIGINS`       | `*`         | Comma-separated allowed origins            |
 
 ---

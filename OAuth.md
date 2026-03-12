@@ -1,10 +1,28 @@
 # OAuth 2.1 Authentication
 
-mysql-mcp supports OAuth 2.1 authentication for enterprise deployments. This page covers configuration, scopes, and integration with identity providers like Keycloak.
+mysql-mcp supports simple bearer token authentication and OAuth 2.1 authentication for enterprise deployments. This page covers both modes, scopes, and integration with identity providers like Keycloak.
 
 ---
 
-## Quick Start
+## Simple Bearer Token
+
+Lightweight authentication for development or single-tenant deployments. No external identity provider needed.
+
+```bash
+node dist/cli.js --transport http --port 3000 --auth-token my-secret --mysql mysql://...
+
+# Or via environment variable
+export MCP_AUTH_TOKEN=my-secret
+node dist/cli.js --transport http --port 3000 --mysql mysql://...
+```
+
+Clients must include `Authorization: Bearer <token>` on all requests. `/health` and `/` are exempt. Unauthenticated requests receive `401` with `WWW-Authenticate: Bearer` headers per RFC 6750.
+
+> **Priority:** When both `--auth-token` and `--oauth-enabled` are set, OAuth 2.1 takes precedence. The bearer token middleware is skipped when OAuth is active.
+
+---
+
+## OAuth 2.1 Quick Start
 
 Enable OAuth with CLI arguments:
 
