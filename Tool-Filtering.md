@@ -87,10 +87,28 @@ Start with a shortcut and add individual groups as needed:
 | Prefix | Target | Example | Effect |
 |--------|--------|---------|--------|
 | `+` (or none) | Shortcut | `starter` | **Whitelist Mode:** Enable ONLY this shortcut |
+| (none) | Tool | `mysql_read_query` | **Whitelist Mode:** Enable ONLY this tool |
 | `-` | Group | `-admin` | Disable tools in that specific group |
 | `+` | Group | `+spatial` | Add tools from this group |
 | `-` | Tool | `-mysql_drop_table` | Disable one specific tool |
 | `+` | Tool | `+mysql_explain` | Enable one specific tool |
+
+### Custom Tool Selection
+
+You can list individual tool names (without `+` prefix) to create a fully custom whitelist — only the tools you specify will be enabled:
+
+```bash
+# Enable exactly 3 tools (whitelist mode)
+--tool-filter "mysql_read_query,mysql_write_query,mysql_list_tables"
+
+# Mix tools from different groups
+--tool-filter "mysql_read_query,mysql_explain,mysql_json_extract"
+
+# Combine with a shortcut or group
+--tool-filter "starter,+mysql_spatial_distance,+mysql_json_diff"
+```
+
+This is useful for scripted or automated clients that need a minimal, precise set of capabilities.
 
 ---
 
