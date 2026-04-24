@@ -11,7 +11,7 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1 authentication, connection poo
 
 ## What is mysql-mcp?
 
-A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol with **deterministic error handling**. It provides **192 specialized tools**, **18 resources**, and **19 AI-powered prompts** for database operations, performance analysis, and administration.
+A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol with **deterministic error handling**. It provides **230+ specialized tools**, **18 resources**, and **19 AI-powered prompts** for database operations, performance analysis, and administration.
 
 ## 🚀 Quick Links
 
@@ -20,7 +20,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | [[Installation]]   | Prerequisites and setup guide                   |
 | [[Configuration]]  | Environment variables, MCP client configs       |
 | [[Tool-Filtering]] | Reduce tool count for IDE limits                |
-| [[Tool-Reference]] | Complete list of all 192 tools                  |
+| [[Tool-Reference]] | Complete list of all 230+ tools                  |
 | [[Code-Mode]]      | Sandboxed code execution (70-90% token savings) |
 | [[Resources]]      | Database observability (18 resources)           |
 | [[Prompts]]        | AI-powered workflows (19 prompts)               |
@@ -32,7 +32,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 ## 🔥 Core Features
 
-- **192 MySQL Tools** across 25 categories
+- **230+ MySQL Tools** across 25 categories
 - **Deterministic Error Handling** — structured `{success, error, code, category, suggestion, recoverable}` on every tool
 - **18 Resources** for database observability
 - **19 AI-Powered Prompts** for guided workflows

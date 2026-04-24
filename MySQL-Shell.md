@@ -35,7 +35,7 @@ MySQL Shell tools provide advanced data operations using MySQL Shell 8.0+.
 
 | Tool | Requirements |
 |------|--------------| 
-| `mysqlsh_import_json` | Requires X Protocol (port 33060) for collection imports. **v2.2:** NDJSON format only |
+| `mysqlsh_import_json` | Requires X Protocol (port 33060) for collection imports. **v3.0:** NDJSON format only |
 | `mysqlsh_load_dump` | Requires `local_infile=ON` in MySQL Server config |
 | `mysqlsh_check_upgrade` | User needs RELOAD, PROCESS, SELECT privileges |
 | `mysqlsh_dump_*` / `mysqlsh_load_dump` | Shell version should match server version |
@@ -137,7 +137,7 @@ This exposes only the 10 MySQL Shell management tools.
 
 ---
 
-## v2.2.0 Changes
+## v3.0.2 Changes
 
 - **Graceful error handling** — All 10 shell tools now return `{ success: false, error }` for operational failures instead of raw exceptions. Privilege, `local_infile`, and X Protocol errors include a `hint` field with remediation guidance.
 - **`mysqlsh_check_upgrade`** — Now returns structured results (`errorCount`, `warningCount`, `noticeCount`, `checksPerformed`, `serverVersion`, `targetVersion`) instead of `{ success: true }`.
