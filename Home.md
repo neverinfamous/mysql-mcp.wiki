@@ -24,6 +24,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | [[Code-Mode]]      | Sandboxed code execution (70-90% token savings) |
 | [[Resources]]      | Database observability (18 resources)           |
 | [[Prompts]]        | AI-powered workflows (19 prompts)               |
+| [[Audit-Trail]]    | JSONL forensic logging & token metrics          |
 
 ## 📦 Deployment Options
 
@@ -34,6 +35,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 - **230+ MySQL Tools** across 25 categories
 - **Deterministic Error Handling** — structured `{success, error, code, category, suggestion, recoverable}` on every tool
+- **Audit Trail & Token Logging** — JSONL forensic logging with pre-mutation snapshots
 - **18 Resources** for database observability
 - **19 AI-Powered Prompts** for guided workflows
 - **Worker Sandbox Isolation** — Code Mode executes in a separate V8 isolate via `worker_threads` with RPC bridge, enforced heap limits, and hard timeouts

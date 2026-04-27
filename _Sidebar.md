@@ -24,6 +24,7 @@
 - [[ProxySQL]]
 - [[MySQL-Shell]]
 - [[MCP-Inspector]]
+- [[Audit-Trail]]
 
 ---
 
