@@ -133,7 +133,7 @@ If you need fine-grained control, use individual groups:
 | `router` | 9 | MySQL Router REST API |
 | `proxysql` | 11 | Proxy management |
 | `shell` | 10 | MySQL Shell utilities |
-| **`schema`** | 10 | Views, procedures, triggers, constraints |
+| **`schema`** | 11 | Views, procedures, triggers, constraints |
 | **`events`** | 6 | Event Scheduler management |
 | **`sysschema`** | 8 | MySQL sys schema diagnostics |
 | **`stats`** | 8 | Statistical analysis tools |

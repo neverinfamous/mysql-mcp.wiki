@@ -65,7 +65,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | Router             | 9     | MySQL Router REST API                               |
 | ProxySQL           | 11    | Proxy management                                    |
 | Shell              | 10    | MySQL Shell utilities                               |
-| **Schema**         | 10    | Views, procedures, triggers, constraints            |
+| **Schema**         | 11    | Views, procedures, triggers, constraints            |
 | **Events**         | 6     | Event Scheduler management                          |
 | **sys Schema**     | 8     | MySQL sys schema diagnostics                        |
 | **Statistics**     | 8     | Statistical analysis tools                          |
