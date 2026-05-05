@@ -25,6 +25,7 @@
 - [[MySQL-Shell]]
 - [[MCP-Inspector]]
 - [[Audit-Trail]]
+- [[Changelog]]
 
 ---
 
