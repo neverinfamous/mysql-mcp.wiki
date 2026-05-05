@@ -1,6 +1,6 @@
 # Tool Filtering
 
-With **230+ tools**, you need to filter tools to stay within AI IDE limits (Cursor warns at ~80 tools).
+With **224 tools**, you need to filter tools to stay within AI IDE limits (Cursor warns at ~80 tools).
 
 ---
 
@@ -44,6 +44,7 @@ Shortcuts are predefined groups designed to fit specific roles while staying und
 | `dba-monitor` | 36 | DBA Monitoring | core, monitor, perf, sysschema, opt, codemode |
 | `dba-manage` | 34 | DBA Management | core, admin, backup, repl, parts, events, codemode |
 | `dba-secure` | 33 | DBA Security | core, security, roles, transactions, codemode |
+| `dba-schema` | 32 | DBA Schema | core, schema, introspection, migration, codemode |
 | `base-core` | 49 | Base Ops | core, json, trans, text, schema, codemode |
 | `base-advanced` | 41 | Advanced Features | docstore, spatial, stats, fulltext, events, codemode |
 | `ecosystem` | 41 | External Tools | cluster, proxysql, router, shell, codemode |
@@ -79,7 +80,7 @@ Start with a shortcut and add individual groups as needed:
    - `starter,+spatial` → Enables starter AND spatial tools.
 
 2. **Legacy/Exclusion Mode:** Start with `-group`.
-   - `-ecosystem` → Enables ALL 230+ tools, then removes ecosystem.
+   - `-ecosystem` → Enables ALL 224 tools, then removes ecosystem.
    - **Warning:** This will exceed tool limits in most IDEs.
 
 **Syntax Reference:**
@@ -136,18 +137,20 @@ If you need fine-grained control, use individual groups:
 | **`schema`** | 11 | Views, procedures, triggers, constraints |
 | **`events`** | 6 | Event Scheduler management |
 | **`sysschema`** | 8 | MySQL sys schema diagnostics |
-| **`stats`** | 8 | Statistical analysis tools |
+| **`stats`** | 20 | Statistical analysis tools |
 | **`spatial`** | 12 | Geometry operations, distance, GeoJSON |
 | **`security`** | 9 | Audit, SSL, encryption, masking |
 | **`cluster`** | 10 | Group Replication, InnoDB Cluster |
 | **`roles`** | 8 | MySQL 8.0 role management |
 | **`docstore`** | 9 | JSON document collections |
+| **`introspection`** | 6 | Schema metadata and dependencies |
+| **`migration`** | 6 | Schema versioning and migration |
 | **`codemode`** | 1 | Sandboxed code execution |
 
 ---
 
 ## See Also
 
-- [[Tool-Reference]] - Complete list of all 230+ tools
+- [[Tool-Reference]] - Complete list of all 224 tools
 - [[Code-Mode]] - Code Mode API documentation
 - [[Configuration]] - MCP client configuration
