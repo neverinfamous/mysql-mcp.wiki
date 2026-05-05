@@ -1,5 +1,9 @@
 # Wiki Changelog
 
+## 2026-05-05: Documentation Parity Sync for v3.1.0
+
+The `mysql-mcp.wiki` documentation has been thoroughly audited and synchronized to align exactly with the latest `v3.1.0` repository source of truth.
+
 ## 2026-05-05: Documentation Parity Sync for v3.0.2
 
 The `mysql-mcp.wiki` documentation has been thoroughly audited and synchronized to align exactly with the latest `v3.0.2` repository source of truth.
