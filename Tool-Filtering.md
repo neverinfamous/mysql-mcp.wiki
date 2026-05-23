@@ -38,15 +38,15 @@ Shortcuts are predefined groups designed to fit specific roles while staying und
 |----------|-------|----------|-----------------|
 | `starter` | **39** | 🌟 **Recommended** | core, json, transactions, text, codemode |
 | `essential` | 16 | Minimal footprint | core, transactions, codemode |
-| `dev-power` | 47 | Power Developer | core, schema, perf, stats, fulltext, transactions, codemode |
+| `dev-power` | 63 | Power Developer | core, schema, perf, stats, fulltext, transactions, codemode |
 | `ai-data` | 46 | AI Data Analyst | core, json, docstore, text, fulltext, codemode |
-| `ai-spatial` | 44 | AI Spatial Analyst | core, spatial, stats, perf, transactions, codemode |
-| `dba-monitor` | 36 | DBA Monitoring | core, monitor, perf, sysschema, opt, codemode |
-| `dba-manage` | 34 | DBA Management | core, admin, backup, repl, parts, events, codemode |
+| `ai-spatial` | 59 | AI Spatial Analyst | core, spatial, stats, perf, transactions, codemode |
+| `dba-monitor` | 39 | DBA Monitoring | core, monitor, perf, sysschema, opt, codemode |
+| `dba-manage` | 38 | DBA Management | core, admin, backup, repl, parts, events, codemode |
 | `dba-secure` | 33 | DBA Security | core, security, roles, transactions, codemode |
 | `dba-schema` | 32 | DBA Schema | core, schema, introspection, migration, codemode |
-| `base-core` | 49 | Base Ops | core, json, trans, text, schema, codemode |
-| `base-advanced` | 41 | Advanced Features | docstore, spatial, stats, fulltext, events, codemode |
+| `base-core` | 50 | Base Ops | core, json, trans, text, schema, codemode |
+| `base-advanced` | 53 | Advanced Features | docstore, spatial, stats, fulltext, events, codemode |
 | `ecosystem` | 41 | External Tools | cluster, proxysql, router, shell, codemode |
 | `codemode` | 1 | Code Mode Only | codemode (single tool, full API access) |
 
@@ -61,7 +61,7 @@ Start with a shortcut and add individual groups as needed:
 "--tool-filter", "starter,+fulltext"
 ```
 
-**Starter + Performance Analysis (__47__ tools):**
+**Starter + Performance Analysis (__50__ tools):**
 ```json
 "--tool-filter", "starter,+performance"
 ```
@@ -113,7 +113,7 @@ This is useful for scripted or automated clients that need a minimal, precise se
 
 ---
 
-## All Tool Groups (25 groups)
+## All Tool Groups (27 groups)
 
 If you need fine-grained control, use individual groups:
 
@@ -124,27 +124,27 @@ If you need fine-grained control, use individual groups:
 | `json` | 17 | JSON functions + merge, diff, stats |
 | `text` | 6 | REGEXP, LIKE, SOUNDEX |
 | `fulltext` | 5 | Natural language search |
-| `performance` | 8 | EXPLAIN, query analysis |
+| `performance` | 11 | EXPLAIN, query analysis, anomaly detection |
 | `optimization` | 4 | Index hints, recommendations |
-| `admin` | 6 | OPTIMIZE, ANALYZE, CHECK |
+| `admin` | 7 | OPTIMIZE, ANALYZE, CHECK, insights |
 | `monitoring` | 7 | PROCESSLIST, status variables |
-| `backup` | 4 | Export, import, mysqldump |
+| `backup` | 7 | Export, import, mysqldump, audit backups |
 | `replication` | 5 | Master/slave, binlog |
 | `partitioning` | 4 | Partition management |
 | `router` | 9 | MySQL Router REST API |
 | `proxysql` | 11 | Proxy management |
 | `shell` | 10 | MySQL Shell utilities |
 | **`schema`** | 11 | Views, procedures, triggers, constraints |
+| **`introspection`** | 6 | Dependency graphs, cascade simulation, snapshots |
+| **`migration`** | 6 | Schema versioning, apply, rollback, history |
 | **`events`** | 6 | Event Scheduler management |
 | **`sysschema`** | 8 | MySQL sys schema diagnostics |
-| **`stats`** | 20 | Statistical analysis tools |
+| **`stats`** | 20 | Statistical analysis, window functions, sampling |
 | **`spatial`** | 12 | Geometry operations, distance, GeoJSON |
 | **`security`** | 9 | Audit, SSL, encryption, masking |
 | **`cluster`** | 10 | Group Replication, InnoDB Cluster |
 | **`roles`** | 8 | MySQL 8.0 role management |
 | **`docstore`** | 9 | JSON document collections |
-| **`introspection`** | 6 | Schema metadata and dependencies |
-| **`migration`** | 6 | Schema versioning and migration |
 | **`codemode`** | 1 | Sandboxed code execution |
 
 ---

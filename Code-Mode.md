@@ -4,10 +4,14 @@
 
 Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a **worker-thread sandbox** — a separate V8 isolate with its own memory space. All `mysql.*` API calls are forwarded to the main thread via a `MessagePort`-based RPC bridge, where the actual database operations execute. This provides:
 
-- **Process-level isolation** — user code runs in a separate V8 instance with enforced heap limits
+- **V8 code generation restrictions** — `eval()` and `Function()` disabled at the engine level via `codeGeneration: { strings: false, wasm: false }`
+- **Frozen prototypes** — all built-in prototypes frozen inside the vm context to prevent dynamic constructor chain escapes
+- **18 blocked patterns** — static regex rules blocking `require()`, `process`, `eval()`, `Reflect.*`, `Symbol.*`, `new Proxy()`, and filesystem/network access
+- **RPC allowlist** — host-side validation prevents workers from invoking unauthorized API methods
+- **Egress boundary enforcement** — result serialization aborted mid-flight when exceeding configurable limit (default 100KB)
 - **Readonly enforcement** — when `readonly: true`, write methods return structured errors instead of executing
 - **Hard timeouts** — worker termination if execution exceeds the configured limit
-- **Full API access** — all 25 tool groups are available via `mysql.*` (e.g., `mysql.core.readQuery()`, `mysql.json.extract()`)
+- **Full API access** — all 27 tool groups are available via `mysql.*` (e.g., `mysql.core.readQuery()`, `mysql.json.extract()`)
 
 Set `CODEMODE_ISOLATION=vm` to fall back to the in-process `vm` module sandbox if needed.
 
@@ -43,7 +47,7 @@ return results;
 
 ## API Reference
 
-The `mysql` object exposes all other **25 tool groups** via the API:
+The `mysql` object exposes all other **27 tool groups** via the API:
 
 | Group                | Methods                                                                                  | Example                                   |
 | -------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------- |
@@ -123,10 +127,15 @@ mysql.json.help();
 Code Mode runs in a **worker-thread sandbox** — a separate V8 isolate with its own memory space. All `mysql.*` API calls are forwarded to the main thread via a `MessagePort`-based RPC bridge, where actual database operations execute. User code never touches the database connection directly.
 
 - **Worker-thread isolation** — each execution spawns a fresh `Worker` with enforced V8 heap limits (`resourceLimits`)
+- **V8 code generation disabled** — `codeGeneration: { strings: false, wasm: false }` prevents `eval()` and `Function()` construction from strings at the V8 engine level
+- **Frozen prototypes** — all built-in prototypes (Object, Function, Array, Error, Map, Set, Promise, etc.) frozen inside the vm context to prevent dynamic constructor chain escapes
+- **Proxy constructor nullified** — `Proxy: undefined` in the sandbox context prevents meta-object protocol abuse
+- **18 blocked patterns** — regex rules blocking `require()`, `import()`, `eval()`, `Function()`, `__proto__`, `constructor.constructor`, `['constructor']`, `Reflect.*`, `Symbol.*`, `new Proxy()`, and filesystem/network/child_process references
+- **RPC allowlist** — host-side validation prevents workers from invoking unauthorized API methods
 - **MessagePort RPC bridge** — `mysql.*` calls send `{ id, group, method, args }` over a `MessagePort`; the main thread dispatches to real API functions and returns `{ id, result }` or `{ id, error }`
+- **Egress boundary enforcement** — streaming `JSON.stringify` replacer aborts serialization mid-flight when result exceeds `CODE_MODE_MAX_RESULT_SIZE` (default 100KB, max 50MB)
 - **Readonly enforcement** — when `readonly: true`, write methods are replaced with stubs returning `{ success: false, error }` with descriptive messages
 - **Hard timeouts** — worker is terminated if execution exceeds the configured limit
-- **Blocked patterns** — `require`, `import`, `process`, `eval`, `Function`, filesystem/network access
 - **Rate-limited** to prevent abuse
 - **Transaction safety** — any uncommitted transactions are automatically rolled back on completion
 - Requires `admin` scope (when OAuth is enabled)
@@ -188,7 +197,7 @@ If you control your own setup, you can run with **only Code Mode enabled** — a
 }
 ```
 
-This exposes just `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK — composing queries, chaining operations across all 25 tool groups, and returning exactly the data it needs — in one execution. This mirrors the [Code Mode pattern](https://blog.cloudflare.com/code-mode-mcp/) pioneered by Cloudflare for their entire API: fixed token cost regardless of how many capabilities exist.
+This exposes just `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK — composing queries, chaining operations across all 27 tool groups, and returning exactly the data it needs — in one execution. This mirrors the [Code Mode pattern](https://blog.cloudflare.com/code-mode-mcp/) pioneered by Cloudflare for their entire API: fixed token cost regardless of how many capabilities exist.
 
 ---
 

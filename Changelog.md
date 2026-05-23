@@ -1,5 +1,24 @@
 # Wiki Changelog
 
+## 2026-05-23: Documentation Parity Sync (Security Hardening + Doc Audit)
+
+Wiki synchronized with the latest repository changes:
+
+### Code Mode Security Hardening
+- Updated [[Code-Mode]] security section with fleet-standard sandbox protections: V8 `codeGeneration` restrictions, frozen prototypes, `Proxy` constructor nullification, RPC allowlist validation, 18 blocked patterns (up from 6 documented), and streaming egress boundary enforcement (`CODE_MODE_MAX_RESULT_SIZE`)
+- Updated all "25 tool groups" references to **27 tool groups** across Code-Mode, Home, and Tool-Filtering pages
+
+### Tool Group Count Corrections
+- Fixed stale counts in [[Home]] and [[Tool-Filtering]]: `performance` (8→11), `admin` (6→7), `backup` (4→7), `stats` (8→20)
+- Added missing `introspection` (6 tools) and `migration` (6 tools) group rows to all tables
+
+### Shortcut Count Corrections
+- Fixed stale shortcut counts in [[Tool-Filtering]]: `dev-power` (47→63), `ai-spatial` (44→59), `dba-monitor` (36→39), `dba-manage` (34→38), `base-core` (49→50), `base-advanced` (41→53)
+- Updated "Starter + Performance" example from 47→50 tools
+
+### Configuration
+- Added `CODE_MODE_MAX_RESULT_SIZE` env var to [[Configuration]] Performance Tuning Variables table
+
 ## 2026-05-05: Documentation Parity Sync for v3.1.0
 
 The `mysql-mcp.wiki` documentation has been thoroughly audited and synchronized to align exactly with the latest `v3.1.0` repository source of truth.

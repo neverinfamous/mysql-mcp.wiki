@@ -33,7 +33,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 ## 🔥 Core Features
 
-- **224 MySQL Tools** across 25 categories
+- **224 MySQL Tools** across 27 categories
 - **Deterministic Error Handling** — structured `{success, error, code, category, suggestion, recoverable}` on every tool
 - **Audit Trail & Token Logging** — JSONL forensic logging with pre-mutation snapshots
 - **18 Resources** for database observability
@@ -55,20 +55,22 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | JSON               | 17    | JSON functions + merge, diff, stats                 |
 | Text               | 6     | REGEXP, LIKE, SOUNDEX                               |
 | FULLTEXT           | 5     | Natural language search                             |
-| Performance        | 8     | EXPLAIN, query analysis                             |
+| Performance        | 11    | EXPLAIN, query analysis, anomaly detection          |
 | Optimization       | 4     | Index hints, recommendations                        |
-| Admin              | 6     | OPTIMIZE, ANALYZE, CHECK                            |
+| Admin              | 7     | OPTIMIZE, ANALYZE, CHECK, insights                  |
 | Monitoring         | 7     | PROCESSLIST, status variables                       |
-| Backup             | 4     | Export, import, mysqldump                           |
+| Backup             | 7     | Export, import, mysqldump, audit backups             |
 | Replication        | 5     | Master/slave, binlog                                |
 | Partitioning       | 4     | Partition management                                |
 | Router             | 9     | MySQL Router REST API                               |
 | ProxySQL           | 11    | Proxy management                                    |
 | Shell              | 10    | MySQL Shell utilities                               |
 | **Schema**         | 11    | Views, procedures, triggers, constraints            |
+| **Introspection**  | 6     | Dependency graphs, cascade simulation, snapshots    |
+| **Migration**      | 6     | Schema versioning, apply, rollback, history         |
 | **Events**         | 6     | Event Scheduler management                          |
 | **sys Schema**     | 8     | MySQL sys schema diagnostics                        |
-| **Statistics**     | 8     | Statistical analysis tools                          |
+| **Statistics**     | 20    | Statistical analysis, window functions, sampling    |
 | **Spatial/GIS**    | 12    | Geometry operations, distance, GeoJSON              |
 | **Security**       | 9     | Audit, SSL, encryption, masking                     |
 | **Cluster**        | 10    | Group Replication, InnoDB Cluster                   |
