@@ -1,36 +1,53 @@
-**mysql-mcp Wiki**
+# MySQL MCP Server
+
+**[🏠 Home](Home)**
 
 ---
 
-**Getting Started**
+### 📣 Updates
 
-- [[Home]]
-- [[Installation]]
-- [[Configuration]]
-
-**Tools**
-
-- [[Tool-Filtering]]
-- [[Tool-Reference]]
-- [[Code-Mode]]
-- [[Resources]]
-- [[Prompts]]
-
-**Advanced Topics**
-
-- [[OAuth]]
-- [[HTTP-Transport]]
-- [[MySQL-Router]]
-- [[ProxySQL]]
-- [[MySQL-Shell]]
-- [[MCP-Inspector]]
-- [[Audit-Trail]]
-- [[Changelog]]
+- [Changelog](Changelog)
 
 ---
 
-**Links**
+### 🚀 Getting Started
 
-- [GitHub](https://github.com/neverinfamous/mysql-mcp)
+- [Installation](Installation)
+- [Configuration](Configuration)
+- [HTTP Transport](HTTP-Transport)
+- [Tool Filtering](Tool-Filtering)
+- [Code Mode](Code-Mode)
+- [Tool Reference](Tool-Reference)
+
+---
+
+### 🔌 Ecosystem
+
+- [MySQL Router](MySQL-Router)
+- [ProxySQL](ProxySQL)
+- [MySQL Shell](MySQL-Shell)
+
+---
+
+### 🤖 AI Integration
+
+- [Resources](Resources)
+- [Prompts](Prompts)
+
+---
+
+### 🔐 Enterprise
+
+- [OAuth](OAuth)
+- [Audit Trail](Audit-Trail)
+- [MCP Inspector](MCP-Inspector)
+
+---
+
+### 🔗 External Links
+
+- [🔍 AI Wiki Search](https://search.adamic.tech)
+- [GitHub Repository](https://github.com/neverinfamous/mysql-mcp)
 - [Docker Hub](https://hub.docker.com/r/writenotenow/mysql-mcp)
-- [Changelog](https://github.com/neverinfamous/mysql-mcp/blob/main/CHANGELOG.md)
+- [npm Package](https://www.npmjs.com/package/@neverinfamous/mysql-mcp)
+- [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.neverinfamous/mysql-mcp)
