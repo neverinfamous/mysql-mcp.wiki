@@ -30,7 +30,7 @@ This page explains how to run `mysql-mcp` as an HTTP server supporting **two MCP
 
 ```bash
 # Build the project first
-npm run build
+pnpm run build
 
 # Start HTTP server on port 3000
 node dist/cli.js --transport http --port 3000 --server-host 0.0.0.0 --mysql mysql://user:password@localhost:3306/database

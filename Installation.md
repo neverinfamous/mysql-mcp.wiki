@@ -4,15 +4,15 @@
 
 - **Node.js 24+** - Required for running the MCP server
 - **MySQL 5.7+ or 8.0+** - Server to connect to
-- **npm or yarn** - Package manager
+- **pnpm** - Package manager
 
 ## Installation Methods
 
-### Method 1: NPM (Recommended)
+### Method 1: NPM / PNPM (Recommended)
 
 ```bash
 # Install globally
-npm install -g @neverinfamous/mysql-mcp
+pnpm add -g @neverinfamous/mysql-mcp
 
 # Run
 mysql-mcp --transport stdio --mysql mysql://user:password@localhost:3306/database
@@ -31,10 +31,10 @@ git clone https://github.com/neverinfamous/mysql-mcp.git
 cd mysql-mcp
 
 # Install dependencies
-npm install
+pnpm install
 
 # Build the project
-npm run build
+pnpm run build
 
 # Run the server
 node dist/cli.js --transport stdio --mysql mysql://user:password@localhost:3306/database

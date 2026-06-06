@@ -28,7 +28,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 ## 📦 Deployment Options
 
-- **NPM**: `npm install -g @neverinfamous/mysql-mcp` (recommended)
+- **PNPM**: `pnpm add -g @neverinfamous/mysql-mcp` (recommended)
 - **Docker**: `docker run -i --rm writenotenow/mysql-mcp:latest`
 
 ## 🔥 Core Features
