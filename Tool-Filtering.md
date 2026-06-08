@@ -1,6 +1,6 @@
 # Tool Filtering
 
-With **225 tools**, you need to filter tools to stay within AI IDE limits (Cursor warns at ~80 tools).
+With **229 tools**, you need to filter tools to stay within AI IDE limits (Cursor warns at ~80 tools).
 
 ---
 
@@ -8,7 +8,7 @@ With **225 tools**, you need to filter tools to stay within AI IDE limits (Curso
 
 The easiest way to filter is using **whitelist mode** — simply specify the group you want, and everything else is automatically disabled.
 
-**Recommended Default (~39 tools):**
+**Recommended Default (~43 tools):**
 
 ```json
 {
@@ -36,16 +36,16 @@ Shortcuts are predefined groups designed to fit specific roles while staying und
 
 | Shortcut | Tools | Use Case | What's Included |
 |----------|-------|----------|-----------------|
-| `starter` | **39** | 🌟 **Recommended** | core, json, transactions, text, codemode |
-| `essential` | 16 | Minimal footprint | core, transactions, codemode |
-| `dev-power` | 63 | Power Developer | core, schema, perf, stats, fulltext, transactions, codemode |
-| `ai-data` | 46 | AI Data Analyst | core, json, docstore, text, fulltext, codemode |
-| `ai-spatial` | 59 | AI Spatial Analyst | core, spatial, stats, perf, transactions, codemode |
-| `dba-monitor` | 39 | DBA Monitoring | core, monitor, perf, sysschema, opt, codemode |
-| `dba-manage` | 38 | DBA Management | core, admin, backup, repl, parts, events, codemode |
-| `dba-secure` | 33 | DBA Security | core, security, roles, transactions, codemode |
-| `dba-schema` | 32 | DBA Schema | core, schema, introspection, migration, codemode |
-| `base-core` | 50 | Base Ops | core, json, trans, text, schema, codemode |
+| `starter` | **43** | 🌟 **Recommended** | core, json, transactions, text, codemode |
+| `essential` | 20 | Minimal footprint | core, transactions, codemode |
+| `dev-power` | 67 | Power Developer | core, schema, perf, stats, fulltext, transactions, codemode |
+| `ai-data` | 50 | AI Data Analyst | core, json, docstore, text, fulltext, codemode |
+| `ai-spatial` | 63 | AI Spatial Analyst | core, spatial, stats, perf, transactions, codemode |
+| `dba-monitor` | 43 | DBA Monitoring | core, monitor, perf, sysschema, opt, codemode |
+| `dba-manage` | 43 | DBA Management | core, admin, backup, repl, parts, events, codemode |
+| `dba-secure` | 37 | DBA Security | core, security, roles, transactions, codemode |
+| `dba-schema` | 36 | DBA Schema | core, schema, introspection, migration, codemode |
+| `base-core` | 54 | Base Ops | core, json, trans, text, schema, codemode |
 | `base-advanced` | 53 | Advanced Features | docstore, spatial, stats, fulltext, events, codemode |
 | `ecosystem` | 41 | External Tools | cluster, proxysql, router, shell, codemode |
 | `codemode` | 1 | Code Mode Only | codemode (single tool, full API access) |
@@ -56,17 +56,17 @@ Shortcuts are predefined groups designed to fit specific roles while staying und
 
 Start with a shortcut and add individual groups as needed:
 
-**Starter + Fulltext (__44__ tools):**
+**Starter + Fulltext (__48__ tools):**
 ```json
 "--tool-filter", "starter,+fulltext"
 ```
 
-**Starter + Performance Analysis (__50__ tools):**
+**Starter + Performance Analysis (__54__ tools):**
 ```json
 "--tool-filter", "starter,+performance"
 ```
 
-**Starter + Spatial/GIS (__51__ tools):**
+**Starter + Spatial/GIS (__55__ tools):**
 ```json
 "--tool-filter", "starter,+spatial"
 ```
@@ -80,7 +80,7 @@ Start with a shortcut and add individual groups as needed:
    - `starter,+spatial` → Enables starter AND spatial tools.
 
 2. **Legacy/Exclusion Mode:** Start with `-group`.
-   - `-ecosystem` → Enables ALL 225 tools, then removes ecosystem.
+   - `-ecosystem` → Enables ALL 229 tools, then removes ecosystem.
    - **Warning:** This will exceed tool limits in most IDEs.
 
 **Syntax Reference:**
@@ -119,14 +119,14 @@ If you need fine-grained control, use individual groups:
 
 | Group | Tools | Description |
 |-------|-------|-------------|
-| `core` | 8 | Read/write queries, tables, indexes |
+| `core` | 12 | Read/write queries, tables, indexes |
 | `transactions` | 7 | BEGIN, COMMIT, ROLLBACK, savepoints |
 | `json` | 17 | JSON functions + merge, diff, stats |
 | `text` | 6 | REGEXP, LIKE, SOUNDEX |
 | `fulltext` | 5 | Natural language search |
 | `performance` | 11 | EXPLAIN, query analysis, anomaly detection |
 | `optimization` | 4 | Index hints, recommendations |
-| `admin` | 7 | OPTIMIZE, ANALYZE, CHECK, insights |
+| `admin` | 8 | OPTIMIZE, ANALYZE, CHECK, insights |
 | `monitoring` | 7 | PROCESSLIST, status variables |
 | `backup` | 7 | Export, import, mysqldump, audit backups |
 | `replication` | 5 | Master/slave, binlog |
@@ -151,6 +151,6 @@ If you need fine-grained control, use individual groups:
 
 ## See Also
 
-- [[Tool-Reference]] - Complete list of all 225 tools
+- [[Tool-Reference]] - Complete list of all 229 tools
 - [[Code-Mode]] - Code Mode API documentation
 - [[Configuration]] - MCP client configuration

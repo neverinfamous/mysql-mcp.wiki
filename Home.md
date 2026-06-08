@@ -11,7 +11,7 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1 authentication, connection poo
 
 ## What is mysql-mcp?
 
-A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol with **deterministic error handling**. It provides **225 specialized tools**, **19 resources**, and **19 AI-powered prompts** for database operations, performance analysis, and administration.
+A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol with **deterministic error handling**. It provides **229 specialized tools**, **19 resources**, and **19 AI-powered prompts** for database operations, performance analysis, and administration.
 
 ## 🚀 Quick Links
 
@@ -20,7 +20,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | [[Installation]]   | Prerequisites and setup guide                   |
 | [[Configuration]]  | Environment variables, MCP client configs       |
 | [[Tool-Filtering]] | Reduce tool count for IDE limits                |
-| [[Tool-Reference]] | Complete list of all 225 tools                  |
+| [[Tool-Reference]] | Complete list of all 229 tools                  |
 | [[Code-Mode]]      | Sandboxed code execution (70-90% token savings) |
 | [[Resources]]      | Database observability (19 resources)           |
 | [[Prompts]]        | AI-powered workflows (19 prompts)               |
@@ -33,7 +33,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 ## 🔥 Core Features
 
-- **225 MySQL Tools** across 27 categories
+- **229 MySQL Tools** across 27 categories
 - **Deterministic Error Handling** — structured `{success, error, code, category, suggestion, recoverable}` on every tool
 - **Audit Trail & Token Logging** — JSONL forensic logging with pre-mutation snapshots
 - **19 resources** for database observability
@@ -50,14 +50,14 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 | Category           | Tools | Description                                         |
 | ------------------ | ----- | --------------------------------------------------- |
-| Core               | 8     | CRUD, schema, tables, indexes                       |
+| Core               | 12    | CRUD, schema, tables, indexes                       |
 | Transactions       | 7     | BEGIN, COMMIT, ROLLBACK, savepoints                 |
 | JSON               | 17    | JSON functions + merge, diff, stats                 |
 | Text               | 6     | REGEXP, LIKE, SOUNDEX                               |
 | FULLTEXT           | 5     | Natural language search                             |
 | Performance        | 11    | EXPLAIN, query analysis, anomaly detection          |
 | Optimization       | 4     | Index hints, recommendations                        |
-| Admin              | 7     | OPTIMIZE, ANALYZE, CHECK, insights                  |
+| Admin              | 8     | OPTIMIZE, ANALYZE, CHECK, insights                  |
 | Monitoring         | 7     | PROCESSLIST, status variables                       |
 | Backup             | 7     | Export, import, mysqldump, audit backups             |
 | Replication        | 5     | Master/slave, binlog                                |

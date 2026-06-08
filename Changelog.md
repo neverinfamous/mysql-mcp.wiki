@@ -1,5 +1,13 @@
 # Wiki Changelog
 
+## 2026-06-08: Documentation Parity Sync (Metrics Update)
+
+Wiki synchronized with the latest repository changes following the observability metrics update:
+
+### Tool and Resource Count Corrections
+- Updated all "225 tools" references to **229 tools** across `Code-Mode.md`, `Home.md`, `MCP-Inspector.md`, `Prompts.md`, `Resources.md`, `Tool-Filtering.md`, and `Tool-Reference.md` to account for the core tool additions.
+- Updated `core` and `admin` group tool counts, and adjusted shortcut counts.
+- Added `mysql://metrics` resource.
 ## 2026-06-08: Documentation Parity Sync (Doc Audit)
 
 Wiki synchronized with the latest repository changes following a documentation audit:
