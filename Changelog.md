@@ -1,5 +1,14 @@
 # Wiki Changelog
 
+## 2026-06-08: Documentation Parity Sync (Doc Audit)
+
+Wiki synchronized with the latest repository changes following a documentation audit:
+
+### Tool and Resource Count Corrections
+- Updated all "224 tools" references to **225 tools** across `Code-Mode.md`, `Home.md`, `MCP-Inspector.md`, `Prompts.md`, `Resources.md`, `Tool-Filtering.md`, and `Tool-Reference.md` to account for the recently added `mysql_server_config` tool.
+- Updated "18 resources" references to **19 resources** in `Home.md` and `MCP-Inspector.md` to reflect the current observability resources available.
+
+
 ## 2026-05-23: Documentation Parity Sync (Security Hardening + Doc Audit)
 
 Wiki synchronized with the latest repository changes:
@@ -28,7 +37,7 @@ The `mysql-mcp.wiki` documentation has been thoroughly audited and synchronized 
 The `mysql-mcp.wiki` documentation has been thoroughly audited and synchronized to align exactly with the latest `v3.0.2` repository source of truth.
 
 ### Key Documentation Changes
-- **Tool Count Accuracy**: Replaced all remaining occurrences of the generalized `230+` tool count with the exact figure of **224** tools to reflect the precise state of the 25 tool groups.
+- **Tool Count Accuracy**: Replaced all remaining occurrences of the generalized `230+` tool count with the exact figure of **225** tools to reflect the precise state of the 25 tool groups.
 - **Tool-Filtering Updates**: 
   - Added the newly integrated `dba-schema` meta-group shortcut (32 tools) to the Shortcuts table.
   - Corrected the `stats` group tool count from 8 to 20.

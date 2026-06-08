@@ -1,6 +1,6 @@
 # Tool Reference
 
-Complete list of all **224 tools** across 27 categories.
+Complete list of all **225 tools** across 27 categories.
 
 > Every tool returns structured `{success, error, code, category, suggestion, recoverable}` responses — no raw exceptions, no silent failures. See the README for details.
 

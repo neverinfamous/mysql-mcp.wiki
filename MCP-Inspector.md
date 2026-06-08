@@ -27,8 +27,8 @@ Open **http://localhost:6274** in your browser.
 
 | Tab | Capability |
 |-----|------------|
-| **Tools** | Browse all 224 tools, view schemas, test with custom inputs |
-| **Resources** | View all 18 resources and their current content |
+| **Tools** | Browse all 225 tools, view schemas, test with custom inputs |
+| **Resources** | View all 19 resources and their current content |
 | **Prompts** | Test all 19 prompts with custom arguments |
 | **Notifications** | View server logs and notifications in real-time |
 
