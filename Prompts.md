@@ -113,5 +113,5 @@ Each guide includes prerequisites, installation steps, configuration commands, a
 
 ## See Also
 
-- [[Tool-Reference]] - Complete list of all 229 tools
+- [[Tool-Reference]] - Complete list of all 230 tools
 - [[Resources]] - Database observability resources

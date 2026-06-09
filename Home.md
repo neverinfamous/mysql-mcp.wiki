@@ -33,7 +33,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 ## 🔥 Core Features
 
-- **229 MySQL Tools** across 27 categories
+- **230 MySQL Tools** across 27 categories
 - **Deterministic Error Handling** — structured `{success, error, code, category, suggestion, recoverable}` on every tool
 - **Audit Trail & Token Logging** — JSONL forensic logging with pre-mutation snapshots
 - **19 resources** for database observability

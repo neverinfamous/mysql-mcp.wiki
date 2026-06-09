@@ -5,7 +5,7 @@
 Wiki synchronized with the latest repository changes following the observability metrics update:
 
 ### Tool and Resource Count Corrections
-- Updated all "225 tools" references to **229 tools** across `Code-Mode.md`, `Home.md`, `MCP-Inspector.md`, `Prompts.md`, `Resources.md`, `Tool-Filtering.md`, and `Tool-Reference.md` to account for the core tool additions.
+- Updated all "229 tools" references to **230 tools** across `Code-Mode.md`, `Home.md`, `MCP-Inspector.md`, `Prompts.md`, `Resources.md`, `Tool-Filtering.md`, and `Tool-Reference.md` to account for the new admin tools.
 - Updated `core` and `admin` group tool counts, and adjusted shortcut counts.
 - Added `mysql://metrics` resource.
 ## 2026-06-08: Documentation Parity Sync (Doc Audit)

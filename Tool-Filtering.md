@@ -1,6 +1,6 @@
 # Tool Filtering
 
-With **229 tools**, you need to filter tools to stay within AI IDE limits (Cursor warns at ~80 tools).
+With **230 tools**, you need to filter tools to stay within AI IDE limits (Cursor warns at ~80 tools).
 
 ---
 
@@ -80,7 +80,7 @@ Start with a shortcut and add individual groups as needed:
    - `starter,+spatial` → Enables starter AND spatial tools.
 
 2. **Legacy/Exclusion Mode:** Start with `-group`.
-   - `-ecosystem` → Enables ALL 229 tools, then removes ecosystem.
+   - `-ecosystem` → Enables ALL 230 tools, then removes ecosystem.
    - **Warning:** This will exceed tool limits in most IDEs.
 
 **Syntax Reference:**
@@ -151,6 +151,6 @@ If you need fine-grained control, use individual groups:
 
 ## See Also
 
-- [[Tool-Reference]] - Complete list of all 229 tools
+- [[Tool-Reference]] - Complete list of all 230 tools
 - [[Code-Mode]] - Code Mode API documentation
 - [[Configuration]] - MCP client configuration
