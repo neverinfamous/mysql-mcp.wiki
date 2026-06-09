@@ -50,3 +50,10 @@ The `mysql-mcp.wiki` documentation has been thoroughly audited and synchronized 
   - Added the newly integrated `dba-schema` meta-group shortcut (32 tools) to the Shortcuts table.
   - Corrected the `stats` group tool count from 8 to 20.
   - Added the `introspection` (6 tools) and `migration` (6 tools) groups to the comprehensive Tool Groups listing table, accurately reflecting the fully partitioned groups.
+
+
+## [June 9, 2026]
+
+### Documentation
+- Performed comprehensive documentation audit, syncing tool counts (230) and adding `mysql_audit_search` to Tool Reference.
+
