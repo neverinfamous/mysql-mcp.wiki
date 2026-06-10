@@ -87,7 +87,9 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | [[MySQL-Router]]   | Configure MySQL Router tool access   |
 | [[ProxySQL]]       | Configure ProxySQL admin access      |
 | [[MySQL-Shell]]    | Configure MySQL Shell integration    |
-| [[MCP-Inspector]]  | Visual debugging guide               |
+| [[MCP-Inspector]]      | Visual debugging guide                                   |
+| [[Capacity-Planning]]  | Database sizing, caching, maintenance, token budgets     |
+| [[Performance-Tuning]] | Connection pools, query analysis, Code Mode efficiency   |
 
 ## 🔗 External Links
 

@@ -44,6 +44,13 @@
 
 ---
 
+### 📊 Operations
+
+- [Capacity Planning](Capacity-Planning)
+- [Performance Tuning](Performance-Tuning)
+
+---
+
 ### 🔗 External Links
 
 - [🔍 AI Wiki Search](https://search.adamic.tech)
