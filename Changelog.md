@@ -1,5 +1,12 @@
 # Wiki Changelog
 
+## 2026-06-10: Documentation Parity Sync (Vector Integration)
+
+Wiki synchronized with the repository changes to reflect the addition of the Vector tools:
+
+- Updated all "230 tools" references to **241 tools** and "27 categories" to **28 categories**.
+- Synced the `Tool-Reference.md` file to list the 11 new vector operations.
+
 ## 2026-06-08: Documentation Parity Sync (Metrics Update)
 
 Wiki synchronized with the latest repository changes following the observability metrics update:
