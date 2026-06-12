@@ -58,7 +58,7 @@ The `--tool-filter` CLI flag (or `MYSQL_MCP_TOOL_FILTER` env var) selectively mo
 node dist/cli.js --tool-filter starter
 ```
 
-*See [[Tool-Filtering]] for the complete list of 27 groups and 12 shortcuts.*
+*See [[Tool-Filtering]] for the complete list of 28 groups and 16 shortcuts.*
 
 ## 4. Code Mode vs Individual Tools
 

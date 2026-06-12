@@ -5,6 +5,8 @@
 Wiki synchronized with the repository changes to reflect the new Meta-Group filtering shortcuts:
 
 - Updated `Tool-Filtering.md` to list the newly split shortcuts (`dev-analytics`, `ai-data-nosql`, `ai-search`, `base-relational`, etc.) and ensure all meta-groups conform to the < 50 tool limit.
+- Fixed outdated mentions of "27 tool groups" in `Performance-Tuning.md` and `Tool-Filtering.md` to properly state 28 groups.
+- Updated `Resources.md` to properly state 19 resources and added the missing `mysql://metrics` row.
 
 ## 2026-06-10: Documentation Parity Sync (Vector Integration)
 

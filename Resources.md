@@ -4,7 +4,7 @@ Resources provide real-time database information through URI patterns. Unlike to
 
 ---
 
-## Available Resources (18 total)
+## Available Resources (19 total)
 
 ### Core Resources
 
@@ -33,6 +33,7 @@ Resources provide real-time database information through URI patterns. Unlike to
 | `mysql://cluster` | Group Replication/InnoDB Cluster status |
 | `mysql://spatial` | Spatial columns and indexes |
 | `mysql://docstore` | Document Store collections |
+| `mysql://metrics` | Prometheus-compatible metrics |
 
 ---
 

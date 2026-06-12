@@ -117,7 +117,7 @@ This is useful for scripted or automated clients that need a minimal, precise se
 
 ---
 
-## All Tool Groups (27 groups)
+## All Tool Groups (28 groups)
 
 If you need fine-grained control, use individual groups:
 
