@@ -141,7 +141,7 @@ For security, use environment variables instead of connection strings:
 | --------------------------- | -------- | ------------------------------------------------------------------------- |
 | `METADATA_CACHE_TTL_MS`     | `30000`  | Cache TTL for schema metadata (ms)                                        |
 | `LOG_LEVEL`                 | `info`   | Log verbosity: `debug`, `info`, `warning`, `error`                        |
-| `CODEMODE_ISOLATION`        | `worker` | Sandbox mode: `worker` (separate V8 isolate) or `vm` (in-process sandbox) |
+| `CODEMODE_ISOLATION`        | `isolate` | Sandbox mode (only native `isolate` is supported) |
 | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max bytes for Code Mode result serialization (100KB default, 50MB max)    |
 
 > **Tip:** Lower `METADATA_CACHE_TTL_MS` for development (e.g., `5000`), or increase for production with stable schemas (e.g., `300000` = 5 min).

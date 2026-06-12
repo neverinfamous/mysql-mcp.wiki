@@ -38,7 +38,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 - **Audit Trail & Token Logging** — JSONL forensic logging with pre-mutation snapshots
 - **19 resources** for database observability
 - **19 AI-Powered Prompts** for guided workflows
-- **Worker Sandbox Isolation** — Code Mode executes in a separate V8 isolate via `worker_threads` with RPC bridge, enforced heap limits, and hard timeouts
+- **Native Sandbox Isolation** — Code Mode executes in a native isolated-vm V8 instance with synchronous callbacks, enforced heap limits, and hard timeouts
 - **Token-Optimized Payloads** — Tools with large responses offer optional `summary`, `limit`, and `compact` flags to reduce token usage
 - **Tool Filtering Shortcuts** (starter, dev-power, dba-monitor, etc.)
 - **Connection Pooling** via mysql2
@@ -76,7 +76,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | **Cluster**        | 10    | Group Replication, InnoDB Cluster                   |
 | **Roles**          | 8     | MySQL 8.0 role management                           |
 | **Document Store** | 9     | JSON document collections                           |
-| **Code Mode**      | 1     | Sandboxed code execution (worker-thread V8 isolate) |
+| **Code Mode**      | 1     | Sandboxed code execution (isolated-vm V8 isolate) |
 
 ## 📚 Advanced Topics
 

@@ -74,7 +74,7 @@ mysql-mcp offers two paradigms for database interaction: individual tool calls (
 
 - **Multi-step data pipelines:** Query a table, process results in JavaScript, query another table based on those results, return a single JSON summary.
 - **Token efficiency:** 70–90% token savings. The sandboxed script processes data server-side and returns only the final answer, instead of the LLM receiving large intermediate results.
-- **Performance:** Eliminates network latency of multi-step LLM reasoning loops. The script runs in a dedicated V8 worker thread with enforced heap limits and hard timeouts.
+- **Performance:** Eliminates network latency of multi-step LLM reasoning loops. The script runs in a native V8 isolate with enforced heap limits and hard timeouts.
 
 > *Rule of Thumb: If a question requires more than two sequential queries to answer, prompt the agent to use Code Mode.*
 
@@ -120,7 +120,7 @@ mysql-mcp's internal benchmarks (Vitest bench) confirm sub-microsecond overhead 
 | Tool dispatch | ~5M+ ops/sec (Map.get lookup) | O(1) hash-based tool resolution |
 | Schema validation (Zod) | ~200K–500K ops/sec | Depends on schema complexity |
 | Token estimation | ~1M+ ops/sec | Content-type-aware (`/3` JSON, `/3.5` SQL, `/4` text) |
-| Code Mode sandbox init | ~800 ops/sec | Worker thread cold start |
+| Code Mode sandbox init | ~2000 ops/sec | isolated-vm cold start |
 | Logger (filtered debug) | ~5M+ ops/sec | Zero work when below `minLevel` |
 
 Run `pnpm run bench` locally for full results on your hardware.

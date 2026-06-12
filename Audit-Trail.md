@@ -219,5 +219,5 @@ Snapshots are cleaned up automatically during each snapshot capture cycle based 
 
 - **[OAuth](OAuth)** — Authentication and access control
 - **[Resources](Resources)** — `mysql://audit` resource details
-- **[Code Mode](Code-Mode)** — Admin scope requirements and worker thread isolation
+- **[Code Mode](Code-Mode)** — Admin scope requirements and native isolated-vm sandbox
 - **[Tool Reference](Tool-Reference)** — Full tool list with scope groups

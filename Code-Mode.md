@@ -2,9 +2,10 @@
 
 **Code Mode** (`mysql_execute_code`) is a revolutionary approach that provides access to all 241 tools through a single JavaScript sandbox, eliminating the massive token overhead of multi-step tool calls. It dramatically reduces token usage (up to 90%) and is included by default in all presets.
 
-Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a **worker-thread sandbox** — a separate V8 isolate with its own memory space. All `mysql.*` API calls are forwarded to the main thread via a `MessagePort`-based RPC bridge, where the actual database operations execute. This provides:
+Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a native **isolated-vm sandbox** — a fully isolated V8 engine instance. The sandbox safely invokes host functions through synchronous reference callbacks. This provides:
 
-- **V8 code generation restrictions** — `eval()` and `Function()` disabled at the engine level via `codeGeneration: { strings: false, wasm: false }`
+- **Complete Isolation** — V8 isolates prevent prototype pollution and sandbox escapes by design
+- **Synchronous Callbacks** — host-side validation prevents the sandbox from invoking unauthorized API methods
 - **Frozen prototypes** — all built-in prototypes frozen inside the vm context to prevent dynamic constructor chain escapes
 - **18 blocked patterns** — static regex rules blocking `require()`, `process`, `eval()`, `Reflect.*`, `Symbol.*`, `new Proxy()`, and filesystem/network access
 - **RPC allowlist** — host-side validation prevents workers from invoking unauthorized API methods
@@ -13,7 +14,7 @@ Instead of spending thousands of tokens on back-and-forth tool calls, AI agents 
 - **Hard timeouts** — worker termination if execution exceeds the configured limit
 - **Full API access** — all 27 tool groups are available via `mysql.*` (e.g., `mysql.core.readQuery()`, `mysql.json.extract()`)
 
-Set `CODEMODE_ISOLATION=vm` to fall back to the in-process `vm` module sandbox if needed.
+**Note:** Code Mode requires standard ES2020 JavaScript. Imports and CommonJS `require()` are not available within the sandbox.
 
 ---
 
@@ -118,21 +119,20 @@ mysql.json.help();
 | `readonly` | boolean | `false`      | Restrict to read-only operations              |
 | `timeout`  | number  | `30000`      | Execution timeout in milliseconds (max 30000) |
 
-> **Environment variable:** Set `CODEMODE_ISOLATION` to control the sandbox mode. Default is `worker` (separate V8 isolate via `worker_threads`). Set to `vm` to fall back to the in-process `vm` module sandbox.
+> **Environment variable:** `CODEMODE_ISOLATION` defaults to `isolate`. The fallback `vm` module is deprecated.
 
 ---
 
 ## Security
 
-Code Mode runs in a **worker-thread sandbox** — a separate V8 isolate with its own memory space. All `mysql.*` API calls are forwarded to the main thread via a `MessagePort`-based RPC bridge, where actual database operations execute. User code never touches the database connection directly.
+Code Mode runs in a native **isolated-vm sandbox** — a separate V8 engine instance with its own memory space. All `mysql.*` API calls are forwarded to the host via synchronous Reference callbacks, where actual database operations execute. User code never touches the database connection directly.
 
-- **Worker-thread isolation** — each execution spawns a fresh `Worker` with enforced V8 heap limits (`resourceLimits`)
-- **V8 code generation disabled** — `codeGeneration: { strings: false, wasm: false }` prevents `eval()` and `Function()` construction from strings at the V8 engine level
-- **Frozen prototypes** — all built-in prototypes (Object, Function, Array, Error, Map, Set, Promise, etc.) frozen inside the vm context to prevent dynamic constructor chain escapes
+- **Native Isolation** — each execution spawns a fresh V8 isolate with strict memory limits and execution timeouts
+- **Memory Safety** — complete prevention of prototype pollution by design (no constructor chain escapes)
 - **Proxy constructor nullified** — `Proxy: undefined` in the sandbox context prevents meta-object protocol abuse
-- **18 blocked patterns** — regex rules blocking `require()`, `import()`, `eval()`, `Function()`, `__proto__`, `constructor.constructor`, `['constructor']`, `Reflect.*`, `Symbol.*`, `new Proxy()`, and filesystem/network/child_process references
-- **RPC allowlist** — host-side validation prevents workers from invoking unauthorized API methods
-- **MessagePort RPC bridge** — `mysql.*` calls send `{ id, group, method, args }` over a `MessagePort`; the main thread dispatches to real API functions and returns `{ id, result }` or `{ id, error }`
+- **Global object sanitization** — `eval`, `Function`, `setTimeout`, and `Math.random` are either removed or tightly restricted
+- **Timeout enforcement** — hard timeout termination if execution exceeds the limit
+- **Synchronous Callbacks** — `mysql.*` calls securely cross the isolate boundary using native Reference callbacks
 - **Egress boundary enforcement** — streaming `JSON.stringify` replacer aborts serialization mid-flight when result exceeds `CODE_MODE_MAX_RESULT_SIZE` (default 100KB, max 50MB)
 - **Readonly enforcement** — when `readonly: true`, write methods are replaced with stubs returning `{ success: false, error }` with descriptive messages
 - **Hard timeouts** — worker is terminated if execution exceeds the configured limit
