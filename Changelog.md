@@ -1,5 +1,11 @@
 # Wiki Changelog
 
+## 2026-06-12: Documentation Parity Sync (Doc Audit)
+
+Wiki synchronized with the repository changes to reflect the new Meta-Group filtering shortcuts:
+
+- Updated `Tool-Filtering.md` to list the newly split shortcuts (`dev-analytics`, `ai-data-nosql`, `ai-search`, `base-relational`, etc.) and ensure all meta-groups conform to the < 50 tool limit.
+
 ## 2026-06-10: Documentation Parity Sync (Vector Integration)
 
 Wiki synchronized with the repository changes to reflect the addition of the Vector tools:
