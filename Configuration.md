@@ -114,7 +114,8 @@ For security, use environment variables instead of connection strings:
         "MYSQL_PORT": "3306",
         "MYSQL_USER": "your_user",
         "MYSQL_PASSWORD": "your_password",
-        "MYSQL_DATABASE": "your_database"
+        "MYSQL_DATABASE": "your_database",
+        "REDIS_URL": "redis://localhost:6379"
       }
     }
   }
@@ -133,6 +134,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 | `MYSQL_POOL_SIZE`    | `10`        | Max connections in pool                                        |
 | `MYSQL_POOL_TIMEOUT` | `10000`     | Connection timeout (ms)                                        |
+| `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to                                 |
 
 ### Performance Tuning Variables

@@ -7,12 +7,13 @@ Instead of spending thousands of tokens on back-and-forth tool calls, AI agents 
 - **Complete Isolation** — V8 isolates prevent prototype pollution and sandbox escapes by design
 - **Synchronous Callbacks** — host-side validation prevents the sandbox from invoking unauthorized API methods
 - **Frozen prototypes** — all built-in prototypes frozen inside the vm context to prevent dynamic constructor chain escapes
-- **18 blocked patterns** — static regex rules blocking `require()`, `process`, `eval()`, `Reflect.*`, `Symbol.*`, `new Proxy()`, and filesystem/network access
-- **RPC allowlist** — host-side validation prevents workers from invoking unauthorized API methods
+- **29 blocked patterns** — static regex rules blocking `require()`, `process`, `eval()`, `Reflect.*`, `Symbol.*`, `new Proxy()`, and filesystem/network access
+- **RPC allowlist** — host-side validation prevents the sandbox from invoking unauthorized API methods
 - **Egress boundary enforcement** — result serialization aborted mid-flight when exceeding configurable limit (default 100KB)
+- **Rate limiting** — 60 executions per minute per client, distributed via Redis (if `REDIS_URL` is set) with graceful in-memory fallback
 - **Readonly enforcement** — when `readonly: true`, write methods return structured errors instead of executing
-- **Hard timeouts** — worker termination if execution exceeds the configured limit
-- **Full API access** — all 27 tool groups are available via `mysql.*` (e.g., `mysql.core.readQuery()`, `mysql.json.extract()`)
+- **Hard timeouts** — synchronous engine-level termination if execution exceeds the configured limit
+- **Full API access** — all 28 tool groups are available via `mysql.*` (e.g., `mysql.core.readQuery()`, `mysql.json.extract()`)
 
 **Note:** Code Mode requires standard ES2020 JavaScript. Imports and CommonJS `require()` are not available within the sandbox.
 
@@ -48,7 +49,7 @@ return results;
 
 ## API Reference
 
-The `mysql` object exposes all other **27 tool groups** via the API:
+The `mysql` object exposes all other **28 tool groups** via the API:
 
 | Group                | Methods                                                                                  | Example                                   |
 | -------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------- |
@@ -135,8 +136,8 @@ Code Mode runs in a native **isolated-vm sandbox** — a separate V8 engine inst
 - **Synchronous Callbacks** — `mysql.*` calls securely cross the isolate boundary using native Reference callbacks
 - **Egress boundary enforcement** — streaming `JSON.stringify` replacer aborts serialization mid-flight when result exceeds `CODE_MODE_MAX_RESULT_SIZE` (default 100KB, max 50MB)
 - **Readonly enforcement** — when `readonly: true`, write methods are replaced with stubs returning `{ success: false, error }` with descriptive messages
-- **Hard timeouts** — worker is terminated if execution exceeds the configured limit
-- **Rate-limited** to prevent abuse
+- **Hard timeouts** — sandbox is terminated if execution exceeds the configured limit
+- **Rate limiting** — 60 executions per minute per client, distributed via Redis (if `REDIS_URL` is set) with graceful in-memory fallback
 - **Transaction safety** — any uncommitted transactions are automatically rolled back on completion
 - Requires `admin` scope (when OAuth is enabled)
 
@@ -171,7 +172,7 @@ Code Mode (`codemode` group) is **automatically included in all tool filtering p
 
 ## ⚡ Code Mode Only (Maximum Token Savings)
 
-If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to all 230 tools' worth of capability through the `mysql.*` API:
+If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to all 241 tools' worth of capability through the `mysql.*` API:
 
 ```json
 {
