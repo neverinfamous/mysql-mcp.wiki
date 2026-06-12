@@ -35,6 +35,9 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 
 - **241 MySQL Tools** across 28 categories
 - **Deterministic Error Handling** — structured `{success, error, code, category, suggestion, recoverable}` on every tool
+- **Adaptive Instruction Architecture** — dynamic loading of help content based on active tool groups to ensure clients stay within token limits
+- **Resource Subscriptions** — native MCP subscriptions (`resources/subscribe`) for real-time schema and status update notifications
+- **Progress Tracking** — real-time progress notifications (`notifications/progress`) for long-running administrative operations (e.g., table checks, exports, Code Mode)
 - **Audit Trail & Token Logging** — JSONL forensic logging with pre-mutation snapshots
 - **19 resources** for database observability
 - **19 AI-Powered Prompts** for guided workflows
