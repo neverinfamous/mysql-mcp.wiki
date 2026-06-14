@@ -77,6 +77,9 @@ The `mysql` object exposes all other **28 tool groups** via the API:
 | `mysql.router`       | `routerStatus`, `routerRoutes`, `routerRouteHealth`                                      | `mysql.router.routerStatus()`             |
 | `mysql.proxysql`     | `status`, `servers`, `queryRules`, `queryDigest`                                         | `mysql.proxysql.status()`                 |
 | `mysql.shell`        | `version`, `checkUpgrade`, `dumpInstance`, `runScript`                                   | `mysql.shell.version()`                   |
+| `mysql.introspection`| `dependencyGraph`, `topologicalSort`, `cascadeSimulator`, `schemaSnapshot`               | `mysql.introspection.schemaSnapshot()`    |
+| `mysql.migration`    | `migrationInit`, `migrationRecord`, `migrationApply`, `migrationRollback`                | `mysql.migration.migrationApply({...})`   |
+| `mysql.vector`       | `vectorStore`, `vectorBatchStore`, `vectorDelete`, `vectorSearch`, `vectorHybridSearch`  | `mysql.vector.vectorSearch({...})`        |
 
 ### Method Naming Convention
 

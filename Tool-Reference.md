@@ -281,7 +281,7 @@ Complete list of all **241 tools** across 28 categories.
 
 | Tool                         | Description                                                         |
 | ---------------------------- | ------------------------------------------------------------------- |
-| `mysql_export_table`         | Export table to SQL/CSV. **v2.2:** `limit` parameter (default: 100) |
+| `mysql_export_table`         | Export table to SQL/CSV. **v2.2:** `limit` parameter (default: 5) |
 | `mysql_import_data`          | LOAD DATA INFILE                                                    |
 | `mysql_create_dump`          | mysqldump command generation                                        |
 | `mysql_restore_dump`         | Restore from dump                                                   |
@@ -419,7 +419,7 @@ Complete list of all **241 tools** across 28 categories.
 | `mysql_vector_get`             | Retrieve a vector by primary key                                            |
 | `mysql_vector_search`          | Top-k nearest neighbors (KNN) search                                        |
 | `mysql_vector_range_search`    | Find all vectors within a distance threshold                                |
-| `mysql_vector_hybrid_search`   | Combine vector distance with FULLTEXT relevance using Reciprocal Rank Fusion|
+| `mysql_vector_hybrid_search`   | Combine vector distance with FULLTEXT relevance using Reciprocal Rank Fusion. **v3.1:** `metric`, `rrfK`, `select`, `filter` parameters|
 | `mysql_vector_info`            | View table vector columns and dimensions                                    |
 | `mysql_vector_create_index`    | Create HNSW vector index (MySQL 9.1+)                                       |
 | `mysql_vector_optimize`        | Optimize vector index statistics                                            |
@@ -459,7 +459,7 @@ Complete list of all **241 tools** across 28 categories.
 
 ## Code Mode (1 tool)
 
-> Execute JavaScript in a native isolated-vm sandbox with access to all MySQL tools via `mysql.*` API. See [[Code-Mode]] for full API documentation.
+> Execute JavaScript in a worker-thread sandbox (separate V8 isolate) with access to all MySQL tools via `mysql.*` API. See [[Code-Mode]] for full API documentation.
 
 | Tool                 | Description                                                          |
 | -------------------- | -------------------------------------------------------------------- |

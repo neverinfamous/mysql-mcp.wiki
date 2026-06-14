@@ -60,7 +60,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | FULLTEXT           | 5     | Natural language search                             |
 | Performance        | 11    | EXPLAIN, query analysis, anomaly detection          |
 | Optimization       | 4     | Index hints, recommendations                        |
-| Admin              | 8     | OPTIMIZE, ANALYZE, CHECK, insights                  |
+| Admin              | 9     | OPTIMIZE, ANALYZE, CHECK, insights                  |
 | Monitoring         | 7     | PROCESSLIST, status variables                       |
 | Backup             | 7     | Export, import, mysqldump, audit backups             |
 | Replication        | 5     | Master/slave, binlog                                |

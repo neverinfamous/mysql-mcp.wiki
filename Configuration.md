@@ -136,8 +136,22 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_POOL_TIMEOUT` | `10000`     | Connection timeout (ms)                                        |
 | `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to                                 |
+| `MYSQLMCP_PORT`      | `3001`      | Port for HTTP transport                                        |
 | `PROJECT_REGISTRY`   | -           | Target project registry for GitHub Copilot                     |
 | `TEAM_DB_PATH`       | -           | Absolute path for shared team databases                        |
+| `MYSQL_ROUTER_URL`   | -           | URL for MySQL Router REST API                                  |
+| `MYSQL_ROUTER_USER`  | -           | Username for MySQL Router REST API                             |
+| `MYSQL_ROUTER_PASSWORD` | -        | Password for MySQL Router REST API                             |
+| `MYSQL_ROUTER_INSECURE` | `false`  | Allow insecure connections to MySQL Router                     |
+| `PROXYSQL_HOST`      | -           | ProxySQL admin interface hostname                              |
+| `PROXYSQL_PORT`      | `6032`      | ProxySQL admin interface port                                  |
+| `PROXYSQL_USER`      | -           | ProxySQL admin username                                        |
+| `PROXYSQL_PASSWORD`  | -           | ProxySQL admin password                                        |
+| `MYSQLSH_PATH`       | -           | Path to mysqlsh executable                                     |
+| `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.0 authentication                                |
+| `OAUTH_ISSUER`       | -           | OAuth issuer URL                                               |
+| `OAUTH_AUDIENCE`     | -           | OAuth audience                                                 |
+| `MYSQL_MCP_TOOL_FILTER` | -        | Filter tools by group or exact name                            |
 
 ### Performance Tuning Variables
 

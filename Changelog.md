@@ -11,8 +11,10 @@
 Wiki completely synchronized with the repository changes after an exhaustive wiki audit to ensure perfect alignment with `mysql-mcp` v3.2.2:
 
 - **Installation**: Updated MCP protocol version to `2024-11-05` to match official standards.
-- **Configuration**: Added `PROJECT_REGISTRY` and `TEAM_DB_PATH` environment variables.
-- **Code-Mode**: Fixed stale reference from 27 tool groups to 28 tool groups.
+- **Configuration**: Added 14 missing environment variables including proxy, router, shell, and oauth variables to the Environment Variables table.
+- **Home**: Updated `Admin` tool count from 8 to 9 to match actual implementation.
+- **Code-Mode**: Added missing `introspection`, `migration`, and `vector` groups to the Code Mode API Reference table.
+- **Tool-Reference**: Sync'd wiki `Tool-Reference.md` directly from auto-generated `test-server/tool-reference.md`.
 - **Tool-Filtering**: Added missing `vector` group to the Tool Groups table.
 - **Audit-Trail**: Fixed broken link to `Resources` page.
 - **MCP-Inspector**: Corrected `starter` tools count to 43 and `dba-monitor` tools count to 43.
