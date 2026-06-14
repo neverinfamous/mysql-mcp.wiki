@@ -1,5 +1,11 @@
 # Wiki Changelog
 
+## 2026-06-14: Structural Doc Audit
+
+- Renamed `test-server/Tool-Reference.md` to lowercase `test-server/tool-reference.md`
+- Updated `copilot-instructions.md` with explicit `gh copilot` directive
+- Updated `.env.example` placeholders
+
 ## 2026-06-14: Exhaustive Documentation Parity Sync (Doc Audit)
 
 Wiki completely synchronized with the repository changes after an exhaustive wiki audit to ensure perfect alignment with `mysql-mcp` v3.2.2:
