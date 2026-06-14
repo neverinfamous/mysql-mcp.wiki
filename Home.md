@@ -75,6 +75,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | **sys Schema**     | 8     | MySQL sys schema diagnostics                        |
 | **Statistics**     | 20    | Statistical analysis, window functions, sampling    |
 | **Spatial/GIS**    | 12    | Geometry operations, distance, GeoJSON              |
+| **Vector**         | 11    | Vector embeddings, KNN search, hybrid search        |
 | **Security**       | 9     | Audit, SSL, encryption, masking                     |
 | **Cluster**        | 10    | Group Replication, InnoDB Cluster                   |
 | **Roles**          | 8     | MySQL 8.0 role management                           |
