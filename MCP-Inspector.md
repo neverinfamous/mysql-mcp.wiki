@@ -67,13 +67,13 @@ npx @modelcontextprotocol/inspector --cli node dist/cli.js \
 Test with specific tool subsets:
 
 ```bash
-# Test with starter tools only (39 tools)
+# Test with starter tools only (43 tools)
 npx @modelcontextprotocol/inspector node dist/cli.js \
   --transport stdio \
   --mysql mysql://user:pass@localhost:3306/db \
   --tool-filter "starter"
 
-# Test with DBA Monitoring tools (36 tools)
+# Test with DBA Monitoring tools (43 tools)
 npx @modelcontextprotocol/inspector node dist/cli.js \
   --transport stdio \
   --mysql mysql://user:pass@localhost:3306/db \

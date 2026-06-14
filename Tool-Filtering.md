@@ -149,6 +149,7 @@ If you need fine-grained control, use individual groups:
 | **`cluster`** | 10 | Group Replication, InnoDB Cluster |
 | **`roles`** | 8 | MySQL 8.0 role management |
 | **`docstore`** | 9 | JSON document collections |
+| **`vector`** | 11 | Vector embeddings, KNN search, hybrid search |
 | **`codemode`** | 1 | Sandboxed code execution |
 
 ---

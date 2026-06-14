@@ -115,7 +115,7 @@ Read entries are **compact** — `args`, `user`, and `scopes` are omitted to kee
 
 ## Agent Access
 
-The `mysql://audit` [resource](Resources-and-Prompts) exposes recent audit entries with a session summary to AI agents:
+The `mysql://audit` [resource](Resources) exposes recent audit entries with a session summary to AI agents:
 
 ```json
 {

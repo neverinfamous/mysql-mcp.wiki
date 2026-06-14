@@ -1,5 +1,16 @@
 # Wiki Changelog
 
+## 2026-06-14: Exhaustive Documentation Parity Sync (Doc Audit)
+
+Wiki completely synchronized with the repository changes after an exhaustive wiki audit to ensure perfect alignment with `mysql-mcp` v3.2.2:
+
+- **Installation**: Updated MCP protocol version to `2024-11-05` to match official standards.
+- **Configuration**: Added `PROJECT_REGISTRY` and `TEAM_DB_PATH` environment variables.
+- **Code-Mode**: Fixed stale reference from 27 tool groups to 28 tool groups.
+- **Tool-Filtering**: Added missing `vector` group to the Tool Groups table.
+- **Audit-Trail**: Fixed broken link to `Resources` page.
+- **MCP-Inspector**: Corrected `starter` tools count to 43 and `dba-monitor` tools count to 43.
+
 ## 2026-06-12: Documentation Parity Sync (Doc Audit)
 
 Wiki synchronized with the repository changes to reflect the new Meta-Group filtering shortcuts:
