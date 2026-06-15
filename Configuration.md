@@ -133,7 +133,7 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 | `--audit-backup`          | `AUDIT_BACKUP`          | Enable pre-mutation snapshots                       |
 | `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | Include sample data in pre-mutation snapshots       |
 | `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | Max table size in bytes for data capture            |
-| `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth 2.0 authentication                     |
+| `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth 2.1 authentication                     |
 | `--oauth-issuer`          | `OAUTH_ISSUER`          | Authorization server URL                            |
 | `--oauth-audience`        | `OAUTH_AUDIENCE`        | Expected token audience                             |
 | `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | JWKS URI (auto-discovered)                          |
@@ -222,7 +222,7 @@ For security, use environment variables instead of connection strings:
 #### OAuth
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.0 authentication                                |
+| `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.1 authentication                                |
 | `OAUTH_ISSUER`       | -           | OAuth issuer URL                                               |
 | `OAUTH_AUDIENCE`     | -           | OAuth audience                                                 |
 | `OAUTH_JWKS_URI`     | -           | JWKS URI (auto-discovered)                                     |
