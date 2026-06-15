@@ -113,6 +113,8 @@ mysql.core.help();
 mysql.json.help();
 ```
 
+> **Note:** The complete Code Mode API reference, gotchas, and tool parameter aliases are also available to agents dynamically via the `mysql://help` and `mysql://help/[group]` resources.
+
 ### TypeScript Type Injection
 
 To provide rich IntelliSense and validation within Code Mode, `mysql-mcp` automatically injects TypeScript type definitions into the sandbox context. This allows you to write type-safe code that is validated before execution. The types are dynamically generated based on the active tool filter, ensuring that only the tools you have access to are available in the sandbox.

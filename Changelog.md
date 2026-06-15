@@ -1,5 +1,9 @@
 # Wiki Changelog
 
+## 2026-06-15: Resource Documentation Audit
+
+- **Resources**: Restored documentation for dynamically-injected resources (`mysql://metrics`, `mysql://audit`, `mysql://help`). Updated total resource counts across the wiki from 19 resources to 22 categories (50 endpoints).
+- **Code-Mode**: Added cross-reference to `mysql://help` resource for dynamic API discovery.
 ## 2026-06-15: Wiki Documentation Parity Sync (Doc Audit)
 
 Wiki synchronized with the main repository following an exhaustive wiki documentation audit:

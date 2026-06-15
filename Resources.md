@@ -4,7 +4,7 @@ Resources provide real-time database information through URI patterns. Unlike to
 
 ---
 
-## Available Resources (19 total)
+## Available Resources (22 categories, 50 endpoints total)
 
 ### Core Resources
 
@@ -34,6 +34,14 @@ Resources provide real-time database information through URI patterns. Unlike to
 | `mysql://spatial` | Spatial columns and indexes |
 | `mysql://docstore` | Document Store collections |
 | `mysql://insights` | Business insights memo from mysql_append_insight |
+
+### Telemetry & Diagnostics
+
+| Resource | Description |
+|----------|-------------|
+| `mysql://metrics` | In-memory streaming telemetry including p50/p95/p99 latency |
+| `mysql://audit` | Recent forensic audit trail and pre-mutation snapshot stats |
+| `mysql://help/*` | Code Mode API reference and gotchas for all 28 tool groups |
 
 ---
 
@@ -151,6 +159,25 @@ Business insights and operational knowledge:
 - Persistent insights appended via `mysql_append_insight`
 - Contextual memory for multi-session tasks
 
+### mysql://metrics
+
+Telemetry and tool execution metrics:
+- Real-time tool usage counts and token estimates
+- p50, p95, p99 latency metrics per tool
+- Aggregated resource access statistics
+
+### mysql://audit
+
+Forensic audit trail summary:
+- Total tool calls and tokens consumed during the active session
+- Latest JSONL audit entries detailing inputs and scopes
+- Pre-mutation backup snapshot statistics
+
+### mysql://help
+
+Dynamic API reference:
+- Access `mysql://help` for Code Mode gotchas and global parameter aliases
+- Access group-specific API references via `mysql://help/[group]` (e.g., `mysql://help/core`)
 
 ---
 

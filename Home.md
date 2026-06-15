@@ -11,7 +11,7 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1 authentication, connection poo
 
 ## What is mysql-mcp?
 
-A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol with **deterministic error handling**. It provides **241 Specialized Tools**, **19 resources**, and **19 AI-powered prompts** for database operations, performance analysis, and administration.
+A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol with **deterministic error handling**. It provides **241 Specialized Tools**, **22 resource categories (50 endpoints)**, and **19 AI-powered prompts** for database operations, performance analysis, and administration.
 
 ## 🚀 Quick Links
 
@@ -22,7 +22,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | [[Tool-Filtering]] | Reduce tool count for IDE limits                |
 | [[Tool-Reference]] | Complete list of all 241 tools                  |
 | [[Code-Mode]]      | Sandboxed code execution (70-90% token savings) |
-| [[Resources]]      | Database observability (19 resources)           |
+| [[Resources]]      | Database observability (50 endpoints)           |
 | [[Prompts]]        | AI-powered workflows (19 prompts)               |
 | [[Audit-Trail]]    | JSONL forensic logging & token metrics          |
 
@@ -39,7 +39,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 - **Resource Subscriptions** — native MCP subscriptions (`resources/subscribe`) for real-time schema and status update notifications
 - **Progress Tracking** — real-time progress notifications (`notifications/progress`) for long-running administrative operations (e.g., table checks, exports, Code Mode)
 - **Audit Trail & Token Logging** — JSONL forensic logging with pre-mutation snapshots
-- **19 resources** for database observability
+- **22 resource categories** (50 endpoints) for database observability
 - **19 AI-Powered Prompts** for guided workflows
 - **Native Sandbox Isolation** — Code Mode executes in a native isolated-vm V8 instance with synchronous callbacks, enforced heap limits, and hard timeouts
 - **Token-Optimized Payloads** — Tools with large responses offer optional `summary`, `limit`, and `compact` flags to reduce token usage
