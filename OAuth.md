@@ -36,10 +36,19 @@ mysql-mcp --mysql mysql://root:pass@localhost/db \
 Or with environment variables:
 
 ```bash
+# OAuth
 export OAUTH_ENABLED=true
 export OAUTH_ISSUER=http://localhost:8080/realms/myrealm
 export OAUTH_AUDIENCE=mysql-mcp
-mysql-mcp --mysql mysql://root:pass@localhost/db
+
+# Database
+export MYSQL_HOST=localhost
+export MYSQL_PORT=3306
+export MYSQL_USER=root
+export MYSQL_PASSWORD=pass
+export MYSQL_DATABASE=db
+
+mysql-mcp
 ```
 
 ---

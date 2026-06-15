@@ -165,6 +165,7 @@ For security, use environment variables instead of connection strings:
 
 ### Available Variables
 
+#### Database
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `MYSQL_HOST`         | -           | MySQL server hostname                                          |
@@ -172,17 +173,29 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_USER`         | -           | MySQL username                                                 |
 | `MYSQL_PASSWORD`     | -           | MySQL password                                                 |
 | `MYSQL_DATABASE`     | -           | Default database                                               |
-| `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 | `MYSQL_POOL_SIZE`    | `10`        | Max connections in pool                                        |
 | `MYSQL_POOL_TIMEOUT` | `10000`     | Connection timeout (ms)                                        |
-| `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
+
+#### GitHub
+| Variable             | Default     | Description                                                    |
+| -------------------- | ----------- | -------------------------------------------------------------- |
+| `GITHUB_TOKEN`       | -           | GitHub API Token                                               |
+
+#### Tool Filtering
+| Variable             | Default     | Description                                                    |
+| -------------------- | ----------- | -------------------------------------------------------------- |
+| `MYSQL_MCP_TOOL_FILTER` | -        | Filter tools by group or exact name                            |
+
+#### Server
+| Variable             | Default     | Description                                                    |
+| -------------------- | ----------- | -------------------------------------------------------------- |
+| `MYSQLMCP_PORT`      | -           | HTTP port for http/sse transports                              |
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to                                 |
 | `MCP_AUTH_TOKEN`     | -           | Simple bearer token for HTTP authentication                    |
+| `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
 | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |
 | `MCP_METRICS_EXPORT` | `false`     | Enable prometheus metrics endpoint `/metrics`                  |
-| `PROJECT_REGISTRY`   | -           | Target project registry for GitHub Copilot                     |
-| `TEAM_DB_PATH`       | -           | Absolute path for shared team databases                        |
 | `MYSQL_ROUTER_URL`   | -           | URL for MySQL Router REST API                                  |
 | `MYSQL_ROUTER_USER`  | -           | Username for MySQL Router REST API                             |
 | `MYSQL_ROUTER_PASSWORD` | -        | Password for MySQL Router REST API                             |
@@ -192,19 +205,38 @@ For security, use environment variables instead of connection strings:
 | `PROXYSQL_USER`      | -           | ProxySQL admin username                                        |
 | `PROXYSQL_PASSWORD`  | -           | ProxySQL admin password                                        |
 | `MYSQLSH_PATH`       | -           | Path to mysqlsh executable                                     |
-| `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.0 authentication                                |
-| `OAUTH_ISSUER`       | -           | OAuth issuer URL                                               |
-| `OAUTH_AUDIENCE`     | -           | OAuth audience                                                 |
-| `MYSQL_MCP_TOOL_FILTER` | -        | Filter tools by group or exact name                            |
+| `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 | `ALLOWED_IO_ROOTS`   | -           | JSON array or comma list of allowed paths for HTTP/SSE and shell tools |
-| `OAUTH_JWKS_URI`     | -           | JWKS URI (auto-discovered)                                     |
-| `OAUTH_CLOCK_TOLERANCE` | -        | Clock tolerance in seconds                                     |
-| `MYSQLMCP_PORT`      | -           | HTTP port for http/sse transports                              |
 | `AUDIT_LOG_PATH`     | -           | Path to JSONL audit log file                                   |
 | `AUDIT_REDACT`       | `false`     | Redact tool arguments from audit log                           |
 | `AUDIT_READS`        | `false`     | Log read operations                                            |
 | `AUDIT_BACKUP`       | `false`     | Enable pre-mutation snapshots                                  |
 | `AUDIT_BACKUP_DATA`  | `false`     | Include sample data in pre-mutation snapshots                  |
+
+#### OAuth
+| Variable             | Default     | Description                                                    |
+| -------------------- | ----------- | -------------------------------------------------------------- |
+| `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.0 authentication                                |
+| `OAUTH_ISSUER`       | -           | OAuth issuer URL                                               |
+| `OAUTH_AUDIENCE`     | -           | OAuth audience                                                 |
+| `OAUTH_JWKS_URI`     | -           | JWKS URI (auto-discovered)                                     |
+| `OAUTH_CLOCK_TOLERANCE` | -        | Clock tolerance in seconds                                     |
+
+#### Briefing
+| Variable             | Default     | Description                                                    |
+| -------------------- | ----------- | -------------------------------------------------------------- |
+| `BRIEFING_PATH`      | -           | Path to custom project briefing file                           |
+
+#### Agent Context
+| Variable             | Default     | Description                                                    |
+| -------------------- | ----------- | -------------------------------------------------------------- |
+| `PROJECT_REGISTRY`   | -           | Target project registry for GitHub Copilot                     |
+| `TEAM_DB_PATH`       | -           | Absolute path for shared team databases                        |
+
+#### Commander
+| Variable             | Default     | Description                                                    |
+| -------------------- | ----------- | -------------------------------------------------------------- |
+| `COMMANDER_ENABLED`  | -           | Enable commander mode                                          |
 
 ### Performance Tuning Variables
 

@@ -4,7 +4,7 @@
 
 Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a native **isolated-vm sandbox** — a fully isolated V8 engine instance. The sandbox safely invokes host functions through synchronous reference callbacks. This provides:
 
-- **Complete Isolation** — V8 isolates prevent prototype pollution and sandbox escapes by design
+- **Complete Isolation** — V8 isolates prevent prototype pollution and enforce fleet-standard restrictions
 - **Synchronous Callbacks** — host-side validation prevents the sandbox from invoking unauthorized API methods
 - **Frozen prototypes** — all built-in prototypes frozen inside the vm context to prevent dynamic constructor chain escapes
 - **29 blocked patterns** — static regex rules blocking `require()`, `process`, `eval()`, `Reflect.*`, `Symbol.*`, `new Proxy()`, and filesystem/network access
@@ -49,7 +49,7 @@ return results;
 
 ## API Reference
 
-The `mysql` object exposes all other **28 tool groups** via the API:
+The `mysql` object exposes all other **27 tool groups** via the API:
 
 | Group                | Methods                                                                                  | Example                                   |
 | -------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------- |
@@ -138,6 +138,19 @@ console.log(JSON.stringify(readQuerySchema, null, 2));
 | `timeout`  | number  | `30000`      | Execution timeout in milliseconds (max 30000) |
 
 > **Environment variable:** `CODEMODE_ISOLATION` defaults to `isolate`. The fallback `vm` module is deprecated.
+
+```bash
+# Server
+CODEMODE_ISOLATION=isolate
+CODE_MODE_MAX_RESULT_SIZE=102400
+
+# Database
+MYSQL_HOST=localhost
+MYSQL_PORT=3306
+MYSQL_USER=app_user
+MYSQL_PASSWORD=secure_password
+MYSQL_DATABASE=production
+```
 
 ---
 

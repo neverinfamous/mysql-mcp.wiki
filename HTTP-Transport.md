@@ -211,6 +211,26 @@ Default maximum body size: **1 MB** (1,048,576 bytes).
 
 ## Configuration Options
 
+### Environment Variables
+
+For production deployments, use a structured `.env` file following fleet groupings:
+
+```bash
+# Server
+MCP_TRANSPORT=http
+PORT=3000
+MCP_HOST=0.0.0.0
+TRUST_PROXY=true
+MCP_RATE_LIMIT_MAX=100
+
+# Database
+MYSQL_HOST=localhost
+MYSQL_PORT=3306
+MYSQL_USER=app_user
+MYSQL_PASSWORD=secure_password
+MYSQL_DATABASE=production
+```
+
 ### CLI Arguments
 
 | Argument         | Environment Variable | Default     | Description                                |
