@@ -26,6 +26,8 @@ This page explains how to run `mysql-mcp` as an HTTP server supporting **two MCP
 
 ## Quick Start
 
+> **Important:** HTTP transport mode requires `--allowed-io-roots` to be set to explicitly authorize filesystem access boundaries. The server will fail to start without it.
+
 ### Local Installation
 
 ```bash
@@ -160,6 +162,13 @@ The HTTP server applies three timeout layers to prevent slow-connection DoS atta
 | `keepAliveTimeout` | 65,000 ms  | Idle time before closing keep-alive connections |
 | `headersTimeout`   | 66,000 ms  | Maximum time to receive complete headers      |
 
+### Session Timeouts
+
+The HTTP transport enforces strict session lifecycle management to prevent memory leaks from disconnected clients:
+- **Idle TTL:** 30 minutes. If a session receives no requests, it is terminated.
+- **Absolute TTL:** 24 hours. Hard limit for any session duration.
+- **Reaper Interval:** 1 minute. A background sweep cleans up orphaned sessions. Sessions with in-flight requests are protected from early termination.
+
 ### CORS
 
 Configure allowed origins with `--cors-origins`:
@@ -212,6 +221,8 @@ Default maximum body size: **1 MB** (1,048,576 bytes).
 | `--auth-token`   | `MCP_AUTH_TOKEN`     | —           | Simple bearer token for HTTP auth          |
 | `--stateless`    | —                    | `false`     | Stateless HTTP mode (no sessions, no SSE)  |
 | `--trust-proxy`  | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP        |
+| `--enable-hsts`  | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security      |
+| `--metrics-export`| `MCP_METRICS_EXPORT` | `false`     | Enable prometheus metrics endpoint `/metrics`|
 | `--cors-origins` | `CORS_ORIGINS`       | `*`         | Comma-separated allowed origins            |
 
 ---
