@@ -175,6 +175,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_DATABASE`     | -           | Default database                                               |
 | `MYSQL_POOL_SIZE`    | `10`        | Max connections in pool                                        |
 | `MYSQL_POOL_TIMEOUT` | `10000`     | Connection timeout (ms)                                        |
+| `MYSQL_POOL_QUEUE_LIMIT` | `0`         | Queue limit for waiting requests                               |
 
 #### GitHub
 | Variable             | Default     | Description                                                    |
@@ -208,10 +209,12 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 | `ALLOWED_IO_ROOTS`   | -           | JSON array or comma list of allowed paths for HTTP/SSE and shell tools |
 | `AUDIT_LOG_PATH`     | -           | Path to JSONL audit log file                                   |
+| `AUDIT_LOG_MAX_SIZE` | `10485760`  | Max audit log size in bytes before rotation                    |
 | `AUDIT_REDACT`       | `false`     | Redact tool arguments from audit log                           |
 | `AUDIT_READS`        | `false`     | Log read operations                                            |
 | `AUDIT_BACKUP`       | `false`     | Enable pre-mutation snapshots                                  |
 | `AUDIT_BACKUP_DATA`  | `false`     | Include sample data in pre-mutation snapshots                  |
+| `AUDIT_BACKUP_MAX_SIZE` | `52428800`  | Max table size in bytes for data capture                       |
 
 #### OAuth
 | Variable             | Default     | Description                                                    |
