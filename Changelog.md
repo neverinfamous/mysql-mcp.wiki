@@ -1,5 +1,12 @@
 # Wiki Changelog
 
+## 2026-06-15: Wiki Documentation Parity Sync (Doc Audit)
+
+Wiki synchronized with the main repository following an exhaustive wiki documentation audit:
+
+- **Configuration**: Added `MCP_AUTH_TOKEN` to the Available Variables table to match the CLI help.
+- **Tool-Filtering**: Corrected the `admin` tool group count from 8 to 9 to match actual implementation.
+
 ## 2026-06-14: Exhaustive Wiki Documentation Audit
 
 Wiki synchronized with the main repository following an exhaustive wiki documentation audit:

@@ -130,7 +130,7 @@ If you need fine-grained control, use individual groups:
 | `fulltext` | 5 | Natural language search |
 | `performance` | 11 | EXPLAIN, query analysis, anomaly detection |
 | `optimization` | 4 | Index hints, recommendations |
-| `admin` | 8 | OPTIMIZE, ANALYZE, CHECK, insights |
+| `admin` | 9 | OPTIMIZE, ANALYZE, CHECK, insights |
 | `monitoring` | 7 | PROCESSLIST, status variables |
 | `backup` | 7 | Export, import, mysqldump, audit backups |
 | `replication` | 5 | Master/slave, binlog |

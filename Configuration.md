@@ -177,6 +177,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_POOL_TIMEOUT` | `10000`     | Connection timeout (ms)                                        |
 | `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to                                 |
+| `MCP_AUTH_TOKEN`     | -           | Simple bearer token for HTTP authentication                    |
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
 | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |
 | `MCP_METRICS_EXPORT` | `false`     | Enable prometheus metrics endpoint `/metrics`                  |
