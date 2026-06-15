@@ -113,6 +113,20 @@ mysql.core.help();
 mysql.json.help();
 ```
 
+### TypeScript Type Injection
+
+To provide rich IntelliSense and validation within Code Mode, `mysql-mcp` automatically injects TypeScript type definitions into the sandbox context. This allows you to write type-safe code that is validated before execution. The types are dynamically generated based on the active tool filter, ensuring that only the tools you have access to are available in the sandbox.
+
+### Runtime Schema Introspection
+
+You can programmatically discover API parameters and return types from within Code Mode using the `.schema()` introspection method. This is particularly useful when you need to understand the exact structure expected by a specific tool dynamically.
+
+```javascript
+// Get the Zod schema for the readQuery tool parameters
+const readQuerySchema = mysql.core.readQuery.schema();
+console.log(JSON.stringify(readQuerySchema, null, 2));
+```
+
 ---
 
 ## Parameters

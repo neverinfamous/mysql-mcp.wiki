@@ -99,6 +99,47 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 
 ---
 
+## CLI Flags
+
+| Option                    | Environment Variable    | Description                                         |
+| ------------------------- | ----------------------- | --------------------------------------------------- |
+| `--config`, `-c`          | —                       | Configuration file path (.yaml or .json)            |
+| `--dump-config`           | —                       | Print the resolved configuration and exit           |
+| `--port`, `-p`            | `MYSQLMCP_PORT`         | HTTP port for http/sse transports                   |
+| `--server-host`           | `MCP_HOST`              | Host to bind HTTP transport to (default: localhost) |
+| `--mysql`, `-m`           | `MYSQL_URL`             | MySQL connection string                             |
+| `--mysql-host`            | `MYSQL_HOST`            | MySQL host                                          |
+| `--mysql-port`            | `MYSQL_PORT`            | MySQL port                                          |
+| `--mysql-user`            | `MYSQL_USER`            | MySQL username                                      |
+| `--mysql-password`        | `MYSQL_PASSWORD`        | MySQL password                                      |
+| `--mysql-database`        | `MYSQL_DATABASE`        | MySQL database name                                 |
+| `--pool-size`             | `MYSQL_POOL_SIZE`       | Connection pool size                                |
+| `--pool-timeout`          | `MYSQL_POOL_TIMEOUT`    | Connection acquire timeout (ms)                     |
+| `--pool-queue-limit`      | `MYSQL_POOL_QUEUE_LIMIT`| Queue limit for waiting requests                    |
+| `--tool-filter`, `-f`     | `MYSQL_MCP_TOOL_FILTER` | Tool filter string                                  |
+| `--name`                  | `MCP_SERVER_NAME`       | Server name                                         |
+| `--auth-token`            | `MCP_AUTH_TOKEN`        | Simple bearer token for HTTP authentication         |
+| `--stateless`             | —                       | Enable stateless HTTP mode (no sessions, no SSE)    |
+| `--trust-proxy`           | `TRUST_PROXY`           | Trust X-Forwarded-For for client IP                 |
+| `--enable-hsts`           | `MCP_ENABLE_HSTS`       | Enable HTTP Strict Transport Security               |
+| `--metrics-export`        | `MCP_METRICS_EXPORT`    | Enable prometheus metrics endpoint                  |
+| `--log-level`             | `LOG_LEVEL`             | Log level: debug, info, warn, error                 |
+| `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | JSON array or comma list of allowed paths for HTTP/SSE and shell tools |
+| `--audit-log`             | `AUDIT_LOG_PATH`        | Path to JSONL audit log file                        |
+| `--audit-redact`          | `AUDIT_REDACT`          | Redact tool arguments from audit log                |
+| `--audit-reads`           | `AUDIT_READS`           | Log read operations                                 |
+| `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | Max audit log size in bytes before rotation         |
+| `--audit-backup`          | `AUDIT_BACKUP`          | Enable pre-mutation snapshots                       |
+| `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | Include sample data in pre-mutation snapshots       |
+| `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | Max table size in bytes for data capture            |
+| `--oauth-enabled`         | `OAUTH_ENABLED`         | Enable OAuth 2.1 authentication                     |
+| `--oauth-issuer`          | `OAUTH_ISSUER`          | Authorization server URL                            |
+| `--oauth-audience`        | `OAUTH_AUDIENCE`        | Expected token audience                             |
+| `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | JWKS URI (auto-discovered)                          |
+| `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | Clock tolerance in seconds                          |
+
+---
+
 ## Environment Variables
 
 For security, use environment variables instead of connection strings:
@@ -154,6 +195,15 @@ For security, use environment variables instead of connection strings:
 | `OAUTH_ISSUER`       | -           | OAuth issuer URL                                               |
 | `OAUTH_AUDIENCE`     | -           | OAuth audience                                                 |
 | `MYSQL_MCP_TOOL_FILTER` | -        | Filter tools by group or exact name                            |
+| `ALLOWED_IO_ROOTS`   | -           | JSON array or comma list of allowed paths for HTTP/SSE and shell tools |
+| `OAUTH_JWKS_URI`     | -           | JWKS URI (auto-discovered)                                     |
+| `OAUTH_CLOCK_TOLERANCE` | -        | Clock tolerance in seconds                                     |
+| `MYSQLMCP_PORT`      | -           | HTTP port for http/sse transports                              |
+| `AUDIT_LOG_PATH`     | -           | Path to JSONL audit log file                                   |
+| `AUDIT_REDACT`       | `false`     | Redact tool arguments from audit log                           |
+| `AUDIT_READS`        | `false`     | Log read operations                                            |
+| `AUDIT_BACKUP`       | `false`     | Enable pre-mutation snapshots                                  |
+| `AUDIT_BACKUP_DATA`  | `false`     | Include sample data in pre-mutation snapshots                  |
 
 ### Performance Tuning Variables
 

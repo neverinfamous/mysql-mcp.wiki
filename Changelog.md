@@ -1,5 +1,13 @@
 # Wiki Changelog
 
+## 2026-06-14: Exhaustive Wiki Documentation Audit
+
+Wiki synchronized with the main repository following an exhaustive wiki documentation audit:
+
+- **Configuration**: Added CLI Flags table and missing environment variables.
+- **Home**: Added Architecture / Module Tree to accurately reflect the `src/` layout.
+- **Code-Mode**: Documented TypeScript Type Injection and runtime `.schema()` introspection.
+
 ## 2026-06-14: Structural Doc Audit
 
 - Renamed `test-server/Tool-Reference.md` to lowercase `test-server/tool-reference.md`

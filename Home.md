@@ -49,6 +49,26 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 - **Advanced Encryption** (TLS/SSL, masking, compliance tools)
 - **Docker Deployment** with multi-arch images
 
+## 🏗️ Architecture / Module Tree
+
+The `mysql-mcp` project is organized into modular directories under `src/`:
+
+- `src/adapters/` — Database driver adapters and the 241 tool implementations
+- `src/audit/` — JSONL forensic logging and token tracking
+- `src/auth/` — OAuth 2.1 authentication flow
+- `src/cli/` — CLI argument parsing and help output
+- `src/codemode/` — Isolated-vm sandbox execution and TS type injection
+- `src/constants/` — Static strings, error codes, and configuration defaults
+- `src/filtering/` — Meta-group tool shortcuts and filtering logic
+- `src/logging/` — Console logging utilities
+- `src/observability/` — MCP resources and prompts for database diagnostics
+- `src/pool/` — MySQL connection pool management
+- `src/progress/` — Real-time progress notifications for long-running tasks
+- `src/server/` — Core MCP server initialization and request handling
+- `src/transports/` — Stdio, HTTP, and SSE transport layers
+- `src/types/` — Shared TypeScript interfaces and Zod schemas
+- `src/utils/` — Helper functions and common utilities
+
 ## 🛠️ Tool Categories
 
 | Category           | Tools | Description                                         |
