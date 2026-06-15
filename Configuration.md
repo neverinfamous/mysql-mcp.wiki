@@ -136,7 +136,6 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_POOL_TIMEOUT` | `10000`     | Connection timeout (ms)                                        |
 | `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to                                 |
-| `MYSQLMCP_PORT`      | `3001`      | Port for HTTP transport                                        |
 | `PROJECT_REGISTRY`   | -           | Target project registry for GitHub Copilot                     |
 | `TEAM_DB_PATH`       | -           | Absolute path for shared team databases                        |
 | `MYSQL_ROUTER_URL`   | -           | URL for MySQL Router REST API                                  |

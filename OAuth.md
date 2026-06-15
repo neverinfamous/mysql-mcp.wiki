@@ -82,9 +82,9 @@ mysql-mcp uses scopes to control access to tools:
 
 | Scope | Description | Tool Groups |
 |-------|-------------|-------------|
-| `read` | Read-only database queries | core, json, text, fulltext, performance, optimization, monitoring, router, proxysql, schema, sysschema, stats, spatial, cluster |
-| `write` | Read and write operations | transactions, docstore |
-| `admin` | Administrative operations | admin, backup, replication, partitioning, shell, events, security, roles |
+| `read` | Read-only database queries | core, json, text, fulltext, performance, optimization, monitoring, router, proxysql, schema, sysschema, stats, spatial, cluster, introspection |
+| `write` | Read and write operations | transactions, docstore, migration, vector |
+| `admin` | Administrative operations | admin, backup, replication, partitioning, shell, events, security, roles, codemode |
 | `full` | All operations | All tool groups |
 
 ### Scope Hierarchy

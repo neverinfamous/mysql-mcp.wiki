@@ -105,9 +105,9 @@ Write and admin tools are **always** logged. Read-scoped tools are logged only w
 
 | Scope   | Groups / Tools                     | Logged? |
 | ------- | ---------------------------------- | ------- |
-| `read`  | `core` (read-only tools), `json`, `text`, `fulltext`, `performance`, `monitoring`, `sysschema`, `stats`, `spatial`, `docstore` (reads), `roles` (reads), `security` (reads) | ⚡ Opt-in (`--audit-reads`) |
-| `write` | `transactions`, `core` (write tools: `mysql_write_query`, `mysql_create_table`, `mysql_create_index`), `docstore` (writes) | ✅ Always |
-| `admin` | `admin`, `backup`, `schema`, `partitioning`, `replication`, `events`, `cluster`, `proxysql`, `router`, `shell`, `roles` (grants/revokes), `codemode` | ✅ Always |
+| `read`  | `core` (read-only), `json`, `text`, `fulltext`, `performance`, `optimization`, `monitoring`, `schema`, `sysschema`, `stats`, `spatial`, `cluster`, `router`, `proxysql`, `introspection`, `docstore` (reads), `roles` (reads), `security` (reads) | ⚡ Opt-in (`--audit-reads`) |
+| `write` | `transactions`, `core` (writes), `docstore` (writes), `migration`, `vector` | ✅ Always |
+| `admin` | `admin`, `backup`, `partitioning`, `replication`, `events`, `shell`, `roles` (grants/revokes), `security` (admin), `codemode` | ✅ Always |
 
 Read entries are **compact** — `args`, `user`, and `scopes` are omitted to keep per-entry size around ~100 bytes.
 
