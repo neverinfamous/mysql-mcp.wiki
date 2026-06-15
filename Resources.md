@@ -4,7 +4,7 @@ Resources provide real-time database information through URI patterns. Unlike to
 
 ---
 
-## Available Resources (22 total)
+## Available Resources (19 total)
 
 ### Core Resources
 
@@ -33,10 +33,7 @@ Resources provide real-time database information through URI patterns. Unlike to
 | `mysql://cluster` | Group Replication/InnoDB Cluster status |
 | `mysql://spatial` | Spatial columns and indexes |
 | `mysql://docstore` | Document Store collections |
-| `mysql://metrics` | Prometheus-compatible metrics |
 | `mysql://insights` | Business insights memo from mysql_append_insight |
-| `mysql://audit` | Recent forensic audit trail and pre-mutation snapshots |
-| `mysql://help` | On-demand reference documentation and Code Mode API |
 
 ---
 
@@ -148,34 +145,12 @@ Lock contention analysis:
 - Blocking transaction ID and query
 - Wait duration
 
-### mysql://metrics
-
-Prometheus-compatible metrics:
-- Query latency percentiles (p50, p95, p99)
-- Error rates by category
-- Content-type-aware token usage (input/output)
-- Tool and resource read counts
-
 ### mysql://insights
 
 Business insights and operational knowledge:
 - Persistent insights appended via `mysql_append_insight`
 - Contextual memory for multi-session tasks
 
-### mysql://audit
-
-Forensic audit trail and snapshots:
-- Recent tool execution logs with parameters
-- Pre-mutation database snapshots
-- Validation error traces and security blocked commands
-
-### mysql://help
-
-On-demand server reference:
-- Critical gotchas and parameter aliases
-- Code Mode API documentation
-- Error handling patterns and response formats
-- Note: Sub-resources exist for specific groups (e.g., `mysql://help/core`)
 
 ---
 

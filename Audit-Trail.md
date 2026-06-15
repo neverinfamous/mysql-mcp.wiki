@@ -179,8 +179,8 @@ mysql-mcp --audit-log /var/log/audit.jsonl --audit-backup --audit-backup-data --
 | `AUDIT_BACKUP`               | `false`      | Enable pre-mutation snapshots              |
 | `AUDIT_BACKUP_DATA`          | `false`      | Include sample data rows in snapshots      |
 | `AUDIT_BACKUP_MAX_AGE`       | `30`         | Maximum snapshot age in days               |
-| `AUDIT_BACKUP_MAX_COUNT`     | `100`        | Maximum number of snapshots to retain      |
-| `AUDIT_BACKUP_MAX_DATA_SIZE` | `52428800`   | Max table size for data capture (50MB)     |
+| `AUDIT_BACKUP_MAX_COUNT`     | `1000`       | Maximum number of snapshots to retain      |
+| `AUDIT_BACKUP_MAX_SIZE`      | `52428800`   | Max table size for data capture (50MB)     |
 
 ### Snapshotted Tools
 
