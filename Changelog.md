@@ -1,5 +1,15 @@
 # Wiki Changelog
 
+## 2026-06-15: Exhaustive Wiki Documentation Audit
+
+Wiki synchronized with the main repository following an exhaustive documentation audit against the `doc-audit.md` standards:
+
+- **Configuration**: Added missing CLI flags (`--transport`, `-o`, `--version`, `--help`) and corrected OAuth version reference in environment variables.
+- Verified exact module tree structure in `Home.md`.
+- Verified Tool Reference parameters, categories (28), and tools (241) against source code.
+- Confirmed `Code-Mode.md` accuracy regarding TypeScript Type Injection and `.schema()` introspection capabilities.
+- Verified all 19 Wiki Markdown pages are properly linked in `_Sidebar.md`.
+
 ## 2026-06-15: Resource Documentation Audit
 
 - **Resources**: Restored documentation for dynamically-injected resources (`mysql://metrics`, `mysql://audit`, `mysql://help`). Updated total resource counts across the wiki from 19 resources to 22 categories (50 endpoints).

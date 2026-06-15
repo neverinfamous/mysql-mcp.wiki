@@ -105,6 +105,7 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 | ------------------------- | ----------------------- | --------------------------------------------------- |
 | `--config`, `-c`          | —                       | Configuration file path (.yaml or .json)            |
 | `--dump-config`           | —                       | Print the resolved configuration and exit           |
+| `--transport`, `-t`       | —                       | Transport type (stdio, http, sse)                   |
 | `--port`, `-p`            | `MYSQLMCP_PORT`         | HTTP port for http/sse transports                   |
 | `--server-host`           | `MCP_HOST`              | Host to bind HTTP transport to (default: localhost) |
 | `--mysql`, `-m`           | `MYSQL_URL`             | MySQL connection string                             |
@@ -132,11 +133,13 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 | `--audit-backup`          | `AUDIT_BACKUP`          | Enable pre-mutation snapshots                       |
 | `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | Include sample data in pre-mutation snapshots       |
 | `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | Max table size in bytes for data capture            |
-| `--oauth-enabled`         | `OAUTH_ENABLED`         | Enable OAuth 2.1 authentication                     |
+| `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth 2.0 authentication                     |
 | `--oauth-issuer`          | `OAUTH_ISSUER`          | Authorization server URL                            |
 | `--oauth-audience`        | `OAUTH_AUDIENCE`        | Expected token audience                             |
 | `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | JWKS URI (auto-discovered)                          |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | Clock tolerance in seconds                          |
+| `--version`, `-v`         | —                       | Print version and exit                              |
+| `--help`, `-h`            | —                       | Print help information                              |
 
 ---
 
