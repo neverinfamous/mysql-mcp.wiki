@@ -92,7 +92,7 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 
 - Deploying to cloud platforms (AWS, GCP, Azure)
 - Multiple AI clients connecting to one database
-- Enabling OAuth 2.1 authentication
+- Enabling OAuth 2.0 authentication
 - Running as a standalone network service
 
 > **💡 Tip:** Most users should use stdio mode for local development. See [[HTTP-Transport]] for complete HTTP deployment guide.
@@ -106,7 +106,7 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 | `--config`, `-c`          | —                       | Configuration file path (.yaml or .json)            |
 | `--dump-config`           | —                       | Print the resolved configuration and exit           |
 | `--transport`, `-t`       | —                       | Transport type (stdio, http, sse)                   |
-| `--port`, `-p`            | `MYSQLMCP_PORT`         | HTTP port for http/sse transports                   |
+| `--port`, `-p`            | —                       | HTTP port for http/sse transports                   |
 | `--server-host`           | `MCP_HOST`              | Host to bind HTTP transport to (default: localhost) |
 | `--mysql`, `-m`           | `MYSQL_URL`             | MySQL connection string                             |
 | `--mysql-host`            | `MYSQL_HOST`            | MySQL host                                          |
@@ -133,7 +133,7 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 | `--audit-backup`          | `AUDIT_BACKUP`          | Enable pre-mutation snapshots                       |
 | `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | Include sample data in pre-mutation snapshots       |
 | `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | Max table size in bytes for data capture            |
-| `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth 2.1 authentication                     |
+| `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth 2.0 authentication                     |
 | `--oauth-issuer`          | `OAUTH_ISSUER`          | Authorization server URL                            |
 | `--oauth-audience`        | `OAUTH_AUDIENCE`        | Expected token audience                             |
 | `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | JWKS URI (auto-discovered)                          |
@@ -193,7 +193,6 @@ For security, use environment variables instead of connection strings:
 #### Server
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `MYSQLMCP_PORT`      | -           | HTTP port for http/sse transports                              |
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to                                 |
 | `MCP_AUTH_TOKEN`     | -           | Simple bearer token for HTTP authentication                    |
 | `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
@@ -222,27 +221,13 @@ For security, use environment variables instead of connection strings:
 #### OAuth
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.1 authentication                                |
+| `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.0 authentication                                |
 | `OAUTH_ISSUER`       | -           | OAuth issuer URL                                               |
 | `OAUTH_AUDIENCE`     | -           | OAuth audience                                                 |
 | `OAUTH_JWKS_URI`     | -           | JWKS URI (auto-discovered)                                     |
 | `OAUTH_CLOCK_TOLERANCE` | -        | Clock tolerance in seconds                                     |
 
-#### Briefing
-| Variable             | Default     | Description                                                    |
-| -------------------- | ----------- | -------------------------------------------------------------- |
-| `BRIEFING_PATH`      | -           | Path to custom project briefing file                           |
 
-#### Agent Context
-| Variable             | Default     | Description                                                    |
-| -------------------- | ----------- | -------------------------------------------------------------- |
-| `PROJECT_REGISTRY`   | -           | Target project registry for GitHub Copilot                     |
-| `TEAM_DB_PATH`       | -           | Absolute path for shared team databases                        |
-
-#### Commander
-| Variable             | Default     | Description                                                    |
-| -------------------- | ----------- | -------------------------------------------------------------- |
-| `COMMANDER_ENABLED`  | -           | Enable commander mode                                          |
 
 ### Performance Tuning Variables
 
@@ -251,7 +236,7 @@ For security, use environment variables instead of connection strings:
 | `METADATA_CACHE_TTL_MS`     | `30000`  | Cache TTL for schema metadata (ms)                                        |
 | `LOG_LEVEL`                 | `info`   | Log verbosity: `debug`, `info`, `warning`, `error`                        |
 | `CODEMODE_ISOLATION`        | `isolate` | Sandbox mode (only native `isolate` is supported) |
-| `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max bytes for Code Mode result serialization (100KB default, 50MB max)    |
+
 
 > **Tip:** Lower `METADATA_CACHE_TTL_MS` for development (e.g., `5000`), or increase for production with stable schemas (e.g., `300000` = 5 min).
 
@@ -261,7 +246,7 @@ Many tools support optional parameters to reduce response size and token usage:
 
 | Flag | Effect | Tool Groups |
 | --- | --- | --- |
-| `summary: true` | Return parsed metrics or key decisions instead of raw output | monitoring (`innodb_status`), optimization (`optimizer_trace`), performance (`buffer_pool_stats`) |
+| `summary: true` | Return parsed metrics or key decisions instead of raw output | monitoring (`innodb_status`), optimization (`optimizer_trace`) |
 | `limit: N` | Cap the number of returned rows/items | sysschema, stats, spatial, security, monitoring (`show_status`, `show_variables`), cluster, docstore |
 | `compact: true` | Omit verbose fields from results | Applicable to tools that return large metadata objects |
 

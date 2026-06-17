@@ -1,6 +1,6 @@
 # MySQL MCP Server
 
-_Enterprise-grade MySQL MCP Server with OAuth 2.1 authentication, connection pooling & tool filtering – TypeScript Edition_
+_Enterprise-grade MySQL MCP Server with OAuth 2.0 authentication, connection pooling & tool filtering – TypeScript Edition_
 
 [![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp)
 [![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/mysql-mcp)](https://hub.docker.com/r/writenotenow/mysql-mcp)
@@ -45,7 +45,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 - **Token-Optimized Payloads** — Tools with large responses offer optional `summary`, `limit`, and `compact` flags to reduce token usage
 - **Tool Filtering Shortcuts** (starter, dev-power, dba-monitor, etc.)
 - **Connection Pooling** via mysql2
-- **OAuth 2.1** enterprise authentication support
+- **OAuth 2.0** enterprise authentication support
 - **Advanced Encryption** (TLS/SSL, masking, compliance tools)
 - **Docker Deployment** with multi-arch images
 
@@ -55,7 +55,7 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 
 - `src/adapters/` — Database driver adapters and the 241 tool implementations
 - `src/audit/` — JSONL forensic logging and token tracking
-- `src/auth/` — OAuth 2.1 authentication flow
+- `src/auth/` — OAuth 2.0 authentication flow
 - `src/cli/` — CLI argument parsing and help output
 - `src/codemode/` — Isolated-vm sandbox execution and TS type injection
 - `src/constants/` — Static strings, error codes, and configuration defaults

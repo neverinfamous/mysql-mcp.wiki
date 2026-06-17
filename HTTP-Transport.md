@@ -171,20 +171,7 @@ The HTTP transport enforces strict session lifecycle management to prevent memor
 
 ### CORS
 
-Configure allowed origins with `--cors-origins`:
-
-```bash
-# Allow specific origins
-node dist/cli.js --transport http --cors-origins "https://example.com,https://app.example.com" --mysql ...
-
-# Wildcard subdomain pattern
-node dist/cli.js --transport http --cors-origins "*.example.com" --mysql ...
-
-# Allow all origins (default)
-node dist/cli.js --transport http --mysql ...
-```
-
-Wildcard subdomain patterns (e.g., `*.example.com`) match any subdomain (`app.example.com`, `staging.example.com`) but not the bare domain (`example.com`).
+CORS is currently hardcoded to allow all origins (`*`) to facilitate easy connections from web-based clients and inspectors. Restricting origins via CLI flags is not yet supported.
 
 ### Trust Proxy
 
@@ -243,7 +230,6 @@ MYSQL_DATABASE=production
 | `--trust-proxy`  | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP        |
 | `--enable-hsts`  | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security      |
 | `--metrics-export`| `MCP_METRICS_EXPORT` | `false`     | Enable prometheus metrics endpoint `/metrics`|
-| `--cors-origins` | `CORS_ORIGINS`       | `*`         | Comma-separated allowed origins            |
 
 ---
 
@@ -406,15 +392,7 @@ Accept: application/json, text/event-stream
 
 The `StreamableHTTPServerTransport` requires clients to accept both JSON and SSE response formats.
 
-### CORS Errors
 
-**Problem:** Browser-based clients show CORS errors
-
-**Solution:** Add allowed origins:
-
-```bash
---cors-origins "https://your-client-domain.com"
-```
 
 ### Session Not Found
 

@@ -34,33 +34,7 @@ Open **http://localhost:6274** in your browser.
 
 ---
 
-## CLI Mode
 
-For scripting and automation, use CLI mode:
-
-```bash
-# List all tools
-npx @modelcontextprotocol/inspector --cli node dist/cli.js \
-  --transport stdio --mysql mysql://user:pass@localhost:3306/db \
-  --method tools/list
-
-# Call a specific tool
-npx @modelcontextprotocol/inspector --cli node dist/cli.js \
-  --transport stdio --mysql mysql://user:pass@localhost:3306/db \
-  --method tools/call --tool-name mysql_list_tables
-
-# List resources
-npx @modelcontextprotocol/inspector --cli node dist/cli.js \
-  --transport stdio --mysql mysql://user:pass@localhost:3306/db \
-  --method resources/list
-
-# List prompts
-npx @modelcontextprotocol/inspector --cli node dist/cli.js \
-  --transport stdio --mysql mysql://user:pass@localhost:3306/db \
-  --method prompts/list
-```
-
----
 
 ## With Tool Filtering
 

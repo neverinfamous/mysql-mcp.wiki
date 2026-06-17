@@ -75,7 +75,7 @@ The server supports the native MCP `resources/subscribe` feature, allowing clien
 |-------------|---------------|
 | `mysql://schema` | Any DDL change (CREATE, ALTER, DROP) across the database |
 | `mysql://tables` | Any DDL change affecting table structures |
-| `mysql://table/{name}/schema` | DDL changes affecting a specific table |
+| `mysql://table/{name}` | DDL changes affecting a specific table |
 | `mysql://health` | Periodic health status updates |
 
 *Note: Changes are detected through tool executions (e.g., executing a `CREATE TABLE` query via `mysql_execute_code`). External changes not routed through the MCP server will not trigger notifications immediately.*

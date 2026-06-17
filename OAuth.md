@@ -1,6 +1,6 @@
-# OAuth 2.1 Authentication
+# OAuth 2.0 Authentication
 
-mysql-mcp supports simple bearer token authentication and OAuth 2.1 authentication for enterprise deployments. This page covers both modes, scopes, and integration with identity providers like Keycloak.
+mysql-mcp supports simple bearer token authentication and OAuth 2.0 authentication for enterprise deployments. This page covers both modes, scopes, and integration with identity providers like Keycloak.
 
 ---
 
@@ -18,11 +18,11 @@ node dist/cli.js --transport http --port 3000 --mysql mysql://...
 
 Clients must include `Authorization: Bearer <token>` on all requests. `/health` and `/` are exempt. Unauthenticated requests receive `401` with `WWW-Authenticate: Bearer` headers per RFC 6750.
 
-> **Priority:** When both `--auth-token` and `--oauth-enabled` are set, OAuth 2.1 takes precedence. The bearer token middleware is skipped when OAuth is active.
+> **Priority:** When both `--auth-token` and `--oauth-enabled` are set, OAuth 2.0 takes precedence. The bearer token middleware is skipped when OAuth is active.
 
 ---
 
-## OAuth 2.1 Quick Start
+## OAuth 2.0 Quick Start
 
 Enable OAuth with CLI arguments:
 
@@ -57,7 +57,7 @@ mysql-mcp
 
 | Option | Environment | Description |
 |--------|-------------|-------------|
-| `--oauth-enabled` | `OAUTH_ENABLED` | Enable OAuth 2.1 authentication |
+| `--oauth-enabled` | `OAUTH_ENABLED` | Enable OAuth 2.0 authentication |
 | `--oauth-issuer` | `OAUTH_ISSUER` | Authorization server URL (issuer) |
 | `--oauth-audience` | `OAUTH_AUDIENCE` | Expected token audience |
 | `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | JWKS URI (auto-discovered if not set) |
@@ -91,8 +91,8 @@ mysql-mcp uses scopes to control access to tools:
 
 | Scope | Description | Tool Groups |
 |-------|-------------|-------------|
-| `read` | Read-only database queries | core, json, text, fulltext, performance, optimization, monitoring, router, proxysql, schema, sysschema, stats, spatial, cluster, introspection |
-| `write` | Read and write operations | transactions, docstore, migration, vector |
+| `read` | Read-only database queries | json, text, fulltext, performance, optimization, monitoring, router, proxysql, schema, sysschema, stats, spatial, cluster, introspection |
+| `write` | Read and write operations | core, transactions, docstore, migration, vector |
 | `admin` | Administrative operations | admin, backup, replication, partitioning, shell, events, security, roles, codemode |
 | `full` | All operations | All tool groups |
 

@@ -178,8 +178,6 @@ mysql-mcp --audit-log /var/log/audit.jsonl --audit-backup --audit-backup-data --
 | ---------------------------- | ------------ | ------------------------------------------ |
 | `AUDIT_BACKUP`               | `false`      | Enable pre-mutation snapshots              |
 | `AUDIT_BACKUP_DATA`          | `false`      | Include sample data rows in snapshots      |
-| `AUDIT_BACKUP_MAX_AGE`       | `30`         | Maximum snapshot age in days               |
-| `AUDIT_BACKUP_MAX_COUNT`     | `1000`       | Maximum number of snapshots to retain      |
 | `AUDIT_BACKUP_MAX_SIZE`      | `52428800`   | Max table size for data capture (50MB)     |
 
 ### Snapshotted Tools
@@ -211,7 +209,7 @@ Three MCP tools provide agent access to backup snapshots:
 
 ### Retention
 
-Snapshots are cleaned up automatically during each snapshot capture cycle based on `maxAgeDays` and `maxCount`. The oldest snapshots exceeding either limit are deleted first.
+Snapshots are cleaned up automatically during each snapshot capture cycle. The system currently enforces a hardcoded retention policy of 30 days maximum age or 1000 snapshots, whichever is reached first. The oldest snapshots exceeding either limit are deleted first.
 
 ---
 
