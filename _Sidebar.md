@@ -4,12 +4,6 @@
 
 ---
 
-### 📣 Updates
-
-- [Changelog](Changelog)
-
----
-
 ### 🚀 Getting Started
 
 - [Installation](Installation)
