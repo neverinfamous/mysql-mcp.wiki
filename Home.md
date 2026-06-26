@@ -20,7 +20,7 @@ A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to inte
 | [[Installation]]   | Prerequisites and setup guide                   |
 | [[Configuration]]  | Environment variables, MCP client configs       |
 | [[Tool-Filtering]] | Reduce tool count for IDE limits                |
-| [[Tool-Reference]] | Complete list of all 241 tools                  |
+| [[Tools]] | Complete list of all 241 tools                  |
 | [[Code-Mode]]      | Sandboxed code execution (70-90% token savings) |
 | [[Resources]]      | Database observability (50 endpoints)           |
 | [[Prompts]]        | AI-powered workflows (19 prompts)               |

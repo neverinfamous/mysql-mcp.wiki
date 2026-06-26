@@ -11,7 +11,7 @@
 - [HTTP Transport](HTTP-Transport)
 - [Tool Filtering](Tool-Filtering)
 - [Code Mode](Code-Mode)
-- [Tool Reference](Tool-Reference)
+- [Tool Reference](Tools)
 
 ---
 
