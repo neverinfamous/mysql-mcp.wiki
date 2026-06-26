@@ -76,6 +76,11 @@ mysql-mcp offers two paradigms for database interaction: individual tool calls (
 - **Token efficiency:** 70–90% token savings. The sandboxed script processes data server-side and returns only the final answer, instead of the LLM receiving large intermediate results.
 - **Performance:** Eliminates network latency of multi-step LLM reasoning loops. The script runs in a native V8 isolate with fleet-standard restrictions, enforced heap limits, and hard timeouts.
 
+### Code Mode Limits
+
+Code Mode enforces constraints to ensure stability and security. You can adjust the result payload limit via environment variables if necessary:
+- `CODE_MODE_MAX_RESULT_SIZE`: Max result size in bytes (default: 102400 / 100KB). Exceeding this limit truncates the result payload.
+
 > *Rule of Thumb: If a question requires more than two sequential queries to answer, prompt the agent to use Code Mode.*
 
 ## 5. Query Performance Analysis

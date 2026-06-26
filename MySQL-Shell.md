@@ -119,7 +119,6 @@ If you only want MySQL Shell tools (e.g., for a dedicated backup/migration agent
 {
   "args": [
     "--transport", "stdio",
-    "--mysql", "mysql://user:password@localhost:3306/database",
     "--tool-filter", "shell"
   ]
 }

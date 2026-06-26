@@ -12,7 +12,7 @@ mysql-mcp uses `mysql2` connection pooling. Each pool member holds a persistent 
 | ------------------------ | -------- | -------------------- | ------------------- |
 | Pool size (max conns)    | `10`     | `--pool-size`        | `MYSQL_POOL_SIZE`   |
 | Acquire timeout          | `10000`  | `--pool-timeout`     | `MYSQL_POOL_TIMEOUT` |
-| Queue limit              | `0` (∞)  | `--pool-queue-limit` | —                   |
+| Queue limit              | `0` (∞)  | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` |
 
 ### Recommended Configurations
 

@@ -96,8 +96,6 @@ If you only want ProxySQL tools:
   "args": [
     "--transport",
     "stdio",
-    "--mysql",
-    "mysql://user:password@localhost:3306/database",
     "--tool-filter",
     "proxysql"
   ]

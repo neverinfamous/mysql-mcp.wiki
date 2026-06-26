@@ -15,13 +15,13 @@ Complete list of all **241 tools** across 28 categories.
 | `mysql_list_tables`    | List tables with metadata             |
 | `mysql_describe_table` | Get column definitions                |
 | `mysql_create_table`   | CREATE TABLE with engine/charset      |
-| `mysql_drop_table`         | DROP TABLE with IF EXISTS               |
-| `mysql_create_index`       | CREATE INDEX (BTREE, HASH, FULLTEXT)    |
-| `mysql_get_indexes`        | SHOW INDEX FROM table                   |
-| `mysql_enable_versioning`  | Enable OCC on a table                   |
-| `mysql_disable_versioning` | Disable OCC on a table                  |
-| `mysql_check_version`      | Get current _version of a row           |
-| `mysql_conditional_update` | Update row conditionally based on version |
+| `mysql_drop_table`     | DROP TABLE with IF EXISTS             |
+| `mysql_create_index`   | CREATE INDEX (BTREE, HASH, FULLTEXT)  |
+| `mysql_get_indexes`    | SHOW INDEX FROM table                 |
+| `mysql_enable_versioning`| Enable OCC on a table                   |
+| `mysql_disable_versioning`| Disable OCC on a table                  |
+| `mysql_check_version`  | Get current _version of a row         |
+| `mysql_conditional_update`| Update row conditionally based on version|
 
 ---
 
@@ -223,7 +223,7 @@ Complete list of all **241 tools** across 28 categories.
 | `mysql_security_firewall_status`   | Firewall status (Enterprise/MariaDB)               |
 | `mysql_security_firewall_rules`    | List firewall rules                                |
 | `mysql_security_mask_data`         | Mask PII data patterns                             |
-| `mysql_security_password_validate` | check password strength policy                     |
+| `mysql_security_password_validate` | Check password strength policy                     |
 | `mysql_security_ssl_status`        | SSL/TLS connection status                          |
 | `mysql_security_user_privileges`   | List privileges for user. **v2.2:** `summary` mode |
 | `mysql_security_sensitive_tables`  | Scan for sensitive table names                     |
@@ -380,7 +380,7 @@ Complete list of all **241 tools** across 28 categories.
 | `proxysql_query_digest`     | Get query digest statistics (top queries)                                                          |
 | `proxysql_connection_pool`  | Get connection pool statistics per server                                                          |
 | `proxysql_users`            | List configured MySQL users                                                                        |
-| `proxysql_global_variables` | Get global variables (mysql-_ and admin-_). **v2.2:** `limit`, `like` params; credential redaction |
+| `proxysql_global_variables` | Get global variables (mysql-* and admin-*). **v2.2:** `limit`, `like` params; credential redaction |
 | `proxysql_runtime_status`   | Get runtime configuration status. **v2.2:** `summary` mode; credential redaction                   |
 | `proxysql_memory_stats`     | Get memory usage metrics                                                                           |
 | `proxysql_commands`         | Execute LOAD/SAVE admin commands                                                                   |
@@ -463,7 +463,7 @@ Complete list of all **241 tools** across 28 categories.
 
 | Tool                 | Description                                                          |
 | -------------------- | -------------------------------------------------------------------- |
-| `mysql_execute_code` | Execute code with access to all `mysql.*` APIs. 70-90% token savings |
+| `mysql_execute_code` | Execute code with access to all `mysql.*` APIs. 70-90% token savings. **Params:** `code`, `timeout`, `readonly`. **Limits:** `CODE_MODE_MAX_RESULT_SIZE` cap |
 
 ---
 

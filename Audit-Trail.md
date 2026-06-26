@@ -199,11 +199,11 @@ Snapshots are triggered by these tools (all others are audited but don't produce
 
 Three MCP tools provide agent access to backup snapshots:
 
-| Tool                         | Scope   | Description                                   |
-| ---------------------------- | ------- | --------------------------------------------- |
-| `mysql_audit_list_backups`   | `read`  | List snapshots with optional target filter    |
-| `mysql_audit_restore_backup` | `admin` | Restore snapshot DDL+data (supports `dryRun`) |
-| `mysql_audit_diff_backup`    | `read`  | Compare snapshot DDL against live schema      |
+| Tool                         | Scope   | Parameters                                           | Description                                   |
+| ---------------------------- | ------- | ---------------------------------------------------- | --------------------------------------------- |
+| `mysql_audit_list_backups`   | `read`  | `limit` (default: 10), `target` (optional string)    | List snapshots with optional target filter    |
+| `mysql_audit_restore_backup` | `admin` | `filename`, `includeData` (bool), `dryRun` (bool)    | Restore snapshot DDL+data                     |
+| `mysql_audit_diff_backup`    | `read`  | `filename`                                           | Compare snapshot DDL against live schema      |
 
 > **Features:** `mysql_audit_restore_backup` supports `dryRun: true` which returns the DDL that would be executed without actually modifying the database. `mysql_audit_diff_backup` enables agents to see exact schema drift over time.
 

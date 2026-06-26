@@ -4,7 +4,7 @@ Resources provide real-time database information through URI patterns. Unlike to
 
 ---
 
-## Available Resources (22 categories, 50 endpoints total)
+## Available Resources (19 Observability + 3 Telemetry/Diagnostic)
 
 ### Core Resources
 

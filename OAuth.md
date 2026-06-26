@@ -13,7 +13,8 @@ node dist/cli.js --transport http --port 3000 --auth-token my-secret --mysql mys
 
 # Or via environment variable
 export MCP_AUTH_TOKEN=my-secret
-node dist/cli.js --transport http --port 3000 --mysql mysql://...
+export MYSQLMCP_PORT=3000
+node dist/cli.js --transport http --mysql mysql://...
 ```
 
 Clients must include `Authorization: Bearer <token>` on all requests. `/health` and `/` are exempt. Unauthenticated requests receive `401` with `WWW-Authenticate: Bearer` headers per RFC 6750.

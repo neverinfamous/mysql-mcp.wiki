@@ -1,6 +1,6 @@
 # Tool Filtering
 
-With **241 tools**, you need to filter tools to stay within AI IDE limits (Cursor warns at ~80 tools).
+With **241 tools**, you need to filter tools to stay within AI IDE limits (Cursor warns at typically 40-50 tools).
 
 ---
 

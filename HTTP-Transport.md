@@ -205,7 +205,7 @@ For production deployments, use a structured `.env` file following fleet groupin
 ```bash
 # Server
 MCP_TRANSPORT=http
-PORT=3000
+MYSQLMCP_PORT=3000
 MCP_HOST=0.0.0.0
 TRUST_PROXY=true
 MCP_RATE_LIMIT_MAX=100
@@ -223,7 +223,7 @@ MYSQL_DATABASE=production
 | Argument         | Environment Variable | Default     | Description                                |
 | ---------------- | -------------------- | ----------- | ------------------------------------------ |
 | `--transport`    | `MCP_TRANSPORT`      | `stdio`     | Transport type (`stdio`, `http`, or `sse`) |
-| `--port`         | `PORT`               | `3000`      | HTTP server port                           |
+| `--port`         | `MYSQLMCP_PORT`      | `3000`      | HTTP server port                           |
 | `--server-host`  | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to             |
 | `--auth-token`   | `MCP_AUTH_TOKEN`     | —           | Simple bearer token for HTTP auth          |
 | `--stateless`    | —                    | `false`     | Stateless HTTP mode (no sessions, no SSE)  |
