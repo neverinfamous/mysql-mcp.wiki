@@ -1,9 +1,9 @@
 # MySQL Shell Configuration
 
 ## Value Proposition
-Automate massive data migrations effortlessly. Execute complex scripts securely. Dump and load instances rapidly. Integrate seamlessly with Shell 8.0+. Leverage enterprise-grade schema management.
+Unlock the full potential of your database with our Enterprise-grade MySQL Shell integration. Automate massive data migrations effortlessly, execute complex scripts securely, and dump or load instances at blazing speeds. 
 
-MySQL Shell tools provide Enterprise-grade advanced data operations using MySQL Shell 8.0+. This integration empowers AI agents with native, high-performance capabilities. Perform massive data manipulation seamlessly. Enjoy seamless schema management across our 241 tools.
+This integration empowers your AI agents with native, high-performance capabilities to execute complex data operations seamlessly. Command your infrastructure and enjoy seamless schema management across all 241 of our specialized tools—all with unparalleled security and zero downtime.
 
 ---
 
@@ -148,7 +148,7 @@ This exposes only the 10 MySQL Shell management tools.
 - **Improved Testing**: Strengthened anti-hallucination guardrails across coordinator workflows.
 
 ### v3.0.2 Changes
-- **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions. Errors include a `suggestion` field with remediation guidance.
+- **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()` (including success, error, code, category, suggestion, and recoverable fields). Never raw MCP exceptions. Errors include a `suggestion` field with remediation guidance and a `recoverable` flag for autonomous healing.
 - **`mysqlsh_check_upgrade`** — Now returns structured results (`errorCount`, `warningCount`, `noticeCount`, `checksPerformed`, `serverVersion`, `targetVersion`) instead of `{ success: true }`.
 - **`mysqlsh_run_script`** — SQL scripts with comments now execute correctly (uses `--file` instead of `-e`).
 - **`mysqlsh_export_table`** — JSON format removed; only CSV and TSV are supported by MySQL Shell's `util.exportTable()`.

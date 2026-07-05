@@ -1,9 +1,9 @@
 # OAuth 2.1 Authentication
 
 ## Value Proposition
-Secure AI workflows with OAuth 2.1. Enforce fine-grained tool scopes. Validate tokens with high performance. Integrate easily with Keycloak. Ensure compliant enterprise data operations.
+Fortify your AI infrastructure with our Enterprise-grade OAuth 2.1 authentication. Implement zero-trust security architecture and enforce granular, fine-grained access control across 241 specialized tools. 
 
-**mysql-mcp** supports simple bearer token authentication and enterprise-grade OAuth 2.1 authentication powered by a high-performance validator middleware. This page covers both modes, scopes, and integration with identity providers like Keycloak to ensure secure, compliant AI data operations across 241 tools.
+**mysql-mcp** supports simple bearer token authentication and enterprise-grade OAuth 2.1 authentication powered by a high-performance validator middleware. Seamlessly integrate with industry-leading identity providers like Keycloak, guaranteeing that your data operations remain fully compliant, auditable, and uncompromised.
 
 ---
 
@@ -61,7 +61,7 @@ mysql-mcp
 
 | Option | Environment | Description |
 |--------|-------------|-------------|
-| `--oauth-enabled` | `OAUTH_ENABLED` | Enable OAuth 2.1 authentication |
+| `--oauth-enabled` / `-o` | `OAUTH_ENABLED` | Enable OAuth 2.1 authentication |
 | `--oauth-issuer` | `OAUTH_ISSUER` | Authorization server URL (issuer) |
 | `--oauth-audience` | `OAUTH_AUDIENCE` | Expected token audience |
 | `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | JWKS URI (auto-discovered if not set) |
@@ -114,8 +114,8 @@ Fine-grained access with pattern scopes:
 
 | Pattern | Example | Description |
 |---------|---------|-------------|
-| `db:{name}` | `db:mydb` | Access to specific database |
-| `table:{db}:{table}` | `table:mydb:users` | Access to specific table |
+| `db:*` | `db:mydb` | Access to specific database |
+| `table:*:*` | `table:mydb:users` | Access to specific table |
 
 ---
 

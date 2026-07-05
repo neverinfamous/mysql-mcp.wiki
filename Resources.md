@@ -1,11 +1,11 @@
 # Resources
 
 ## Value Proposition
-Experience unparalleled visibility with our Enterprise-grade observability resources. Gain real-time, zero-friction database intelligence through URI patterns. Expose read-only observability data securely. Maintain a high-fidelity pulse on performance and health.
+Experience unparalleled visibility and control with our Enterprise-grade observability resources. Gain real-time, zero-friction database intelligence instantly exposed through semantic URI patterns. Securely surface mission-critical, read-only telemetry and maintain a high-fidelity, continuous pulse on your database's performance, health, and security—empowering your AI agents with the absolute truth.
 
 ---
 
-## Available Resources (21)
+## Available Resources (22)
 
 ### Core Resources
 

@@ -1,7 +1,7 @@
 # Tool Reference
 
 ## Value Proposition
-Unlock the full potential of your database. Utilize 241 specialized tools across 28 categories. Interact with MySQL precisely and securely. Maximize performance and reduce downtime. Accelerate your AI-driven workflows.
+Unlock the absolute maximum potential of your data layer. Command an unprecedented arsenal of 241 highly specialized tools intelligently grouped across 28 categories. Interact with MySQL with surgical precision and enterprise-grade security. Maximize performance, virtually eliminate downtime, and dramatically accelerate your AI-driven workflows with self-healing tools built for mission-critical autonomous agents.
 
 > **Enterprise Reliability**: Every tool returns structured `{success, error, code, category, suggestion, recoverable}` responses—no raw exceptions, no silent failures. Nonexistent tables gracefully return `{exists: false, table}`. See the README for details.
 

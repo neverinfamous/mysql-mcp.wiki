@@ -235,7 +235,11 @@ MYSQL_DATABASE=production
 | `--trust-proxy`      | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP        |
 | `--enable-hsts`      | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security      |
 | `--metrics-export`   | `MCP_METRICS_EXPORT` | `false`     | Enable prometheus metrics endpoint `/metrics`|
-| `--allowed-io-roots` | `MCP_ALLOWED_IO_ROOTS`| —          | Explicitly authorize filesystem boundaries |
+| `--allowed-io-roots` | `ALLOWED_IO_ROOTS`   | —           | Explicitly authorize filesystem boundaries |
+| `--oauth-enabled`    | `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.1 authentication            |
+| `--oauth-issuer`     | `OAUTH_ISSUER`       | —           | OAuth 2.1 issuer URL                       |
+| `--oauth-audience`   | `OAUTH_AUDIENCE`     | —           | OAuth 2.1 audience                         |
+| `--audit-log`        | `AUDIT_LOG_PATH`     | —           | Enable JSONL forensic logging and tokens   |
 
 ---
 

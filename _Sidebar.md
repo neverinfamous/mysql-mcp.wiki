@@ -1,4 +1,4 @@
-# Enterprise-Grade MySQL MCP
+# 🚀 Enterprise-Grade MySQL MCP
 
 **[🏠 Home](Home)**
 

@@ -26,7 +26,7 @@ mysql-mcp transforms database interactions for AI agents. It eliminates multi-st
 | [[Tools]] | Complete list of all 241 tools                  |
 | [[Code-Mode]]      | Sandboxed code execution (70-90% token savings) |
 | [[Resources]]      | Database observability (21 resources)           |
-| [[Prompts]]        | AI-powered workflows (19 prompts)               |
+| [[Prompts]]        | AI-powered workflows (28 prompts)               |
 | [[Audit-Trail]]    | JSONL forensic logging & token metrics          |
 
 ## 📦 Deployment Options
@@ -104,7 +104,7 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 | **Cluster**        | 10    | Group Replication, InnoDB Cluster                   |
 | **Roles**          | 8     | MySQL 8.0 role management                           |
 | **Document Store** | 9     | JSON document collections                           |
-| **Code Mode**      | 1     | Sandboxed code execution (isolated-vm V8 isolate) |
+| **Code Mode**      | 1     | Sandboxed code execution (isolated-vm V8 isolate, 70-90% token savings) |
 
 ## 📚 Advanced Topics
 

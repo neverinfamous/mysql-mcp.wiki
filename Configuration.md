@@ -2,7 +2,7 @@
 
 ## 🚀 Value Proposition
 
-Deploy mysql-mcp easily across any environment. Configure stdio or HTTP transports flexibly. Secure connections using OAuth 2.1 and TLS. Manage connection pools and rate limits effortlessly. Optimize settings for performance and safety.
+Seamlessly deploy **mysql-mcp** across any infrastructure with ultimate flexibility. Whether you are running locally via `stdio` or scaling out with streamable HTTP transports, our zero-friction configuration adapts to your needs. Lock down connections with ironclad OAuth 2.1 and TLS, effortlessly manage high-performance connection pools, and fine-tune every parameter to achieve the perfect balance of blistering speed and uncompromising safety.
 
 This page covers MCP client configuration, environment variables, and database connection scenarios.
 

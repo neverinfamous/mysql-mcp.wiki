@@ -33,7 +33,7 @@ The easiest way to filter is using **whitelist mode** — simply specify the gro
 
 ## Shortcuts (Meta-Groups)
 
-The **16 tool filter shortcuts** are designed to fit specific roles. They stay under the 50-tool limit. Code Mode is included in all presets by default. This massively reduces token overhead. Run with only Code Mode via `--tool-filter codemode`. The `MYSQL_MCP_TOOL_FILTER` environment variable is also supported.
+The **17 tool filter shortcuts** are designed to fit specific roles. They stay under the 50-tool limit. Code Mode is included in all presets by default. This massively reduces token overhead. Run with only Code Mode via `--tool-filter codemode`. The `MYSQL_MCP_TOOL_FILTER` environment variable is also supported.
 
 | Shortcut | Tools | Use Case | What's Included |
 |----------|-------|----------|-----------------|
@@ -81,7 +81,7 @@ Start with a shortcut and add individual groups as needed:
 ## How Filtering Works
 
 1. **Whitelist Mode (Recommended):** simpler and safer. Start with `+group` or just `group`.
-   - `starter` → Enables ONLY starter tools (39).
+   - `starter` → Enables ONLY starter tools (43).
    - `starter,+spatial` → Enables starter AND spatial tools.
 
 2. **Legacy/Exclusion Mode:** Start with `-group`.
