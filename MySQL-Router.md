@@ -24,15 +24,15 @@ Transform your cluster monitoring with our battle-tested, enterprise-grade REST 
 
 | Tool                               | Description                             | Parameters                             |
 | ---------------------------------- | --------------------------------------- | -------------------------------------- |
-| `mysql_router_status`              | Get Router process status and version   | None                                   |
-| `mysql_router_routes`              | List all configured routes              | None                                   |
-| `mysql_router_route_status`        | Get status of a specific route          | `routeName` (e.g., `bootstrap_rw`)     |
-| `mysql_router_route_health`        | Check health/liveness of a route        | `routeName`                            |
-| `mysql_router_route_connections`   | List active connections on route        | `routeName`                            |
-| `mysql_router_route_destinations`  | List backend MySQL server destinations  | `routeName`                            |
-| `mysql_router_route_blocked_hosts` | List blocked IP addresses for a route   | `routeName`                            |
-| `mysql_router_metadata_status`     | InnoDB Cluster metadata cache status ⚠️ | `metadataName` (typically `bootstrap`) |
-| `mysql_router_pool_status`         | Connection pool statistics ⚠️           | `poolName`                             |
+| `mysql_router_status`              | Get Router process status and version   | `summary`, `limit`, `compact`          |
+| `mysql_router_routes`              | List all configured routes              | `summary`, `limit`, `compact`          |
+| `mysql_router_route_status`        | Get status of a specific route          | `routeName`, `summary`, `limit`, `compact` |
+| `mysql_router_route_health`        | Check health/liveness of a route        | `routeName`, `summary`, `limit`, `compact` |
+| `mysql_router_route_connections`   | List active connections on route        | `routeName`, `summary`, `limit`, `compact` |
+| `mysql_router_route_destinations`  | List backend MySQL server destinations  | `routeName`, `summary`, `limit`, `compact` |
+| `mysql_router_route_blocked_hosts` | List blocked IP addresses for a route   | `routeName`, `summary`, `limit`, `compact` |
+| `mysql_router_metadata_status`     | InnoDB Cluster metadata cache status ⚠️ | `metadataName`, `summary`, `limit`, `compact` |
+| `mysql_router_pool_status`         | Connection pool statistics ⚠️           | `poolName`, `summary`, `limit`, `compact`  |
 
 ⚠️ = Requires InnoDB Cluster configuration
 💡 = **All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**

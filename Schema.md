@@ -6,7 +6,14 @@
 
 ## 🚀 Value Proposition
 
-Experience absolute confidence with our Enterprise-grade validation engine. We leverage Zod for robust, type-safe boundaries and fully implement the Standard Schema specification to guarantee seamless interoperability across modern AI frameworks. Ensure maximum reliability for all inputs, eliminate hallucinations with our Dual-Schema Pattern, and deliver bulletproof validation and self-healing resilience.
+Forge unbreakable API boundaries with our Enterprise-grade validation engine. By wielding Zod for exhaustive type-safety and natively supporting the Standard Schema specification, we guarantee flawless interoperability across all modern AI frameworks. Our Dual-Schema Pattern eradicates hallucinations, ensuring bulletproof validation and powering autonomous, self-healing agent workflows with unparalleled confidence.
+
+## 🛡️ Enforce Zod Best Practices
+
+When building extensions or custom tools, adhere strictly to these Zod patterns:
+- **Strict Validation**: Always use `.strict()` on root objects to prevent unrecognized properties from silently passing.
+- **Type Discrimination**: Prefer discriminated unions (`z.discriminatedUnion`) over simple unions (`z.union`) for predictable error reporting.
+- **Safe Parsing**: Always use `schema.safeParse()` instead of `.parse()` at I/O boundaries to avoid throwing exceptions and to gracefully handle invalid inputs.
 
 ## Enforce Reliability: Enterprise Validation Rules
 

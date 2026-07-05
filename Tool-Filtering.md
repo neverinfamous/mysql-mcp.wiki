@@ -6,11 +6,7 @@
 
 ## 🚀 Value Proposition
 
-Maintain access to exactly what you need with surgical precision.
-Stay within AI IDE limits seamlessly and ensure zero-token waste.
-Filter our suite of 241 specialized tools effortlessly.
-Configure fine-grained access control with ease.
-Optimize token usage for autonomous workflows.
+Maintain surgical precision over your AI agent's capabilities. With fine-grained tool filtering, you can seamlessly navigate restrictive AI IDE tool limits and ensure zero-token waste. Instantly tailor our comprehensive suite of 241 specialized tools into hyper-focused, domain-specific toolkits—optimizing context windows and empowering autonomous workflows to execute with unmatched efficiency and control.
 
 ---
 

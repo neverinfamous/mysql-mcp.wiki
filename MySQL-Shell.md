@@ -22,16 +22,16 @@ Unlock the full potential of your database with our Enterprise-grade MySQL Shell
 
 | Tool | Description | Parameters |
 |------|-------------|------------|
-| `mysqlsh_version` | Get MySQL Shell version and installation status | None |
-| `mysqlsh_check_upgrade` | Check server upgrade compatibility | `targetVersion` |
-| `mysqlsh_export_table` | Export table to file (CSV, TSV) | `schema`, `table`, `file` |
-| `mysqlsh_import_table` | Parallel table import from file. **v2.1:** `updateServerSettings` auto-enables `local_infile` | `file`, `schema`, `table` |
-| `mysqlsh_import_json` | Import JSON documents to collection or table | `file`, `schema`, `collection` |
-| `mysqlsh_dump_instance` | Dump entire MySQL instance | `outputDir` |
-| `mysqlsh_dump_schemas` | Dump selected schemas. **v2.1:** `ddlOnly` dumps only DDL | `schemas`, `outputDir` |
-| `mysqlsh_dump_tables` | Dump specific tables. **v2.1:** `all` controls trigger inclusion | `schema`, `tables`, `outputDir` |
-| `mysqlsh_load_dump` | Load MySQL Shell dump. **v2.1:** `updateServerSettings` auto-enables `local_infile` | `dumpDir` |
-| `mysqlsh_run_script` | Execute JS/Python/SQL script via MySQL Shell | `code`, `language` |
+| `mysqlsh_version` | Get MySQL Shell version and installation status | `summary`, `limit`, `compact` |
+| `mysqlsh_check_upgrade` | Check server upgrade compatibility | `targetVersion`, `summary`, `limit`, `compact` |
+| `mysqlsh_export_table` | Export table to file (CSV, TSV) | `schema`, `table`, `file`, `summary`, `limit`, `compact` |
+| `mysqlsh_import_table` | Parallel table import from file. **v2.1:** `updateServerSettings` auto-enables `local_infile` | `file`, `schema`, `table`, `summary`, `limit`, `compact` |
+| `mysqlsh_import_json` | Import JSON documents to collection or table | `file`, `schema`, `collection`, `summary`, `limit`, `compact` |
+| `mysqlsh_dump_instance` | Dump entire MySQL instance | `outputDir`, `summary`, `limit`, `compact` |
+| `mysqlsh_dump_schemas` | Dump selected schemas. **v2.1:** `ddlOnly` dumps only DDL | `schemas`, `outputDir`, `summary`, `limit`, `compact` |
+| `mysqlsh_dump_tables` | Dump specific tables. **v2.1:** `all` controls trigger inclusion | `schema`, `tables`, `outputDir`, `summary`, `limit`, `compact` |
+| `mysqlsh_load_dump` | Load MySQL Shell dump. **v2.1:** `updateServerSettings` auto-enables `local_infile` | `dumpDir`, `summary`, `limit`, `compact` |
+| `mysqlsh_run_script` | Execute JS/Python/SQL script via MySQL Shell | `code`, `language`, `summary`, `limit`, `compact` |
 
 💡 **All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 

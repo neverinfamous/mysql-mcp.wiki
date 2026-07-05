@@ -6,7 +6,7 @@
 
 ## 🚀 Value Proposition
 
-Unlock the absolute maximum potential of your data layer. Unleash God-Mode on your data layer with an uncompromising arsenal of 241 highly specialized tools, intelligently grouped across 28 categories. Interact with MySQL with surgical precision and security, maximize performance, eliminate downtime, and accelerate AI workflows with self-healing capabilities.
+Unleash God-Mode on your data layer. Equip your AI agent with an uncompromising arsenal of 241 highly specialized tools, intelligently grouped across 28 categories. From surgical schema migrations and deep query optimizations to autonomous vector search, this ultimate enterprise toolkit guarantees maximum performance, zero downtime, and unmatched self-healing capabilities.
 
 > **Enterprise Reliability**: Every tool returns structured `{success, error, code, category, suggestion, recoverable}` responses—no raw exceptions, no silent failures. Nonexistent tables gracefully return `{exists: false, table}`. See the README for details.
 
@@ -35,8 +35,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 ## Govern Schema and Structure (11 tools)
 
-| Tool                           | Description                  |
-| ------------------------------ | ---------------------------- |
+| Tool                           | Description                  | Parameters |
+| ------------------------------ | ---------------------------- | ---------- |
 | `mysql_list_schemas`           | List databases/schemas       | |
 | `mysql_create_schema`          | CREATE DATABASE              | |
 | `mysql_drop_schema`            | DROP DATABASE                | |
@@ -53,8 +53,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 ## Control Transactions Atomically (7 tools)
 
-| Tool                            | Description                            |
-| ------------------------------- | -------------------------------------- |
+| Tool                            | Description                            | Parameters |
+| ------------------------------- | -------------------------------------- | ---------- |
 | `mysql_transaction_begin`       | START TRANSACTION with isolation level | |
 | `mysql_transaction_commit`      | COMMIT                                 | |
 | `mysql_transaction_rollback`    | ROLLBACK                               | |
@@ -67,8 +67,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 ## Process JSON Documents (17 tools)
 
-| Tool                       | Description                            |
-| -------------------------- | -------------------------------------- |
+| Tool                       | Description                            | Parameters |
+| -------------------------- | -------------------------------------- | ---------- |
 | `mysql_json_extract`       | JSON_EXTRACT with path                 | |
 | `mysql_json_set`           | JSON_SET to modify values              | |
 | `mysql_json_insert`        | JSON_INSERT (no overwrite)             | |
@@ -93,8 +93,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 > Treat MySQL like a NoSQL document database (MySQL 5.7+). **v3.2.2:** Alias handling for collectionName.
 
-| Tool                          | Description                           |
-| ----------------------------- | ------------------------------------- |
+| Tool                          | Description                           | Parameters |
+| ----------------------------- | ------------------------------------- | ---------- |
 | `mysql_doc_list_collections`  | List JSON collections                 | |
 | `mysql_doc_create_collection` | Create new collection                 | |
 | `mysql_doc_drop_collection`   | Drop collection                       | |
@@ -109,8 +109,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 ## Process and Match Text (6 tools)
 
-| Tool                      | Description               |
-| ------------------------- | ------------------------- |
+| Tool                      | Description               | Parameters |
+| ------------------------- | ------------------------- | ---------- |
 | `mysql_regexp_match`      | REGEXP pattern matching   | |
 | `mysql_like_search`       | LIKE with wildcards       | |
 | `mysql_soundex`           | SOUNDEX phonetic matching | |
@@ -122,8 +122,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 ## Execute FULLTEXT Search (5 tools)
 
-| Tool                     | Description                                                       |
-| ------------------------ | ----------------------------------------------------------------- |
+| Tool                     | Description                                                       | Parameters |
+| ------------------------ | ----------------------------------------------------------------- | ---------- |
 | `mysql_fulltext_create`  | Create FULLTEXT index                                             | |
 | `mysql_fulltext_drop`    | Drop FULLTEXT index                                               | |
 | `mysql_fulltext_search`  | MATCH...AGAINST natural language. **v2.2:** `maxLength` parameter | |
@@ -134,8 +134,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 ## Analyze Spatial and GIS Data (12 tools)
 
-| Tool                            | Description                        |
-| ------------------------------- | ---------------------------------- |
+| Tool                            | Description                        | Parameters |
+| ------------------------------- | ---------------------------------- | ---------- |
 | `mysql_spatial_create_column`   | Add POINT/POLYGON column with SRID | |
 | `mysql_spatial_create_index`    | Create SPATIAL index               | |
 | `mysql_spatial_point`           | Create POINT from coords           | |
@@ -153,8 +153,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 ## Calculate Advanced Statistics (20 tools)
 
-| Tool                        | Description                           |
-| --------------------------- | ------------------------------------- |
+| Tool                        | Description                           | Parameters |
+| --------------------------- | ------------------------------------- | ---------- |
 | `mysql_stats_descriptive`   | Mean, median, stddev, variance        | |
 | `mysql_stats_percentiles`   | Calculate percentiles (p50, p90, p99) | |
 | `mysql_stats_correlation`   | Pearson correlation coefficient       | |
@@ -180,8 +180,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 ## Optimize Performance and Analytics (11 tools)
 
-| Tool                            | Description                                                           |
-| ------------------------------- | --------------------------------------------------------------------- |
+| Tool                            | Description                                                           | Parameters |
+| ------------------------------- | --------------------------------------------------------------------- | ---------- |
 | `mysql_explain`                 | EXPLAIN query execution plan. **v2.2:** JSON/TREE/TRADITIONAL formats | |
 | `mysql_explain_analyze`         | EXPLAIN ANALYZE (MySQL 8.0)                                           | |
 | `mysql_slow_queries`            | Query slow query log                                                  | |
@@ -198,8 +198,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 ## Execute Query Optimization (4 tools)
 
-| Tool                         | Description                                        |
-| ---------------------------- | -------------------------------------------------- |
+| Tool                         | Description                                        | Parameters |
+| ---------------------------- | -------------------------------------------------- | ---------- |
 | `mysql_index_recommendation` | Suggest missing indexes. **v3.2.2:** Supports database-wide audit (empty payload allowed). | |
 | `mysql_query_rewrite`        | Query optimization hints                           | |
 | `mysql_force_index`          | Generate FORCE INDEX hints                         | |
@@ -209,8 +209,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 ## Perform Administrative Actions (9 tools)
 
-| Tool                   | Description              |
-| ---------------------- | ------------------------ |
+| Tool                   | Description              | Parameters |
+| ---------------------- | ------------------------ | ---------- |
 | `mysql_optimize_table` | OPTIMIZE TABLE           | |
 | `mysql_analyze_table`  | ANALYZE TABLE statistics | |
 | `mysql_check_table`    | CHECK TABLE integrity    | |
@@ -225,8 +225,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 ## Enforce Security and Compliance (9 tools)
 
-| Tool                               | Description                                        |
-| ---------------------------------- | -------------------------------------------------- |
+| Tool                               | Description                                        | Parameters |
+| ---------------------------------- | -------------------------------------------------- | ---------- |
 | `mysql_security_audit`             | Audit user privileges and settings                 | |
 | `mysql_security_firewall_status`   | Firewall status (Enterprise/MariaDB)               | |
 | `mysql_security_firewall_rules`    | List firewall rules                                | |
@@ -243,8 +243,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 > MySQL 8.0+ Role Management
 
-| Tool                | Description                |
-| ------------------- | -------------------------- |
+| Tool                | Description                | Parameters |
+| ------------------- | -------------------------- | ---------- |
 | `mysql_role_list`   | List defined roles         | |
 | `mysql_role_create` | CREATE ROLE                | |
 | `mysql_role_drop`   | DROP ROLE                  | |
@@ -258,8 +258,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 ## Monitor Server Health and Status (7 tools)
 
-| Tool                       | Description                                         |
-| -------------------------- | --------------------------------------------------- |
+| Tool                       | Description                                         | Parameters |
+| -------------------------- | --------------------------------------------------- | ---------- |
 | `mysql_show_processlist`   | SHOW PROCESSLIST                                    | |
 | `mysql_show_status`        | SHOW STATUS variables                               | |
 | `mysql_show_variables`     | SHOW VARIABLES                                      | |
@@ -272,8 +272,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 ## Leverage the sys Schema (8 tools)
 
-| Tool                          | Description                 |
-| ----------------------------- | --------------------------- |
+| Tool                          | Description                 | Parameters |
+| ----------------------------- | --------------------------- | ---------- |
 | `mysql_sys_user_summary`      | Resource usage by user. **v3.2.2:** Strict validation and aliases      | |
 | `mysql_sys_io_summary`        | I/O usage by thread/file    | |
 | `mysql_sys_statement_summary` | Statement analysis          | |
@@ -287,8 +287,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 ## Capture and Restore Backups (7 tools)
 
-| Tool                         | Description                                                         |
-| ---------------------------- | ------------------------------------------------------------------- |
+| Tool                         | Description                                                         | Parameters |
+| ---------------------------- | ------------------------------------------------------------------- | ---------- |
 | `mysql_export_table`         | Export table to SQL/CSV. **v2.2:** `limit` parameter (default: 5) | |
 | `mysql_import_data`          | LOAD DATA INFILE                                                    | |
 | `mysql_create_dump`          | mysqldump command generation                                        | |
@@ -301,8 +301,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 ## Monitor Replication Topology (5 tools)
 
-| Tool                    | Description               |
-| ----------------------- | ------------------------- |
+| Tool                    | Description               | Parameters |
+| ----------------------- | ------------------------- | ---------- |
 | `mysql_master_status`   | SHOW MASTER STATUS        | |
 | `mysql_slave_status`    | SHOW SLAVE STATUS         | |
 | `mysql_binlog_events`   | SHOW BINLOG EVENTS        | |
@@ -315,8 +315,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 > Group Replication / InnoDB Cluster
 
-| Tool                          | Description                                                      |
-| ----------------------------- | ---------------------------------------------------------------- |
+| Tool                          | Description                                                      | Parameters |
+| ----------------------------- | ---------------------------------------------------------------- | ---------- |
 | `mysql_gr_status`             | Group Replication status                                         | |
 | `mysql_gr_members`            | List cluster members                                             | |
 | `mysql_gr_primary`            | Get/Set primary member                                           | |
@@ -332,8 +332,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 ## Manage Table Partitioning (4 tools)
 
-| Tool                         | Description           |
-| ---------------------------- | --------------------- |
+| Tool                         | Description           | Parameters |
+| ---------------------------- | --------------------- | ---------- |
 | `mysql_partition_info`       | Partition information | |
 | `mysql_add_partition`        | ADD PARTITION         | |
 | `mysql_drop_partition`       | DROP PARTITION        | |
@@ -345,8 +345,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 > MySQL Event Scheduler
 
-| Tool                     | Description                  |
-| ------------------------ | ---------------------------- |
+| Tool                     | Description                  | Parameters |
+| ------------------------ | ---------------------------- | ---------- |
 | `mysql_event_create`     | CREATE EVENT                 | |
 | `mysql_event_alter`      | ALTER EVENT                  | |
 | `mysql_event_drop`       | DROP EVENT                   | |
@@ -380,8 +380,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 > **Note:** Requires access to ProxySQL admin interface. See [[ProxySQL]].
 
-| Tool                        | Description                                                                                        |
-| --------------------------- | -------------------------------------------------------------------------------------------------- |
+| Tool                        | Description                                                                                        | Parameters |
+| --------------------------- | -------------------------------------------------------------------------------------------------- | ---------- |
 | `proxysql_status`           | Get ProxySQL version, uptime, and runtime stats. **v3.0.2:** `summary` mode                          | |
 | `proxysql_servers`          | List configured backend MySQL servers                                                              | |
 | `proxysql_query_rules`      | List query routing rules                                                                           | |
@@ -400,8 +400,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 > **Note:** Requires MySQL Shell 8.0+ installed. See [[MySQL-Shell]].
 
-| Tool                    | Description                                                                         |
-| ----------------------- | ----------------------------------------------------------------------------------- |
+| Tool                    | Description                                                                         | Parameters |
+| ----------------------- | ----------------------------------------------------------------------------------- | ---------- |
 | `mysqlsh_version`       | Get MySQL Shell version and installation status                                     | |
 | `mysqlsh_check_upgrade` | Check server upgrade compatibility                                                  | |
 | `mysqlsh_export_table`  | Export table to file (CSV, TSV)                                                     | |
@@ -419,8 +419,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 > Vector embeddings, KNN search, and hybrid search (MySQL 9.0+)
 
-| Tool                           | Description                                                                 |
-| ------------------------------ | --------------------------------------------------------------------------- |
+| Tool                           | Description                                                                 | Parameters |
+| ------------------------------ | --------------------------------------------------------------------------- | ---------- |
 | `mysql_vector_store`           | Store a single vector embedding                                             | |
 | `mysql_vector_batch_store`     | Bulk insert vector embeddings                                               | |
 | `mysql_vector_delete`          | Delete a vector by primary key                                              | |
@@ -439,8 +439,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 > Pre-flight analysis, relationship mapping, and constraint validation tools to ensure schema modifications are safe.
 
-| Tool                        | Description                                                                |
-| --------------------------- | -------------------------------------------------------------------------- |
+| Tool                        | Description                                                                | Parameters |
+| --------------------------- | -------------------------------------------------------------------------- | ---------- |
 | `mysql_dependency_graph`    | Generate a deep relationship graph of tables based on foreign keys         | |
 | `mysql_topological_sort`    | Determine exact creation/deletion order for foreign key constraints        | |
 | `mysql_cascade_simulator`   | Simulate cascading deletes/updates without actual data modification        | |
@@ -454,8 +454,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 > Integrated schema versioning and deployment tracker built directly into the MCP server.
 
-| Tool                       | Description                                               |
-| -------------------------- | --------------------------------------------------------- |
+| Tool                       | Description                                               | Parameters |
+| -------------------------- | --------------------------------------------------------- | ---------- |
 | `mysql_migration_init`     | Set up migration tracking tables in the database          | |
 | `mysql_migration_record`   | Manually record an out-of-band migration to the history   | |
 | `mysql_migration_apply`    | Apply a single forward migration step                     | |
@@ -469,8 +469,8 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 
 > Execute JavaScript in an `isolated-vm` sandbox with access to all MySQL tools via `mysql.*` API. See [[Code-Mode]] for full API documentation. Configure `CODE_MODE_MAX_RESULT_SIZE` max result payload (default 102400) and `METADATA_CACHE_TTL_MS` cache TTL (default 30000).
 
-| Tool                 | Description                                                          |
-| -------------------- | -------------------------------------------------------------------- |
+| Tool                 | Description                                                          | Parameters |
+| -------------------- | -------------------------------------------------------------------- | ---------- |
 | `mysql_execute_code` | Code Mode (`mysql_execute_code`) dramatically reduces token usage (70–90%). Execute code with access to all `mysql.*` APIs. **Params:** `code`, `timeout`, `readonly`. | |
 
 ---

@@ -136,39 +136,6 @@ You can programmatically discover API parameters and return types from within Co
 // Dual-Schema Pattern is used under the hood for safe parsing
 const readQuerySchema = mysql.core.readQuery.schema();
 console.log(JSON.stringify(readQuerySchema, null, 2));
-```
-
----
-
-## 🎛️ Configure Execution Parameters
-
-| Parameter  | Type    | Default      | Description                                   |
-| ---------- | ------- | ------------ | --------------------------------------------- |
-| `code`     | string  | _(required)_ | JavaScript/TypeScript code to execute         |
-| `readonly` | boolean | `false`      | Restrict to read-only operations              |
-| `timeout`  | number  | `30000`      | Execution timeout in milliseconds (max 30000) |
-| `CODE_MODE_MAX_RESULT_SIZE` | number | `102400` | Maximum Code Mode result payload in bytes |
-| `CODEMODE_ISOLATION` | string  | `isolate`    | Sandbox mode                                  |
-
-> **Environment variable:** `CODEMODE_ISOLATION` defaults to `isolate`. The fallback `vm` module is deprecated.
-
-```bash
-# Server
-CODEMODE_ISOLATION=isolate
-CODE_MODE_MAX_RESULT_SIZE=102400
-
-# Database
-MYSQL_HOST=localhost
-MYSQL_PORT=3306
-MYSQL_USER=app_user
-MYSQL_PASSWORD=secure_password
-MYSQL_DATABASE=production
-```
-
----
-
-## 🔐 Guarantee Strict Security
-
 Code Mode runs in a native **isolated-vm sandbox** — a separate V8 engine instance with its own memory space. All `mysql.*` API calls are forwarded to the host via synchronous Reference callbacks, where actual database operations execute. User code never touches the database connection directly.
 
 - **Native Isolation** — each execution spawns a fresh V8 isolate with strict memory limits and execution timeouts

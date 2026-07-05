@@ -124,6 +124,6 @@ This exposes only the 11 ProxySQL management tools.
 
 ## Expand Your Knowledge (See Also)
 
-- [[Tool-Reference]] - Complete tool list
+- [[Tools]] - Complete tool list
 - [[Tool-Filtering]] - Custom tool filtering
 - [[Configuration]] - General configuration

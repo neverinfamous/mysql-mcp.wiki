@@ -5,7 +5,7 @@
 
 
 ## 🚀 Value Proposition
-Unleash impenetrable security with our zero-trust architecture...
+Unleash impenetrable security with our zero-trust architecture. Protect your enterprise data with native OAuth 2.1 support, ensuring every AI transaction is authenticated, authorized, and compliant with modern security standards. Effortlessly integrate with existing Identity Providers like Keycloak, Auth0, or Okta, and rely on strict token validation to confidently deploy AI agents against production databases.
 
 ---
 
