@@ -1,7 +1,12 @@
 # Tool Filtering
 
 ## Value Proposition
-Maintain access to exactly what you need. Stay within AI IDE limits seamlessly. Filter our suite of 241 specialized tools effortlessly.
+
+Maintain access to exactly what you need.
+Stay within AI IDE limits seamlessly.
+Filter our suite of 241 specialized tools effortlessly.
+Configure fine-grained access control with ease.
+Optimize token usage for autonomous workflows.
 
 ---
 
@@ -27,7 +32,7 @@ The easiest way to filter is using **whitelist mode** — simply specify the gro
 }
 ```
 
-> **Note:** If you provide no `--toolFilter` argument, it defaults to `starter` automatically.
+> **Note:** If you provide no `--tool-filter` argument, it defaults to `starter` automatically.
 
 ---
 

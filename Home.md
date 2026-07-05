@@ -25,7 +25,7 @@ mysql-mcp transforms database interactions for AI agents. It eliminates multi-st
 | [[Tool-Filtering]] | Reduce tool count for IDE limits                |
 | [[Tools]] | Complete list of all 241 tools                  |
 | [[Code-Mode]]      | Sandboxed code execution (70-90% token savings) |
-| [[Resources]]      | Database observability (21 resources)           |
+| [[Resources]]      | Database observability (19 resources)           |
 | [[Prompts]]        | AI-powered workflows (19 prompts)               |
 | [[Audit-Trail]]    | JSONL forensic logging & token metrics          |
 

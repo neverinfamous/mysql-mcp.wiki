@@ -3,7 +3,7 @@
 ## Value Proposition
 Fortify your AI infrastructure with our Enterprise-grade OAuth 2.1 authentication. Implement zero-trust security architecture and enforce granular, fine-grained access control across 241 specialized tools. 
 
-**mysql-mcp** supports simple bearer token authentication and enterprise-grade OAuth 2.1 authentication powered by a high-performance validator middleware. Seamlessly integrate with industry-leading identity providers like Keycloak, guaranteeing that your data operations remain fully compliant, auditable, and uncompromised.
+**mysql-mcp** supports simple bearer token authentication. We also provide enterprise-grade OAuth 2.1 authentication. A high-performance validator middleware powers this security. Seamlessly integrate with identity providers like Keycloak. Guarantee your data operations remain fully compliant. Ensure your infrastructure is auditable and uncompromised.
 
 ---
 
@@ -12,7 +12,7 @@ Fortify your AI infrastructure with our Enterprise-grade OAuth 2.1 authenticatio
 Lightweight authentication for development or single-tenant deployments. No external identity provider needed.
 
 ```bash
-node dist/cli.js --transport http --port 3000 --mcp-auth-token my-secret --mysql mysql://...
+node dist/cli.js --transport http --port 3000 --auth-token my-secret --mysql mysql://...
 
 # Or via environment variable
 export MCP_AUTH_TOKEN=my-secret

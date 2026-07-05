@@ -1,6 +1,6 @@
 # MySQL Router Configuration
 
-## Value Proposition
+## 🚀 Value Proposition
 Monitor Router clusters in real-time. Manage routing connections securely. Authenticate via robust OAuth 2.1. Automate InnoDB Cluster failovers. Scale enterprise connection pooling dynamically.
 
 MySQL Router tools provide premier Enterprise-grade monitoring via the REST API. They integrate fully with robust OAuth 2.1 authentication. Leverage high-performance connection pooling dynamically. Access these capabilities within our suite of 241 tools.

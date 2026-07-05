@@ -1,6 +1,6 @@
 # MySQL Shell Configuration
 
-## Value Proposition
+## 🚀 Value Proposition
 Unlock the full potential of your database with our Enterprise-grade MySQL Shell integration. Automate massive data migrations effortlessly, execute complex scripts securely, and dump or load instances at blazing speeds. 
 
 This integration empowers your AI agents with native, high-performance capabilities to execute complex data operations seamlessly. Command your infrastructure and enjoy seamless schema management across all 241 of our specialized tools—all with unparalleled security and zero downtime.

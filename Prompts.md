@@ -3,7 +3,7 @@
 ## Value Proposition
 Accelerate your productivity with 19 built-in, AI-powered Prompts. Eliminate guesswork and automate complex, Enterprise-grade database workflows instantly. 
 
-Our intelligent prompts orchestrate the perfect sequence of actions across our 241 specialized tools, providing you with step-by-step guidance, performance analysis, and secure schema design in seconds. Leverage **mysql-mcp**'s built-in intelligence to optimize your time and ensure flawless execution.
+Our intelligent prompts orchestrate actions across 241 specialized tools. Get step-by-step guidance instantly. Perform secure schema design in seconds. Leverage **mysql-mcp**'s intelligence. Optimize your time and ensure flawless execution.
 
 ---
 

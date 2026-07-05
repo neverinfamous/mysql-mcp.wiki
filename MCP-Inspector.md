@@ -1,6 +1,6 @@
 # MCP Inspector
 
-## Value Proposition
+## 🚀 Value Proposition
 Test all 241 tools visually. Debug AI workflows in real-time. Verify OAuth 2.1 securely. Inspect Code Mode executions interactively. Export configurations with one click.
 
 Use the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) to visually test and debug mysql-mcp's unparalleled Enterprise-grade toolkit (v3.2.2). This includes all 241 specialized tools, our revolutionary Code Mode, and highly secure OAuth 2.1 integration. The Inspector is a developer tool that provides an interactive web UI for browsing tools, resources, and prompts.

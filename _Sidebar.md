@@ -11,7 +11,7 @@
 - [Dual HTTP & SSE Transport](HTTP-Transport)
 - [Tool Filtering](Tool-Filtering)
 - [Code Mode](Code-Mode)
-- [Tool Reference](Tools)
+- [Tool Reference (241)](Tools)
 
 ---
 
@@ -25,8 +25,8 @@
 
 ### 🤖 AI Integration
 
-- [Resources](Resources)
-- [Prompts](Prompts)
+- [Resources (19)](Resources)
+- [Prompts (19)](Prompts)
 
 ---
 

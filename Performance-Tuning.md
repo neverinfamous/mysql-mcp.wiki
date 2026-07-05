@@ -3,7 +3,7 @@
 ## Value Proposition
 Supercharge your AI workloads with unparalleled speed and efficiency. **mysql-mcp** is an Enterprise-grade MySQL MCP Server engineered for massive throughput and ultra-low latency. 
 
-Deploying it in production requires tuning to unlock its full potential. By tuning connection pooling, schema caching, and leveraging our revolutionary Code Mode, you can slash token costs by up to 90% and deliver instantaneous responses across all 241 specialized tools. This guide covers the key configuration knobs to maximize your architecture.
+Deploying in production requires tuning to unlock full potential. Tune connection pooling and schema caching. Leverage our revolutionary Code Mode. Slash token costs by up to 90%. Deliver instantaneous responses across all 241 specialized tools. This guide covers configuration knobs to maximize your architecture.
 
 ## 1. Schema Caching (`METADATA_CACHE_TTL_MS`)
 

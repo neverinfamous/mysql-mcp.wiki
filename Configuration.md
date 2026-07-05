@@ -134,7 +134,7 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | Enable prometheus metrics endpoint                  |
 | `--log-level`             | `LOG_LEVEL`             | Log level: debug, info, warning, error                 |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | JSON array or comma list of allowed paths for HTTP/SSE and shell tools |
-| `--audit-log`        | `AUDIT_LOG_PATH`        | Path to JSONL audit log file                        |
+| `--audit-log`             | `AUDIT_LOG_PATH`        | Path to JSONL audit log file                        |
 | `--audit-redact`          | `AUDIT_REDACT`          | Redact tool arguments from audit log                |
 | `--audit-reads`           | `AUDIT_READS`           | Log read operations                                 |
 | `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | Max audit log size in bytes before rotation         |
@@ -196,14 +196,14 @@ For security, use environment variables instead of connection strings:
 #### Tool Filtering
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `MYSQL_MCP_TOOL_FILTER` | -        | Filter tools by group or exact name                            |
+| `MYSQL_MCP_TOOL_FILTER` | -        | Filter tools by group or exact name (Alias: `TOOL_FILTER`) |
 
 #### Server
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `MCP_SERVER_NAME`    | -           | Server name for identification                                 |
-| `MCP_HOST`           | `localhost` | Host to bind HTTP transport to                                 |
-| `MYSQLMCP_PORT`      | -           | HTTP port for http/sse transports                              |
+| `MCP_HOST`           | `localhost` | Host to bind HTTP transport to (Alias: `HOST`)                 |
+| `MYSQLMCP_PORT`      | -           | HTTP port for http/sse transports (Alias: `PORT`)              |
 | `MCP_AUTH_TOKEN`     | -           | Simple bearer token for HTTP authentication                    |
 | `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
