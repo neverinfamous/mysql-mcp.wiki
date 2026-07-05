@@ -211,7 +211,7 @@ Unlock the full potential of your database with our complete list of **241 speci
 | `mysql_kill_query`     | KILL connection/query    |
 | `mysql_append_insight` | Append insight to log    |
 | `mysql_server_config`  | Manage server configs. **v3.2.2:** `action` parameter required |
-| `mysql_audit_search`   | Search and filter system audit logs. **v3.2.2:** Fixed default limit |
+| `mysql_audit_search`   | Search and filter system audit logs. **Security:** requires at least one filter to prevent payload bloat. |
 
 ---
 
@@ -463,7 +463,7 @@ Unlock the full potential of your database with our complete list of **241 speci
 
 | Tool                 | Description                                                          |
 | -------------------- | -------------------------------------------------------------------- |
-| `mysql_execute_code` | Execute code with access to all `mysql.*` APIs. Massively reduces token overhead. **Params:** `code`, `timeout`, `readonly`. **Limits:** Strict 100KB payload cap, rate limiting |
+| `mysql_execute_code` | Code mode has been multiplexed to all tools. Execute code with access to all `mysql.*` APIs. **Params:** `code`, `timeout`, `readonly`. |
 
 ---
 

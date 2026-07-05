@@ -4,7 +4,7 @@ Prompts provide **intelligent, guided AI workflows** for complex, Enterprise-gra
 
 ---
 
-## Available Prompts (19 total)
+## Available Prompts (28 total)
 
 ### Core Prompts
 

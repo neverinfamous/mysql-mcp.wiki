@@ -1,6 +1,6 @@
 # Code Mode
 
-**Code Mode** (`mysql_execute_code`) is a revolutionary approach that provides access to all 241 tools through a single JavaScript sandbox, eliminating the massive token overhead of multi-step tool calls. It dramatically reduces token usage (up to 90%) and is included by default in all presets.
+**Code Mode** (`mysql_execute_code`) is a revolutionary approach that provides access to all 241 tools through a single JavaScript sandbox, eliminating the massive token overhead of multi-step tool calls. It dramatically reduces token usage (up to 90%) and is included by default in all presets. `codemode` has now been multiplexed to all tools.
 
 Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a native **isolated-vm sandbox** — a fully isolated V8 engine instance. The sandbox safely invokes host functions through synchronous reference callbacks. This provides:
 
@@ -124,7 +124,8 @@ To provide rich IntelliSense and validation within Code Mode, `mysql-mcp` automa
 You can programmatically discover API parameters and return types from within Code Mode using the `.schema()` introspection method. This is particularly useful when you need to understand the exact structure expected by a specific tool dynamically.
 
 ```javascript
-// Get the Zod schema for the readQuery tool parameters
+// Get the Standard Schema (Zod) for the readQuery tool parameters
+// Dual-Schema Pattern is used under the hood for safe parsing
 const readQuerySchema = mysql.core.readQuery.schema();
 console.log(JSON.stringify(readQuerySchema, null, 2));
 ```

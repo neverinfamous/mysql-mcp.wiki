@@ -96,7 +96,7 @@ If you only want ProxySQL tools:
   "args": [
     "--transport",
     "stdio",
-    "--tool-filter",
+    "--toolFilter",
     "proxysql"
   ]
 }

@@ -115,6 +115,8 @@ Read entries are **compact** — `args`, `user`, and `scopes` are omitted to kee
 
 ## Agent Access
 
+**Security Requirement:** When agents query the audit history using the security audit tool, at least one filter parameter must be provided to prevent massive payload bloat.
+
 The `mysql://audit` [resource](Resources) exposes recent audit entries with a session summary to AI agents:
 
 ```json

@@ -28,8 +28,8 @@ Open **http://localhost:6274** in your browser.
 | Tab | Capability |
 |-----|------------|
 | **Tools** | Browse all 241 tools, view schemas, test with custom inputs |
-| **Resources** | View all 19 observability resource endpoints and their current content |
-| **Prompts** | Test all 19 prompts with custom arguments |
+| **Resources** | View all 49 observability resource endpoints and their current content |
+| **Prompts** | Test all 28 prompts with custom arguments |
 | **Notifications** | View server logs and notifications in real-time |
 
 ---

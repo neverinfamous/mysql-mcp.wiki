@@ -19,14 +19,14 @@ The easiest way to filter is using **whitelist mode** — simply specify the gro
         "C:/path/to/mysql-mcp/dist/cli.js",
         "--transport", "stdio",
         "--mysql", "mysql://user:password@localhost:3306/database",
-        "--tool-filter", "starter"
+        "--toolFilter", "starter"
       ]
     }
   }
 }
 ```
 
-> **Note:** If you provide no `--tool-filter` argument, it defaults to `starter` automatically.
+> **Note:** If you provide no `--toolFilter` argument, it defaults to `starter` automatically.
 
 ---
 
@@ -62,17 +62,17 @@ Start with a shortcut and add individual groups as needed:
 
 **Starter + Fulltext (__48__ tools):**
 ```json
-"--tool-filter", "starter,+fulltext"
+"--toolFilter", "starter,+fulltext"
 ```
 
 **Starter + Performance Analysis (__54__ tools):**
 ```json
-"--tool-filter", "starter,+performance"
+"--toolFilter", "starter,+performance"
 ```
 
 **Starter + Spatial/GIS (__55__ tools):**
 ```json
-"--tool-filter", "starter,+spatial"
+"--toolFilter", "starter,+spatial"
 ```
 
 ---
@@ -104,13 +104,13 @@ You can list individual tool names (without `+` prefix) to create a fully custom
 
 ```bash
 # Enable exactly 3 tools (whitelist mode)
---tool-filter "mysql_read_query,mysql_write_query,mysql_list_tables"
+--toolFilter "mysql_read_query,mysql_write_query,mysql_list_tables"
 
 # Mix tools from different groups
---tool-filter "mysql_read_query,mysql_explain,mysql_json_extract"
+--toolFilter "mysql_read_query,mysql_explain,mysql_json_extract"
 
 # Combine with a shortcut or group
---tool-filter "starter,+mysql_spatial_distance,+mysql_json_diff"
+--toolFilter "starter,+mysql_spatial_distance,+mysql_json_diff"
 ```
 
 This is useful for scripted or automated clients that need a minimal, precise set of capabilities.

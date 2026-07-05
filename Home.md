@@ -11,7 +11,7 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, 241 Specialized Tools, and Co
 
 ## What is mysql-mcp?
 
-A **MySQL MCP Server** (v3.2.2) that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol with **deterministic error handling**. It provides an unparalleled enterprise toolkit of **241 Specialized Tools** across **28 Tool Groups**, **19 Observability Resources**, **16 Shortcuts**, and **19 AI-powered prompts** for superior database operations, performance analysis, and administration.
+A **MySQL MCP Server** (v3.2.2) that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol with **deterministic error handling**. It provides an unparalleled enterprise toolkit of **241 Specialized Tools** across **28 Tool Groups**, **49 Observability Resources**, **16 Shortcuts**, and **28 AI-powered prompts** for superior database operations, performance analysis, and administration.
 
 ## 🚀 Market Value Proposition
 
@@ -43,9 +43,9 @@ A **MySQL MCP Server** (v3.2.2) that enables AI assistants (Claude, Cursor, etc.
 - **Resource Subscriptions** — native MCP subscriptions (`resources/subscribe`) for real-time schema and status update notifications
 - **Progress Tracking** — real-time progress notifications (`notifications/progress`) for long-running administrative operations (e.g., table checks, exports, Code Mode)
 - **Audit Trail & Token Logging** — JSONL forensic logging with pre-mutation snapshots
-- **19 Observability Resources** for database observability
+- **49 Observability Resources** for database observability
 - **16 Shortcuts** for rapid tool filtering
-- **19 AI-Powered Prompts** for guided workflows
+- **28 AI-Powered Prompts** for guided workflows
 - **Native Sandbox Isolation** — Code Mode executes in a native isolated-vm V8 instance with synchronous callbacks, enforced heap limits, Code Mode payload limits, and hard timeouts
 - **Token-Optimized Payloads** — Tools with large responses offer optional `summary`, `limit`, and `compact` flags to reduce token usage
 - **Tool Filtering Shortcuts** (starter, dev-power, dba-monitor, etc.)

@@ -4,7 +4,7 @@ Experience unparalleled visibility with our **Enterprise-grade** observability r
 
 ---
 
-## Available Resources (19 Observability + 3 Telemetry/Diagnostic)
+## Available Resources (49)
 
 ### Core Resources
 
