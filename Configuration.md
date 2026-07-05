@@ -193,6 +193,7 @@ For security, use environment variables instead of connection strings:
 #### Server
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
+| `MCP_SERVER_NAME`    | -           | Server name for identification                                 |
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to                                 |
 | `MYSQLMCP_PORT`      | -           | HTTP port for http/sse transports                              |
 | `MCP_AUTH_TOKEN`     | -           | Simple bearer token for HTTP authentication                    |

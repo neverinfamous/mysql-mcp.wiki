@@ -1,6 +1,6 @@
 # MySQL Shell Configuration
 
-MySQL Shell tools provide Enterprise-grade advanced data operations using MySQL Shell 8.0+. This integration empowers AI agents with native, high-performance capabilities for massive data manipulation and schema management.
+MySQL Shell tools provide **Enterprise-grade** advanced data operations using MySQL Shell 8.0+. This integration empowers AI agents with native, high-performance capabilities for massive data manipulation and seamless schema management.
 
 ---
 
@@ -80,7 +80,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 | `MYSQLSH_TIMEOUT` | `300000` | Command timeout in milliseconds (5 min) |
 | `MYSQL_XPORT` | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 
-> ⚠️ **MySQL Shell commands execute as subprocesses.** Ensure proper file system permissions for dump/load operations.
+> ⚠️ **MySQL Shell commands execute as subprocesses.** Ensure proper file system permissions for dump/load operations, and configure `--allowed-io-roots` to permit sandbox access to your target directories.
 
 ---
 
@@ -94,7 +94,8 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
       "args": [
         "C:/path/to/mysql-mcp/dist/cli.js",
         "--transport", "stdio",
-        "--mysql", "mysql://user:password@localhost:3306/database"
+        "--mysql", "mysql://user:password@localhost:3306/database",
+        "--allowed-io-roots", "/tmp/dumps"
       ],
       "env": {
         "MYSQL_HOST": "localhost",
@@ -143,7 +144,7 @@ This exposes only the 10 MySQL Shell management tools.
 - **Enterprise Security**: Recent implementation of OAuth 2.1 validator middleware to secure powerful Shell operations.
 
 ### v3.0.2 Changes
-- **Graceful error handling** — All 10 shell tools now return `{ success: false, error }` for operational failures instead of raw exceptions. Privilege, `local_infile`, and X Protocol errors include a `hint` field with remediation guidance.
+- **Graceful error handling** — All 10 shell tools now return `{ success: false, error, code, category, suggestion, recoverable }` for operational failures instead of raw exceptions. Privilege, `local_infile`, and X Protocol errors include a `suggestion` field with remediation guidance.
 - **`mysqlsh_check_upgrade`** — Now returns structured results (`errorCount`, `warningCount`, `noticeCount`, `checksPerformed`, `serverVersion`, `targetVersion`) instead of `{ success: true }`.
 - **`mysqlsh_run_script`** — SQL scripts with comments now execute correctly (uses `--file` instead of `-e`).
 - **`mysqlsh_export_table`** — JSON format removed; only CSV and TSV are supported by MySQL Shell's `util.exportTable()`.

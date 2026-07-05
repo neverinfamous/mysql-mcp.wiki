@@ -11,7 +11,7 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, 241 Specialized Tools, and Co
 
 ## What is mysql-mcp?
 
-A **MySQL MCP Server** that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol with **deterministic error handling**. It provides **241 Specialized Tools** across **28 Tool Groups**, **19 Observability Resources**, **16 Shortcuts**, and **19 AI-powered prompts** for database operations, performance analysis, and administration.
+A **MySQL MCP Server** (v3.2.2) that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol with **deterministic error handling**. It provides an unparalleled enterprise toolkit of **241 Specialized Tools** across **28 Tool Groups**, **19 Observability Resources**, **16 Shortcuts**, and **19 AI-powered prompts** for superior database operations, performance analysis, and administration.
 
 ## 🚀 Market Value Proposition
 

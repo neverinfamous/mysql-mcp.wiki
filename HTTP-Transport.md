@@ -35,7 +35,7 @@ This page explains how to run `mysql-mcp` as an HTTP server supporting **two MCP
 pnpm run build
 
 # Start HTTP server on port 3000
-node dist/cli.js --transport http --port 3000 --server-host 0.0.0.0 --mysql mysql://user:password@localhost:3306/database
+node dist/cli.js --transport http --port 3000 --server-host 0.0.0.0 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 
 ### Docker
@@ -46,19 +46,20 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
   --transport http \
   --port 3000 \
   --server-host 0.0.0.0 \
+  --allowed-io-roots /data \
   --mysql mysql://user:password@host.docker.internal:3306/database
 ```
 
 ### With Simple Bearer Auth
 
 ```bash
-node dist/cli.js --transport http --port 3000 --auth-token my-secret --mysql mysql://user:password@localhost:3306/database
+node dist/cli.js --transport http --port 3000 --allowed-io-roots /data --auth-token my-secret --mysql mysql://user:password@localhost:3306/database
 ```
 
 ### Stateless Mode
 
 ```bash
-node dist/cli.js --transport http --port 3000 --stateless --mysql mysql://user:password@localhost:3306/database
+node dist/cli.js --transport http --port 3000 --stateless --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 
 ---
@@ -220,16 +221,17 @@ MYSQL_DATABASE=production
 
 ### CLI Arguments
 
-| Argument         | Environment Variable | Default     | Description                                |
-| ---------------- | -------------------- | ----------- | ------------------------------------------ |
-| `--transport`    | `MCP_TRANSPORT`      | `stdio`     | Transport type (`stdio`, `http`, or `sse`) |
-| `--port`         | `MYSQLMCP_PORT`      | `3000`      | HTTP server port                           |
-| `--server-host`  | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to             |
-| `--auth-token`   | `MCP_AUTH_TOKEN`     | —           | Simple bearer token for HTTP auth          |
-| `--stateless`    | —                    | `false`     | Stateless HTTP mode (no sessions, no SSE)  |
-| `--trust-proxy`  | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP        |
-| `--enable-hsts`  | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security      |
-| `--metrics-export`| `MCP_METRICS_EXPORT` | `false`     | Enable prometheus metrics endpoint `/metrics`|
+| Argument             | Environment Variable | Default     | Description                                |
+| -------------------- | -------------------- | ----------- | ------------------------------------------ |
+| `--transport`        | `MCP_TRANSPORT`      | `stdio`     | Transport type (`stdio`, `http`, or `sse`) |
+| `--port`             | `MYSQLMCP_PORT`      | `3000`      | HTTP server port                           |
+| `--server-host`      | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to             |
+| `--auth-token`       | `MCP_AUTH_TOKEN`     | —           | Simple bearer token for HTTP auth          |
+| `--stateless`        | —                    | `false`     | Stateless HTTP mode (no sessions, no SSE)  |
+| `--trust-proxy`      | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP        |
+| `--enable-hsts`      | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security      |
+| `--metrics-export`   | `MCP_METRICS_EXPORT` | `false`     | Enable prometheus metrics endpoint `/metrics`|
+| `--allowed-io-roots` | `MCP_ALLOWED_IO_ROOTS`| —          | Explicitly authorize filesystem boundaries |
 
 ---
 
@@ -241,6 +243,7 @@ HTTP mode supports OAuth 2.1 authentication for enterprise deployments:
 node dist/cli.js \
   --transport http \
   --port 3000 \
+  --allowed-io-roots /data \
   --mysql mysql://user:password@localhost:3306/database \
   --oauth-enabled \
   --oauth-issuer https://your-keycloak.com/realms/mysql-mcp \
@@ -259,7 +262,7 @@ Test your HTTP server with MCP Inspector:
 
 ```bash
 # Start the server
-node dist/cli.js --transport http --port 3000 --mysql mysql://...
+node dist/cli.js --transport http --port 3000 --allowed-io-roots /data --mysql mysql://...
 
 # In another terminal, connect Inspector
 npx @modelcontextprotocol/inspector http://localhost:3000/sse
@@ -290,6 +293,7 @@ docker run -d \
   --transport http \
   --port 3000 \
   --server-host 0.0.0.0 \
+  --allowed-io-roots /data \
   --mysql mysql://user:password@host.docker.internal:3306/database
 ```
 
@@ -306,6 +310,8 @@ services:
       - http
       - --port
       - "3000"
+      - --allowed-io-roots
+      - /data
       - --mysql
       - mysql://user:password@mysql:3306/database
     environment:
@@ -347,7 +353,7 @@ gcloud run deploy mysql-mcp \
   --image gcr.io/PROJECT_ID/mysql-mcp \
   --port 3000 \
   --set-env-vars MYSQL_HOST=...,MYSQL_USER=...,MYSQL_PASSWORD=... \
-  --command "--transport,http,--port,3000"
+  --command "--transport,http,--port,3000,--allowed-io-roots,/data"
 ```
 
 ### Azure Container Instances
@@ -362,7 +368,7 @@ az container create \
     MYSQL_HOST=... \
     MYSQL_USER=... \
     MYSQL_PASSWORD=... \
-  --command-line "--transport http --port 3000"
+  --command-line "--transport http --port 3000 --allowed-io-roots /data"
 ```
 
 ---

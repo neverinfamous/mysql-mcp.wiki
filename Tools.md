@@ -1,8 +1,8 @@
 # Tool Reference
 
-Complete list of all **241 specialized tools** across 28 categories. Our **Enterprise-grade** suite empowers you to interact with MySQL precisely and securely, maximizing performance and capabilities.
+Unlock the full potential of your database with our complete list of **241 specialized tools** across 28 categories. Our **Enterprise-grade** suite empowers you to interact with MySQL precisely and securely, maximizing performance, reducing downtime, and accelerating your AI-driven workflows.
 
-> Every tool returns structured `{success, error}` responses — no raw exceptions, no silent failures. See the README for details.
+> **Enterprise Reliability**: Every tool returns structured `{success, error, code, category, suggestion, recoverable}` responses—no raw exceptions, no silent failures. Nonexistent tables gracefully return `{exists: false, table}`. See the README for details.
 
 ---
 
@@ -210,8 +210,8 @@ Complete list of all **241 specialized tools** across 28 categories. Our **Enter
 | `mysql_flush_tables`   | FLUSH TABLES             |
 | `mysql_kill_query`     | KILL connection/query    |
 | `mysql_append_insight` | Append insight to log    |
-| `mysql_server_config`  | Manage server configs    |
-| `mysql_audit_search`   | Search and filter system audit logs (requires at least one filter) |
+| `mysql_server_config`  | Manage server configs. **v3.2.2:** `action` parameter required |
+| `mysql_audit_search`   | Search and filter system audit logs. **v3.2.2:** Fixed default limit |
 
 ---
 

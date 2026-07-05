@@ -1,6 +1,6 @@
 # Performance Tuning Guide
 
-**mysql-mcp** is an Enterprise-grade MySQL MCP Server designed for high-throughput AI workloads. Deploying it in production — especially via HTTP to multiple concurrent agents — requires tuning to unlock its unparalleled speed. This guide covers the key configuration knobs, query analysis tools, and architectural choices that impact speed, memory usage, and token efficiency.
+**mysql-mcp** is an Enterprise-grade MySQL MCP Server designed for high-throughput AI workloads. Deploying it in production — especially via HTTP or SSE to multiple concurrent agents — requires tuning to unlock its unparalleled speed and token efficiency. This guide covers the key configuration knobs, query analysis tools, and architectural choices that impact speed, memory usage, and token efficiency.
 
 ## 1. Schema Caching (`METADATA_CACHE_TTL_MS`)
 

@@ -1,6 +1,6 @@
 # MySQL Router Configuration
 
-MySQL Router tools provide Enterprise-grade monitoring and management of MySQL Router instances via the REST API, fully integrated with mysql-mcp's authentication and connection pooling.
+MySQL Router tools provide premier Enterprise-grade monitoring and management of MySQL Router instances via the REST API, fully integrated with mysql-mcp's robust OAuth 2.1 authentication and high-performance connection pooling.
 
 ---
 

@@ -183,5 +183,5 @@ Dynamic API reference:
 
 ## See Also
 
-- [[Tool-Reference]] - Complete list of all 241 tools
+- [[Tools]] - Complete list of all 241 tools
 - [[Tool-Filtering]] - Reduce tool count for IDE limits

@@ -34,6 +34,7 @@
 
 - [OAuth 2.1](OAuth)
 - [Audit Trail](Audit-Trail)
+- [Schema](Schema)
 - [MCP Inspector](MCP-Inspector)
 
 ---

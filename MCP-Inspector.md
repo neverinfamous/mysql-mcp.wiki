@@ -1,6 +1,6 @@
 # MCP Inspector
 
-Use the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) to visually test and debug mysql-mcp's Enterprise-grade toolkit, including 241 specialized tools, Code Mode, and OAuth 2.1 integration. The Inspector is a developer tool that provides an interactive web UI for browsing tools, resources, and prompts.
+Use the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) to visually test and debug mysql-mcp's unparalleled Enterprise-grade toolkit (v3.2.2). This includes all 241 specialized tools, our revolutionary Code Mode, and highly secure OAuth 2.1 integration. The Inspector is a developer tool that provides an interactive web UI for browsing tools, resources, and prompts.
 
 > **Note:** MCP Inspector requires Node.js ^22.7.5
 

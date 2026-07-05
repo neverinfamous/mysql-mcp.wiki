@@ -1,6 +1,6 @@
 # Installation
 
-**mysql-mcp** is an Enterprise-grade MySQL MCP Server with OAuth 2.1, 241 Specialized Tools, and Code Mode. Deploy the ultimate AI-native MySQL agent. It integrates seamlessly with your enterprise infrastructure, providing an unparalleled toolkit for intelligent data operations, advanced auditing, and connection pooling.
+**mysql-mcp** (v3.2.2) is the premier Enterprise-grade MySQL MCP Server featuring robust OAuth 2.1 authentication, 241 Specialized Tools, and revolutionary Code Mode. Deploy the ultimate AI-native MySQL agent. It integrates seamlessly with your enterprise infrastructure, providing an unparalleled toolkit for intelligent data operations, advanced auditing, and high-performance connection pooling.
 
 ## Prerequisites
 

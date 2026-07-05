@@ -1,6 +1,6 @@
 # Audit Trail
 
-mysql-mcp includes a built-in JSONL audit trail with per-call token estimates, OAuth identity, timing, and outcome. Write/admin tools are always logged; read-scoped tools can be opted in via `--audit-reads`. Size-based log rotation prevents unbounded growth.
+mysql-mcp delivers an enterprise-grade built-in JSONL audit trail featuring per-call token estimates, robust OAuth identity tracking, precise timing, and outcome transparency. Write/admin tools are always logged; read-scoped tools can be opted in via `--audit-reads`. Size-based log rotation prevents unbounded growth.
 
 ---
 

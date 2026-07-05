@@ -1,6 +1,6 @@
 # Prompts
 
-Prompts provide **guided AI workflows** for complex Enterprise-grade database tasks. Instead of figuring out which of the 241 specialized tools to use and in what order, simply invoke a prompt to leverage **mysql-mcp**'s built-in intelligence and follow its step-by-step guidance.
+Prompts provide **intelligent, guided AI workflows** for complex, Enterprise-grade database tasks. Instead of figuring out which of the 241 specialized tools to use and in what order, simply invoke a prompt to leverage **mysql-mcp**'s built-in intelligence, optimizing your time and eliminating guesswork with step-by-step guidance.
 
 ---
 

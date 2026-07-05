@@ -156,6 +156,6 @@ If you need fine-grained control, use individual groups:
 
 ## See Also
 
-- [[Tool-Reference]] - Complete list of all 241 tools
+- [[Tools]] - Complete list of all 241 tools
 - [[Code-Mode]] - Code Mode API documentation
 - [[Configuration]] - MCP client configuration

@@ -16,6 +16,8 @@ The `mysql-mcp` project uses the Adaptive Instruction Architecture, where modula
 
 ## Recent Updates
 - Implemented OAuth 2.1 validator middleware for enhanced security.
-- Refactored CLI arguments for streamlined configuration.
-- Improved Code Mode test suites for rock-solid stability.
-- Added strict validation and aliases for user and host summaries.
+- Allowed mask data alias validation at the MCP boundary (Security).
+- Made server config action required and fixed audit default limit (Admin).
+- Added strict validation and aliases for user and host summaries (Sysschema).
+- Enforced strict error responses returning `{success: false, error, code, category, suggestion, recoverable}` instead of raw MCP exceptions.
+- Implemented graceful nonexistent table handling (`{exists: false, table}`).

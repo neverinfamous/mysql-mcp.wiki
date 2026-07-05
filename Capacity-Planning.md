@@ -1,6 +1,6 @@
 # Capacity Planning Guide
 
-When operating mysql-mcp in production, especially for large datasets, high-concurrency AI workloads, or vector search, it's essential to understand its scaling characteristics. This guide covers connection pool sizing, vector storage, schema caching, maintenance operations, InnoDB buffer pool monitoring, and token budgets.
+When deploying mysql-mcp in mission-critical production environments, especially for massive datasets, high-concurrency AI orchestrations, or advanced vector search, mastering its scaling characteristics is paramount for unlocking peak performance. This guide covers connection pool sizing, vector storage, schema caching, maintenance operations, InnoDB buffer pool monitoring, and token budgets.
 
 ## 1. Connection Pool Sizing
 
