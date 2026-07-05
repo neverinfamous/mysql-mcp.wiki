@@ -36,7 +36,7 @@ mysql-mcp uses `mysql2` connection pooling. Pool configuration directly impacts 
 ### Guidance
 
 - **stdio (single agent):** Default 10 is more than sufficient. Most AI agents issue queries sequentially.
-- **HTTP (multiple agents):** Increase to 20–50. Each concurrent tool call needs its own connection. Monitor for `acquireTimeout` errors in logs.
+- **Streamable HTTP (multiple agents):** Increase to 20–50. Each concurrent tool call needs its own connection. Monitor for `acquireTimeout` errors in logs.
 - **Short-lived queries:** If your workload is mostly reads, a pool of 10–15 handles high throughput because connections are returned quickly.
 - **Long-running analytics:** Increase the pool if agents run complex aggregations that hold connections for seconds. Consider using Code Mode to batch work into a single connection.
 
@@ -74,7 +74,7 @@ mysql-mcp offers two paradigms for database interaction: individual tool calls (
 
 - **Multi-step data pipelines:** Query a table, process results in JavaScript, query another table based on those results, return a single JSON summary.
 - **Token efficiency:** 70–90% token savings. The sandboxed script processes data server-side and returns only the final answer, instead of the LLM receiving large intermediate results.
-- **Performance:** Eliminates network latency of multi-step LLM reasoning loops. The script runs in a native V8 isolate with fleet-standard restrictions, enforced heap limits, and hard timeouts.
+- **Performance:** Eliminates network latency of multi-step LLM reasoning loops. The script runs in a native V8 isolate with fleet-standard restrictions, enforced heap limits, hard timeouts, and rate limiting.
 
 ### Code Mode Limits
 
@@ -94,7 +94,7 @@ mysql-mcp includes dedicated tools for diagnosing slow queries and optimizing ex
 | `mysql_explain` | Analyze query execution plans (EXPLAIN / EXPLAIN ANALYZE) |
 | `mysql_slow_query_analysis` | Identify and analyze slow queries from the performance schema |
 | `mysql_optimizer_trace` | Trace optimizer decisions for a specific query |
-| `mysql_index_recommendation` | Suggest missing indexes based on query patterns |
+| `mysql_index_recommendation` | Suggest missing indexes based on query patterns, now supporting full database-wide audits |
 | `mysql_buffer_pool_stats` | Monitor InnoDB buffer pool hit rates and memory usage |
 | `mysql_sysschema_*` | Expose MySQL `sys` schema diagnostics (redundant indexes, unused indexes, statement analysis) |
 

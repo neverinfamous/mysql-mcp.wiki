@@ -192,7 +192,7 @@ Complete list of all **241 tools** across 28 categories.
 
 | Tool                         | Description                                        |
 | ---------------------------- | -------------------------------------------------- |
-| `mysql_index_recommendation` | Suggest missing indexes. **v2.2:** `queries`, `includeRedundant`, `includeUnindexed` params |
+| `mysql_index_recommendation` | Suggest missing indexes (supports database-wide audit). **v2.2:** `queries`, `includeRedundant`, `includeUnindexed` params |
 | `mysql_query_rewrite`        | Query optimization hints                           |
 | `mysql_force_index`          | Generate FORCE INDEX hints                         |
 | `mysql_optimizer_trace`      | View optimizer decisions. **v2.2:** `summary` mode |
@@ -211,7 +211,7 @@ Complete list of all **241 tools** across 28 categories.
 | `mysql_kill_query`     | KILL connection/query    |
 | `mysql_append_insight` | Append insight to log    |
 | `mysql_server_config`  | Manage server configs    |
-| `mysql_audit_search`   | Search and filter system audit logs |
+| `mysql_audit_search`   | Search and filter system audit logs (requires at least one filter) |
 
 ---
 
@@ -222,7 +222,7 @@ Complete list of all **241 tools** across 28 categories.
 | `mysql_security_audit`             | Audit user privileges and settings                 |
 | `mysql_security_firewall_status`   | Firewall status (Enterprise/MariaDB)               |
 | `mysql_security_firewall_rules`    | List firewall rules                                |
-| `mysql_security_mask_data`         | Mask PII data patterns                             |
+| `mysql_security_mask_data`         | Mask PII data patterns (with alias validation)     |
 | `mysql_security_password_validate` | Check password strength policy                     |
 | `mysql_security_ssl_status`        | SSL/TLS connection status                          |
 | `mysql_security_user_privileges`   | List privileges for user. **v2.2:** `summary` mode |
@@ -459,11 +459,11 @@ Complete list of all **241 tools** across 28 categories.
 
 ## Code Mode (1 tool)
 
-> Execute JavaScript in a worker-thread sandbox (separate V8 isolate) with access to all MySQL tools via `mysql.*` API. See [[Code-Mode]] for full API documentation.
+> Execute JavaScript in an `isolated-vm` sandbox with access to all MySQL tools via `mysql.*` API. See [[Code-Mode]] for full API documentation.
 
 | Tool                 | Description                                                          |
 | -------------------- | -------------------------------------------------------------------- |
-| `mysql_execute_code` | Execute code with access to all `mysql.*` APIs. 70-90% token savings. **Params:** `code`, `timeout`, `readonly`. **Limits:** `CODE_MODE_MAX_RESULT_SIZE` cap |
+| `mysql_execute_code` | Execute code with access to all `mysql.*` APIs. Massively reduces token overhead. **Params:** `code`, `timeout`, `readonly`. **Limits:** Strict 100KB payload cap, rate limiting |
 
 ---
 

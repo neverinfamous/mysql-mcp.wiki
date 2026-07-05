@@ -8,7 +8,7 @@
 
 - [Installation](Installation)
 - [Configuration](Configuration)
-- [HTTP Transport](HTTP-Transport)
+- [Streamable HTTP Transport](HTTP-Transport)
 - [Tool Filtering](Tool-Filtering)
 - [Code Mode](Code-Mode)
 - [Tool Reference](Tools)
@@ -32,7 +32,7 @@
 
 ### 🔐 Enterprise
 
-- [OAuth](OAuth)
+- [OAuth 2.1](OAuth)
 - [Audit Trail](Audit-Trail)
 - [MCP Inspector](MCP-Inspector)
 

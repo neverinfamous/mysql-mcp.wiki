@@ -1,9 +1,11 @@
 # Installation
 
+Deploy the ultimate AI-native MySQL agent. mysql-mcp integrates seamlessly with your enterprise infrastructure, providing an unparalleled toolkit for intelligent data operations.
+
 ## Prerequisites
 
-- **Node.js 24+** - Required for running the MCP server
-- **MySQL 5.7+ or 8.0+** - Server to connect to
+- **Node.js 24+** - Required for running the high-performance MCP server
+- **MySQL 5.7+ or 8.0+** - Enterprise server to connect to
 - **pnpm** - Package manager
 
 ## Installation Methods
