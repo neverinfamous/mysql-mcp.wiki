@@ -5,7 +5,7 @@
 
 
 ## 🚀 Value Proposition
-Experience unparalleled visibility and control with Enterprise-grade observability resources. Instantly surface mission-critical telemetry using dynamic URI patterns, ensuring your AI agents operate on the absolute, real-time truth. Outperform traditional monitoring by feeding your agents continuous, structured metrics on database performance, replication health, and InnoDB buffer pools—all with zero operational overhead.
+Experience unparalleled visibility and control with Enterprise-grade observability resources. Instantly surface mission-critical telemetry via sub-millisecond routing and dynamic URI patterns, ensuring your AI agents operate on the absolute, real-time truth. Outperform traditional monitoring by feeding your agents continuous, structured metrics on database performance, replication health, and instantaneous, autonomous telemetry streaming—all with zero operational overhead.
 
 ---
 

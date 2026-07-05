@@ -31,4 +31,4 @@ The `mysql-mcp` project uses the Adaptive Instruction Architecture. We compile m
 - `test(http)`: streamable and http transport tests added.
 
 ## 📏 Enforce Builder Standards
-- **Dual-Schema Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a `z.preprocess()` wrapper for handler parsing to support aliases and coercion without breaking standard JSON Schema generation. Refer to the `/zod` skill for best practices on Standard Schema and Safe Parsing when modifying these definitions.
+- **Dual-Schema Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a `z.preprocess()` wrapper for handler parsing to support aliases and coercion without breaking standard JSON Schema generation. By invoking Zod 4's Standard Schema spec and strict `.safeParse()` execution, we enforce "Zero-Hallucination Execution".

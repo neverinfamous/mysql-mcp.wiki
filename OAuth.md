@@ -152,8 +152,8 @@ Your issuer URL is: `http://localhost:8080/realms/mysql-mcp`
 mysql-mcp implements:
 
 - **RFC 9728** - OAuth 2.1 Protected Resource Metadata
-- **RFC 8414** - OAuth 2.1 Authorization Server Metadata Discovery
-- **RFC 7591** - OAuth 2.1 Dynamic Client Registration
+- **RFC 8414** - OAuth 2.0 Authorization Server Metadata Discovery
+- **RFC 7591** - OAuth 2.0 Dynamic Client Registration
 
 ---
 

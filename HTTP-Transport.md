@@ -173,7 +173,7 @@ When running behind a reverse proxy (nginx, ALB, Cloudflare, etc.), enable `trus
 
 ### Rate Limiting
 
-Per-IP request throttling is enabled by default to prevent abuse. The rate limiter uses a sliding window approach with deterministic cleanup. Rate limiting is distributed across deployments via Redis if `REDIS_URL` is provided, with a graceful in-memory fallback.
+Per-IP request throttling is enabled by default to prevent abuse. The Transport Rate limiter (100 HTTP requests/min default) uses a sliding window approach with deterministic cleanup. Rate limiting is distributed across deployments via Redis if `REDIS_URL` is provided, with a graceful in-memory fallback. (Note: This is distinct from the 60 V8 Code Mode executions/min Execution Rate limit).
 
 - **`/health` bypass** — Health check requests are served before rate limiting is checked, ensuring monitoring probes always succeed regardless of per-IP quotas
 - **`Retry-After` header** — Rate-limited responses (`429 Too Many Requests`) include a `Retry-After` header indicating seconds until the window resets

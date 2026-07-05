@@ -90,12 +90,12 @@ For remote deployments, you can run `mysql-mcp` as an HTTP server instead of usi
 
 ```bash
 # Local installation
-node dist/cli.js --transport http --port 3000 --server-host 0.0.0.0 --mysql mysql://user:password@localhost:3306/database
+node dist/cli.js --transport http --port 3001 --server-host 0.0.0.0 --mysql mysql://user:password@localhost:3306/database
 
 # Docker with port mapping
-docker run -p 3000:3000 docker.io/writenotenow/mysql-mcp:latest \
+docker run -p 3001:3001 docker.io/writenotenow/mysql-mcp:latest \
   --transport http \
-  --port 3000 \
+  --port 3001 \
   --server-host 0.0.0.0 \
   --mysql mysql://user:password@host.docker.internal:3306/database
 ```
@@ -108,7 +108,7 @@ docker run -p 3000:3000 docker.io/writenotenow/mysql-mcp:latest \
 - Running as a standalone network service
 
 > **💡 Tip:** Most users should use stdio mode for local development. See [[HTTP-Transport]] for complete HTTP deployment guide.
-> **Note:** The CLI defaults to port `3000`, while composed/ecosystem environments typically use `3001`.
+> **Note:** The CLI and ecosystem environments both default to port `3001` for frictionless out-of-the-box scaling.
 
 ---
 
