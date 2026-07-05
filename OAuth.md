@@ -14,12 +14,12 @@ Unleash impenetrable security with our zero-trust architecture. Protect your ent
 Lightweight authentication for development or single-tenant deployments. No external identity provider needed.
 
 ```bash
-node dist/cli.js --transport http --port 3001 --auth-token my-secret --mysql mysql://...
+npx @neverinfamous/mysql-mcp --transport http --port 3001 --allowed-io-roots "C:/tmp" --auth-token my-secret --mysql mysql://...
 
 # Or via environment variable
 export MCP_AUTH_TOKEN=my-secret
 export MYSQLMCP_PORT=3001
-node dist/cli.js --transport http --mysql mysql://...
+npx @neverinfamous/mysql-mcp --transport http --allowed-io-roots "C:/tmp" --mysql mysql://...
 ```
 
 Clients must include `Authorization: Bearer <token>` on all requests. `/health` and `/` are exempt. Unauthenticated requests receive `401` with `WWW-Authenticate: Bearer` headers per RFC 6750.
@@ -33,7 +33,9 @@ Clients must include `Authorization: Bearer <token>` on all requests. `/health` 
 Enable OAuth with CLI arguments:
 
 ```bash
-mysql-mcp --mysql mysql://root:pass@localhost/db \
+npx @neverinfamous/mysql-mcp --mysql mysql://root:pass@localhost/db \
+          --transport http \
+          --allowed-io-roots "C:/tmp" \
           --oauth-enabled \
           --oauth-issuer http://localhost:8080/realms/mysql-mcp \
           --oauth-audience mysql-mcp
@@ -54,7 +56,7 @@ export MYSQL_USER=root
 export MYSQL_PASSWORD=pass
 export MYSQL_DATABASE=db
 
-mysql-mcp
+npx @neverinfamous/mysql-mcp --transport http --allowed-io-roots "C:/tmp"
 ```
 
 ---

@@ -168,5 +168,5 @@ Business insights and operational knowledge:
 
 ## Expand Your Knowledge (See Also)
 
-- [[Tools]] - Complete list of all 241 tools
+- [[Tools]] - Complete list of all 243 tools
 - [[Tool-Filtering]] - Reduce tool count for IDE limits

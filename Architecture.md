@@ -13,7 +13,7 @@ For the complete architectural layout, logic flows, and module tree, please see 
 The `mysql-mcp` project uses the Adaptive Instruction Architecture. We compile modular markdown files into a single build-time artifact. We transmit a slim pointer string to the client. We expose dynamic help via `mysql://help` resources.
 
 ## ⚡ Unlock Core Capabilities
-- **241 Specialized Tools** distributed across **28 Tool Groups** to handle everything from CRUD to Spatial analysis.
+- **243 Specialized Tools** distributed across **28 Tool Groups** to handle everything from CRUD to Spatial analysis.
 - **16 Shortcuts** (Tool Filtering) to easily configure context-friendly setups.
 - **22 Observability Resources** and **19 AI-Powered Prompts** to empower proactive agent workflows.
 

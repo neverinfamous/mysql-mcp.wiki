@@ -5,7 +5,7 @@
 
 
 ## 🚀 Value Proposition
-Unlock the full potential of your database with our Enterprise-grade MySQL Shell integration. Execute blazing-fast migrations and zero-downtime operations directly from the AI agent. Empower your AI agents with native capabilities to execute complex data operations seamlessly, command your infrastructure securely, enjoy seamless schema management, and access all 241 specialized tools.
+Unlock the full potential of your database with our Enterprise-grade MySQL Shell integration. Execute blazing-fast migrations and zero-downtime operations directly from the AI agent. Empower your AI agents with native capabilities to execute complex data operations seamlessly, command your infrastructure securely, enjoy seamless schema management, and access all 243 specialized tools.
 
 ---
 

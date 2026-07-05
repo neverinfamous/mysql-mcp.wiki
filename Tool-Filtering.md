@@ -6,7 +6,7 @@
 
 ## 🚀 Value Proposition
 
-Maintain surgical precision over your AI agent's capabilities. With fine-grained tool filtering, you can seamlessly navigate restrictive AI IDE tool limits and ensure zero-token waste. Instantly tailor our comprehensive suite of 241 specialized tools into hyper-focused, domain-specific toolkits—optimizing context windows and empowering autonomous workflows to execute with unmatched efficiency and control.
+Maintain surgical precision over your AI agent's capabilities. With fine-grained tool filtering, you can seamlessly navigate restrictive AI IDE tool limits and ensure zero-token waste. Instantly tailor our comprehensive suite of 243 specialized tools into hyper-focused, domain-specific toolkits—optimizing context windows and empowering autonomous workflows to execute with unmatched efficiency and control.
 
 ---
 
@@ -44,7 +44,7 @@ The **16 tool filter shortcuts** are designed to fit specific roles. They stay u
 |----------|-------|----------|-----------------|
 | `starter`         | **43** | 🌟 **Recommended**  | core, json, transactions, text, codemode |
 | `essential`       | 20     | Minimal footprint   | core, transactions, codemode |
-| `dev-power`       | 47     | Power Developer     | core, schema, performance, fulltext, transactions, codemode |
+| `dev-power`       | 46     | Power Developer     | core, schema, performance, fulltext, transactions, codemode |
 | `dev-analytics`   | 44     | Developer Analytics | core, stats, performance, codemode |
 | `ai-data-nosql`   | 39     | AI Data NoSQL       | core, json, docstore, codemode |
 | `ai-search`       | 35     | AI Search           | core, text, fulltext, vector, codemode |
@@ -53,8 +53,8 @@ The **16 tool filter shortcuts** are designed to fit specific roles. They stay u
 | `dba-monitor`     | 43     | DBA Monitoring      | core, monitoring, performance, sysschema, optimization, codemode |
 | `dba-manage`      | 44     | DBA Management      | core, admin, backup, replication, partitioning, events, codemode |
 | `dba-secure`      | 37     | DBA Security        | core, security, roles, transactions, codemode |
-| `dba-schema`      | 36     | DBA Schema          | core, schema, introspection, migration, codemode |
-| `base-relational` | 37     | Base Relational     | core, transactions, text, schema, codemode |
+| `dba-schema`      | 35     | DBA Schema          | core, schema, introspection, migration, codemode |
+| `base-relational` | 36     | Base Relational     | core, transactions, text, schema, codemode |
 | `base-analytics`  | 27     | Base Analytics      | stats, events, codemode |
 | `base-nosql`      | 33     | Base NoSQL          | docstore, spatial, vector, codemode |
 | `ecosystem`       | 41     | External Tools      | cluster, proxysql, router, shell, codemode |
@@ -89,7 +89,7 @@ Start with a shortcut and add individual groups as needed:
    - `starter,+spatial` → Enables starter AND spatial tools.
 
 2. **Legacy/Exclusion Mode:** Start with `-group`.
-   - `-ecosystem` → Enables ALL 241 tools, then removes ecosystem.
+   - `-ecosystem` → Enables ALL 243 tools, then removes ecosystem.
    - **Warning:** This will exceed tool limits in most IDEs.
 
 **Syntax Reference:**
@@ -143,7 +143,7 @@ If you need fine-grained control, use individual groups:
 | `router` | 9 | MySQL Router REST API |
 | `proxysql` | 11 | Proxy management |
 | `shell` | 10 | MySQL Shell utilities |
-| **`schema`** | 11 | Views, procedures, triggers, constraints |
+| **`schema`** | 10 | Views, procedures, triggers, constraints |
 | **`introspection`** | 6 | Dependency graphs, cascade simulation, snapshots |
 | **`migration`** | 6 | Schema versioning, apply, rollback, history |
 | **`events`** | 6 | Event Scheduler management |
@@ -161,6 +161,6 @@ If you need fine-grained control, use individual groups:
 
 ## Expand Your Knowledge (See Also)
 
-- [[Tools]] - Complete list of all 241 tools
+- [[Tools]] - Complete list of all 243 tools
 - [[Code-Mode]] - Code Mode API documentation
 - [[Configuration]] - MCP client configuration
