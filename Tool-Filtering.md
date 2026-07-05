@@ -1,6 +1,6 @@
 # Tool Filtering
 
-With **241 tools**, you need to filter tools to stay within AI IDE limits (Cursor warns at typically 40-50 tools).
+With a comprehensive suite of **241 specialized tools**, our enterprise-grade server provides flexible tool filtering so you can stay within AI IDE limits (Cursor warns at typically 40-50 tools) while maintaining access to exactly what you need.
 
 ---
 
@@ -32,7 +32,7 @@ The easiest way to filter is using **whitelist mode** — simply specify the gro
 
 ## Shortcuts (Meta-Groups)
 
-The **16 predefined Shortcuts** are designed to fit specific roles while staying under the 50-tool limit. Code Mode is **included in all presets** by default to massively reduce token overhead. You can also run with **only Code Mode** via `--tool-filter codemode` — see [[Code-Mode]] for details.
+The **17 predefined Shortcuts** are designed to fit specific roles while staying under the 50-tool limit. Code Mode is **included in all presets** by default to massively reduce token overhead. You can also run with **only Code Mode** via `--tool-filter codemode` — see [[Code-Mode]] for details.
 
 | Shortcut | Tools | Use Case | What's Included |
 |----------|-------|----------|-----------------|

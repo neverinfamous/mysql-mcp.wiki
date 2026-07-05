@@ -1,6 +1,6 @@
 # ProxySQL Configuration
 
-ProxySQL tools allow monitoring and management of ProxySQL proxy instances via the admin interface.
+Leverage our **Enterprise-grade** ProxySQL integration to unlock unparalleled monitoring and management of ProxySQL proxy instances directly via the admin interface. Optimize your database routing, balance loads efficiently, and ensure high availability across your MySQL topology.
 
 ---
 

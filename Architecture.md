@@ -13,3 +13,9 @@ The `mysql-mcp` project uses the Adaptive Instruction Architecture, where modula
 - **Code Mode Execution**: Powered by an `isolated-vm` sandbox, massively reducing token overhead with a strict 100KB payload cap and built-in rate limiting.
 - **Supported Transports**: Seamlessly switch between `stdio`, `http` (Streamable HTTP `/mcp`), and `sse` (Legacy `/sse`).
 - **Authentication**: Enterprise-ready security with Simple Bearer Token or full OAuth 2.1 (RFC 9728/8414) via Keycloak.
+
+## Recent Updates
+- Implemented OAuth 2.1 validator middleware for enhanced security.
+- Refactored CLI arguments for streamlined configuration.
+- Improved Code Mode test suites for rock-solid stability.
+- Added strict validation and aliases for user and host summaries.

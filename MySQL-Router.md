@@ -1,6 +1,6 @@
 # MySQL Router Configuration
 
-MySQL Router tools allow monitoring and management of MySQL Router instances via the REST API.
+MySQL Router tools provide Enterprise-grade monitoring and management of MySQL Router instances via the REST API, fully integrated with mysql-mcp's authentication and connection pooling.
 
 ---
 
@@ -210,8 +210,14 @@ mysqlsh --uri cluster_admin:password@localhost:3307 --js \
 
 ---
 
-## v3.0.2 Changes
+## Version History
 
+### v3.2.2 Updates
+- **Strict validation**: Added strict validation and aliases for user and host summaries.
+- **Enterprise Security**: Recent implementation of OAuth 2.1 validator middleware for secure REST API integrations.
+- **Improved Testing**: Code Mode test suites heavily improved to ensure robust Router operations.
+
+### v3.0.2 Changes
 - **Graceful error handling** — All 9 `mysql_router_*` tools now return `{ available: false, error: "..." }` with descriptive error messages when the Router REST API is unreachable, instead of throwing raw errors. Improved messages for common issues: connection refused, timeout, TLS certificate errors.
 - **`mysql_router_pool_status`** — Fixed description to accurately reflect actual API response fields (`idleServerConnections`, `stashedServerConnections`).
 

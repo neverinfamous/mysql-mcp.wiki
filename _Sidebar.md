@@ -1,4 +1,4 @@
-# MySQL MCP Server
+# Enterprise-Grade MySQL MCP
 
 **[🏠 Home](Home)**
 

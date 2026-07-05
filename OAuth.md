@@ -1,6 +1,6 @@
 # OAuth 2.1 Authentication
 
-mysql-mcp supports simple bearer token authentication and OAuth 2.1 authentication for enterprise deployments. This page covers both modes, scopes, and integration with identity providers like Keycloak.
+**mysql-mcp** supports simple bearer token authentication and enterprise-grade OAuth 2.1 authentication powered by a high-performance validator middleware. This page covers both modes, scopes, and integration with identity providers like Keycloak to ensure secure, compliant AI data operations.
 
 ---
 

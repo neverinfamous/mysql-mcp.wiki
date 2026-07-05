@@ -1,6 +1,6 @@
 # MySQL Shell Configuration
 
-MySQL Shell tools provide advanced data operations using MySQL Shell 8.0+.
+MySQL Shell tools provide Enterprise-grade advanced data operations using MySQL Shell 8.0+. This integration empowers AI agents with native, high-performance capabilities for massive data manipulation and schema management.
 
 ---
 
@@ -136,8 +136,13 @@ This exposes only the 10 MySQL Shell management tools.
 
 ---
 
-## v3.0.2 Changes
+## Version History
 
+### v3.2.2 Updates
+- **Code Mode Enhancements**: Code Mode test suites heavily improved to provide robust MySQL Shell integrations.
+- **Enterprise Security**: Recent implementation of OAuth 2.1 validator middleware to secure powerful Shell operations.
+
+### v3.0.2 Changes
 - **Graceful error handling** — All 10 shell tools now return `{ success: false, error }` for operational failures instead of raw exceptions. Privilege, `local_infile`, and X Protocol errors include a `hint` field with remediation guidance.
 - **`mysqlsh_check_upgrade`** — Now returns structured results (`errorCount`, `warningCount`, `noticeCount`, `checksPerformed`, `serverVersion`, `targetVersion`) instead of `{ success: true }`.
 - **`mysqlsh_run_script`** — SQL scripts with comments now execute correctly (uses `--file` instead of `-e`).

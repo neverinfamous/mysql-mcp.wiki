@@ -92,7 +92,7 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 
 - Deploying to cloud platforms (AWS, GCP, Azure)
 - Multiple AI clients connecting to one database
-- Enabling OAuth 2.0 authentication
+- Enabling OAuth 2.1 authentication
 - Running as a standalone network service
 
 > **💡 Tip:** Most users should use stdio mode for local development. See [[HTTP-Transport]] for complete HTTP deployment guide.
@@ -124,7 +124,7 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 | `--trust-proxy`           | `TRUST_PROXY`           | Trust X-Forwarded-For for client IP                 |
 | `--enable-hsts`           | `MCP_ENABLE_HSTS`       | Enable HTTP Strict Transport Security               |
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | Enable prometheus metrics endpoint                  |
-| `--log-level`             | `LOG_LEVEL`             | Log level: debug, info, warn, error                 |
+| `--log-level`             | `LOG_LEVEL`             | Log level: debug, info, warning, error                 |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | JSON array or comma list of allowed paths for HTTP/SSE and shell tools |
 | `--audit-log`             | `AUDIT_LOG_PATH`        | Path to JSONL audit log file                        |
 | `--audit-redact`          | `AUDIT_REDACT`          | Redact tool arguments from audit log                |
@@ -133,7 +133,7 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 | `--audit-backup`          | `AUDIT_BACKUP`          | Enable pre-mutation snapshots                       |
 | `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | Include sample data in pre-mutation snapshots       |
 | `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | Max table size in bytes for data capture            |
-| `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth 2.0 authentication                     |
+| `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth 2.1 authentication                     |
 | `--oauth-issuer`          | `OAUTH_ISSUER`          | Authorization server URL                            |
 | `--oauth-audience`        | `OAUTH_AUDIENCE`        | Expected token audience                             |
 | `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | JWKS URI (auto-discovered)                          |
@@ -222,7 +222,7 @@ For security, use environment variables instead of connection strings:
 #### OAuth
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.0 authentication                                |
+| `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.1 authentication                                |
 | `OAUTH_ISSUER`       | -           | OAuth issuer URL                                               |
 | `OAUTH_AUDIENCE`     | -           | OAuth audience                                                 |
 | `OAUTH_JWKS_URI`     | -           | JWKS URI (auto-discovered)                                     |

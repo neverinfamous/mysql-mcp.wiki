@@ -1,6 +1,6 @@
 # Installation
 
-Deploy the ultimate AI-native MySQL agent. mysql-mcp integrates seamlessly with your enterprise infrastructure, providing an unparalleled toolkit for intelligent data operations.
+**mysql-mcp** is an Enterprise-grade MySQL MCP Server with OAuth 2.1, 241 Specialized Tools, and Code Mode. Deploy the ultimate AI-native MySQL agent. It integrates seamlessly with your enterprise infrastructure, providing an unparalleled toolkit for intelligent data operations, advanced auditing, and connection pooling.
 
 ## Prerequisites
 
@@ -64,3 +64,5 @@ echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":
 
 - [[Configuration]] - Configure MCP clients and environment variables
 - [[Tool-Filtering]] - Reduce tool count for IDE limits
+- [[OAuth]] - Configure OAuth 2.1 authentication
+- [[Performance-Tuning]] - Tune connection pooling and metadata caching

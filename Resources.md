@@ -1,6 +1,6 @@
 # Resources
 
-Resources provide real-time database information through URI patterns. Unlike tools which perform actions, resources expose **read-only observability data**.
+Experience unparalleled visibility with our **Enterprise-grade** observability resources. Resources provide real-time, zero-friction database intelligence through URI patterns. Unlike tools which perform actions, resources expose **read-only observability data**, ensuring you always have a secure, high-fidelity pulse on your database's performance and health.
 
 ---
 
