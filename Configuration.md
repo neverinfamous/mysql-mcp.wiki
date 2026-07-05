@@ -138,6 +138,13 @@ docker run -p 3000:3000 docker.io/writenotenow/mysql-mcp:latest \
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | Enable prometheus metrics endpoint                  |
 | `--log-level`             | `LOG_LEVEL`             | Log level: debug, info, warn, error                 |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | JSON array or comma list of allowed paths for HTTP/SSE and shell tools |
+| `--audit-log`             | —                       | Path to the audit log file                          |
+| `--audit-backup`          | —                       | Enable audit backups                                |
+| `--audit-reads`           | —                       | Include read-scope tool calls in the audit log      |
+| `--audit-redact`          | —                       | Redact sensitive arguments in the audit log         |
+| `--audit-log-max-size`    | —                       | Max file size before rotation (bytes)               |
+| `--audit-backup-data`     | —                       | Include sample data in pre-mutation snapshots       |
+| `--audit-backup-max-size` | —                       | Max table size in bytes for data capture            |
 
 | `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth 2.1 authentication                     |
 | `--oauth-issuer`          | `OAUTH_ISSUER`          | Authorization server URL                            |

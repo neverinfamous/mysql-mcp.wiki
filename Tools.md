@@ -6,12 +6,7 @@
 
 ## 🚀 Value Proposition
 
-Unlock the absolute maximum potential of your data layer.
-Unleash God-Mode on your data layer. Command an uncompromising arsenal of 241 highly specialized tools.
-These tools are intelligently grouped across 28 categories.
-Interact with MySQL with surgical precision and security.
-Maximize performance and eliminate downtime.
-Accelerate AI workflows with self-healing tools.
+Unlock the absolute maximum potential of your data layer. Unleash God-Mode on your data layer with an uncompromising arsenal of 241 highly specialized tools, intelligently grouped across 28 categories. Interact with MySQL with surgical precision and security, maximize performance, eliminate downtime, and accelerate AI workflows with self-healing capabilities.
 
 > **Enterprise Reliability**: Every tool returns structured `{success, error, code, category, suggestion, recoverable}` responses—no raw exceptions, no silent failures. Nonexistent tables gracefully return `{exists: false, table}`. See the README for details.
 
@@ -33,8 +28,8 @@ Accelerate AI workflows with self-healing tools.
 | `mysql_get_indexes`    | SHOW INDEX FROM table                 | `tableName` |
 | `mysql_enable_versioning`| Enable OCC on a table                   | `tableName` |
 | `mysql_disable_versioning`| Disable OCC on a table                  | `tableName` |
-| `mysql_check_version`  | Get current _version of a row         | `tableName`, `id` |
-| `mysql_conditional_update`| Update row conditionally. **v3.2.2:** Aliases for data/conditions | `tableName`, `updates`, `conditions` |
+| `mysql_check_version`  | Get current _version of a row         | `tableName`, `id`, `idColumn` (optional) |
+| `mysql_conditional_update`| Update row conditionally. **v3.2.2:** Aliases for data/conditions | `tableName`, `updates`, `conditions`, `expectedVersion` |
 
 ---
 

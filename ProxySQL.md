@@ -5,9 +5,7 @@
 
 
 ## 🚀 Value Proposition
-Unleash mission-critical high availability and zero-latency routing. Command database routing instantly. Monitor cluster health effortlessly. Perform zero-downtime management through the admin interface.
-
-Harness ProxySQL within our comprehensive suite of 241 tools. Ensure your infrastructure scales effortlessly. Route traffic flawlessly for massive AI workloads.
+Unleash mission-critical high availability and zero-latency routing. Command database routing instantly, monitor cluster health effortlessly, and perform zero-downtime management through the admin interface. Harness ProxySQL within our comprehensive suite of 241 tools to ensure your infrastructure scales effortlessly and routes traffic flawlessly for massive AI workloads.
 
 ---
 

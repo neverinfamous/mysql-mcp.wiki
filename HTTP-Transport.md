@@ -243,7 +243,13 @@ MYSQL_DATABASE=production
 | `--oauth-enabled`    | `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.1 authentication            |
 | `--oauth-issuer`     | `OAUTH_ISSUER`       | —           | OAuth 2.1 issuer URL                       |
 | `--oauth-audience`   | `OAUTH_AUDIENCE`     | —           | OAuth 2.1 audience                         |
-| `--audit-log`        | `AUDIT_LOG_PATH`     | —           | Enable JSONL forensic logging and tokens   |
+| `--audit-log`        | —                    | —           | Enable JSONL forensic logging and tokens   |
+| `--audit-backup`     | —                    | `false`     | Enable audit backups                       |
+| `--audit-reads`      | —                    | `false`     | Include read-scope tool calls in audit log |
+| `--audit-redact`     | —                    | `false`     | Redact sensitive arguments in audit log    |
+| `--audit-log-max-size` | —                  | —           | Max file size before rotation (bytes)      |
+| `--audit-backup-data` | —                   | `false`     | Include sample data in pre-mutation snaps  |
+| `--audit-backup-max-size` | —               | —           | Max table size in bytes for data capture   |
 
 ---
 

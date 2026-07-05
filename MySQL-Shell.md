@@ -5,15 +5,12 @@
 
 
 ## 🚀 Value Proposition
-Unlock the full potential of your database with our Enterprise-grade MySQL Shell integration. Execute blazing-fast migrations and zero-downtime operations directly from the AI agent.
-
-Empower your AI agents with native capabilities. Execute complex data operations seamlessly. Command your infrastructure securely. Enjoy seamless schema management. Access all 241 specialized tools.
+Unlock the full potential of your database with our Enterprise-grade MySQL Shell integration. Execute blazing-fast migrations and zero-downtime operations directly from the AI agent. Empower your AI agents with native capabilities to execute complex data operations seamlessly, command your infrastructure securely, enjoy seamless schema management, and access all 241 specialized tools.
 
 ---
 
 ## Accelerate Deployment (Prerequisites)
 
-- **MySQL Shell 8.0+** installed
 - MySQL Shell binary accessible (in PATH or via environment variable)
 - **Version Compatibility**: MySQL Shell version should match or be newer than your MySQL Server version
 

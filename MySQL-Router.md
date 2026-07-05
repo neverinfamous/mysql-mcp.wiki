@@ -5,7 +5,7 @@
 
 
 ## 🚀 Value Proposition
-Transform your cluster monitoring with our battle-tested, enterprise-grade REST API integration...
+Transform your cluster monitoring with our battle-tested, enterprise-grade REST API integration. Manage, monitor, and route with zero latency.
 
 ---
 
