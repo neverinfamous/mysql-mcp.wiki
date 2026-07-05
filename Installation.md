@@ -1,9 +1,13 @@
 # Installation
 
+[![npm version](https://img.shields.io/npm/v/mysql-mcp.svg)](https://npmjs.org/package/mysql-mcp) [![License](https://img.shields.io/npm/l/mysql-mcp.svg)](https://github.com/neverinfamous/mysql-mcp/blob/main/LICENSE) [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/)  
+[![Model Context Protocol](https://img.shields.io/badge/MCP-Protocol-purple.svg)](https://modelcontextprotocol.io/) [![Docker Support](https://img.shields.io/badge/Docker-Ready-blue.svg)](https://www.docker.com/)
+
+
 ## 🚀 Value Proposition
 Deploy the ultimate AI-native MySQL agent. Automate complex data operations instantly. Accelerate enterprise database management. Secure your connections with OAuth 2.1. Maximize token efficiency with Code Mode.
 
-**mysql-mcp** (v3.2.2) is the premier Enterprise-grade MySQL MCP Server. It features robust OAuth 2.1 authentication. Access 241 specialized tools instantly. Code Mode (`mysql_execute_code`) dramatically reduces token usage (70–90%). Integrate seamlessly with your enterprise infrastructure. Deploy an unparalleled toolkit for intelligent data operations. Leverage advanced auditing and high-performance connection pooling. Slash AI costs with token-optimized payloads. Rely on deterministic error handling for autonomous recovery.
+**mysql-mcp** (v3.2.2) is the premier Enterprise-grade MySQL MCP Server. It features robust OAuth 2.1 authentication. Access 241 specialized tools instantly. Code Mode (`mysql_execute_code`) dramatically reduces token usage (70–90%). Integrate seamlessly with your enterprise infrastructure. Deploy an unparalleled toolkit for intelligent data operations. Leverage audit and token logging and high-performance connection pooling. Slash AI costs with token-optimized payloads. Rely on deterministic error handling for autonomous recovery.
 
 ## Check Your Prerequisites
 
