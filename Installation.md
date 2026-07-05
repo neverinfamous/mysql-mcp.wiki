@@ -5,7 +5,7 @@
 
 
 ## 🚀 Value Proposition
-Deploy the ultimate AI-native MySQL agent and instantly automate complex, mission-critical data operations. Accelerate enterprise database management by securely exposing 243 specialized tools directly to your AI workflows. 
+Deploy the ultimate AI-native MySQL agent and instantly automate complex, mission-critical data operations. Accelerate enterprise database management by securely exposing 241 specialized tools directly to your AI workflows. 
 
 **mysql-mcp** (v3.2.2) is the premier Enterprise-grade MySQL MCP Server. It features impenetrable OAuth 2.1 authentication, high-performance connection pooling, and token-optimized payloads that slash AI execution costs. Harness the revolutionary Code Mode (`mysql_execute_code`) to reduce token usage by 70–90%, while relying on deterministic error handling to guarantee autonomous, self-healing recovery across your entire infrastructure.
 

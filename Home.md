@@ -4,7 +4,7 @@
 [![Model Context Protocol](https://img.shields.io/badge/MCP-Protocol-purple.svg)](https://modelcontextprotocol.io/) [![Docker Support](https://img.shields.io/badge/Docker-Ready-blue.svg)](https://www.docker.com/)
 
 
-_Enterprise-grade MySQL MCP Server with OAuth 2.1, 243 Specialized Tools, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
+_Enterprise-grade MySQL MCP Server with OAuth 2.1, 241 Specialized Tools, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
 
 [![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp) [![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/mysql-mcp)](https://hub.docker.com/r/writenotenow/mysql-mcp) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 <br>
@@ -14,7 +14,7 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, 243 Specialized Tools, and Co
 
 ## 🤔 Discover mysql-mcp
 
-A **MySQL MCP Server** (v3.2.2) enables AI assistants to interact with MySQL databases. We use the Model Context Protocol. We guarantee **deterministic error handling**. We provide **243 Specialized Tools** across **28 Tool Groups**. Monitor with **22 Observability Resources**. Navigate via **16 Shortcuts**. Automate with **19 AI-powered prompts**. Achieve superior database operations and administration.
+A **MySQL MCP Server** (v3.2.2) enables AI assistants to interact with MySQL databases. We use the Model Context Protocol. We guarantee **deterministic error handling**. We provide **241 Specialized Tools** across **28 Tool Groups**. Monitor with **22 Observability Resources**. Navigate via **16 Shortcuts**. Automate with **19 AI-powered prompts**. Achieve superior database operations and administration.
 
 ## 🚀 Value Proposition
 
@@ -27,7 +27,7 @@ mysql-mcp transforms database interactions for AI agents. It eliminates multi-st
 | [[Installation]]   | Prerequisites and setup guide                   |
 | [[Configuration]]  | Environment variables, MCP client configs       |
 | [[Tool-Filtering]] | Reduce tool count for IDE limits                |
-| [[Tools]] | Complete list of all 243 tools                  |
+| [[Tools]] | Complete list of all 241 tools                  |
 | [[Code-Mode]]      | Sandboxed code execution (`mysql_execute_code`) (70-90% token savings) |
 | [[Resources]]      | Database observability (22 resources)           |
 | [[Prompts]]        | AI-powered workflows (19 prompts)               |
@@ -40,7 +40,7 @@ mysql-mcp transforms database interactions for AI agents. It eliminates multi-st
 
 ## 🔥 Leverage Core Features
 
-- **243 MySQL Tools** across 28 categories
+- **241 MySQL Tools** across 28 categories
 - **Deterministic Error Handling** — all errors extend `MySQLMcpError` (9 categories) returning enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions.
 - **Adaptive Instruction Architecture** — dynamic loading of help content based on active tool groups to ensure clients stay within token limits
 - **Resource Subscriptions** — native MCP subscriptions (`resources/subscribe`) for real-time schema and status update notifications
@@ -61,7 +61,7 @@ mysql-mcp transforms database interactions for AI agents. It eliminates multi-st
 
 The `mysql-mcp` project is organized into modular directories under `src/`:
 
-- `src/adapters/` — Database driver adapters and the 243 tool implementations (utilizing the Dual-Schema Pattern: `z.object()` Base and `z.preprocess()` wrapper)
+- `src/adapters/` — Database driver adapters and the 241 tool implementations (utilizing the Dual-Schema Pattern: `z.object()` Base and `z.preprocess()` wrapper)
 - `src/audit/` — JSONL forensic logging and token tracking
 - `src/auth/` — OAuth 2.1 authentication flow
 - `src/cli/` — CLI argument parsing and help output

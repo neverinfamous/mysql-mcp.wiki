@@ -6,7 +6,7 @@
 
 ## 🚀 Value Proposition
 
-Maintain surgical precision over your AI agent's capabilities. With fine-grained tool filtering, you can seamlessly navigate restrictive AI IDE tool limits and ensure zero-token waste. Instantly tailor our comprehensive suite of 243 specialized tools into hyper-focused, domain-specific toolkits—optimizing context windows and empowering autonomous workflows to execute with unmatched efficiency and control.
+Maintain surgical precision over your AI agent's capabilities. With fine-grained tool filtering, you can seamlessly navigate restrictive AI IDE tool limits and ensure zero-token waste. Instantly tailor our comprehensive suite of 241 specialized tools into hyper-focused, domain-specific toolkits—optimizing context windows and empowering autonomous workflows to execute with unmatched efficiency and control.
 
 ---
 
@@ -89,7 +89,7 @@ Start with a shortcut and add individual groups as needed:
    - `starter,+spatial` → Enables starter AND spatial tools.
 
 2. **Legacy/Exclusion Mode:** Start with `-group`.
-   - `-ecosystem` → Enables ALL 243 tools, then removes ecosystem.
+   - `-ecosystem` → Enables ALL 241 tools, then removes ecosystem.
    - **Warning:** This will exceed tool limits in most IDEs.
 
 **Syntax Reference:**
@@ -161,6 +161,6 @@ If you need fine-grained control, use individual groups:
 
 ## Expand Your Knowledge (See Also)
 
-- [[Tools]] - Complete list of all 243 tools
+- [[Tools]] - Complete list of all 241 tools
 - [[Code-Mode]] - Code Mode API documentation
 - [[Configuration]] - MCP client configuration

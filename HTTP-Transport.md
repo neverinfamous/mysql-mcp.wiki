@@ -201,7 +201,7 @@ For production deployments, use a structured `.env` file following fleet groupin
 MCP_TRANSPORT=http
 MYSQLMCP_PORT=3001
 MCP_HOST=0.0.0.0
-TRUST_PROXY=true
+TRUST_PROXY=false
 MCP_RATE_LIMIT_MAX=100
 
 # Database

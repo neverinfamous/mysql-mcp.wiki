@@ -15,7 +15,7 @@
 - [Dual HTTP & SSE Transport](HTTP-Transport)
 - [Tool Filtering](Tool-Filtering)
 - [Code Mode](Code-Mode)
-- [Tool Reference (243)](Tools)
+- [Tool Reference (241)](Tools)
 
 ---
 

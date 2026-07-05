@@ -6,9 +6,9 @@
 
 ## 🚀 Value Proposition
 
-Experience a paradigm shift in AI efficiency. **Code Mode** obliterates **70–90% of token costs**. We multiplex 243 tools into a lightning-fast V8 sandbox. Execute complex, multi-step orchestrations in one call. Eliminate massive back-and-forth token overhead. Enforce absolute enterprise-grade security through Air-Gapped V8 Isolate Execution and uncompromising execution speed.
+Experience a paradigm shift in AI efficiency. **Code Mode** obliterates **70–90% of token costs**. We multiplex 241 tools into a lightning-fast V8 sandbox. Execute complex, multi-step orchestrations in one call. Eliminate massive back-and-forth token overhead. Enforce absolute enterprise-grade security through Air-Gapped V8 Isolate Execution and uncompromising execution speed.
 
-**Code Mode** (`mysql_execute_code`) revolutionizes tool access. It provides 243 tools through one JavaScript sandbox. It eliminates massive token overhead. It reduces token usage by 70–90%. All presets include it by default. We multiplexed `codemode` to all tools.
+**Code Mode** (`mysql_execute_code`) revolutionizes tool access. It provides 241 tools through one JavaScript sandbox. It eliminates massive token overhead. It reduces token usage by 70–90%. All presets include it by default. We multiplexed `codemode` to all tools.
 
 Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a native **isolated-vm sandbox** — a fully isolated V8 engine instance. The sandbox safely invokes host functions through synchronous reference callbacks. This provides:
 
@@ -156,7 +156,7 @@ Code Mode (`codemode` group) is **automatically included in all tool filtering p
 
 ## ⚡ Deploy Code Mode Only
 
-If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to 243 tools' worth of capability through the `mysql.*` API:
+If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to 241 tools' worth of capability through the `mysql.*` API:
 
 ```json
 {

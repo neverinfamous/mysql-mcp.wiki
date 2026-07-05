@@ -7,7 +7,7 @@
 ## 🚀 Value Proposition
 Supercharge your AI workloads with unparalleled speed and efficiency. **mysql-mcp** is an Enterprise-grade MySQL MCP Server engineered for massive scale and shattering performance bottlenecks. 
 
-Deploying in production requires tuning to unlock full potential. Tune connection pooling and schema caching. Leverage our revolutionary Code Mode. Slash token costs by up to 90%. Deliver instantaneous responses across all 243 specialized tools. This guide covers configuration knobs to maximize your architecture.
+Deploying in production requires tuning to unlock full potential. Tune connection pooling and schema caching. Leverage our revolutionary Code Mode. Slash token costs by up to 90%. Deliver instantaneous responses across all 241 specialized tools. This guide covers configuration knobs to maximize your architecture.
 
 ## 1. Optimize Schema Caching (`METADATA_CACHE_TTL_MS`)
 
@@ -49,13 +49,13 @@ mysql-mcp uses `mysql2` connection pooling. Pool configuration directly impacts 
 
 ## 3. Implement Tool Filtering Strategies
 
-Exposing all 243 tools to an LLM simultaneously carries a severe performance penalty. It increases the system prompt payload, costing more tokens and slowing Time-To-First-Token (TTFT).
+Exposing all 241 tools to an LLM simultaneously carries a severe performance penalty. It increases the system prompt payload, costing more tokens and slowing Time-To-First-Token (TTFT).
 
 ### The Impact of Filters
 
 The `--tool-filter` CLI flag (or `TOOL_FILTER` env var) selectively mounts only the tools your agent needs.
 
-- **No filter (all 243 tools):** High latency, high token cost. Exceeds most IDE limits.
+- **No filter (all 241 tools):** High latency, high token cost. Exceeds most IDE limits.
 - **`starter` (43 tools):** Recommended default. Core CRUD, JSON, transactions, text, and Code Mode. Reduces tool payload by ~82%.
 - **`dba-monitor` (43 tools):** For operations/DBA agents. Performance, monitoring, sys schema, optimization.
 - **`codemode` (1 tool):** Ultimate minimalism. One tool with full database API access.

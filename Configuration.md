@@ -212,9 +212,9 @@ For security, use environment variables instead of connection strings:
 | `MYSQLMCP_PORT`      | `3001`      | HTTP port for http/sse transports (Alias: `PORT`)              |
 | `MCP_AUTH_TOKEN`     | -           | Simple bearer token for HTTP authentication                    |
 | `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
-| `TRUST_PROXY`        | `true`      | Trust X-Forwarded-For for client IP                            |
-| `MCP_ENABLE_HSTS`    | `true`      | Enable HTTP Strict Transport Security                          |
-| `MCP_METRICS_EXPORT` | `true`      | Enable prometheus metrics endpoint `/metrics`                  |
+| `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
+| `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |
+| `MCP_METRICS_EXPORT` | `false`     | Enable prometheus metrics endpoint `/metrics`                  |
 | `MYSQL_ROUTER_URL`   | -           | URL for MySQL Router REST API                                  |
 | `MYSQL_ROUTER_USER`  | -           | Username for MySQL Router REST API                             |
 | `MYSQL_ROUTER_PASSWORD` | -        | Password for MySQL Router REST API                             |
@@ -225,7 +225,7 @@ For security, use environment variables instead of connection strings:
 | `PROXYSQL_PASSWORD`  | -           | ProxySQL admin password                                        |
 | `MYSQLSH_PATH`       | -           | Path to mysqlsh executable                                     |
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
-| `ALLOWED_IO_ROOTS`   | `C:/temp,/tmp` | JSON array or comma list of allowed paths for HTTP/SSE and shell tools |
+| `ALLOWED_IO_ROOTS`   | _none_         | JSON array or comma list of allowed paths for HTTP/SSE and shell tools |
 
 
 #### OAuth
@@ -233,7 +233,7 @@ For security, use environment variables instead of connection strings:
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.1 authentication                                |
 | `OAUTH_ISSUER`       | `http://localhost:8080/realms/mysql-mcp` | OAuth issuer URL                                               |
-| `OAUTH_AUDIENCE`     | `mysql-mcp` | OAuth audience                                                 |
+| `OAUTH_AUDIENCE`     | `mysql-mcp-client` | OAuth audience                                                 |
 | `OAUTH_JWKS_URI`     | -           | JWKS URI (auto-discovered)                                     |
 | `OAUTH_CLOCK_TOLERANCE` | -        | Clock tolerance in seconds                                     |
 
