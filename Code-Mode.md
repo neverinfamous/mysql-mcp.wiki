@@ -2,9 +2,9 @@
 
 ## 🚀 Value Proposition
 
-Experience a paradigm shift in AI efficiency: **Code Mode** obliterates up to **90% of token costs**. By seamlessly multiplexing all 241 specialized tools into a single, lightning-fast isolated V8 sandbox, your AI agents can execute breathtakingly complex, multi-step orchestrations in just one call. Eliminate massive back-and-forth token overhead while enforcing absolute enterprise-grade security and uncompromising execution speed.
+Experience a paradigm shift in AI efficiency. **Code Mode** obliterates up to **90% of token costs**. We multiplex 241 tools into a lightning-fast V8 sandbox. Execute complex, multi-step orchestrations in one call. Eliminate massive back-and-forth token overhead. Enforce absolute enterprise-grade security and uncompromising execution speed.
 
-**Code Mode** (`mysql_execute_code`) is a revolutionary approach that provides access to all 241 tools through a single JavaScript sandbox, eliminating the massive token overhead of multi-step tool calls. It dramatically reduces token usage (up to 90%) and is included by default in all presets. `codemode` has now been multiplexed to all tools.
+**Code Mode** (`mysql_execute_code`) is a revolutionary approach that provides access to 241 tools through a single JavaScript sandbox, eliminating the massive token overhead of multi-step tool calls. It dramatically reduces token usage (up to 90%) and is included by default in all presets. `codemode` has now been multiplexed to all tools.
 
 Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a native **isolated-vm sandbox** — a fully isolated V8 engine instance. The sandbox safely invokes host functions through synchronous reference callbacks. This provides:
 
@@ -209,7 +209,7 @@ Code Mode (`codemode` group) is **automatically included in all tool filtering p
 
 ## ⚡ Code Mode Only (Maximum Token Savings)
 
-If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to all 241 tools' worth of capability through the `mysql.*` API:
+If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to 241 tools' worth of capability through the `mysql.*` API:
 
 ```json
 {

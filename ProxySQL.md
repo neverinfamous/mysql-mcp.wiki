@@ -1,9 +1,9 @@
 # ProxySQL Configuration
 
 ## Value Proposition
-Achieve ultimate high availability and seamless load balancing with our Enterprise-grade ProxySQL integration. Command your database routing, monitor cluster health, and perform zero-downtime management directly through the admin interface. 
+Achieve high availability and seamless load balancing with Enterprise-grade ProxySQL. Command database routing instantly. Monitor cluster health effortlessly. Perform zero-downtime management through the admin interface.
 
-Harness the full power of ProxySQL within our comprehensive suite of 241 tools to ensure your infrastructure scales effortlessly, routing traffic flawlessly to meet the demands of massive AI workloads.
+Harness ProxySQL within our comprehensive suite of 241 tools. Ensure your infrastructure scales effortlessly. Route traffic flawlessly for massive AI workloads.
 
 ---
 
@@ -113,7 +113,7 @@ This exposes only the 11 ProxySQL management tools.
 
 ### v3.2.2 Updates
 - **Enterprise Security**: Implemented OAuth 2.1 validator middleware for secure integrations.
-- **Dual-Schema Pattern**: Tools use a `z.preprocess()` wrapper for handler parsing to support aliases.
+- **Dual-Schema Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a `z.preprocess()` wrapper for handler parsing to support aliases and coercion without breaking standard JSON Schema generation.
 - **Graceful error handling**: All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()` (including success, error, code, category, suggestion, and recoverable fields). Never raw MCP exceptions. Errors include a `suggestion` field for remediation and a `recoverable` flag for autonomous healing.
 
 ### v3.0.2 Changes

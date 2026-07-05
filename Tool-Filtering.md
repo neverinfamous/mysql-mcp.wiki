@@ -1,7 +1,7 @@
 # Tool Filtering
 
 ## Value Proposition
-Maintain access to exactly what you need. Stay within AI IDE limits seamlessly. Filter our comprehensive suite of 241 specialized tools effortlessly.
+Maintain access to exactly what you need. Stay within AI IDE limits seamlessly. Filter our suite of 241 specialized tools effortlessly.
 
 ---
 

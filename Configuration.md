@@ -2,7 +2,7 @@
 
 ## 🚀 Value Proposition
 
-Seamlessly deploy **mysql-mcp** across any infrastructure with ultimate flexibility. Whether you are running locally via `stdio` or scaling out with streamable HTTP transports, our zero-friction configuration adapts to your needs. Lock down connections with ironclad OAuth 2.1 and TLS, effortlessly manage high-performance connection pools, and fine-tune every parameter to achieve the perfect balance of blistering speed and uncompromising safety.
+Seamlessly deploy **mysql-mcp** across any infrastructure with ultimate flexibility. Run locally via `stdio`. Scale out with streamable HTTP transports. Our zero-friction configuration adapts to your needs. Lock down connections with OAuth 2.1 and TLS. Manage high-performance connection pools effortlessly. Fine-tune parameters for blistering speed and safety.
 
 This page covers MCP client configuration, environment variables, and database connection scenarios.
 
@@ -10,7 +10,7 @@ This page covers MCP client configuration, environment variables, and database c
 
 ## Server Configuration Examples
 
-The server environment supports external configuration files. Reference `mcp-config-example.json` and `server-config-example.json` in the repository root for fully working templates.
+The server environment supports external configuration files. Reference `.env.example`, `mcp-config-example.json`, and `docker-compose.yml` in the repository root for fully working templates.
 
 ## MCP Client Configuration
 

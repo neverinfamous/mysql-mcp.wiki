@@ -2,7 +2,7 @@
 
 ## 🚀 Value Proposition
 
-Unleash the full potential of your AI agents with **mysql-mcp's** state-of-the-art **Adaptive Instruction Architecture**. Built for mission-critical enterprise environments, it guarantees unprecedented efficiency, ironclad security, and limitless scalability. Drastically slash token consumption with native V8 sandboxing, seamlessly toggle between dynamic transports, and lock down your data with zero-trust OAuth 2.1 compliance.
+Unleash your AI agents with **mysql-mcp's** **Adaptive Instruction Architecture**. Built for mission-critical enterprise environments. It guarantees unprecedented efficiency, ironclad security, and limitless scalability. Slash token consumption with V8 sandboxing. Toggle dynamic transports seamlessly. Lock down data with OAuth 2.1.
 
 For the complete architectural layout, logic flows, and module tree, please see the [`code-map.md`](https://github.com/neverinfamous/mysql-mcp/blob/main/test-server/code-map.md) file in the main repository.
 
@@ -11,7 +11,7 @@ The `mysql-mcp` project uses the Adaptive Instruction Architecture, where modula
 ## Core Capabilities
 - **241 Specialized Tools** distributed across **28 Tool Groups** to handle everything from CRUD to Spatial analysis.
 - **16 Shortcuts** (Tool Filtering) to easily configure context-friendly setups.
-- **21 Observability Resources** and **28 AI-Powered Prompts** to empower proactive agent workflows.
+- **19 Observability Resources** and **19 AI-Powered Prompts** to empower proactive agent workflows.
 
 ## Infrastructure & Transport
 - **Code Mode Execution**: Powered by an `isolated-vm` sandbox, massively reducing token overhead with a strict 100KB payload cap and built-in rate limiting.

@@ -2,7 +2,7 @@
 
 ## 🚀 Value Proposition
 
-Command unparalleled performance in the most demanding, mission-critical environments. Effortlessly scale your high-concurrency AI orchestrations without breaking a sweat. From precision-tuning connection pools and optimizing massive vector stores to managing aggressive schema caching and maximizing token budgets with Code Mode, this guide ensures your infrastructure runs at absolute peak efficiency.
+Command unparalleled performance in mission-critical environments. Scale high-concurrency AI orchestrations effortlessly. Precision-tune connection pools. Optimize massive vector stores. Manage aggressive schema caching. Maximize token budgets with Code Mode. Ensure your infrastructure runs at peak efficiency.
 
 When deploying mysql-mcp in mission-critical production environments, especially for massive datasets, high-concurrency AI orchestrations, or advanced vector search, mastering its scaling characteristics is paramount for unlocking peak performance. This guide covers connection pool sizing, vector storage, schema caching, maintenance operations, InnoDB buffer pool monitoring, and token budgets.
 
