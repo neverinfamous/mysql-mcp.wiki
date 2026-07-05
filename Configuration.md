@@ -231,8 +231,8 @@ For security, use environment variables instead of connection strings:
 #### OAuth
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.1 authentication                                |
-| `OAUTH_ISSUER`       | `http://localhost:8080/realms/mysql-mcp` | OAuth issuer URL                                               |
+| `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.1 authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
+| `OAUTH_ISSUER`       | `http://localhost:8080/realms/mysql-mcp` | OAuth issuer URL (local development default)                   |
 | `OAUTH_AUDIENCE`     | `mysql-mcp-client` | OAuth audience                                                 |
 | `OAUTH_JWKS_URI`     | -           | JWKS URI (auto-discovered)                                     |
 | `OAUTH_CLOCK_TOLERANCE` | -        | Clock tolerance in seconds                                     |
@@ -247,6 +247,7 @@ For security, use environment variables instead of connection strings:
 | `LOG_LEVEL`                 | `info`   | Log verbosity: `debug`, `info`, `warn`, `error`                        |
 | `CODEMODE_ISOLATION`        | `isolate` | Sandbox mode (only native `isolate` is supported) |
 | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Maximum Code Mode result payload in bytes (default 100KB, cap 50MB)       |
+| `CODE_MODE_RATE_LIMIT`      | `60`     | Hardcoded V8 isolate limitation for max Code Mode executions per minute   |
 
 
 > **Tip:** Lower `METADATA_CACHE_TTL_MS` for development (e.g., `5000`), or increase for production with stable schemas (e.g., `300000` = 5 min).

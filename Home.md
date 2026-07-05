@@ -14,7 +14,7 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, 241 Specialized Tools, and Co
 
 ## 🤔 Discover mysql-mcp
 
-A **MySQL MCP Server** (v3.2.2) enables AI assistants to interact with MySQL databases. We use the Model Context Protocol. We guarantee **deterministic error handling**. We provide **241 Specialized Tools** across **28 Tool Groups**. Monitor with **22 Observability Resources**. Navigate via **16 Shortcuts**. Automate with **19 AI-powered prompts**. Achieve superior database operations and administration.
+The **MySQL MCP Server** enables AI assistants to interact with MySQL databases. We use the Model Context Protocol. We guarantee **deterministic error handling**. We provide **241 Specialized Tools** across **28 Tool Groups**. Monitor with **22 Observability Resources**. Navigate via **16 Shortcuts**. Automate with **19 AI-powered prompts**. Achieve superior database operations and administration.
 
 ## 🚀 Value Proposition
 

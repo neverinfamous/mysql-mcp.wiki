@@ -6,7 +6,7 @@
 
 ## 🚀 Value Proposition
 
-Experience a paradigm shift in AI efficiency. **Code Mode** obliterates **70–90% of token costs**. We multiplex 241 tools into a lightning-fast V8 sandbox. Execute complex, multi-step orchestrations in one call. Eliminate massive back-and-forth token overhead. Enforce absolute enterprise-grade security through Air-Gapped V8 Isolate Execution and uncompromising execution speed.
+Experience a paradigm shift in AI efficiency. **Code Mode** obliterates **70–90% of token costs**, resulting in massive monetary savings on your LLM API bills. We multiplex 241 tools into a lightning-fast V8 sandbox. Execute complex, multi-step orchestrations in one call. Eliminate massive back-and-forth token overhead. Enforce absolute enterprise-grade security through Air-Gapped V8 Isolate Execution and uncompromising execution speed.
 
 **Code Mode** (`mysql_execute_code`) revolutionizes tool access. It provides 241 tools through one JavaScript sandbox. It eliminates massive token overhead. It reduces token usage by 70–90%. All presets include it by default. We multiplexed `codemode` to all tools.
 
@@ -143,8 +143,7 @@ Code Mode replaces multiple sequential tool calls with one execution:
 >
 > For maximum savings, use `--tool-filter codemode` to run with Code Mode as your only tool. See the section below for configuration.
 
-> [!NOTE]
-> **AntiGravity Users:** Server instructions are automatically sent to MCP clients during initialization. However, AntiGravity does not currently support MCP server instructions. For optimal Code Mode usage in AntiGravity, point the agent to the [[Tool-Reference]] wiki page.
+> **AntiGravity Users:** Server instructions are automatically sent to MCP clients during initialization. However, AntiGravity does not currently support MCP server instructions. For optimal Code Mode usage in AntiGravity, point the agent to the [[Tools]] wiki page.
 
 ---
 
@@ -189,5 +188,5 @@ This exposes just `mysql_execute_code`. The agent writes JavaScript against the 
 ## 🔗 Explore Related Topics
 
 - [[Tool-Filtering]] — Presets and custom tool filtering
-- [[Tool-Reference]] — Complete tool list
+- [[Tools]] — Complete tool list
 - [[Configuration]] — MCP client configuration

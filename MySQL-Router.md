@@ -5,7 +5,7 @@
 
 
 ## 🚀 Value Proposition
-Transform your cluster monitoring with our battle-tested, enterprise-grade REST API integration. Manage, monitor, and route with zero latency.
+Transform your cluster monitoring with our battle-tested, enterprise-grade REST API integration. Manage, monitor, and route with zero latency. Enforce absolute zero-trust security while driving massive token savings across LLM operations.
 
 ---
 
@@ -224,6 +224,6 @@ mysqlsh --uri cluster_admin:password@localhost:3307 --js \
 
 ## Expand Your Knowledge (See Also)
 
-- [[Tool-Reference]] - Complete tool list
+- [[Tools]] - Complete tool list
 - [[Tool-Filtering]] - Custom tool filtering
 - [[Configuration]] - General configuration

@@ -7,7 +7,7 @@
 ## 🚀 Value Proposition
 Accelerate your development cycle by visually testing all 241 tools in real-time. Debug complex AI workflows, securely verify OAuth 2.1 integrations, and interactively inspect Code Mode executions with unprecedented clarity. With one-click configuration exports for instant IDE integration, the MCP Inspector transforms troubleshooting into a seamless, high-velocity experience.
 
-Use the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) to visually test and debug **mysql-mcp** (v3.2.2). Test our unparalleled Enterprise-grade toolkit interactively. Access all 241 specialized tools. Evaluate our revolutionary Code Mode (`mysql_execute_code`). Code Mode dramatically reduces token usage (70–90%). Verify highly secure OAuth 2.1 integration. The Inspector provides an interactive web UI. Browse tools, resources, and prompts effortlessly.
+Use the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) to visually test and debug **mysql-mcp**. Test our unparalleled Enterprise-grade toolkit interactively. Access all 241 specialized tools. Evaluate our revolutionary Code Mode (`mysql_execute_code`). Code Mode dramatically reduces token usage (70–90%). Verify highly secure OAuth 2.1 integration. The Inspector provides an interactive web UI. Browse tools, resources, and prompts effortlessly.
 
 > **Note:** We recommend Node.js 24+ to satisfy both the mysql-mcp server and MCP Inspector requirements simultaneously.
 
@@ -85,7 +85,12 @@ docker run --rm --network host ghcr.io/modelcontextprotocol/inspector:latest
 
 ---
 
-## Expand Your Knowledge (External Resources)
+## Expand Your Knowledge
+
+- [[Tools]] - Complete tool list
+- [[Code-Mode]] - Code Mode documentation
+
+### External Resources
 
 - [MCP Inspector GitHub](https://github.com/modelcontextprotocol/inspector)
 - [MCP Inspector Documentation](https://modelcontextprotocol.io/docs/tools/inspector)

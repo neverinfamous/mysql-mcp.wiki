@@ -5,9 +5,14 @@
 
 ## 🚀 Value Proposition
 
-Ensure total database compliance and security tracking without sacrificing performance. `mysql-mcp`'s Audit Trail tools empower your AI to seamlessly list, restore, and diff schema snapshots over time. Track database drift instantly and safely simulate disaster recovery with dry-run capabilities.
+Ensure total database compliance and security tracking without sacrificing performance. `mysql-mcp`'s Audit Trail tools empower your AI to seamlessly list, restore, and diff schema snapshots over time. Track database drift instantly, enforce SOC2/HIPAA compliance, and safely simulate disaster recovery with dry-run capabilities.
 | Tool                         | Scope   | Parameters                                           | Description                                   |
 | ---------------------------- | ------- | ---------------------------------------------------- | --------------------------------------------- |
+| `mysql_audit_search`         | Read    | `limit`, `offset`, `filters`                         | Search and filter system audit logs           |
+| `mysql_audit_list_backups`   | Read    | (None)                                               | List available snapshots                      |
+| `mysql_audit_restore_backup` | Admin   | `backupId`, `dryRun`                                 | Restore a snapshot                            |
+| `mysql_audit_diff_backup`    | Read    | `backupId`                                           | Diff a snapshot                               |
+
 - **[Resources](Resources)** — `mysql://audit` resource details
 - **[Code Mode](Code-Mode)** — Admin scope requirements and native isolated-vm sandbox
-- **[Tool Reference](Tool-Reference)** — Full tool list with scope groups
+- **[Tools](Tools)** — Full tool list with scope groups

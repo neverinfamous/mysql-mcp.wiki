@@ -72,6 +72,9 @@ npx @neverinfamous/mysql-mcp --transport http --allowed-io-roots "C:/tmp"
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | Clock tolerance in seconds (default: 60) |
 
 ### MCP Client Configuration
+
+| Scope | Operations | Allowed Tool Groups |
+|-------|------------|---------------------|
 | `full` | All operations | All tool groups |
 
 **Note:** The `codemode` scope explicitly grants access to the `mysql_execute_code` tool.
@@ -163,4 +166,4 @@ mysql-mcp implements:
 
 - [[Configuration]] - General server configuration
 - [[Tool-Filtering]] - Control which tools are exposed
-- [[Tool-Reference]] - Complete tool documentation
+- [[Tools]] - Complete tool documentation

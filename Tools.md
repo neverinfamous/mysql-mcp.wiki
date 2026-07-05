@@ -484,4 +484,4 @@ Complete list of all **241 tools** across groups.
 
 ---
 
-_Updated for v3.2.2 — July 5, 2026_
+_Automatically generated documentation_
