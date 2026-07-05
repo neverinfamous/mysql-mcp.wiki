@@ -8,7 +8,7 @@
 
 Command unparalleled performance in mission-critical environments. Scale high-concurrency AI orchestrations effortlessly, ensuring rock-solid concurrent AI agent stability. Precision-tune connection pools. Optimize massive vector stores. Manage aggressive schema caching. Maximize token budgets with Code Mode. Ensure your infrastructure runs at peak efficiency.
 
-Mastering scaling characteristics unlocks peak performance. This is paramount for massive datasets and high-concurrency AI orchestrations. This guide covers connection pool sizing and vector storage. We also cover schema caching and maintenance operations. Monitor your InnoDB buffer pool and token budgets effectively.
+Mastering scaling characteristics unlocks peak performance. This is paramount for massive datasets and high-concurrency AI orchestrations. This guide covers connection pool sizing and vector storage. We also cover schema caching and maintenance operations. Maximize your token budget and effortlessly monitor your InnoDB buffer pool to guarantee flawless execution.
 
 ## 1. 🏊 Size Connection Pools Correctly
 
@@ -107,7 +107,7 @@ The InnoDB buffer pool is MySQL's primary memory cache for data and indexes. Its
 
 Passing raw database results to an LLM context window is the most common scaling bottleneck in MCP servers.
 
-- **Code Mode is your primary shield:** Use `mysql_execute_code` for data aggregation. Do not fetch 10,000 rows to find an anomaly. Instruct the agent to write a script. Process the rows inside the V8 sandbox. We enforce strict `isolated-vm` restrictions, a 100KB payload cap, and rate limiting. Return only the summary.
+- **Code Mode is your primary shield:** Use `mysql_execute_code` for data aggregation. Do not fetch 10,000 rows to find an anomaly. Instruct the agent to write a script. Process the rows inside the V8 sandbox. We enforce strict `isolated-vm` restrictions, a configurable payload cap (default 100KB, up to 50MB), and rate limiting. Return only the summary.
 - **Default limit:** mysql-mcp enforces a default `LIMIT 50` on `mysql_read_query`.
 - **Cursor pagination:** For scanning large tables, use the `cursor` parameter (returned as `nextCursor`) rather than `OFFSET`. `OFFSET 100000` requires MySQL to scan and discard 100,000 rows. Cursor pagination uses keyset ordering (`WHERE id > X`) which is O(1) in indexed columns.
 - **Token-saving flags:** Many tools support `compact: true`, `summary: true`, and `limit: N` to reduce YAML encoding structural overhead. Tools that truncate results return `limited: true` and `totalAvailable` so the agent knows results were capped.

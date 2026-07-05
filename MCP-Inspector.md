@@ -9,7 +9,7 @@ Accelerate your development cycle by visually testing all 241 tools in real-time
 
 Use the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) to visually test and debug **mysql-mcp** (v3.2.2). Test our unparalleled Enterprise-grade toolkit interactively. Access all 241 specialized tools. Evaluate our revolutionary Code Mode (`mysql_execute_code`). Code Mode dramatically reduces token usage (70–90%). Verify highly secure OAuth 2.1 integration. The Inspector provides an interactive web UI. Browse tools, resources, and prompts effortlessly.
 
-> **Note:** MCP Inspector requires Node.js ^22.7.5
+> **Note:** We recommend Node.js 24+ to satisfy both the mysql-mcp server and MCP Inspector requirements simultaneously.
 
 ---
 

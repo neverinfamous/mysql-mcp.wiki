@@ -108,6 +108,7 @@ docker run -p 3000:3000 docker.io/writenotenow/mysql-mcp:latest \
 - Running as a standalone network service
 
 > **💡 Tip:** Most users should use stdio mode for local development. See [[HTTP-Transport]] for complete HTTP deployment guide.
+> **Note:** The CLI defaults to port `3000`, while composed/ecosystem environments typically use `3001`.
 
 ---
 

@@ -15,12 +15,13 @@ Experience unparalleled visibility and control with Enterprise-grade observabili
 
 | Resource | Description |
 |----------|-------------|
-| `mysql://schema` | Full database schema including tables, views, and indexes |
-| `mysql://tables` | Table listing with metadata (row counts, sizes, engines) |
-| `mysql://variables` | Server configuration variables (SHOW GLOBAL VARIABLES) |
-| `mysql://status` | Server status metrics (SHOW GLOBAL STATUS) |
-| `mysql://processlist` | Active connections and currently running queries |
-| `mysql://pool` | Connection pool statistics (total, active, idle, waiting) |
+| `mysql://schema` | Complete, instantaneous blueprint of all tables, views, and indexes |
+| `mysql://tables` | High-level table metadata for rapid capacity assessment |
+| `mysql://table/{name}` | Dynamic, highly-targeted subset of tables resource for surgical precision |
+| `mysql://variables` | Live global configuration states for immediate tuning |
+| `mysql://status` | Real-time vital metrics for anomaly detection |
+| `mysql://processlist` | Live view of executing queries and active connections |
+| `mysql://pool` | Connection pool utilization metrics to guarantee scalability |
 
 ### Monitoring Resources: Real-time Health
 

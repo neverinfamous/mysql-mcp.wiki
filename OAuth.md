@@ -70,36 +70,6 @@ mysql-mcp
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | Clock tolerance in seconds (default: 60) |
 
 ### MCP Client Configuration
-
-```json
-{
-  "mcpServers": {
-    "mysql-mcp": {
-      "command": "node",
-      "args": [
-        "C:/path/to/mysql-mcp/dist/cli.js",
-        "--transport", "stdio",
-        "--mysql", "mysql://user:password@localhost:3306/database",
-        "--oauth-enabled",
-        "--oauth-issuer", "http://localhost:8080/realms/mysql-mcp",
-        "--oauth-audience", "mysql-mcp"
-      ]
-    }
-  }
-}
-```
-
----
-
-## Understand Granular Scopes
-
-mysql-mcp uses scopes to control access to tools:
-
-| Scope | Description | Tool Groups |
-|-------|-------------|-------------|
-| `read` | Read-only database queries | json, text, fulltext, performance, optimization, monitoring, router, proxysql, schema, sysschema, stats, spatial, cluster, introspection |
-| `write` | Read and write operations | core, transactions, docstore, migration, vector |
-| `admin` | Administrative operations | admin, backup, replication, partitioning, shell, events, security, roles, codemode |
 | `full` | All operations | All tool groups |
 
 **Note:** The `codemode` scope explicitly grants access to the `mysql_execute_code` tool.

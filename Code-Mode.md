@@ -21,7 +21,7 @@ Instead of spending thousands of tokens on back-and-forth tool calls, AI agents 
 - **Rate limiting** — 60 executions per minute per client, distributed via Redis (if `REDIS_URL` is set) with graceful in-memory fallback
 - **Readonly enforcement** — when `readonly: true`, write methods return structured errors instead of executing
 - **Hard timeouts** — synchronous engine-level termination if execution exceeds the configured limit
-- **Full API access** — all 28 tool groups are available via `mysql.*` (e.g., `mysql.core.readQuery()`, `mysql.json.extract()`)
+- **Full API access** — all other 27 tool groups are available via `mysql.*` (e.g., `mysql.core.readQuery()`, `mysql.json.extract()`)
 
 **Note:** Code Mode requires standard ES2020 JavaScript. Imports and CommonJS `require()` are not available within the sandbox.
 
@@ -128,32 +128,6 @@ mysql.json.help();
 To provide rich IntelliSense and validation within Code Mode, `mysql-mcp` automatically injects TypeScript type definitions into the sandbox context. This allows you to write type-safe code that is validated before execution. The types are dynamically generated based on the active tool filter, ensuring that only the tools you have access to are available in the sandbox.
 
 ### Runtime Schema Introspection
-
-You can programmatically discover API parameters and return types from within Code Mode using the `.schema()` introspection method. This is particularly useful when you need to understand the exact structure expected by a specific tool dynamically.
-
-```javascript
-// Get the Standard Schema (Zod) for the readQuery tool parameters
-// Dual-Schema Pattern is used under the hood for safe parsing
-const readQuerySchema = mysql.core.readQuery.schema();
-console.log(JSON.stringify(readQuerySchema, null, 2));
-Code Mode runs in a native **isolated-vm sandbox** — a separate V8 engine instance with its own memory space. All `mysql.*` API calls are forwarded to the host via synchronous Reference callbacks, where actual database operations execute. User code never touches the database connection directly.
-
-- **Native Isolation** — each execution spawns a fresh V8 isolate with strict memory limits and execution timeouts
-- **Memory Safety** — complete prevention of prototype pollution by design (no constructor chain escapes)
-- **Proxy constructor nullified** — `Proxy: undefined` in the sandbox context prevents meta-object protocol abuse
-- **Global object sanitization** — `eval`, `Function`, `setTimeout`, and `Math.random` are either removed or tightly restricted
-- **Timeout enforcement** — hard timeout termination if execution exceeds the limit
-- **Synchronous Callbacks** — `mysql.*` calls securely cross the isolate boundary using native Reference callbacks
-- **Egress boundary enforcement** — streaming YAML encoder aborts serialization mid-flight when result exceeds `CODE_MODE_MAX_RESULT_SIZE` (default 100KB, max 50MB)
-- **Readonly enforcement** — when `readonly: true`, write methods are replaced with stubs returning strict error responses extending `MySQLMcpError` via `formatHandlerError()`. Never raw MCP exceptions.
-- **Hard timeouts** — sandbox is terminated if execution exceeds the configured limit
-- **Rate limiting** — 60 executions per minute per client, distributed via Redis (if `REDIS_URL` is set) with graceful in-memory fallback
-- **Transaction safety** — any uncommitted transactions are automatically rolled back on completion
-- Requires `admin` scope (when OAuth is enabled)
-
----
-
-## 📉 Maximize Token Savings
 
 Code Mode replaces multiple sequential tool calls with one execution:
 

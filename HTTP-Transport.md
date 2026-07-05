@@ -86,7 +86,7 @@ Modern protocol (MCP 2025-03-26) — single endpoint, session-based:
 | `GET`    | `/mcp`   | SSE stream for server notifications              |
 | `DELETE` | `/mcp`   | Session termination                              |
 
-In **stateless mode** (`--stateless`): `GET /mcp` returns 405, `DELETE /mcp` returns 204, `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport with no session persistence.
+In **stateless mode** (`--stateless`): `GET /mcp` returns 405, `DELETE /mcp` returns 204, `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport with no session persistence, relying exclusively on synchronous HTTP request-response cycles.
 
 Sessions are managed via the `Mcp-Session-Id` header. The server returns a session ID in the response to `initialize`, and clients must include it in subsequent requests.
 
@@ -131,21 +131,6 @@ curl -X POST "http://localhost:3001/messages?sessionId=<id>" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"my-client","version":"1.0.0"}}}'
 ```
-
-### Cross-Protocol Guard
-
-Sessions are bound to their transport protocol. An SSE session ID cannot be used on the `/mcp` endpoint and vice versa — the server returns `400 Bad Request` with a descriptive error.
-
-### Utility Endpoints
-
-| Method | Endpoint                                | Purpose                                       |
-| ------ | --------------------------------------- | --------------------------------------------- |
-| `GET`  | `/health`                               | Health check (returns `{"status":"healthy"}`) |
-| `GET`  | `/.well-known/oauth-protected-resource` | OAuth 2.1 metadata (when OAuth is enabled)    |
-
----
-
-## Fortify Your Security Features
 
 ### Security Headers
 
@@ -250,6 +235,7 @@ MYSQL_DATABASE=production
 | `--audit-log-max-size` | —                  | —           | Max file size before rotation (bytes)      |
 | `--audit-backup-data` | —                   | `false`     | Include sample data in pre-mutation snaps  |
 | `--audit-backup-max-size` | —               | —           | Max table size in bytes for data capture   |
+| `--code-mode-max-result-size` | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes |
 
 ---
 

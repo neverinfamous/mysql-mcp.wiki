@@ -11,7 +11,7 @@ Deploy the ultimate AI-native MySQL agent and instantly automate complex, missio
 
 ## Check Your Prerequisites
 
-- **Node.js 24+** - Required for running the high-performance MCP server
+- **Node.js 24+** - Required to run both the high-performance MCP server and the MCP Inspector without compatibility issues.
 - **MySQL 5.7+ or 8.0+** - Enterprise server to connect to
 - **pnpm** - Package manager
 
