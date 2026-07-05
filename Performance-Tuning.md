@@ -79,7 +79,7 @@ mysql-mcp offers two paradigms for database interaction: individual tool calls (
 
 ### When to Use Code Mode (`mysql_execute_code`)
 
-- **Multi-step data pipelines:** Query a table, process results in JavaScript, query another table based on those results, return a single JSON summary.
+- **Multi-step data pipelines:** Query a table, process results in JavaScript, query another table based on those results, return a single YAML-encoded summary.
 - **Token efficiency:** 70–90% token savings. The sandboxed script processes data server-side and returns only the final answer, instead of the LLM receiving large intermediate results.
 - **Performance:** Eliminates network latency of multi-step LLM reasoning loops. The script runs in a native V8 isolate with fleet-standard restrictions, enforced heap limits, hard timeouts, and rate limiting.
 

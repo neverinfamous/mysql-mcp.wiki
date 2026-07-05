@@ -110,7 +110,7 @@ Passing raw database results to an LLM context window is the most common scaling
 - **Code Mode is your primary shield:** Use `mysql_execute_code` for data aggregation. Do not fetch 10,000 rows to find an anomaly. Instruct the agent to write a script. Process the rows inside the V8 sandbox. We enforce strict `isolated-vm` restrictions, a 100KB payload cap, and rate limiting. Return only the summary.
 - **Default limit:** mysql-mcp enforces a default `LIMIT 50` on `mysql_read_query`.
 - **Cursor pagination:** For scanning large tables, use the `cursor` parameter (returned as `nextCursor`) rather than `OFFSET`. `OFFSET 100000` requires MySQL to scan and discard 100,000 rows. Cursor pagination uses keyset ordering (`WHERE id > X`) which is O(1) in indexed columns.
-- **Token-saving flags:** Many tools support `compact: true`, `summary: true`, and `limit: N` to reduce JSON structural overhead. Tools that truncate results return `limited: true` and `totalAvailable` so the agent knows results were capped.
+- **Token-saving flags:** Many tools support `compact: true`, `summary: true`, and `limit: N` to reduce YAML encoding structural overhead. Tools that truncate results return `limited: true` and `totalAvailable` so the agent knows results were capped.
 
 ---
 

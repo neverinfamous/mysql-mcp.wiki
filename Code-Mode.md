@@ -144,7 +144,7 @@ Code Mode runs in a native **isolated-vm sandbox** — a separate V8 engine inst
 - **Global object sanitization** — `eval`, `Function`, `setTimeout`, and `Math.random` are either removed or tightly restricted
 - **Timeout enforcement** — hard timeout termination if execution exceeds the limit
 - **Synchronous Callbacks** — `mysql.*` calls securely cross the isolate boundary using native Reference callbacks
-- **Egress boundary enforcement** — streaming `JSON.stringify` replacer aborts serialization mid-flight when result exceeds `CODE_MODE_MAX_RESULT_SIZE` (default 100KB, max 50MB)
+- **Egress boundary enforcement** — streaming YAML encoder aborts serialization mid-flight when result exceeds `CODE_MODE_MAX_RESULT_SIZE` (default 100KB, max 50MB)
 - **Readonly enforcement** — when `readonly: true`, write methods are replaced with stubs returning strict error responses extending `MySQLMcpError` via `formatHandlerError()`. Never raw MCP exceptions.
 - **Hard timeouts** — sandbox is terminated if execution exceeds the configured limit
 - **Rate limiting** — 60 executions per minute per client, distributed via Redis (if `REDIS_URL` is set) with graceful in-memory fallback
