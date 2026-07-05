@@ -468,11 +468,11 @@ Accelerate AI workflows with self-healing tools.
 
 ## Code Mode (1 tool)
 
-> Execute JavaScript in an `isolated-vm` sandbox with access to all MySQL tools via `mysql.*` API. See [[Code-Mode]] for full API documentation.
+> Execute JavaScript in an `isolated-vm` sandbox with access to all MySQL tools via `mysql.*` API. See [[Code-Mode]] for full API documentation. Configure `CODE_MODE_MAX_RESULT_SIZE` max result payload (default 102400) and `METADATA_CACHE_TTL_MS` cache TTL (default 30000).
 
 | Tool                 | Description                                                          |
 | -------------------- | -------------------------------------------------------------------- |
-| `mysql_execute_code` | Code mode has been multiplexed to all tools. Execute code with access to all `mysql.*` APIs. **Params:** `code`, `timeout`, `readonly`. |
+| `mysql_execute_code` | Code Mode (`mysql_execute_code`) dramatically reduces token usage (70–90%). Execute code with access to all `mysql.*` APIs. **Params:** `code`, `timeout`, `readonly`. |
 
 ---
 

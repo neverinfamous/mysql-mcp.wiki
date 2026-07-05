@@ -2,9 +2,9 @@
 
 ## 🚀 Value Proposition
 
-Experience a paradigm shift in AI efficiency. **Code Mode** obliterates up to **90% of token costs**. We multiplex 241 tools into a lightning-fast V8 sandbox. Execute complex, multi-step orchestrations in one call. Eliminate massive back-and-forth token overhead. Enforce absolute enterprise-grade security and uncompromising execution speed.
+Experience a paradigm shift in AI efficiency. **Code Mode** obliterates **70–90% of token costs**. We multiplex 241 tools into a lightning-fast V8 sandbox. Execute complex, multi-step orchestrations in one call. Eliminate massive back-and-forth token overhead. Enforce absolute enterprise-grade security and uncompromising execution speed.
 
-**Code Mode** (`mysql_execute_code`) is a revolutionary approach that provides access to 241 tools through a single JavaScript sandbox, eliminating the massive token overhead of multi-step tool calls. It dramatically reduces token usage (up to 90%) and is included by default in all presets. `codemode` has now been multiplexed to all tools.
+**Code Mode** (`mysql_execute_code`) revolutionizes tool access. It provides 241 tools through one JavaScript sandbox. It eliminates massive token overhead. It reduces token usage by 70–90%. All presets include it by default. We multiplexed `codemode` to all tools.
 
 Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a native **isolated-vm sandbox** — a fully isolated V8 engine instance. The sandbox safely invokes host functions through synchronous reference callbacks. This provides:
 
@@ -182,7 +182,7 @@ Code Mode runs in a native **isolated-vm sandbox** — a separate V8 engine inst
 
 ## 📉 Maximize Token Savings
 
-Code Mode replaces multiple sequential tool calls with a single execution:
+Code Mode replaces multiple sequential tool calls with one execution:
 
 | Approach         | Tool Calls  | Typical Tokens |
 | ---------------- | ----------- | -------------- |

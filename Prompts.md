@@ -1,6 +1,6 @@
 # Prompts
 
-## Value Proposition
+## 🚀 Value Proposition
 Accelerate your productivity with 19 built-in, AI-powered Prompts. Eliminate guesswork and automate complex, Enterprise-grade database workflows instantly. 
 
 Our intelligent prompts orchestrate actions across 241 specialized tools. Get step-by-step guidance instantly. Perform secure schema design in seconds. Leverage **mysql-mcp**'s intelligence. Optimize your time and ensure flawless execution.

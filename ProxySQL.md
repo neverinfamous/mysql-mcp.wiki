@@ -1,6 +1,6 @@
 # ProxySQL Configuration
 
-## Value Proposition
+## 🚀 Value Proposition
 Achieve high availability and seamless load balancing with Enterprise-grade ProxySQL. Command database routing instantly. Monitor cluster health effortlessly. Perform zero-downtime management through the admin interface.
 
 Harness ProxySQL within our comprehensive suite of 241 tools. Ensure your infrastructure scales effortlessly. Route traffic flawlessly for massive AI workloads.

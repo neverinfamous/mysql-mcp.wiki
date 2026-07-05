@@ -36,15 +36,6 @@ Experience unparalleled visibility and control with Enterprise-grade observabili
 | `mysql://docstore` | Document Store collections |
 | `mysql://insights` | Business insights memo from mysql_append_insight |
 
-### Telemetry & Diagnostics: Deep Analysis
-
-| Resource | Description |
-|----------|-------------|
-| `mysql://metrics` | In-memory streaming telemetry including p50/p95/p99 latency |
-| `mysql://audit` | Recent forensic audit trail and pre-mutation snapshot stats |
-| `mysql://help/*` | Code Mode API reference and gotchas for all 28 tool groups |
-
----
 
 ## Monitor Instantly: Using Resources
 
@@ -160,29 +151,9 @@ Business insights and operational knowledge:
 - Persistent insights appended via `mysql_append_insight`
 - Contextual memory for multi-session tasks
 
-### mysql://metrics
-
-Telemetry and tool execution metrics:
-- Real-time tool usage counts and token estimates
-- p50, p95, p99 latency metrics per tool
-- Aggregated resource access statistics
-
-### mysql://audit
-
-Forensic audit trail summary:
-- Total tool calls and tokens consumed during the active session
-- Latest JSONL audit entries detailing inputs and scopes
-- Pre-mutation backup snapshot statistics
-
-### mysql://help
-
-Dynamic API reference:
-- Access `mysql://help` for Code Mode gotchas and global parameter aliases
-- Access group-specific API references via `mysql://help/[group]` (e.g., `mysql://help/core`)
-
 ---
 
 ## Expand Your Knowledge (See Also)
 
-- [[Tool-Reference]] - Complete list of all 241 tools
+- [[Tools]] - Complete list of all 241 tools
 - [[Tool-Filtering]] - Reduce tool count for IDE limits

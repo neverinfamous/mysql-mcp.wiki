@@ -3,7 +3,7 @@
 ## 🚀 Value Proposition
 Deploy the ultimate AI-native MySQL agent. Automate complex data operations instantly. Accelerate enterprise database management. Secure your connections with OAuth 2.1. Maximize token efficiency with Code Mode.
 
-**mysql-mcp** (v3.2.2) is the premier Enterprise-grade MySQL MCP Server featuring robust OAuth 2.1 authentication, 241 Specialized Tools, and revolutionary Code Mode. It integrates seamlessly with your enterprise infrastructure, providing an unparalleled toolkit for intelligent data operations, advanced auditing, and high-performance connection pooling. Payloads are heavily token-optimized (with `summary`, `limit`, and `compact` flags) to slash your AI costs, backed by deterministic error handling for autonomous recovery.
+**mysql-mcp** (v3.2.2) is the premier Enterprise-grade MySQL MCP Server. It features robust OAuth 2.1 authentication. Access 241 specialized tools instantly. Code Mode (`mysql_execute_code`) dramatically reduces token usage (70–90%). Integrate seamlessly with your enterprise infrastructure. Deploy an unparalleled toolkit for intelligent data operations. Leverage advanced auditing and high-performance connection pooling. Slash AI costs with token-optimized payloads. Rely on deterministic error handling for autonomous recovery.
 
 ## Check Your Prerequisites
 

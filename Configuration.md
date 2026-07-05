@@ -65,7 +65,7 @@ The server environment supports external configuration files. Reference `.env.ex
         "run",
         "-i",
         "--rm",
-        "writenotenow/mysql-mcp:latest",
+        "docker.io/writenotenow/mysql-mcp:latest",
         "--transport",
         "stdio",
         "--mysql",
@@ -89,7 +89,7 @@ For remote deployments, you can run `mysql-mcp` as an HTTP server instead of usi
 node dist/cli.js --transport http --port 3000 --server-host 0.0.0.0 --mysql mysql://user:password@localhost:3306/database
 
 # Docker with port mapping
-docker run -p 3000:3000 writenotenow/mysql-mcp \
+docker run -p 3000:3000 docker.io/writenotenow/mysql-mcp:latest \
   --transport http \
   --port 3000 \
   --server-host 0.0.0.0 \

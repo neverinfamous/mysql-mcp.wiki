@@ -4,7 +4,7 @@
 
 Achieve uncompromising security with our enterprise-grade **Audit Trail**. Gain transparency into every database operation. Track precise timings, OAuth identities, and real-time token economics. We use structured JSONL logs. Automatically capture pre-mutation state snapshots. Guarantee rapid recovery. Keep deployments fully compliant and bulletproof.
 
-mysql-mcp delivers an enterprise-grade built-in JSONL audit trail featuring per-call token estimates, robust OAuth identity tracking, precise timing, and outcome transparency. Write/admin tools are always logged; read-scoped tools can be opted in via `--audit-reads`. Size-based log rotation prevents unbounded growth.
+mysql-mcp delivers an enterprise-grade JSONL audit trail. It features token estimates, OAuth tracking, and outcome transparency. We always log write and admin tools. Opt-in to read-scoped tools via `--audit-reads`. Size-based rotation prevents unbounded growth.
 
 ---
 
@@ -39,7 +39,7 @@ docker run --rm -p 3000:3000 \
   -e MYSQL_PASSWORD=pass \
   -e AUDIT_LOG_PATH=/var/log/audit.jsonl \
   -v /host/logs:/var/log \
-  writenotenow/mysql-mcp:latest \
+  docker.io/writenotenow/mysql-mcp:latest \
   --transport http --port 3000
 ```
 

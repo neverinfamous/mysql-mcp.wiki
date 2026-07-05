@@ -38,7 +38,7 @@ The easiest way to filter is using **whitelist mode** — simply specify the gro
 
 ## Optimize Tokens: Shortcuts (Meta-Groups)
 
-The **17 tool filter shortcuts** are designed to fit specific roles. They stay under the 50-tool limit. Code Mode is included in all presets by default. This massively reduces token overhead. Run with only Code Mode via `--tool-filter codemode`. The `MYSQL_MCP_TOOL_FILTER` environment variable is also supported.
+The **17 tool filter shortcuts** are designed to fit specific roles. They stay under the 50-tool limit. Code Mode is included in all presets by default. Code Mode (`mysql_execute_code`) dramatically reduces token usage (70–90%). Run with only Code Mode via `--tool-filter codemode`. The `MYSQL_MCP_TOOL_FILTER` environment variable is also supported.
 
 | Shortcut | Tools | Use Case | What's Included |
 |----------|-------|----------|-----------------|

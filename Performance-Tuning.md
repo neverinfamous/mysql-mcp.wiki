@@ -11,15 +11,15 @@ Schema introspection queries (retrieving table structures, indexes, foreign keys
 
 ### Recommended Configurations
 
-- **Production (stable schema): `300000` (5 minutes)**
+- **Production (stable schema): `30000` (30 seconds)**
   Eliminates introspection overhead. AI agents receive cached metadata instantly.
-- **Active development: `5000`–`30000` (5–30 seconds)**
+- **Active development: `5000`–`10000` (5–10 seconds)**
   Keeps the AI agent in sync with schema changes while still reducing query volume.
 - **Disabled: `0`**
   Every introspection call queries `INFORMATION_SCHEMA` live. Use only during active migration scripts.
 
 ```bash
-export METADATA_CACHE_TTL_MS=300000
+export METADATA_CACHE_TTL_MS=30000
 ```
 
 *You can manually bust the cache at any time using the `mysql_clear_cache` tool.*
@@ -82,7 +82,7 @@ mysql-mcp offers two paradigms for database interaction: individual tool calls (
 ### Code Mode Limits
 
 Code Mode enforces constraints to ensure stability and security. You can adjust the result payload limit via environment variables if necessary:
-- `CODE_MODE_MAX_RESULT_SIZE`: Max result size in bytes (default: 102400 / 100KB). Exceeding this limit truncates the result payload.
+- `CODE_MODE_MAX_RESULT_SIZE`: Max result size in bytes (default: 102400). Exceeding this limit truncates the result payload.
 
 > *Rule of Thumb: If a question requires more than two sequential queries to answer, prompt the agent to use Code Mode.*
 
