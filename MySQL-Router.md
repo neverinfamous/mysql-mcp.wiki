@@ -33,6 +33,7 @@ MySQL Router tools provide premier Enterprise-grade monitoring via the REST API.
 | `mysql_router_pool_status`         | Connection pool statistics ⚠️           | `poolName`                             |
 
 ⚠️ = Requires InnoDB Cluster configuration
+💡 = **All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 
 ---
 
@@ -216,13 +217,12 @@ mysqlsh --uri cluster_admin:password@localhost:3307 --js \
 ## Track Innovations (Version History)
 
 ### v3.2.2 Updates
-- **Strict validation**: Added strict validation and aliases for user and host summaries.
 - **Enterprise Security**: Implemented OAuth 2.1 validator middleware for secure REST API integrations.
-- **Dual-Schema Pattern**: Tools use a `z.preprocess()` wrapper for handler parsing to support aliases.
-- **Improved Testing**: Strengthened anti-hallucination guardrails across coordinator workflows.
+- **Improved Testing**: Strengthened anti-hallucination guardrails across coordinator workflows (including strict list_dir requirements and task.md checklists).
+- **Token Optimization**: Added `summary`, `limit`, and `compact` flags across tools for reduced token usage.
 
 ### v3.0.2 Changes
-- **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories). They return an enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions. Improved messages for common issues: connection refused, timeout, TLS certificate errors.
+- **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories). They return a deterministic schema: `{success, error, code, category, suggestion, recoverable}` via `formatHandlerError()`. Never raw MCP exceptions. Improved messages for common issues: connection refused, timeout, TLS certificate errors.
 - **`mysql_router_pool_status`** — Fixed description to accurately reflect actual API response fields (`idleServerConnections`, `stashedServerConnections`).
 
 ---

@@ -134,7 +134,7 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | Enable prometheus metrics endpoint                  |
 | `--log-level`             | `LOG_LEVEL`             | Log level: debug, info, warning, error                 |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | JSON array or comma list of allowed paths for HTTP/SSE and shell tools |
-| `--audit-log`             | `AUDIT_LOG_PATH`        | Path to JSONL audit log file                        |
+| `--audit-log`        | `AUDIT_LOG_PATH`        | Path to JSONL audit log file                        |
 | `--audit-redact`          | `AUDIT_REDACT`          | Redact tool arguments from audit log                |
 | `--audit-reads`           | `AUDIT_READS`           | Log read operations                                 |
 | `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | Max audit log size in bytes before rotation         |

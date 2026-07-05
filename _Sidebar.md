@@ -8,7 +8,7 @@
 
 - [Installation](Installation)
 - [Configuration](Configuration)
-- [Streamable HTTP Transport](HTTP-Transport)
+- [Dual HTTP & SSE Transport](HTTP-Transport)
 - [Tool Filtering](Tool-Filtering)
 - [Code Mode](Code-Mode)
 - [Tool Reference](Tools)

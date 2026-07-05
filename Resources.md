@@ -5,7 +5,7 @@ Experience unparalleled visibility and control with our Enterprise-grade observa
 
 ---
 
-## Available Resources (22)
+## Available Resources (21)
 
 ### Core Resources
 

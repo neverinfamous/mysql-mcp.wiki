@@ -12,7 +12,7 @@ Fortify your AI infrastructure with our Enterprise-grade OAuth 2.1 authenticatio
 Lightweight authentication for development or single-tenant deployments. No external identity provider needed.
 
 ```bash
-node dist/cli.js --transport http --port 3000 --auth-token my-secret --mysql mysql://...
+node dist/cli.js --transport http --port 3000 --mcp-auth-token my-secret --mysql mysql://...
 
 # Or via environment variable
 export MCP_AUTH_TOKEN=my-secret

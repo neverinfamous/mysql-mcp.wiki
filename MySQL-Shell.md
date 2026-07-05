@@ -32,6 +32,8 @@ This integration empowers your AI agents with native, high-performance capabilit
 | `mysqlsh_load_dump` | Load MySQL Shell dump. **v2.1:** `updateServerSettings` auto-enables `local_infile` |
 | `mysqlsh_run_script` | Execute JS/Python/SQL script via MySQL Shell |
 
+💡 **All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
+
 ---
 
 ## Review Tool-Specific Requirements
@@ -144,8 +146,8 @@ This exposes only the 10 MySQL Shell management tools.
 
 ### v3.2.2 Updates
 - **Enterprise Security**: Implemented OAuth 2.1 validator middleware to secure powerful Shell operations.
-- **Dual-Schema Pattern**: Tools use a `z.preprocess()` wrapper for handler parsing to support aliases.
-- **Improved Testing**: Strengthened anti-hallucination guardrails across coordinator workflows.
+- **Improved Testing**: Strengthened anti-hallucination guardrails across coordinator workflows (including strict list_dir requirements and task.md checklists).
+- **Token Optimization**: Added `summary`, `limit`, and `compact` flags across tools for reduced token usage.
 
 ### v3.0.2 Changes
 - **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()` (including success, error, code, category, suggestion, and recoverable fields). Never raw MCP exceptions. Errors include a `suggestion` field with remediation guidance and a `recoverable` flag for autonomous healing.

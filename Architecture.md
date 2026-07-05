@@ -20,7 +20,7 @@ The `mysql-mcp` project uses the Adaptive Instruction Architecture, where modula
 
 ## Recent Architecture Changes & Fixes
 - `fix(security)`: allow mask data alias validation at MCP boundary.
-- `chore(tests)`: strengthen anti-hallucination guardrails across coordinator workflows.
+- `docs(tests)`: strengthen anti-hallucination guardrails across coordinator workflows (list_dir requirements, task.md checklist).
 - `fix(admin)`: make server config action required and fix audit default limit.
 - `fix(sysschema)`: strict validation and aliases for user and host summaries.
 - `fix(docstore)`: add alias handling for collectionName.

@@ -239,7 +239,7 @@ MYSQL_DATABASE=production
 | `--oauth-enabled`    | `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.1 authentication            |
 | `--oauth-issuer`     | `OAUTH_ISSUER`       | —           | OAuth 2.1 issuer URL                       |
 | `--oauth-audience`   | `OAUTH_AUDIENCE`     | —           | OAuth 2.1 audience                         |
-| `--audit-log`        | `AUDIT_LOG_PATH`     | —           | Enable JSONL forensic logging and tokens   |
+| `--audit-log`   | `AUDIT_LOG_PATH`     | —           | Enable JSONL forensic logging and tokens   |
 
 ---
 
