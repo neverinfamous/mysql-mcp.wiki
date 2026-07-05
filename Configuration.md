@@ -1,8 +1,16 @@
 # Configuration
 
+## 🚀 Value Proposition
+
+Deploy mysql-mcp easily across any environment. Configure stdio or HTTP transports flexibly. Secure connections using OAuth 2.1 and TLS. Manage connection pools and rate limits effortlessly. Optimize settings for performance and safety.
+
 This page covers MCP client configuration, environment variables, and database connection scenarios.
 
 ---
+
+## Server Configuration Examples
+
+The server environment supports external configuration files. Reference `mcp-config-example.json` and `server-config-example.json` in the repository root for fully working templates.
 
 ## MCP Client Configuration
 

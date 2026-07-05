@@ -1,10 +1,13 @@
 # MySQL Shell Configuration
 
-MySQL Shell tools provide **Enterprise-grade** advanced data operations using MySQL Shell 8.0+. This integration empowers AI agents with native, high-performance capabilities for massive data manipulation and seamless schema management.
+## Value Proposition
+Automate massive data migrations effortlessly. Execute complex scripts securely. Dump and load instances rapidly. Integrate seamlessly with Shell 8.0+. Leverage enterprise-grade schema management.
+
+MySQL Shell tools provide Enterprise-grade advanced data operations using MySQL Shell 8.0+. This integration empowers AI agents with native, high-performance capabilities. Perform massive data manipulation seamlessly. Enjoy seamless schema management across our 241 tools.
 
 ---
 
-## Prerequisites
+## Accelerate Deployment (Prerequisites)
 
 - **MySQL Shell 8.0+** installed
 - MySQL Shell binary accessible (in PATH or via environment variable)
@@ -14,7 +17,7 @@ MySQL Shell tools provide **Enterprise-grade** advanced data operations using My
 
 ---
 
-## Available Tools (10)
+## Command Your Shell: Available Tools (10)
 
 | Tool | Description |
 |------|-------------|
@@ -31,7 +34,7 @@ MySQL Shell tools provide **Enterprise-grade** advanced data operations using My
 
 ---
 
-## Tool-Specific Requirements
+## Review Tool-Specific Requirements
 
 | Tool | Requirements |
 |------|--------------| 
@@ -42,7 +45,7 @@ MySQL Shell tools provide **Enterprise-grade** advanced data operations using My
 
 ---
 
-## Setting Up MySQL Shell
+## Optimize Your Setup: Setting Up MySQL Shell
 
 ### 1. Verify Installation
 
@@ -71,7 +74,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 
 ---
 
-## Environment Variables
+## Configure Your Environment
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -84,7 +87,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 
 ---
 
-## MCP Configuration
+## Integrate with MCP Configuration
 
 ```json
 {
@@ -112,7 +115,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 
 ---
 
-## Shell-Only Configuration
+## Isolate Workloads: Shell-Only Configuration
 
 If you only want MySQL Shell tools (e.g., for a dedicated backup/migration agent):
 
@@ -129,7 +132,7 @@ This exposes only the 10 MySQL Shell management tools.
 
 ---
 
-## See Also
+## Expand Your Knowledge (See Also)
 
 - [[Tool-Reference]] - Complete tool list
 - [[Tool-Filtering]] - Custom tool filtering
@@ -137,14 +140,15 @@ This exposes only the 10 MySQL Shell management tools.
 
 ---
 
-## Version History
+## Track Innovations (Version History)
 
 ### v3.2.2 Updates
-- **Code Mode Enhancements**: Code Mode test suites heavily improved to provide robust MySQL Shell integrations.
-- **Enterprise Security**: Recent implementation of OAuth 2.1 validator middleware to secure powerful Shell operations.
+- **Enterprise Security**: Implemented OAuth 2.1 validator middleware to secure powerful Shell operations.
+- **Dual-Schema Pattern**: Tools use a `z.preprocess()` wrapper for handler parsing to support aliases.
+- **Improved Testing**: Strengthened anti-hallucination guardrails across coordinator workflows.
 
 ### v3.0.2 Changes
-- **Graceful error handling** — All 10 shell tools now return `{ success: false, error, code, category, suggestion, recoverable }` for operational failures instead of raw exceptions. Privilege, `local_infile`, and X Protocol errors include a `suggestion` field with remediation guidance.
+- **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions. Errors include a `suggestion` field with remediation guidance.
 - **`mysqlsh_check_upgrade`** — Now returns structured results (`errorCount`, `warningCount`, `noticeCount`, `checksPerformed`, `serverVersion`, `targetVersion`) instead of `{ success: true }`.
 - **`mysqlsh_run_script`** — SQL scripts with comments now execute correctly (uses `--file` instead of `-e`).
 - **`mysqlsh_export_table`** — JSON format removed; only CSV and TSV are supported by MySQL Shell's `util.exportTable()`.

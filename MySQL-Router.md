@@ -1,10 +1,13 @@
 # MySQL Router Configuration
 
-MySQL Router tools provide premier Enterprise-grade monitoring and management of MySQL Router instances via the REST API, fully integrated with mysql-mcp's robust OAuth 2.1 authentication and high-performance connection pooling.
+## Value Proposition
+Monitor Router clusters in real-time. Manage routing connections securely. Authenticate via robust OAuth 2.1. Automate InnoDB Cluster failovers. Scale enterprise connection pooling dynamically.
+
+MySQL Router tools provide premier Enterprise-grade monitoring via the REST API. They integrate fully with robust OAuth 2.1 authentication. Leverage high-performance connection pooling dynamically. Access these capabilities within our suite of 241 tools.
 
 ---
 
-## Prerequisites
+## Accelerate Deployment (Prerequisites)
 
 - **MySQL Router 8.0.17+** with REST API enabled
 - Router REST API credentials (username/password)
@@ -15,7 +18,7 @@ MySQL Router tools provide premier Enterprise-grade monitoring and management of
 
 ---
 
-## Available Tools (9)
+## Command Your Cluster: Available Tools (9)
 
 | Tool                               | Description                             | Parameters                             |
 | ---------------------------------- | --------------------------------------- | -------------------------------------- |
@@ -33,7 +36,7 @@ MySQL Router tools provide premier Enterprise-grade monitoring and management of
 
 ---
 
-## Setting Up Router API Authentication
+## Secure Your Access: Setting Up Authentication
 
 ### Option A: InnoDB Cluster (Recommended)
 
@@ -100,7 +103,7 @@ mysqlrouter_passwd set /path/to/mysqlrouter.pwd router_admin
 
 ---
 
-## Environment Variables
+## Configure Your Environment
 
 | Variable                   | Default                  | Description                                   |
 | -------------------------- | ------------------------ | --------------------------------------------- |
@@ -114,7 +117,7 @@ mysqlrouter_passwd set /path/to/mysqlrouter.pwd router_admin
 
 ---
 
-## MCP Configuration
+## Integrate with MCP Configuration
 
 ```json
 {
@@ -146,7 +149,7 @@ mysqlrouter_passwd set /path/to/mysqlrouter.pwd router_admin
 
 ---
 
-## Router-Only Configuration
+## Isolate Workloads: Router-Only Configuration
 
 If you only want Router tools (e.g., for a dedicated monitoring agent):
 
@@ -167,7 +170,7 @@ This exposes only the 9 Router management tools.
 
 ---
 
-## Troubleshooting
+## Resolve Issues Fast (Troubleshooting)
 
 ### "fetch failed" Error
 
@@ -210,20 +213,21 @@ mysqlsh --uri cluster_admin:password@localhost:3307 --js \
 
 ---
 
-## Version History
+## Track Innovations (Version History)
 
 ### v3.2.2 Updates
 - **Strict validation**: Added strict validation and aliases for user and host summaries.
-- **Enterprise Security**: Recent implementation of OAuth 2.1 validator middleware for secure REST API integrations.
-- **Improved Testing**: Code Mode test suites heavily improved to ensure robust Router operations.
+- **Enterprise Security**: Implemented OAuth 2.1 validator middleware for secure REST API integrations.
+- **Dual-Schema Pattern**: Tools use a `z.preprocess()` wrapper for handler parsing to support aliases.
+- **Improved Testing**: Strengthened anti-hallucination guardrails across coordinator workflows.
 
 ### v3.0.2 Changes
-- **Graceful error handling** — All 9 `mysql_router_*` tools now return `{ available: false, error: "..." }` with descriptive error messages when the Router REST API is unreachable, instead of throwing raw errors. Improved messages for common issues: connection refused, timeout, TLS certificate errors.
+- **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories). They return an enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions. Improved messages for common issues: connection refused, timeout, TLS certificate errors.
 - **`mysql_router_pool_status`** — Fixed description to accurately reflect actual API response fields (`idleServerConnections`, `stashedServerConnections`).
 
 ---
 
-## See Also
+## Expand Your Knowledge (See Also)
 
 - [[Tool-Reference]] - Complete tool list
 - [[Tool-Filtering]] - Custom tool filtering

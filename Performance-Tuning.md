@@ -1,6 +1,9 @@
 # Performance Tuning Guide
 
-**mysql-mcp** is an Enterprise-grade MySQL MCP Server designed for high-throughput AI workloads. Deploying it in production — especially via HTTP or SSE to multiple concurrent agents — requires tuning to unlock its unparalleled speed and token efficiency. This guide covers the key configuration knobs, query analysis tools, and architectural choices that impact speed, memory usage, and token efficiency.
+## Value Proposition
+Maximize throughput for AI workloads. Optimize memory with connection pooling. Slash latency with schema caching. Reduce token costs by 90%. Accelerate queries with Code Mode.
+
+**mysql-mcp** is an Enterprise-grade MySQL MCP Server designed for high-throughput AI workloads. Deploying it in production — especially via HTTP or SSE to multiple concurrent agents — requires tuning to unlock its unparalleled speed and token efficiency. This guide covers the key configuration knobs, query analysis tools, and architectural choices that impact speed, memory usage, and token efficiency for our 241 tools.
 
 ## 1. Schema Caching (`METADATA_CACHE_TTL_MS`)
 
@@ -42,7 +45,7 @@ mysql-mcp uses `mysql2` connection pooling. Pool configuration directly impacts 
 
 ## 3. Tool Filtering Strategies
 
-Exposing all 241+ tools to an LLM simultaneously carries a severe performance penalty. It increases the system prompt payload, costing more tokens and slowing Time-To-First-Token (TTFT).
+Exposing all 241 tools to an LLM simultaneously carries a severe performance penalty. It increases the system prompt payload, costing more tokens and slowing Time-To-First-Token (TTFT).
 
 ### The Impact of Filters
 

@@ -1,5 +1,9 @@
 # HTTP Transport
 
+## 🚀 Value Proposition
+
+Expose mysql-mcp remotely via enterprise-grade HTTP transport. Support modern and legacy MCP clients simultaneously. Ensure security with OAuth 2.1 and strict rate limits. Run stateless or session-based setups. Connect multiple AI agents to one database safely.
+
 This page explains how to run `mysql-mcp` as an HTTP server supporting **two MCP transport protocols simultaneously** — Streamable HTTP for modern clients and legacy SSE for backward compatibility.
 
 ---

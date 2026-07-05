@@ -2,20 +2,19 @@
 
 _Enterprise-grade MySQL MCP Server with OAuth 2.1, 241 Specialized Tools, and Code Mode – TypeScript Edition_
 
-[![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp)
-[![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/mysql-mcp)](https://hub.docker.com/r/writenotenow/mysql-mcp)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/github/v/release/neverinfamous/mysql-mcp?color=green&label=version)](https://github.com/neverinfamous/mysql-mcp/releases/latest)
+[![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp) [![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/mysql-mcp)](https://hub.docker.com/r/writenotenow/mysql-mcp) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+<br>
+[![Version](https://img.shields.io/github/v/release/neverinfamous/mysql-mcp?color=green&label=version)](https://github.com/neverinfamous/mysql-mcp/releases/latest) [![MCP](https://img.shields.io/badge/MCP-Ready-blue)](https://modelcontextprotocol.io)
 
 ---
 
 ## What is mysql-mcp?
 
-A **MySQL MCP Server** (v3.2.2) that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol with **deterministic error handling**. It provides an unparalleled enterprise toolkit of **241 Specialized Tools** across **28 Tool Groups**, **49 Observability Resources**, **16 Shortcuts**, and **28 AI-powered prompts** for superior database operations, performance analysis, and administration.
+A **MySQL MCP Server** (v3.2.2) that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol with **deterministic error handling**. It provides an unparalleled enterprise toolkit of **241 Specialized Tools** across **28 Tool Groups**, **21 Observability Resources**, **16 Shortcuts**, and **28 AI-powered prompts** for superior database operations, performance analysis, and administration.
 
-## 🚀 Market Value Proposition
+## 🚀 Value Proposition
 
-**mysql-mcp** transforms database interactions for AI agents by eliminating multi-step token bloat. Through our revolutionary **Code Mode** (powered by a native V8 isolate) and **Token-Optimized Payloads**, you can achieve up to **90% token savings** while maintaining complete enterprise-grade security with **OAuth 2.1**. Execute complex, multi-step operations safely, seamlessly, and instantly.
+mysql-mcp transforms database interactions for AI agents. It eliminates multi-step token bloat. Through Code Mode and Token-Optimized Payloads, achieve up to 90% token savings. Maintain complete enterprise-grade security with OAuth 2.1. Execute complex, multi-step operations safely, seamlessly, and instantly.
 
 ## 🚀 Quick Links
 
@@ -26,7 +25,7 @@ A **MySQL MCP Server** (v3.2.2) that enables AI assistants (Claude, Cursor, etc.
 | [[Tool-Filtering]] | Reduce tool count for IDE limits                |
 | [[Tools]] | Complete list of all 241 tools                  |
 | [[Code-Mode]]      | Sandboxed code execution (70-90% token savings) |
-| [[Resources]]      | Database observability (50 endpoints)           |
+| [[Resources]]      | Database observability (21 resources)           |
 | [[Prompts]]        | AI-powered workflows (19 prompts)               |
 | [[Audit-Trail]]    | JSONL forensic logging & token metrics          |
 
@@ -38,12 +37,12 @@ A **MySQL MCP Server** (v3.2.2) that enables AI assistants (Claude, Cursor, etc.
 ## 🔥 Core Features
 
 - **241 MySQL Tools** across 28 categories
-- **Deterministic Error Handling** — structured `{success, error, code, category, suggestion, recoverable}` on every tool
+- **Deterministic Error Handling** — all errors extend `MySQLMcpError` (9 categories) returning enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions.
 - **Adaptive Instruction Architecture** — dynamic loading of help content based on active tool groups to ensure clients stay within token limits
 - **Resource Subscriptions** — native MCP subscriptions (`resources/subscribe`) for real-time schema and status update notifications
 - **Progress Tracking** — real-time progress notifications (`notifications/progress`) for long-running administrative operations (e.g., table checks, exports, Code Mode)
 - **Audit Trail & Token Logging** — JSONL forensic logging with pre-mutation snapshots
-- **49 Observability Resources** for database observability
+- **21 Observability Resources** for database observability
 - **16 Shortcuts** for rapid tool filtering
 - **28 AI-Powered Prompts** for guided workflows
 - **Native Sandbox Isolation** — Code Mode executes in a native isolated-vm V8 instance with synchronous callbacks, enforced heap limits, Code Mode payload limits, and hard timeouts
@@ -58,7 +57,7 @@ A **MySQL MCP Server** (v3.2.2) that enables AI assistants (Claude, Cursor, etc.
 
 The `mysql-mcp` project is organized into modular directories under `src/`:
 
-- `src/adapters/` — Database driver adapters and the 241 tool implementations
+- `src/adapters/` — Database driver adapters and the 241 tool implementations (utilizing the Dual-Schema Pattern: `z.object()` Base and `z.preprocess()` wrapper)
 - `src/audit/` — JSONL forensic logging and token tracking
 - `src/auth/` — OAuth 2.1 authentication flow
 - `src/cli/` — CLI argument parsing and help output

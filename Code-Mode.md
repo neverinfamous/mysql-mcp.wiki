@@ -1,5 +1,9 @@
 # Code Mode
 
+## 🚀 Value Proposition
+
+Achieve up to 90% token savings. Code Mode multiplexes all 241 tools into one sandbox. AI agents execute complex logic in a single call. V8 isolates ensure complete security and speed. Eliminate massive multi-step token overhead.
+
 **Code Mode** (`mysql_execute_code`) is a revolutionary approach that provides access to all 241 tools through a single JavaScript sandbox, eliminating the massive token overhead of multi-step tool calls. It dramatically reduces token usage (up to 90%) and is included by default in all presets. `codemode` has now been multiplexed to all tools.
 
 Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a native **isolated-vm sandbox** — a fully isolated V8 engine instance. The sandbox safely invokes host functions through synchronous reference callbacks. This provides:
@@ -168,7 +172,7 @@ Code Mode runs in a native **isolated-vm sandbox** — a separate V8 engine inst
 - **Timeout enforcement** — hard timeout termination if execution exceeds the limit
 - **Synchronous Callbacks** — `mysql.*` calls securely cross the isolate boundary using native Reference callbacks
 - **Egress boundary enforcement** — streaming `JSON.stringify` replacer aborts serialization mid-flight when result exceeds `CODE_MODE_MAX_RESULT_SIZE` (default 100KB, max 50MB)
-- **Readonly enforcement** — when `readonly: true`, write methods are replaced with stubs returning strict error responses (`{success: false, error, code, category, suggestion, recoverable}`) with descriptive messages. Never raw MCP exceptions.
+- **Readonly enforcement** — when `readonly: true`, write methods are replaced with stubs returning strict error responses extending `MySQLMcpError` via `formatHandlerError()`. Never raw MCP exceptions.
 - **Hard timeouts** — sandbox is terminated if execution exceeds the configured limit
 - **Rate limiting** — 60 executions per minute per client, distributed via Redis (if `REDIS_URL` is set) with graceful in-memory fallback
 - **Transaction safety** — any uncommitted transactions are automatically rolled back on completion

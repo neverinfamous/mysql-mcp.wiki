@@ -1,5 +1,8 @@
 # Prompts
 
+## Value Proposition
+Execute complex workflows instantly. Eliminate guesswork with guided AI. Analyze performance with step-by-step intelligence. Design schemas securely and quickly. Access 28 built-in enterprise workflows.
+
 Prompts provide **intelligent, guided AI workflows** for complex, Enterprise-grade database tasks. Instead of figuring out which of the 241 specialized tools to use and in what order, simply invoke a prompt to leverage **mysql-mcp**'s built-in intelligence, optimizing your time and eliminating guesswork with step-by-step guidance.
 
 ---

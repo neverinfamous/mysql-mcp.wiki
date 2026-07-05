@@ -1,8 +1,11 @@
 # Tool Reference
 
-Unlock the full potential of your database with our complete list of **241 specialized tools** across 28 categories. Our **Enterprise-grade** suite empowers you to interact with MySQL precisely and securely, maximizing performance, reducing downtime, and accelerating your AI-driven workflows.
+## Value Proposition
+Unlock the full potential of your database. Utilize 241 specialized tools across 28 categories. Interact with MySQL precisely and securely. Maximize performance and reduce downtime. Accelerate your AI-driven workflows.
 
 > **Enterprise Reliability**: Every tool returns structured `{success, error, code, category, suggestion, recoverable}` responses—no raw exceptions, no silent failures. Nonexistent tables gracefully return `{exists: false, table}`. See the README for details.
+
+> **Dual-Schema Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a `z.preprocess()` wrapper for handler parsing to support aliases and coercion without breaking standard JSON Schema generation.
 
 ---
 
@@ -21,7 +24,7 @@ Unlock the full potential of your database with our complete list of **241 speci
 | `mysql_enable_versioning`| Enable OCC on a table                   |
 | `mysql_disable_versioning`| Disable OCC on a table                  |
 | `mysql_check_version`  | Get current _version of a row         |
-| `mysql_conditional_update`| Update row conditionally based on version|
+| `mysql_conditional_update`| Update row conditionally. **v3.2.2:** Aliases for data/conditions |
 
 ---
 
@@ -83,7 +86,7 @@ Unlock the full potential of your database with our complete list of **241 speci
 
 ## Document Store (9 tools)
 
-> Treat MySQL like a NoSQL document database (MySQL 5.7+).
+> Treat MySQL like a NoSQL document database (MySQL 5.7+). **v3.2.2:** Alias handling for collectionName.
 
 | Tool                          | Description                           |
 | ----------------------------- | ------------------------------------- |
@@ -211,7 +214,7 @@ Unlock the full potential of your database with our complete list of **241 speci
 | `mysql_kill_query`     | KILL connection/query    |
 | `mysql_append_insight` | Append insight to log    |
 | `mysql_server_config`  | Manage server configs. **v3.2.2:** `action` parameter required |
-| `mysql_audit_search`   | Search and filter system audit logs. **Security:** requires at least one filter to prevent payload bloat. |
+| `mysql_audit_search`   | Search and filter system audit logs. **v3.2.2:** Fixed default limit. **Security:** requires at least one filter to prevent payload bloat. |
 
 ---
 
@@ -474,4 +477,4 @@ Unlock the full potential of your database with our complete list of **241 speci
 
 ---
 
-_Updated for v3.2.2 — June 14, 2026_
+_Updated for v3.2.2 — July 5, 2026_

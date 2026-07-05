@@ -1,6 +1,7 @@
 # Tool Filtering
 
-With a comprehensive suite of **241 specialized tools**, our enterprise-grade server provides flexible tool filtering so you can stay within AI IDE limits (Cursor warns at typically 40-50 tools) while maintaining access to exactly what you need.
+## Value Proposition
+Maintain access to exactly what you need. Stay within AI IDE limits seamlessly. Filter our comprehensive suite of 241 specialized tools effortlessly.
 
 ---
 
@@ -19,7 +20,7 @@ The easiest way to filter is using **whitelist mode** — simply specify the gro
         "C:/path/to/mysql-mcp/dist/cli.js",
         "--transport", "stdio",
         "--mysql", "mysql://user:password@localhost:3306/database",
-        "--toolFilter", "starter"
+        "--tool-filter", "starter"
       ]
     }
   }
@@ -32,7 +33,7 @@ The easiest way to filter is using **whitelist mode** — simply specify the gro
 
 ## Shortcuts (Meta-Groups)
 
-The **17 predefined Shortcuts** are designed to fit specific roles while staying under the 50-tool limit. Code Mode is **included in all presets** by default to massively reduce token overhead. You can also run with **only Code Mode** via `--tool-filter codemode` — see [[Code-Mode]] for details.
+The **16 tool filter shortcuts** are designed to fit specific roles. They stay under the 50-tool limit. Code Mode is included in all presets by default. This massively reduces token overhead. Run with only Code Mode via `--tool-filter codemode`. The `MYSQL_MCP_TOOL_FILTER` environment variable is also supported.
 
 | Shortcut | Tools | Use Case | What's Included |
 |----------|-------|----------|-----------------|
@@ -62,17 +63,17 @@ Start with a shortcut and add individual groups as needed:
 
 **Starter + Fulltext (__48__ tools):**
 ```json
-"--toolFilter", "starter,+fulltext"
+"--tool-filter", "starter,+fulltext"
 ```
 
 **Starter + Performance Analysis (__54__ tools):**
 ```json
-"--toolFilter", "starter,+performance"
+"--tool-filter", "starter,+performance"
 ```
 
 **Starter + Spatial/GIS (__55__ tools):**
 ```json
-"--toolFilter", "starter,+spatial"
+"--tool-filter", "starter,+spatial"
 ```
 
 ---
@@ -104,13 +105,13 @@ You can list individual tool names (without `+` prefix) to create a fully custom
 
 ```bash
 # Enable exactly 3 tools (whitelist mode)
---toolFilter "mysql_read_query,mysql_write_query,mysql_list_tables"
+--tool-filter "mysql_read_query,mysql_write_query,mysql_list_tables"
 
 # Mix tools from different groups
---toolFilter "mysql_read_query,mysql_explain,mysql_json_extract"
+--tool-filter "mysql_read_query,mysql_explain,mysql_json_extract"
 
 # Combine with a shortcut or group
---toolFilter "starter,+mysql_spatial_distance,+mysql_json_diff"
+--tool-filter "starter,+mysql_spatial_distance,+mysql_json_diff"
 ```
 
 This is useful for scripted or automated clients that need a minimal, precise set of capabilities.

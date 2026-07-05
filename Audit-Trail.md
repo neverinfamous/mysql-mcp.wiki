@@ -1,5 +1,9 @@
 # Audit Trail
 
+## 🚀 Value Proposition
+
+Gain complete transparency into AI agent database operations. The built-in JSONL audit trail provides forensic visibility. Track precise timings, OAuth identities, and token costs. Capture pre-mutation snapshots automatically. Ensure full compliance and recovery.
+
 mysql-mcp delivers an enterprise-grade built-in JSONL audit trail featuring per-call token estimates, robust OAuth identity tracking, precise timing, and outcome transparency. Write/admin tools are always logged; read-scoped tools can be opted in via `--audit-reads`. Size-based log rotation prevents unbounded growth.
 
 ---

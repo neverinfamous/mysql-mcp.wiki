@@ -1,10 +1,11 @@
 # Resources
 
-Experience unparalleled visibility with our **Enterprise-grade** observability resources. Resources provide real-time, zero-friction database intelligence through URI patterns. Unlike tools which perform actions, resources expose **read-only observability data**, ensuring you always have a secure, high-fidelity pulse on your database's performance and health.
+## Value Proposition
+Experience unparalleled visibility with our Enterprise-grade observability resources. Gain real-time, zero-friction database intelligence through URI patterns. Expose read-only observability data securely. Maintain a high-fidelity pulse on performance and health.
 
 ---
 
-## Available Resources (49)
+## Available Resources (21)
 
 ### Core Resources
 
@@ -183,5 +184,5 @@ Dynamic API reference:
 
 ## See Also
 
-- [[Tools]] - Complete list of all 241 tools
+- [[Tool-Reference]] - Complete list of all 241 tools
 - [[Tool-Filtering]] - Reduce tool count for IDE limits

@@ -1,5 +1,9 @@
 # Capacity Planning Guide
 
+## 🚀 Value Proposition
+
+Unlock peak performance for mission-critical deployments. Scale your AI orchestrations effortlessly. Optimize connection pools and vector storage. Manage schema caching and InnoDB buffer pools effectively. Maximize token budgets using Code Mode.
+
 When deploying mysql-mcp in mission-critical production environments, especially for massive datasets, high-concurrency AI orchestrations, or advanced vector search, mastering its scaling characteristics is paramount for unlocking peak performance. This guide covers connection pool sizing, vector storage, schema caching, maintenance operations, InnoDB buffer pool monitoring, and token budgets.
 
 ## 1. Connection Pool Sizing

@@ -1,15 +1,17 @@
 # Schema
 
-Our **Enterprise-grade** system leverages **Zod**, the industry-standard validation library, to provide robust, type-safe boundaries for your mission-critical databases. Zod fully implements the **Standard Schema** specification, guaranteeing seamless interoperability across modern frameworks and ensuring maximum reliability for all inputs. We also enforce a **Dual-Schema Pattern** for bulletproof validation at both the input and output boundaries.
+## Value Proposition
+Our Enterprise-grade system leverages Zod for robust, type-safe boundaries. We fully implement the Standard Schema specification. Guarantee seamless interoperability across modern frameworks. Ensure maximum reliability for all inputs. We enforce a Dual-Schema Pattern for bulletproof validation.
 
 ## Enterprise Validation Rules
 
 To provide a secure and robust integration experience, we strictly enforce the following schemas at the MCP boundary:
 
-1. **Strict Error Responses**: All tools are guaranteed to return a structured error response upon failure. Our resilient design ensures you will never encounter raw, unhandled exceptions, empowering self-healing autonomous workflows. The schema is:
+1. **Strict Error Responses**: All tools are guaranteed to return a structured error response upon failure. All errors extend `MySQLMcpError` (9 categories) and return enriched `ErrorResponse` via `formatHandlerError()`. Our resilient design ensures you will never encounter raw, unhandled exceptions, empowering self-healing autonomous workflows. The schema is:
    `{ success: false, error: string, code: string, category: string, suggestion: string, recoverable: boolean }`
 2. **Deterministic Table Queries**: Tools that query tables will return `{ exists: false, table: string }` if the table does not exist, enabling graceful fallback handling in your LLM workflows.
 3. **Sandboxed File Operations**: File system interactions are strictly bounded by `ALLOWED_IO_ROOTS` to prevent directory traversal and ensure isolated, secure execution.
+4. **Dual-Schema Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a `z.preprocess()` wrapper for handler parsing to support aliases and coercion without breaking standard JSON Schema generation.
 
 ## Integration Guide
 

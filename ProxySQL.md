@@ -1,10 +1,11 @@
 # ProxySQL Configuration
 
-Leverage our **Enterprise-grade** ProxySQL integration to unlock unparalleled monitoring and zero-downtime management of ProxySQL proxy instances directly via the admin interface. Optimize your database routing, balance loads efficiently, and ensure high availability across your MySQL topology.
+## Value Proposition
+Leverage our Enterprise-grade ProxySQL integration. Unlock unparalleled monitoring and zero-downtime management directly via admin. Optimize database routing, balance loads efficiently, and ensure high availability. Access these capabilities within our suite of 241 tools.
 
 ---
 
-## Prerequisites
+## Accelerate Deployment (Prerequisites)
 
 - **ProxySQL 2.x+** with admin interface enabled
 - Admin interface credentials (default: admin/admin on port 6032)
@@ -12,7 +13,7 @@ Leverage our **Enterprise-grade** ProxySQL integration to unlock unparalleled mo
 
 ---
 
-## Available Tools (11)
+## Command Your Proxy: Available Tools (11)
 
 | Tool                        | Description                                     |
 | --------------------------- | ----------------------------------------------- |
@@ -30,7 +31,7 @@ Leverage our **Enterprise-grade** ProxySQL integration to unlock unparalleled mo
 
 ---
 
-## Setting Up ProxySQL Admin Access
+## Secure Your Access: Setting Up Admin Access
 
 ### Default Admin Interface
 
@@ -42,7 +43,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ---
 
-## Environment Variables
+## Configure Your Environment
 
 | Variable            | Default     | Description                                      |
 | ------------------- | ----------- | ------------------------------------------------ |
@@ -55,7 +56,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ---
 
-## MCP Configuration
+## Integrate with MCP Configuration
 
 ```json
 {
@@ -87,7 +88,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ---
 
-## ProxySQL-Only Configuration
+## Isolate Workloads: ProxySQL-Only Configuration
 
 If you only want ProxySQL tools:
 
@@ -96,7 +97,7 @@ If you only want ProxySQL tools:
   "args": [
     "--transport",
     "stdio",
-    "--toolFilter",
+    "--tool-filter",
     "proxysql"
   ]
 }
@@ -106,7 +107,14 @@ This exposes only the 11 ProxySQL management tools.
 
 ---
 
-## v3.0.2 Changes
+## Track Innovations (Version History)
+
+### v3.2.2 Updates
+- **Enterprise Security**: Implemented OAuth 2.1 validator middleware for secure integrations.
+- **Dual-Schema Pattern**: Tools use a `z.preprocess()` wrapper for handler parsing to support aliases.
+- **Graceful error handling**: All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions.
+
+### v3.0.2 Changes
 
 - **`proxysql_status`** — New `summary` mode returns only key metrics (uptime, queries, connections, buffer sizes) instead of all ~77 status variables. Reduces payload from ~4KB to ~500B.
 - **`proxysql_global_variables`** — New `limit` parameter (default: 10, was 200) and `like` filter for LIKE pattern matching. Variables containing `password` or `credentials` are automatically redacted. Response includes `totalVarsAvailable` count.
@@ -115,7 +123,7 @@ This exposes only the 11 ProxySQL management tools.
 
 ---
 
-## See Also
+## Expand Your Knowledge (See Also)
 
 - [[Tool-Reference]] - Complete tool list
 - [[Tool-Filtering]] - Custom tool filtering
