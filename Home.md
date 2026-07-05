@@ -14,7 +14,7 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, 241 Specialized Tools, and Co
 
 ## 🤔 Discover mysql-mcp
 
-A **MySQL MCP Server** (v3.2.2) enables AI assistants to interact with MySQL databases. We use the Model Context Protocol. We guarantee **deterministic error handling**. We provide **241 Specialized Tools** across **28 Tool Groups**. Monitor with **19 Observability Resources**. Navigate via **16 Shortcuts**. Automate with **19 AI-powered prompts**. Achieve superior database operations and administration.
+A **MySQL MCP Server** (v3.2.2) enables AI assistants to interact with MySQL databases. We use the Model Context Protocol. We guarantee **deterministic error handling**. We provide **241 Specialized Tools** across **28 Tool Groups**. Monitor with **22 Observability Resources**. Navigate via **16 Shortcuts**. Automate with **19 AI-powered prompts**. Achieve superior database operations and administration.
 
 ## 🚀 Value Proposition
 
@@ -29,7 +29,7 @@ mysql-mcp transforms database interactions for AI agents. It eliminates multi-st
 | [[Tool-Filtering]] | Reduce tool count for IDE limits                |
 | [[Tools]] | Complete list of all 241 tools                  |
 | [[Code-Mode]]      | Sandboxed code execution (`mysql_execute_code`) (70-90% token savings) |
-| [[Resources]]      | Database observability (19 resources)           |
+| [[Resources]]      | Database observability (22 resources)           |
 | [[Prompts]]        | AI-powered workflows (19 prompts)               |
 | [[Audit-Trail]]    | JSONL forensic logging & token metrics          |
 
@@ -46,7 +46,7 @@ mysql-mcp transforms database interactions for AI agents. It eliminates multi-st
 - **Resource Subscriptions** — native MCP subscriptions (`resources/subscribe`) for real-time schema and status update notifications
 - **Progress Tracking** — real-time progress notifications (`notifications/progress`) for long-running administrative operations (e.g., table checks, exports, Code Mode (`mysql_execute_code`))
 - **Audit Trail & Token Logging** — JSONL forensic logging with pre-mutation snapshots
-- **19 Observability Resources** for database observability
+- **22 Observability Resources** for database observability
 - **16 Shortcuts** for rapid tool filtering
 - **19 AI-Powered Prompts** for guided workflows
 - **Native Sandbox Isolation** — Code Mode (`mysql_execute_code`) executes in a native isolated-vm V8 instance with synchronous callbacks, enforced heap limits, Code Mode payload limits, and hard timeouts

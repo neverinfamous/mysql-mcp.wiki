@@ -192,7 +192,7 @@ Unlock the absolute maximum potential of your data layer. Unleash God-Mode on yo
 | `mysql_thread_stats`            | Thread activity stats                                                 | |
 | `mysql_detect_query_anomalies`  | Detect unusual query execution patterns                               | |
 | `mysql_detect_bloat_risk`       | Identify tables with high risk of fragmentation                       | |
-| `mysql_detect_connection_spike` | Detect connection pool anomalies                                      | |
+| `mysql_detect_connection_spikes` | Detect connection pool anomalies                                      | |
 
 ---
 

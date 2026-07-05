@@ -15,7 +15,7 @@ The `mysql-mcp` project uses the Adaptive Instruction Architecture. We compile m
 ## ⚡ Unlock Core Capabilities
 - **241 Specialized Tools** distributed across **28 Tool Groups** to handle everything from CRUD to Spatial analysis.
 - **16 Shortcuts** (Tool Filtering) to easily configure context-friendly setups.
-- **19 Observability Resources** and **19 AI-Powered Prompts** to empower proactive agent workflows.
+- **22 Observability Resources** and **19 AI-Powered Prompts** to empower proactive agent workflows.
 
 ## 🏗️ Scale Infrastructure Seamlessly
 - **Code Mode Execution**: Powered by an `isolated-vm` sandbox, massively reducing token overhead—translating to massive cost savings for enterprise scaling—with a strict 100KB payload cap and built-in rate limiting.

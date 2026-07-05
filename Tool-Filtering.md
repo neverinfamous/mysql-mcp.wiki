@@ -42,7 +42,7 @@ The easiest way to filter is using **whitelist mode** — simply specify the gro
 
 ## Optimize Tokens: Shortcuts (Meta-Groups)
 
-The **17 tool filter shortcuts** are designed to fit specific roles. They stay under the 50-tool limit. Code Mode is included in all presets by default. Code Mode (`mysql_execute_code`) dramatically reduces token usage (70–90%). Run with only Code Mode via `--tool-filter codemode`. The `TOOL_FILTER` environment variable is also supported.
+The **16 tool filter shortcuts** are designed to fit specific roles. They stay under the 50-tool limit. Code Mode is included in all presets by default. Code Mode (`mysql_execute_code`) dramatically reduces token usage (70–90%). Run with only Code Mode via `--tool-filter codemode`. The `TOOL_FILTER` environment variable is also supported.
 
 | Shortcut | Tools | Use Case | What's Included |
 |----------|-------|----------|-----------------|
@@ -62,7 +62,6 @@ The **17 tool filter shortcuts** are designed to fit specific roles. They stay u
 | `base-analytics`  | 27     | Base Analytics      | stats, events, codemode |
 | `base-nosql`      | 33     | Base NoSQL          | docstore, spatial, vector, codemode |
 | `ecosystem`       | 41     | External Tools      | cluster, proxysql, router, shell, codemode |
-| `codemode`        | 1      | Code Mode Only      | codemode (single tool, full API access) |
 
 ---
 

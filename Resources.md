@@ -9,7 +9,7 @@ Experience unparalleled visibility and control with Enterprise-grade observabili
 
 ---
 
-## Gain Total Visibility: Available Resources (19)
+## Gain Total Visibility: Available Resources (22)
 
 ### Core Resources: Essential Intelligence
 
@@ -39,6 +39,14 @@ Experience unparalleled visibility and control with Enterprise-grade observabili
 | `mysql://spatial` | Spatial columns and indexes |
 | `mysql://docstore` | Document Store collections |
 | `mysql://insights` | Business insights memo from mysql_append_insight |
+
+### Server-Level Resources
+
+| Resource | Description |
+|----------|-------------|
+| `mysql://audit` | Forensic audit trail and pre-mutation snapshot stats |
+| `mysql://metrics` | In-memory streaming telemetry (p50/p95/p99 latency) |
+| `mysql://help` | Critical gotchas, parameter aliases, and API reference |
 
 
 ## Monitor Instantly: Using Resources
