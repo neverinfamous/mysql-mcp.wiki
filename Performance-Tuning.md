@@ -49,7 +49,7 @@ Exposing all 241 tools to an LLM simultaneously carries a severe performance pen
 
 ### The Impact of Filters
 
-The `--tool-filter` CLI flag (or `MYSQL_MCP_TOOL_FILTER` env var) selectively mounts only the tools your agent needs.
+The `--tool-filter` CLI flag (or `TOOL_FILTER` env var) selectively mounts only the tools your agent needs.
 
 - **No filter (all 241 tools):** High latency, high token cost. Exceeds most IDE limits.
 - **`starter` (43 tools):** Recommended default. Core CRUD, JSON, transactions, text, and Code Mode. Reduces tool payload by ~82%.
