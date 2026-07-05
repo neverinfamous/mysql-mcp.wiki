@@ -30,7 +30,7 @@
 
 ---
 
-### 🔐 Enterprise
+### 🔐 Enterprise Hardening
 
 - [OAuth 2.1](OAuth)
 - [Audit Trail](Audit-Trail)
@@ -39,7 +39,7 @@
 
 ---
 
-### 📊 Operations
+### 📊 Mission-Critical Operations
 
 - [Capacity Planning](Capacity-Planning)
 - [Performance Tuning](Performance-Tuning)

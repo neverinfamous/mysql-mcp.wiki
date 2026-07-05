@@ -1,7 +1,7 @@
 # ProxySQL Configuration
 
 ## 🚀 Value Proposition
-Achieve high availability and seamless load balancing with Enterprise-grade ProxySQL. Command database routing instantly. Monitor cluster health effortlessly. Perform zero-downtime management through the admin interface.
+Unleash mission-critical high availability and zero-latency routing. Command database routing instantly. Monitor cluster health effortlessly. Perform zero-downtime management through the admin interface.
 
 Harness ProxySQL within our comprehensive suite of 241 tools. Ensure your infrastructure scales effortlessly. Route traffic flawlessly for massive AI workloads.
 
@@ -25,7 +25,7 @@ Harness ProxySQL within our comprehensive suite of 241 tools. Ensure your infras
 | `proxysql_query_digest`     | Get query digest statistics (top queries)       |
 | `proxysql_connection_pool`  | Get connection pool statistics per server       |
 | `proxysql_users`            | List configured MySQL users                     |
-| `proxysql_global_variables` | Get global variables (mysql-_ and admin-_)      |
+| `proxysql_global_variables` | Get global variables (mysql-* and admin-*)      |
 | `proxysql_runtime_status`   | Get runtime configuration status                |
 | `proxysql_memory_stats`     | Get memory usage metrics                        |
 | `proxysql_commands`         | Execute LOAD/SAVE admin commands                |
@@ -73,11 +73,6 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
         "mysql://user:password@localhost:3306/database"
       ],
       "env": {
-        "MYSQL_HOST": "localhost",
-        "MYSQL_PORT": "3306",
-        "MYSQL_USER": "app_user",
-        "MYSQL_PASSWORD": "secure_password",
-        "MYSQL_DATABASE": "production",
         "PROXYSQL_HOST": "localhost",
         "PROXYSQL_PORT": "6032",
         "PROXYSQL_USER": "admin",

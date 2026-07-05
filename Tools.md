@@ -3,7 +3,7 @@
 ## 🚀 Value Proposition
 
 Unlock the absolute maximum potential of your data layer.
-Command an arsenal of 241 highly specialized tools.
+Unleash God-Mode on your data layer. Command an uncompromising arsenal of 241 highly specialized tools.
 These tools are intelligently grouped across 28 categories.
 Interact with MySQL with surgical precision and security.
 Maximize performance and eliminate downtime.
@@ -17,20 +17,20 @@ Accelerate AI workflows with self-healing tools.
 
 ## Core Database (12 tools)
 
-| Tool                   | Description                           |
-| ---------------------- | ------------------------------------- |
-| `mysql_read_query`     | Execute SELECT with parameter binding |
-| `mysql_write_query`    | Execute INSERT/UPDATE/DELETE          |
-| `mysql_list_tables`    | List tables with metadata             |
-| `mysql_describe_table` | Get column definitions                |
-| `mysql_create_table`   | CREATE TABLE with engine/charset      |
-| `mysql_drop_table`     | DROP TABLE with IF EXISTS             |
-| `mysql_create_index`   | CREATE INDEX (BTREE, HASH, FULLTEXT)  |
-| `mysql_get_indexes`    | SHOW INDEX FROM table                 |
-| `mysql_enable_versioning`| Enable OCC on a table                   |
-| `mysql_disable_versioning`| Disable OCC on a table                  |
-| `mysql_check_version`  | Get current _version of a row         |
-| `mysql_conditional_update`| Update row conditionally. **v3.2.2:** Aliases for data/conditions |
+| Tool                   | Description                           | Parameters |
+| ---------------------- | ------------------------------------- | ---------- |
+| `mysql_read_query`     | Execute SELECT with parameter binding | `query`, `params` |
+| `mysql_write_query`    | Execute INSERT/UPDATE/DELETE          | `query`, `params` |
+| `mysql_list_tables`    | List tables with metadata             | None |
+| `mysql_describe_table` | Get column definitions                | `tableName` |
+| `mysql_create_table`   | CREATE TABLE with engine/charset      | `tableName`, `columns` |
+| `mysql_drop_table`     | DROP TABLE with IF EXISTS             | `tableName` |
+| `mysql_create_index`   | CREATE INDEX (BTREE, HASH, FULLTEXT)  | `tableName`, `indexName`, `columns` |
+| `mysql_get_indexes`    | SHOW INDEX FROM table                 | `tableName` |
+| `mysql_enable_versioning`| Enable OCC on a table                   | `tableName` |
+| `mysql_disable_versioning`| Disable OCC on a table                  | `tableName` |
+| `mysql_check_version`  | Get current _version of a row         | `tableName`, `id` |
+| `mysql_conditional_update`| Update row conditionally. **v3.2.2:** Aliases for data/conditions | `tableName`, `updates`, `conditions` |
 
 ---
 

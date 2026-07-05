@@ -46,7 +46,7 @@ node dist/cli.js --transport http --port 3001 --server-host 0.0.0.0 --allowed-io
 
 ```bash
 # Run with port mapping
-docker run -p 3001:3001 writenotenow/mysql-mcp \
+docker run -p 3001:3001 writenotenow/mysql-mcp:latest \
   --transport http \
   --port 3001 \
   --server-host 0.0.0.0 \

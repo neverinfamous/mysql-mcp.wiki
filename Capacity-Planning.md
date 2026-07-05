@@ -1,8 +1,8 @@
-# Capacity Planning Guide
+# Hyper-Scale Capacity Planning
 
 ## 🚀 Value Proposition
 
-Command unparalleled performance in mission-critical environments. Scale high-concurrency AI orchestrations effortlessly. Precision-tune connection pools. Optimize massive vector stores. Manage aggressive schema caching. Maximize token budgets with Code Mode. Ensure your infrastructure runs at peak efficiency.
+Command unparalleled performance in mission-critical environments. Scale high-concurrency AI orchestrations effortlessly, ensuring rock-solid concurrent AI agent stability. Precision-tune connection pools. Optimize massive vector stores. Manage aggressive schema caching. Maximize token budgets with Code Mode. Ensure your infrastructure runs at peak efficiency.
 
 Mastering scaling characteristics unlocks peak performance. This is paramount for massive datasets and high-concurrency AI orchestrations. This guide covers connection pool sizing and vector storage. We also cover schema caching and maintenance operations. Monitor your InnoDB buffer pool and token budgets effectively.
 
@@ -15,8 +15,8 @@ mysql-mcp uses `mysql2` connection pooling. Each pool member holds a persistent 
 | Parameter                | Default  | CLI Flag             | Env Var             |
 | ------------------------ | -------- | -------------------- | ------------------- |
 | Pool size (max conns)    | `10`     | `--pool-size`        | `MYSQL_POOL_SIZE`   |
-| Acquire timeout          | `10000`  | `--pool-timeout`     | `MYSQL_POOL_TIMEOUT` |
-| Queue limit              | `0` (∞)  | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` |
+| Acquire timeout          | `10000`  | `--pool-timeout`     |                     |
+| Queue limit              | `0` (∞)  | `--pool-queue-limit` |                     |
 
 ### Recommended Configurations
 

@@ -14,7 +14,7 @@ The `mysql-mcp` project uses the Adaptive Instruction Architecture. We compile m
 - **19 Observability Resources** and **19 AI-Powered Prompts** to empower proactive agent workflows.
 
 ## 🏗️ Scale Infrastructure Seamlessly
-- **Code Mode Execution**: Powered by an `isolated-vm` sandbox, massively reducing token overhead with a strict 100KB payload cap and built-in rate limiting.
+- **Code Mode Execution**: Powered by an `isolated-vm` sandbox, massively reducing token overhead—translating to massive cost savings for enterprise scaling—with a strict 100KB payload cap and built-in rate limiting.
 - **Supported Transports**: Seamlessly switch between `stdio`, `http` (Streamable HTTP `/mcp`), and `sse` (Legacy `/sse`).
 - **Authentication**: Enterprise-ready security with Simple Bearer Token or full OAuth 2.1 (RFC 9728/8414) via Keycloak.
 

@@ -1,7 +1,7 @@
 # Performance Tuning Guide
 
 ## 🚀 Value Proposition
-Supercharge your AI workloads with unparalleled speed and efficiency. **mysql-mcp** is an Enterprise-grade MySQL MCP Server engineered for massive throughput and ultra-low latency. 
+Supercharge your AI workloads with unparalleled speed and efficiency. **mysql-mcp** is an Enterprise-grade MySQL MCP Server engineered for massive scale and shattering performance bottlenecks. 
 
 Deploying in production requires tuning to unlock full potential. Tune connection pooling and schema caching. Leverage our revolutionary Code Mode. Slash token costs by up to 90%. Deliver instantaneous responses across all 241 specialized tools. This guide covers configuration knobs to maximize your architecture.
 
@@ -30,11 +30,11 @@ mysql-mcp uses `mysql2` connection pooling. Pool configuration directly impacts 
 
 ### Key Parameters
 
-| Parameter | Default | CLI | Effect |
-| --- | --- | --- | --- |
-| `connectionLimit` | 10 | `--pool-size` | Max simultaneous connections |
-| `acquireTimeout` | 10000 ms | `--pool-timeout` | How long to wait for a free connection |
-| `queueLimit` | 0 (∞) | `--pool-queue-limit` | Max requests waiting in queue |
+| Parameter | Default | CLI | Environment Variable | Effect |
+| --- | --- | --- | --- | --- |
+| `connectionLimit` | 10 | `--pool-size` | `MYSQL_POOL_SIZE` | Max simultaneous connections |
+| `acquireTimeout` | 10000 ms | `--pool-timeout` | | How long to wait for a free connection |
+| `queueLimit` | 0 (∞) | `--pool-queue-limit` | | Max requests waiting in queue |
 
 ### Guidance
 

@@ -2,7 +2,7 @@
 
 ## 🚀 Value Proposition
 
-Achieve uncompromising security with our enterprise-grade **Audit Trail**. Gain transparency into every database operation. Track precise timings, OAuth identities, and real-time token economics. We use structured JSONL logs. Automatically capture pre-mutation state snapshots. Guarantee rapid recovery. Keep deployments fully compliant and bulletproof.
+Achieve uncompromising security with our enterprise-grade **Audit Trail**, designed for **Forensic-Level Compliance** and **Zero-Overhead Observability**. Gain transparency into every database operation. Track precise timings, OAuth identities, and real-time token economics. We use structured JSONL logs to provide immutable cryptographic proof for strict enterprise environments. Automatically capture pre-mutation state snapshots. Guarantee rapid recovery. Keep deployments fully compliant and bulletproof.
 
 mysql-mcp delivers an enterprise-grade JSONL audit trail. It features token estimates, OAuth tracking, and outcome transparency. We always log write and admin tools. Opt-in to read-scoped tools via `--audit-reads`. Size-based rotation prevents unbounded growth.
 

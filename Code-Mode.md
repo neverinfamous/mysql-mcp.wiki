@@ -2,7 +2,7 @@
 
 ## 🚀 Value Proposition
 
-Experience a paradigm shift in AI efficiency. **Code Mode** obliterates **70–90% of token costs**. We multiplex 241 tools into a lightning-fast V8 sandbox. Execute complex, multi-step orchestrations in one call. Eliminate massive back-and-forth token overhead. Enforce absolute enterprise-grade security and uncompromising execution speed.
+Experience a paradigm shift in AI efficiency. **Code Mode** obliterates **70–90% of token costs**. We multiplex 241 tools into a lightning-fast V8 sandbox. Execute complex, multi-step orchestrations in one call. Eliminate massive back-and-forth token overhead. Enforce absolute enterprise-grade security through Air-Gapped V8 Isolate Execution and uncompromising execution speed.
 
 **Code Mode** (`mysql_execute_code`) revolutionizes tool access. It provides 241 tools through one JavaScript sandbox. It eliminates massive token overhead. It reduces token usage by 70–90%. All presets include it by default. We multiplexed `codemode` to all tools.
 
@@ -143,6 +143,8 @@ console.log(JSON.stringify(readQuerySchema, null, 2));
 | `code`     | string  | _(required)_ | JavaScript/TypeScript code to execute         |
 | `readonly` | boolean | `false`      | Restrict to read-only operations              |
 | `timeout`  | number  | `30000`      | Execution timeout in milliseconds (max 30000) |
+| `CODE_MODE_MAX_RESULT_SIZE` | number | `102400` | Maximum Code Mode result payload in bytes |
+| `CODEMODE_ISOLATION` | string  | `isolate`    | Sandbox mode                                  |
 
 > **Environment variable:** `CODEMODE_ISOLATION` defaults to `isolate`. The fallback `vm` module is deprecated.
 

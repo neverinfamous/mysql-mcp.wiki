@@ -2,8 +2,8 @@
 
 ## 🚀 Value Proposition
 
-Maintain access to exactly what you need.
-Stay within AI IDE limits seamlessly.
+Maintain access to exactly what you need with surgical precision.
+Stay within AI IDE limits seamlessly and ensure zero-token waste.
 Filter our suite of 241 specialized tools effortlessly.
 Configure fine-grained access control with ease.
 Optimize token usage for autonomous workflows.
@@ -85,7 +85,7 @@ Start with a shortcut and add individual groups as needed:
 
 ## Master Control: How Filtering Works
 
-1. **Whitelist Mode (Recommended):** simpler and safer. Start with `+group` or just `group`.
+1. **Whitelist Mode (Recommended):** Simpler and safer. Start with `+group` or just `group`.
    - `starter` → Enables ONLY starter tools (43).
    - `starter,+spatial` → Enables starter AND spatial tools.
 

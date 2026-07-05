@@ -1,9 +1,7 @@
 # MySQL Router Configuration
 
 ## 🚀 Value Proposition
-Monitor Router clusters in real-time. Manage routing connections securely. Authenticate via robust OAuth 2.1. Automate InnoDB Cluster failovers. Scale enterprise connection pooling dynamically.
-
-MySQL Router tools provide premier Enterprise-grade monitoring via the REST API. They integrate fully with robust OAuth 2.1 authentication. Leverage high-performance connection pooling dynamically. Access these capabilities within our suite of 241 tools.
+Transform your cluster monitoring with our battle-tested, enterprise-grade REST API integration...
 
 ---
 
@@ -133,11 +131,6 @@ mysqlrouter_passwd set /path/to/mysqlrouter.pwd router_admin
         "mysql://user:password@localhost:3306/database"
       ],
       "env": {
-        "MYSQL_HOST": "localhost",
-        "MYSQL_PORT": "3306",
-        "MYSQL_USER": "app_user",
-        "MYSQL_PASSWORD": "secure_password",
-        "MYSQL_DATABASE": "production",
         "MYSQL_ROUTER_URL": "https://router.example.com:8443",
         "MYSQL_ROUTER_USER": "router_admin",
         "MYSQL_ROUTER_PASSWORD": "router_password",

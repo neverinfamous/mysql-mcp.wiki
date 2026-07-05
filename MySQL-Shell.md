@@ -1,9 +1,9 @@
 # MySQL Shell Configuration
 
 ## 🚀 Value Proposition
-Unlock the full potential of your database. Use our Enterprise-grade MySQL Shell integration. Automate massive data migrations effortlessly. Execute complex scripts securely. Dump or load instances at blazing speeds. 
+Unlock the full potential of your database with our Enterprise-grade MySQL Shell integration. Execute blazing-fast migrations and zero-downtime operations directly from the AI agent.
 
-Empower your AI agents with native capabilities. Execute complex data operations seamlessly. Command your infrastructure securely. Enjoy seamless schema management. Access all 241 specialized tools. Ensure unparalleled security and zero downtime.
+Empower your AI agents with native capabilities. Execute complex data operations seamlessly. Command your infrastructure securely. Enjoy seamless schema management. Access all 241 specialized tools.
 
 ---
 
@@ -19,18 +19,18 @@ Empower your AI agents with native capabilities. Execute complex data operations
 
 ## Command Your Shell: Available Tools (10)
 
-| Tool | Description |
-|------|-------------|
-| `mysqlsh_version` | Get MySQL Shell version and installation status |
-| `mysqlsh_check_upgrade` | Check server upgrade compatibility |
-| `mysqlsh_export_table` | Export table to file (CSV, TSV) |
-| `mysqlsh_import_table` | Parallel table import from file. **v2.1:** `updateServerSettings` auto-enables `local_infile` |
-| `mysqlsh_import_json` | Import JSON documents to collection or table |
-| `mysqlsh_dump_instance` | Dump entire MySQL instance |
-| `mysqlsh_dump_schemas` | Dump selected schemas. **v2.1:** `ddlOnly` dumps only DDL |
-| `mysqlsh_dump_tables` | Dump specific tables. **v2.1:** `all` controls trigger inclusion |
-| `mysqlsh_load_dump` | Load MySQL Shell dump. **v2.1:** `updateServerSettings` auto-enables `local_infile` |
-| `mysqlsh_run_script` | Execute JS/Python/SQL script via MySQL Shell |
+| Tool | Description | Parameters |
+|------|-------------|------------|
+| `mysqlsh_version` | Get MySQL Shell version and installation status | None |
+| `mysqlsh_check_upgrade` | Check server upgrade compatibility | `targetVersion` |
+| `mysqlsh_export_table` | Export table to file (CSV, TSV) | `schema`, `table`, `file` |
+| `mysqlsh_import_table` | Parallel table import from file. **v2.1:** `updateServerSettings` auto-enables `local_infile` | `file`, `schema`, `table` |
+| `mysqlsh_import_json` | Import JSON documents to collection or table | `file`, `schema`, `collection` |
+| `mysqlsh_dump_instance` | Dump entire MySQL instance | `outputDir` |
+| `mysqlsh_dump_schemas` | Dump selected schemas. **v2.1:** `ddlOnly` dumps only DDL | `schemas`, `outputDir` |
+| `mysqlsh_dump_tables` | Dump specific tables. **v2.1:** `all` controls trigger inclusion | `schema`, `tables`, `outputDir` |
+| `mysqlsh_load_dump` | Load MySQL Shell dump. **v2.1:** `updateServerSettings` auto-enables `local_infile` | `dumpDir` |
+| `mysqlsh_run_script` | Execute JS/Python/SQL script via MySQL Shell | `code`, `language` |
 
 💡 **All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 
@@ -103,11 +103,6 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
         "--allowed-io-roots", "C:/temp,/tmp"
       ],
       "env": {
-        "MYSQL_HOST": "localhost",
-        "MYSQL_PORT": "3306",
-        "MYSQL_USER": "root",
-        "MYSQL_PASSWORD": "your_password",
-        "MYSQL_DATABASE": "production",
         "MYSQLSH_PATH": "mysqlsh"
       }
     }

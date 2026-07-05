@@ -1,9 +1,7 @@
 # OAuth 2.1 Authentication
 
 ## 🚀 Value Proposition
-Fortify your AI infrastructure with our Enterprise-grade OAuth 2.1 authentication. Implement zero-trust security architecture and enforce granular, fine-grained access control across 241 specialized tools. 
-
-**mysql-mcp** supports simple bearer token authentication. We also provide enterprise-grade OAuth 2.1 authentication. A high-performance validator middleware powers this security. Seamlessly integrate with identity providers like Keycloak. Guarantee your data operations remain fully compliant. Ensure your infrastructure is auditable and uncompromised.
+Unleash impenetrable security with our zero-trust architecture...
 
 ---
 
@@ -99,6 +97,8 @@ mysql-mcp uses scopes to control access to tools:
 | `write` | Read and write operations | core, transactions, docstore, migration, vector |
 | `admin` | Administrative operations | admin, backup, replication, partitioning, shell, events, security, roles, codemode |
 | `full` | All operations | All tool groups |
+
+**Note:** The `codemode` scope explicitly grants access to the `mysql_execute_code` tool.
 
 ### Scope Hierarchy
 

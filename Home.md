@@ -1,6 +1,6 @@
 # MySQL MCP Server
 
-_Enterprise-grade MySQL MCP Server with OAuth 2.1, 241 Specialized Tools, and Code Mode – TypeScript Edition_
+_Enterprise-grade MySQL MCP Server with OAuth 2.1, 241 Specialized Tools, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
 
 [![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp) [![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/mysql-mcp)](https://hub.docker.com/r/writenotenow/mysql-mcp) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 <br>
@@ -14,7 +14,7 @@ A **MySQL MCP Server** (v3.2.2) enables AI assistants to interact with MySQL dat
 
 ## 🚀 Value Proposition
 
-mysql-mcp transforms database interactions for AI agents. It eliminates multi-step token bloat. Achieve 70–90% token savings. Use Code Mode and Token-Optimized Payloads. Maintain complete enterprise-grade security with OAuth 2.1. Execute complex, multi-step operations safely, seamlessly, and instantly.
+mysql-mcp transforms database interactions for AI agents. It eliminates multi-step token bloat. Achieve 70–90% token savings. Use Code Mode (`mysql_execute_code`) and Token-Optimized Payloads. Maintain complete enterprise-grade security with OAuth 2.1. Execute complex, multi-step operations safely, seamlessly, and instantly.
 
 ## 🚀 Access Quick Links
 
@@ -24,7 +24,7 @@ mysql-mcp transforms database interactions for AI agents. It eliminates multi-st
 | [[Configuration]]  | Environment variables, MCP client configs       |
 | [[Tool-Filtering]] | Reduce tool count for IDE limits                |
 | [[Tools]] | Complete list of all 241 tools                  |
-| [[Code-Mode]]      | Sandboxed code execution (70-90% token savings) |
+| [[Code-Mode]]      | Sandboxed code execution (`mysql_execute_code`) (70-90% token savings) |
 | [[Resources]]      | Database observability (19 resources)           |
 | [[Prompts]]        | AI-powered workflows (19 prompts)               |
 | [[Audit-Trail]]    | JSONL forensic logging & token metrics          |
@@ -40,12 +40,12 @@ mysql-mcp transforms database interactions for AI agents. It eliminates multi-st
 - **Deterministic Error Handling** — all errors extend `MySQLMcpError` (9 categories) returning enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions.
 - **Adaptive Instruction Architecture** — dynamic loading of help content based on active tool groups to ensure clients stay within token limits
 - **Resource Subscriptions** — native MCP subscriptions (`resources/subscribe`) for real-time schema and status update notifications
-- **Progress Tracking** — real-time progress notifications (`notifications/progress`) for long-running administrative operations (e.g., table checks, exports, Code Mode)
+- **Progress Tracking** — real-time progress notifications (`notifications/progress`) for long-running administrative operations (e.g., table checks, exports, Code Mode (`mysql_execute_code`))
 - **Audit Trail & Token Logging** — JSONL forensic logging with pre-mutation snapshots
 - **19 Observability Resources** for database observability
 - **16 Shortcuts** for rapid tool filtering
 - **19 AI-Powered Prompts** for guided workflows
-- **Native Sandbox Isolation** — Code Mode executes in a native isolated-vm V8 instance with synchronous callbacks, enforced heap limits, Code Mode payload limits, and hard timeouts
+- **Native Sandbox Isolation** — Code Mode (`mysql_execute_code`) executes in a native isolated-vm V8 instance with synchronous callbacks, enforced heap limits, Code Mode payload limits, and hard timeouts
 - **Token-Optimized Payloads** — Tools with large responses offer optional `summary`, `limit`, and `compact` flags to reduce token usage
 - **Tool Filtering Shortcuts** (starter, dev-power, dba-monitor, etc.)
 - **Connection Pooling** via mysql2
@@ -104,7 +104,7 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 | **Cluster**        | Group Replication, InnoDB Cluster                   |
 | **Roles**          | MySQL 8.0 role management                           |
 | **Document Store** | JSON document collections                           |
-| **Code Mode**      | Sandboxed code execution (isolated-vm V8 isolate)   |
+| **Code Mode** (`mysql_execute_code`) | Sandboxed code execution (isolated-vm V8 isolate)   |
 
 ## 📚 Master Advanced Topics
 
