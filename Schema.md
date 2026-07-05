@@ -1,6 +1,6 @@
 # Schema
 
-## Value Proposition
+## 🚀 Value Proposition
 
 Experience absolute confidence with our Enterprise-grade validation engine.
 We leverage Zod for robust, type-safe boundaries.

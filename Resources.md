@@ -1,6 +1,6 @@
 # Resources
 
-## Value Proposition
+## 🚀 Value Proposition
 Experience unparalleled visibility and control with Enterprise-grade observability resources. Gain real-time database intelligence through semantic URI patterns. Securely surface mission-critical telemetry. Maintain a continuous pulse on database performance and health. Empower AI agents with the absolute truth.
 
 ---

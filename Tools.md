@@ -1,6 +1,6 @@
 # Tool Reference
 
-## Value Proposition
+## 🚀 Value Proposition
 
 Unlock the absolute maximum potential of your data layer.
 Command an arsenal of 241 highly specialized tools.

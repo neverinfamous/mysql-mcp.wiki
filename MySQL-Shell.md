@@ -100,7 +100,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
         "C:/path/to/mysql-mcp/dist/cli.js",
         "--transport", "stdio",
         "--mysql", "mysql://user:password@localhost:3306/database",
-        "--allowed-io-roots", "/tmp/dumps"
+        "--allowed-io-roots", "C:/temp,/tmp"
       ],
       "env": {
         "MYSQL_HOST": "localhost",

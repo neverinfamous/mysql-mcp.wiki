@@ -125,7 +125,7 @@ docker run -p 3000:3000 docker.io/writenotenow/mysql-mcp:latest \
 | `--pool-size`             | `MYSQL_POOL_SIZE`       | Connection pool size                                |
 | `--pool-timeout`          | `MYSQL_POOL_TIMEOUT`    | Connection acquire timeout (ms)                     |
 | `--pool-queue-limit`      | `MYSQL_POOL_QUEUE_LIMIT`| Queue limit for waiting requests                    |
-| `--tool-filter`, `-f`     | `MYSQL_MCP_TOOL_FILTER` | Tool filter string                                  |
+| `--tool-filter`, `-f`     | `TOOL_FILTER`           | Tool filter string                                  |
 | `--name`                  | `MCP_SERVER_NAME`       | Server name                                         |
 | `--auth-token`            | `MCP_AUTH_TOKEN`        | Simple bearer token for HTTP authentication         |
 | `--stateless`             | —                       | Enable stateless HTTP mode (no sessions, no SSE)    |
@@ -134,13 +134,7 @@ docker run -p 3000:3000 docker.io/writenotenow/mysql-mcp:latest \
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | Enable prometheus metrics endpoint                  |
 | `--log-level`             | `LOG_LEVEL`             | Log level: debug, info, warning, error                 |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | JSON array or comma list of allowed paths for HTTP/SSE and shell tools |
-| `--audit-log`             | `AUDIT_LOG_PATH`        | Path to JSONL audit log file                        |
-| `--audit-redact`          | `AUDIT_REDACT`          | Redact tool arguments from audit log                |
-| `--audit-reads`           | `AUDIT_READS`           | Log read operations                                 |
-| `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | Max audit log size in bytes before rotation         |
-| `--audit-backup`          | `AUDIT_BACKUP`          | Enable pre-mutation snapshots                       |
-| `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | Include sample data in pre-mutation snapshots       |
-| `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | Max table size in bytes for data capture            |
+
 | `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth 2.1 authentication                     |
 | `--oauth-issuer`          | `OAUTH_ISSUER`          | Authorization server URL                            |
 | `--oauth-audience`        | `OAUTH_AUDIENCE`        | Expected token audience                             |
@@ -196,19 +190,19 @@ For security, use environment variables instead of connection strings:
 #### Tool Filtering
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `MYSQL_MCP_TOOL_FILTER` | -        | Filter tools by group or exact name (Alias: `TOOL_FILTER`) |
+| `TOOL_FILTER`            | -                | Filter tools by group or exact name                        |
 
 #### Server
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `MCP_SERVER_NAME`    | -           | Server name for identification                                 |
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to (Alias: `HOST`)                 |
-| `MYSQLMCP_PORT`      | -           | HTTP port for http/sse transports (Alias: `PORT`)              |
+| `MYSQLMCP_PORT`      | `3001`      | HTTP port for http/sse transports (Alias: `PORT`)              |
 | `MCP_AUTH_TOKEN`     | -           | Simple bearer token for HTTP authentication                    |
 | `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
-| `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
-| `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |
-| `MCP_METRICS_EXPORT` | `false`     | Enable prometheus metrics endpoint `/metrics`                  |
+| `TRUST_PROXY`        | `true`      | Trust X-Forwarded-For for client IP                            |
+| `MCP_ENABLE_HSTS`    | `true`      | Enable HTTP Strict Transport Security                          |
+| `MCP_METRICS_EXPORT` | `true`      | Enable prometheus metrics endpoint `/metrics`                  |
 | `MYSQL_ROUTER_URL`   | -           | URL for MySQL Router REST API                                  |
 | `MYSQL_ROUTER_USER`  | -           | Username for MySQL Router REST API                             |
 | `MYSQL_ROUTER_PASSWORD` | -        | Password for MySQL Router REST API                             |
@@ -219,21 +213,15 @@ For security, use environment variables instead of connection strings:
 | `PROXYSQL_PASSWORD`  | -           | ProxySQL admin password                                        |
 | `MYSQLSH_PATH`       | -           | Path to mysqlsh executable                                     |
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
-| `ALLOWED_IO_ROOTS`   | -           | JSON array or comma list of allowed paths for HTTP/SSE and shell tools |
-| `AUDIT_LOG_PATH`     | -           | Path to JSONL audit log file                                   |
-| `AUDIT_LOG_MAX_SIZE` | `10485760`  | Max audit log size in bytes before rotation                    |
-| `AUDIT_REDACT`       | `false`     | Redact tool arguments from audit log                           |
-| `AUDIT_READS`        | `false`     | Log read operations                                            |
-| `AUDIT_BACKUP`       | `false`     | Enable pre-mutation snapshots                                  |
-| `AUDIT_BACKUP_DATA`  | `false`     | Include sample data in pre-mutation snapshots                  |
-| `AUDIT_BACKUP_MAX_SIZE` | `52428800`  | Max table size in bytes for data capture                       |
+| `ALLOWED_IO_ROOTS`   | `C:/temp,/tmp` | JSON array or comma list of allowed paths for HTTP/SSE and shell tools |
+
 
 #### OAuth
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.1 authentication                                |
-| `OAUTH_ISSUER`       | -           | OAuth issuer URL                                               |
-| `OAUTH_AUDIENCE`     | -           | OAuth audience                                                 |
+| `OAUTH_ISSUER`       | `http://localhost:8080/realms/mysql-mcp` | OAuth issuer URL                                               |
+| `OAUTH_AUDIENCE`     | `mysql-mcp` | OAuth audience                                                 |
 | `OAUTH_JWKS_URI`     | -           | JWKS URI (auto-discovered)                                     |
 | `OAUTH_CLOCK_TOLERANCE` | -        | Clock tolerance in seconds                                     |
 

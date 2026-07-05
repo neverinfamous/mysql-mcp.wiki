@@ -38,17 +38,17 @@ This page explains how to run `mysql-mcp` as an HTTP server supporting **two MCP
 # Build the project first
 pnpm run build
 
-# Start HTTP server on port 3000
-node dist/cli.js --transport http --port 3000 --server-host 0.0.0.0 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+# Start HTTP server on port 3001
+node dist/cli.js --transport http --port 3001 --server-host 0.0.0.0 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 
 ### Docker
 
 ```bash
 # Run with port mapping
-docker run -p 3000:3000 writenotenow/mysql-mcp \
+docker run -p 3001:3001 writenotenow/mysql-mcp \
   --transport http \
-  --port 3000 \
+  --port 3001 \
   --server-host 0.0.0.0 \
   --allowed-io-roots /data \
   --mysql mysql://user:password@host.docker.internal:3306/database
@@ -57,13 +57,13 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 ### With Simple Bearer Auth
 
 ```bash
-node dist/cli.js --transport http --port 3000 --allowed-io-roots /data --auth-token my-secret --mysql mysql://user:password@localhost:3306/database
+node dist/cli.js --transport http --port 3001 --allowed-io-roots /data --auth-token my-secret --mysql mysql://user:password@localhost:3306/database
 ```
 
 ### Stateless Mode
 
 ```bash
-node dist/cli.js --transport http --port 3000 --stateless --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+node dist/cli.js --transport http --port 3001 --stateless --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 
 ---
@@ -89,7 +89,7 @@ Sessions are managed via the `Mcp-Session-Id` header. The server returns a sessi
 **Example — Initialize a session:**
 
 ```bash
-curl -X POST http://localhost:3000/mcp \
+curl -X POST http://localhost:3001/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"my-client","version":"1.0.0"}}}'
@@ -98,7 +98,7 @@ curl -X POST http://localhost:3000/mcp \
 **Example — List tools (with session):**
 
 ```bash
-curl -X POST http://localhost:3000/mcp \
+curl -X POST http://localhost:3001/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -H "Mcp-Session-Id: <session-id-from-initialize>" \
@@ -120,10 +120,10 @@ Legacy protocol (MCP 2024-11-05) — for older MCP clients:
 
 ```bash
 # Establish SSE connection (will stream events)
-curl -N http://localhost:3000/sse
+curl -N http://localhost:3001/sse
 
 # Send a message (in another terminal, using the sessionId from the SSE stream)
-curl -X POST "http://localhost:3000/messages?sessionId=<id>" \
+curl -X POST "http://localhost:3001/messages?sessionId=<id>" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"my-client","version":"1.0.0"}}}'
 ```
@@ -210,7 +210,7 @@ For production deployments, use a structured `.env` file following fleet groupin
 ```bash
 # Server
 MCP_TRANSPORT=http
-MYSQLMCP_PORT=3000
+MYSQLMCP_PORT=3001
 MCP_HOST=0.0.0.0
 TRUST_PROXY=true
 MCP_RATE_LIMIT_MAX=100
@@ -228,7 +228,7 @@ MYSQL_DATABASE=production
 | Argument             | Environment Variable | Default     | Description                                |
 | -------------------- | -------------------- | ----------- | ------------------------------------------ |
 | `--transport`        | `MCP_TRANSPORT`      | `stdio`     | Transport type (`stdio`, `http`, or `sse`) |
-| `--port`             | `MYSQLMCP_PORT`      | `3000`      | HTTP server port                           |
+| `--port`             | `MYSQLMCP_PORT`      | `3001`      | HTTP server port                           |
 | `--server-host`      | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to             |
 | `--auth-token`       | `MCP_AUTH_TOKEN`     | —           | Simple bearer token for HTTP auth          |
 | `--stateless`        | —                    | `false`     | Stateless HTTP mode (no sessions, no SSE)  |
@@ -250,7 +250,7 @@ HTTP mode supports OAuth 2.1 authentication for enterprise deployments:
 ```bash
 node dist/cli.js \
   --transport http \
-  --port 3000 \
+  --port 3001 \
   --allowed-io-roots /data \
   --mysql mysql://user:password@localhost:3306/database \
   --oauth-enabled \
@@ -270,16 +270,16 @@ Test your HTTP server with MCP Inspector:
 
 ```bash
 # Start the server
-node dist/cli.js --transport http --port 3000 --allowed-io-roots /data --mysql mysql://...
+node dist/cli.js --transport http --port 3001 --allowed-io-roots /data --mysql mysql://...
 
 # In another terminal, connect Inspector
-npx @modelcontextprotocol/inspector http://localhost:3000/sse
+npx @modelcontextprotocol/inspector http://localhost:3001/sse
 ```
 
 ### Health Check
 
 ```bash
-curl http://localhost:3000/health
+curl http://localhost:3001/health
 # {"status":"healthy","timestamp":"2026-03-05T..."}
 ```
 
@@ -296,10 +296,10 @@ docker build -t mysql-mcp .
 # Run container with port mapping
 docker run -d \
   --name mysql-mcp-server \
-  -p 3000:3000 \
+  -p 3001:3001 \
   mysql-mcp \
   --transport http \
-  --port 3000 \
+  --port 3001 \
   --server-host 0.0.0.0 \
   --allowed-io-roots /data \
   --mysql mysql://user:password@host.docker.internal:3306/database
@@ -312,12 +312,12 @@ services:
   mysql-mcp:
     image: writenotenow/mysql-mcp:latest
     ports:
-      - "3000:3000"
+      - "3001:3001"
     command:
       - --transport
       - http
       - --port
-      - "3000"
+      - "3001"
       - --allowed-io-roots
       - /data
       - --mysql
@@ -346,7 +346,7 @@ volumes:
 ### AWS ECS / Fargate
 
 1. Push Docker image to ECR
-2. Create ECS task definition with port 3000 exposed
+2. Create ECS task definition with port 3001 exposed
 3. Configure ALB to route traffic to the container
 4. Set environment variables for MySQL connection
 
@@ -359,9 +359,9 @@ gcloud builds submit --tag gcr.io/PROJECT_ID/mysql-mcp
 # Deploy to Cloud Run
 gcloud run deploy mysql-mcp \
   --image gcr.io/PROJECT_ID/mysql-mcp \
-  --port 3000 \
+  --port 3001 \
   --set-env-vars MYSQL_HOST=...,MYSQL_USER=...,MYSQL_PASSWORD=... \
-  --command "--transport,http,--port,3000,--allowed-io-roots,/data"
+  --command "--transport,http,--port,3001,--allowed-io-roots,/data"
 ```
 
 ### Azure Container Instances
@@ -371,12 +371,12 @@ az container create \
   --resource-group myResourceGroup \
   --name mysql-mcp \
   --image writenotenow/mysql-mcp:latest \
-  --ports 3000 \
+  --ports 3001 \
   --environment-variables \
     MYSQL_HOST=... \
     MYSQL_USER=... \
     MYSQL_PASSWORD=... \
-  --command-line "--transport http --port 3000 --allowed-io-roots /data"
+  --command-line "--transport http --port 3001 --allowed-io-roots /data"
 ```
 
 ---
@@ -389,10 +389,10 @@ az container create \
 
 **Solutions:**
 
-- Verify server is running: `curl http://localhost:3000/health`
-- Check firewall rules allow port 3000
+- Verify server is running: `curl http://localhost:3001/health`
+- Check firewall rules allow port 3001
 - Ensure `--server-host 0.0.0.0` if connecting from another machine
-- Check Docker port mapping: `-p 3000:3000`
+- Check Docker port mapping: `-p 3001:3001`
 
 ### 406 Not Acceptable (Streamable HTTP)
 

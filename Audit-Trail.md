@@ -25,8 +25,8 @@ mysql-mcp --audit-log /var/log/audit.jsonl --audit-redact --mysql-host localhost
 
 | Variable             | Default      | Description                                           |
 | -------------------- | ------------ | ----------------------------------------------------- |
-| `AUDIT_LOG_PATH`     | —            | File path or `stderr` to enable audit logging         |
-| `AUDIT_REDACT`       | `false`      | Omit tool arguments from entries (privacy/compliance) |
+| `AUDIT_LOG_PATH`     | `./audit.jsonl` | File path or `stderr` to enable audit logging         |
+| `AUDIT_REDACT`       | `true`       | Omit tool arguments from entries (privacy/compliance) |
 | `AUDIT_READS`        | `false`      | Log read-scoped tool calls (compact entries)          |
 | `AUDIT_LOG_MAX_SIZE` | `10485760`   | Max log file size in bytes before rotation (10MB)     |
 

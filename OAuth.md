@@ -12,11 +12,11 @@ Fortify your AI infrastructure with our Enterprise-grade OAuth 2.1 authenticatio
 Lightweight authentication for development or single-tenant deployments. No external identity provider needed.
 
 ```bash
-node dist/cli.js --transport http --port 3000 --auth-token my-secret --mysql mysql://...
+node dist/cli.js --transport http --port 3001 --auth-token my-secret --mysql mysql://...
 
 # Or via environment variable
 export MCP_AUTH_TOKEN=my-secret
-export MYSQLMCP_PORT=3000
+export MYSQLMCP_PORT=3001
 node dist/cli.js --transport http --mysql mysql://...
 ```
 
@@ -33,7 +33,7 @@ Enable OAuth with CLI arguments:
 ```bash
 mysql-mcp --mysql mysql://root:pass@localhost/db \
           --oauth-enabled \
-          --oauth-issuer http://localhost:8080/realms/myrealm \
+          --oauth-issuer http://localhost:8080/realms/mysql-mcp \
           --oauth-audience mysql-mcp
 ```
 
@@ -42,7 +42,7 @@ Or with environment variables:
 ```bash
 # OAuth
 export OAUTH_ENABLED=true
-export OAUTH_ISSUER=http://localhost:8080/realms/myrealm
+export OAUTH_ISSUER=http://localhost:8080/realms/mysql-mcp
 export OAUTH_AUDIENCE=mysql-mcp
 
 # Database
@@ -79,7 +79,7 @@ mysql-mcp
         "--transport", "stdio",
         "--mysql", "mysql://user:password@localhost:3306/database",
         "--oauth-enabled",
-        "--oauth-issuer", "http://localhost:8080/realms/myrealm",
+        "--oauth-issuer", "http://localhost:8080/realms/mysql-mcp",
         "--oauth-audience", "mysql-mcp"
       ]
     }
