@@ -8,7 +8,7 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, 241 Specialized Tools, and Co
 
 ---
 
-## What is mysql-mcp?
+## 🤔 Discover mysql-mcp
 
 A **MySQL MCP Server** (v3.2.2) that enables AI assistants (Claude, Cursor, etc.) to interact with MySQL databases through the Model Context Protocol with **deterministic error handling**. It provides an unparalleled enterprise toolkit of **241 Specialized Tools** across **28 Tool Groups**, **19 Observability Resources**, **16 Shortcuts**, and **19 AI-powered prompts** for superior database operations, performance analysis, and administration.
 
@@ -16,7 +16,7 @@ A **MySQL MCP Server** (v3.2.2) that enables AI assistants (Claude, Cursor, etc.
 
 mysql-mcp transforms database interactions for AI agents. It eliminates multi-step token bloat. Achieve up to 90% token savings. Use Code Mode and Token-Optimized Payloads. Maintain complete enterprise-grade security with OAuth 2.1. Execute complex, multi-step operations safely, seamlessly, and instantly.
 
-## 🚀 Quick Links
+## 🚀 Access Quick Links
 
 | Resource           | Description                                     |
 | ------------------ | ----------------------------------------------- |
@@ -29,12 +29,12 @@ mysql-mcp transforms database interactions for AI agents. It eliminates multi-st
 | [[Prompts]]        | AI-powered workflows (19 prompts)               |
 | [[Audit-Trail]]    | JSONL forensic logging & token metrics          |
 
-## 📦 Deployment Options
+## 📦 Deploy Instantly
 
 - **PNPM**: `pnpm add -g @neverinfamous/mysql-mcp` (recommended)
 - **Docker**: `docker run -i --rm writenotenow/mysql-mcp:latest`
 
-## 🔥 Core Features
+## 🔥 Leverage Core Features
 
 - **241 MySQL Tools** across 28 categories
 - **Deterministic Error Handling** — all errors extend `MySQLMcpError` (9 categories) returning enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions.
@@ -53,7 +53,7 @@ mysql-mcp transforms database interactions for AI agents. It eliminates multi-st
 - **Advanced Encryption** (TLS/SSL, masking, compliance tools)
 - **Docker Deployment** with multi-arch images
 
-## 🏗️ Architecture / Module Tree
+## 🏗️ Understand the Architecture
 
 The `mysql-mcp` project is organized into modular directories under `src/`:
 
@@ -73,7 +73,7 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 - `src/types/` — Shared TypeScript interfaces and Zod schemas
 - `src/utils/` — Helper functions and common utilities
 
-## 🛠️ Tool Categories
+## 🛠️ Explore Tool Categories
 
 | Category           | Description                                         |
 | ------------------ | --------------------------------------------------- |
@@ -106,7 +106,7 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 | **Document Store** | JSON document collections                           |
 | **Code Mode**      | Sandboxed code execution (isolated-vm V8 isolate)   |
 
-## 📚 Advanced Topics
+## 📚 Master Advanced Topics
 
 | Topic              | Description                          |
 | ------------------ | ------------------------------------ |
@@ -119,7 +119,7 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 | [[Capacity-Planning]]  | Database sizing, caching, maintenance, token budgets     |
 | [[Performance-Tuning]] | Connection pools, query analysis, Code Mode efficiency   |
 
-## 🔗 External Links
+## 🔗 Visit External Links
 
 - [GitHub Repository](https://github.com/neverinfamous/mysql-mcp)
 - [Docker Hub](https://hub.docker.com/r/writenotenow/mysql-mcp)

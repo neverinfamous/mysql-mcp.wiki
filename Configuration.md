@@ -8,11 +8,11 @@ This page covers MCP client configuration, environment variables, and database c
 
 ---
 
-## Server Configuration Examples
+## 🛠️ Simplify Server Configuration
 
 The server environment supports external configuration files. Reference `.env.example`, `mcp-config-example.json`, and `docker-compose.yml` in the repository root for fully working templates.
 
-## MCP Client Configuration
+## 🔌 Connect MCP Clients Easily
 
 ### Cursor IDE
 
@@ -80,7 +80,7 @@ The server environment supports external configuration files. Reference `.env.ex
 
 ---
 
-## HTTP Transport (Advanced)
+## 🌐 Scale with HTTP Transport
 
 For remote deployments, you can run `mysql-mcp` as an HTTP server instead of using stdio:
 
@@ -107,7 +107,7 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 
 ---
 
-## CLI Flags
+## 🎛️ Master CLI Flags
 
 | Option                    | Environment Variable    | Description                                         |
 | ------------------------- | ----------------------- | --------------------------------------------------- |
@@ -151,7 +151,7 @@ docker run -p 3000:3000 writenotenow/mysql-mcp \
 
 ---
 
-## Environment Variables
+## 🔐 Secure with Environment Variables
 
 For security, use environment variables instead of connection strings:
 
@@ -265,7 +265,7 @@ Many tools support optional parameters to reduce response size and token usage:
 
 ---
 
-## Database Connection Scenarios
+## 📡 Connect Any Database Instantly
 
 ### 🖥️ Local MySQL (Installed on Your Machine)
 
@@ -337,7 +337,7 @@ docker inspect mysql-container | grep IPAddress
 
 ---
 
-## Connection Pooling
+## 🏊 Optimize Connection Pooling
 
 MySQL benefits from connection pooling. Configure via environment variables:
 
@@ -357,7 +357,7 @@ MySQL benefits from connection pooling. Configure via environment variables:
 
 ---
 
-## Ecosystem Configuration (Router, ProxySQL, Shell)
+## 🔗 Integrate the Ecosystem
 
 For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
 
@@ -387,7 +387,7 @@ For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
 
 ---
 
-## See Also
+## 🔗 Explore Related Topics
 
 - [[HTTP-Transport]] - HTTP transport deployment
 - [[OAuth]] - OAuth 2.1 authentication setup

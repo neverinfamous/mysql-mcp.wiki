@@ -23,7 +23,7 @@ Instead of spending thousands of tokens on back-and-forth tool calls, AI agents 
 
 ---
 
-## When to Use
+## ⏱️ Know When to Use
 
 Prefer Code Mode when a task requires:
 
@@ -34,7 +34,7 @@ Prefer Code Mode when a task requires:
 
 ---
 
-## Quick Example
+## ⚡ Run Quick Example
 
 ```javascript
 // Get all tables and their row counts in one call
@@ -51,7 +51,7 @@ return results;
 
 ---
 
-## API Reference
+## 📚 Browse API Reference
 
 The `mysql` object exposes all other **27 tool groups** via the API:
 
@@ -136,7 +136,7 @@ console.log(JSON.stringify(readQuerySchema, null, 2));
 
 ---
 
-## Parameters
+## 🎛️ Configure Execution Parameters
 
 | Parameter  | Type    | Default      | Description                                   |
 | ---------- | ------- | ------------ | --------------------------------------------- |
@@ -161,7 +161,7 @@ MYSQL_DATABASE=production
 
 ---
 
-## Security
+## 🔐 Guarantee Strict Security
 
 Code Mode runs in a native **isolated-vm sandbox** — a separate V8 engine instance with its own memory space. All `mysql.*` API calls are forwarded to the host via synchronous Reference callbacks, where actual database operations execute. User code never touches the database connection directly.
 
@@ -180,7 +180,7 @@ Code Mode runs in a native **isolated-vm sandbox** — a separate V8 engine inst
 
 ---
 
-## Massive Token Savings
+## 📉 Maximize Token Savings
 
 Code Mode replaces multiple sequential tool calls with a single execution:
 
@@ -201,13 +201,13 @@ Code Mode replaces multiple sequential tool calls with a single execution:
 
 ---
 
-## Included by Default
+## 🎁 Enjoy Automatic Inclusion
 
 Code Mode (`codemode` group) is **automatically included in all tool filtering presets**. You never need to add it manually — it's available in `starter`, `essential`, `dev-power`, and every other shortcut.
 
 ---
 
-## ⚡ Code Mode Only (Maximum Token Savings)
+## ⚡ Deploy Code Mode Only
 
 If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to 241 tools' worth of capability through the `mysql.*` API:
 
@@ -239,7 +239,7 @@ This exposes just `mysql_execute_code`. The agent writes JavaScript against the 
 
 ---
 
-## See Also
+## 🔗 Explore Related Topics
 
 - [[Tool-Filtering]] — Presets and custom tool filtering
 - [[Tool-Reference]] — Complete tool list

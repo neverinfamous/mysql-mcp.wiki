@@ -1,11 +1,11 @@
 # Performance Tuning Guide
 
-## Value Proposition
+## 🚀 Value Proposition
 Supercharge your AI workloads with unparalleled speed and efficiency. **mysql-mcp** is an Enterprise-grade MySQL MCP Server engineered for massive throughput and ultra-low latency. 
 
 Deploying in production requires tuning to unlock full potential. Tune connection pooling and schema caching. Leverage our revolutionary Code Mode. Slash token costs by up to 90%. Deliver instantaneous responses across all 241 specialized tools. This guide covers configuration knobs to maximize your architecture.
 
-## 1. Schema Caching (`METADATA_CACHE_TTL_MS`)
+## 1. Optimize Schema Caching (`METADATA_CACHE_TTL_MS`)
 
 Schema introspection queries (retrieving table structures, indexes, foreign keys from `INFORMATION_SCHEMA`) are expensive, particularly on databases with many tables. mysql-mcp caches this metadata in memory.
 
@@ -24,7 +24,7 @@ export METADATA_CACHE_TTL_MS=300000
 
 *You can manually bust the cache at any time using the `mysql_clear_cache` tool.*
 
-## 2. Connection Pool Tuning
+## 2. Accelerate Connection Pool Tuning
 
 mysql-mcp uses `mysql2` connection pooling. Pool configuration directly impacts how many concurrent tool calls can execute without queuing.
 
@@ -43,7 +43,7 @@ mysql-mcp uses `mysql2` connection pooling. Pool configuration directly impacts 
 - **Short-lived queries:** If your workload is mostly reads, a pool of 10–15 handles high throughput because connections are returned quickly.
 - **Long-running analytics:** Increase the pool if agents run complex aggregations that hold connections for seconds. Consider using Code Mode to batch work into a single connection.
 
-## 3. Tool Filtering Strategies
+## 3. Implement Tool Filtering Strategies
 
 Exposing all 241 tools to an LLM simultaneously carries a severe performance penalty. It increases the system prompt payload, costing more tokens and slowing Time-To-First-Token (TTFT).
 
@@ -63,7 +63,7 @@ node dist/cli.js --tool-filter starter
 
 *See [[Tool-Filtering]] for the complete list of 28 groups and 16 shortcuts.*
 
-## 4. Code Mode vs Individual Tools
+## 4. Maximize Efficiency: Code Mode vs Individual Tools
 
 mysql-mcp offers two paradigms for database interaction: individual tool calls (`mysql_read_query`) and sandboxed JavaScript (`mysql_execute_code`).
 
@@ -86,7 +86,7 @@ Code Mode enforces constraints to ensure stability and security. You can adjust 
 
 > *Rule of Thumb: If a question requires more than two sequential queries to answer, prompt the agent to use Code Mode.*
 
-## 5. Query Performance Analysis
+## 5. Analyze Query Performance
 
 mysql-mcp includes dedicated tools for diagnosing slow queries and optimizing execution plans.
 
@@ -108,7 +108,7 @@ mysql-mcp includes dedicated tools for diagnosing slow queries and optimizing ex
 3. **Check for missing indexes** with `mysql_index_recommendation`.
 4. **Verify improvements** by re-running `mysql_explain` after adding indexes.
 
-## 6. InnoDB Tuning Quick Reference
+## 6. Master InnoDB Tuning Quick Reference
 
 | Setting | Recommendation | Tool to Monitor |
 | --- | --- | --- |
@@ -119,7 +119,7 @@ mysql-mcp includes dedicated tools for diagnosing slow queries and optimizing ex
 
 > **Note:** These are MySQL server-level settings, not mysql-mcp settings. Tune them in your MySQL configuration file (`my.cnf`/`my.ini`) or via `SET GLOBAL`.
 
-## 7. Performance Characteristics
+## 7. Verify Performance Characteristics
 
 mysql-mcp's internal benchmarks (Vitest bench) confirm sub-microsecond overhead on critical hot paths:
 

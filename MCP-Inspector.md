@@ -9,7 +9,7 @@ Use the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) to vi
 
 ---
 
-## Quick Start
+## Accelerate Your Testing (Quick Start)
 
 ```bash
 # Build mysql-mcp first
@@ -26,7 +26,7 @@ Open **http://localhost:6274** in your browser.
 
 ---
 
-## What You Can Do
+## Discover What You Can Do
 
 | Tab | Capability |
 |-----|------------|
@@ -39,7 +39,7 @@ Open **http://localhost:6274** in your browser.
 
 
 
-## With Tool Filtering
+## Optimize With Tool Filtering
 
 Test with specific tool subsets:
 
@@ -59,7 +59,7 @@ npx @modelcontextprotocol/inspector node dist/cli.js \
 
 ---
 
-## Configuration Export
+## Export Your Configuration
 
 The Inspector UI provides buttons to export your server configuration:
 
@@ -70,7 +70,7 @@ This makes it easy to configure Cursor, Claude Desktop, or other MCP clients.
 
 ---
 
-## Docker Usage
+## Launch via Docker Usage
 
 ```bash
 # Start Inspector in Docker
@@ -81,7 +81,7 @@ docker run --rm --network host ghcr.io/modelcontextprotocol/inspector:latest
 
 ---
 
-## External Resources
+## Expand Your Knowledge (External Resources)
 
 - [MCP Inspector GitHub](https://github.com/modelcontextprotocol/inspector)
 - [MCP Inspector Documentation](https://modelcontextprotocol.io/docs/tools/inspector)

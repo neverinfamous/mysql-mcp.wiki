@@ -5,9 +5,9 @@ Experience unparalleled visibility and control with Enterprise-grade observabili
 
 ---
 
-## Available Resources (19)
+## Gain Total Visibility: Available Resources (19)
 
-### Core Resources
+### Core Resources: Essential Intelligence
 
 | Resource | Description |
 |----------|-------------|
@@ -18,7 +18,7 @@ Experience unparalleled visibility and control with Enterprise-grade observabili
 | `mysql://processlist` | Active connections and currently running queries |
 | `mysql://pool` | Connection pool statistics (total, active, idle, waiting) |
 
-### Monitoring Resources
+### Monitoring Resources: Real-time Health
 
 | Resource | Description |
 |----------|-------------|
@@ -36,7 +36,7 @@ Experience unparalleled visibility and control with Enterprise-grade observabili
 | `mysql://docstore` | Document Store collections |
 | `mysql://insights` | Business insights memo from mysql_append_insight |
 
-### Telemetry & Diagnostics
+### Telemetry & Diagnostics: Deep Analysis
 
 | Resource | Description |
 |----------|-------------|
@@ -46,7 +46,7 @@ Experience unparalleled visibility and control with Enterprise-grade observabili
 
 ---
 
-## Using Resources
+## Monitor Instantly: Using Resources
 
 Resources are accessed by MCP clients automatically. In Claude Desktop or Cursor, you can reference them directly:
 
@@ -66,7 +66,7 @@ Show me any locking issues
 
 ---
 
-## Resource Subscriptions
+## Automate Monitoring: Resource Subscriptions
 
 The server supports the native MCP `resources/subscribe` feature, allowing clients to receive real-time notifications (`notifications/resources/updated`) when underlying data changes.
 
@@ -83,7 +83,7 @@ The server supports the native MCP `resources/subscribe` feature, allowing clien
 
 ---
 
-## Resource Details
+## Explore Deep Metrics: Resource Details
 
 ### mysql://capabilities
 
@@ -182,7 +182,7 @@ Dynamic API reference:
 
 ---
 
-## See Also
+## Expand Your Knowledge (See Also)
 
 - [[Tool-Reference]] - Complete list of all 241 tools
 - [[Tool-Filtering]] - Reduce tool count for IDE limits

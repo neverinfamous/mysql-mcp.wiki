@@ -8,7 +8,7 @@ mysql-mcp delivers an enterprise-grade built-in JSONL audit trail featuring per-
 
 ---
 
-## Enabling
+## 🟢 Enable Audit Logging
 
 **CLI flags:**
 
@@ -45,7 +45,7 @@ docker run --rm -p 3000:3000 \
 
 ---
 
-## Container Mode (stderr)
+## 📦 Capture Container Stderr
 
 For Docker, Kubernetes, and any orchestrated environment, route audit entries directly to the container log stream:
 
@@ -59,7 +59,7 @@ The orchestrator (Docker log driver, Kubernetes Fluentd/Fluentbit, CloudWatch Lo
 
 ---
 
-## JSONL Format
+## 📜 Parse JSONL Format
 
 Each line is a self-contained JSON object:
 
@@ -103,7 +103,7 @@ Each line is a self-contained JSON object:
 
 ---
 
-## Which Tools Are Logged?
+## 🔍 Discover Audited Tools
 
 Write and admin tools are **always** logged. Read-scoped tools are logged only when `--audit-reads` (or `AUDIT_READS=true`) is enabled.
 
@@ -117,7 +117,7 @@ Read entries are **compact** — `args`, `user`, and `scopes` are omitted to kee
 
 ---
 
-## Agent Access
+## 🤖 Empower Agent Access
 
 **Security Requirement:** When agents query the audit history using the security audit tool, at least one filter parameter must be provided to prevent massive payload bloat.
 
@@ -141,7 +141,7 @@ The `mysql://audit` [resource](Resources) exposes recent audit entries with a se
 
 The `summary` block gives agents session-level token consumption visibility without parsing individual entries. When audit logging is disabled, the resource returns an empty array with a status message.
 
-## Log Rotation
+## 🔄 Automate Log Rotation
 
 The audit log rotates automatically when it exceeds `AUDIT_LOG_MAX_SIZE` (default: 10MB). On rotation, the current file cascades down a 5-tiered rotation chain (e.g., `.4` becomes `.5`, and the active log rotates to `.1`). A maximum of 5 rotated archive files are securely kept natively.
 
@@ -149,7 +149,7 @@ For container deployments using `--audit-log stderr`, rotation is unnecessary—
 
 ---
 
-## Log Shipping
+## 🚢 Ship Logs Anywhere
 
 JSONL format is directly compatible with log aggregation platforms:
 
@@ -166,7 +166,7 @@ For container deployments, `--audit-log stderr` is the recommended approach—th
 
 ---
 
-## Backup Snapshots
+## 📸 Capture Backup Snapshots
 
 Pre-mutation DDL snapshots automatically capture the state of database objects before destructive or write operations. This enables point-in-time recovery and schema drift detection.
 
@@ -219,7 +219,7 @@ Snapshots are cleaned up automatically during each snapshot capture cycle. The s
 
 ---
 
-## Related
+## 🔗 Explore Related Topics
 
 - **[OAuth](OAuth)** — Authentication and access control
 - **[Resources](Resources)** — `mysql://audit` resource details

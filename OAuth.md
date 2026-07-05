@@ -1,13 +1,13 @@
 # OAuth 2.1 Authentication
 
-## Value Proposition
+## 🚀 Value Proposition
 Fortify your AI infrastructure with our Enterprise-grade OAuth 2.1 authentication. Implement zero-trust security architecture and enforce granular, fine-grained access control across 241 specialized tools. 
 
 **mysql-mcp** supports simple bearer token authentication. We also provide enterprise-grade OAuth 2.1 authentication. A high-performance validator middleware powers this security. Seamlessly integrate with identity providers like Keycloak. Guarantee your data operations remain fully compliant. Ensure your infrastructure is auditable and uncompromised.
 
 ---
 
-## Simple Bearer Token
+## Secure Simple Bearer Token
 
 Lightweight authentication for development or single-tenant deployments. No external identity provider needed.
 
@@ -26,7 +26,7 @@ Clients must include `Authorization: Bearer <token>` on all requests. `/health` 
 
 ---
 
-## OAuth 2.1 Quick Start
+## Accelerate OAuth 2.1 Quick Start
 
 Enable OAuth with CLI arguments:
 
@@ -57,7 +57,7 @@ mysql-mcp
 
 ---
 
-## Configuration Options
+## Optimize Configuration Options
 
 | Option | Environment | Description |
 |--------|-------------|-------------|
@@ -89,7 +89,7 @@ mysql-mcp
 
 ---
 
-## Scopes
+## Understand Granular Scopes
 
 mysql-mcp uses scopes to control access to tools:
 
@@ -119,7 +119,7 @@ Fine-grained access with pattern scopes:
 
 ---
 
-## Keycloak Setup
+## Integrate Your Keycloak Setup
 
 ### Prerequisites
 
@@ -173,7 +173,7 @@ Your issuer URL is: `http://localhost:8080/realms/mysql-mcp`
 
 ---
 
-## Standards Compliance
+## Verify Standards Compliance
 
 mysql-mcp implements:
 
@@ -183,7 +183,7 @@ mysql-mcp implements:
 
 ---
 
-## See Also
+## Expand Your Knowledge (See Also)
 
 - [[Configuration]] - General server configuration
 - [[Tool-Filtering]] - Control which tools are exposed

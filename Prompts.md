@@ -7,9 +7,9 @@ Our intelligent prompts orchestrate actions across 241 specialized tools. Get st
 
 ---
 
-## Available Prompts (19 total)
+## Discover Workflows: Available Prompts (19 total)
 
-### Core Prompts
+### Core Prompts: Essential Automation
 
 | Prompt | Description |
 |--------|-------------|
@@ -18,7 +18,7 @@ Our intelligent prompts orchestrate actions across 241 specialized tools. Get st
 | `mysql_performance_analysis` | Analyze slow queries with optimization recommendations |
 | `mysql_migration` | Generate migration scripts with rollback options |
 
-### Lazy Hydration Prompts
+### Lazy Hydration Prompts: Instant Access
 
 | Prompt | Description |
 |--------|-------------|
@@ -26,7 +26,7 @@ Our intelligent prompts orchestrate actions across 241 specialized tools. Get st
 | `mysql_quick_query` | Shortcut for running queries |
 | `mysql_quick_schema` | Shortcut for exploring database schema |
 
-### Health & Operations
+### Health & Operations: Proactive Diagnostics
 
 | Prompt | Description |
 |--------|-------------|
@@ -35,7 +35,7 @@ Our intelligent prompts orchestrate actions across 241 specialized tools. Get st
 | `mysql_index_tuning` | Index analysis and optimization workflow |
 | `mysql_sys_schema_guide` | sys schema usage and diagnostics |
 
-### Setup Guides
+### Setup Guides: Expert Configurations
 
 | Prompt | Description |
 |--------|-------------|
@@ -50,7 +50,7 @@ Our intelligent prompts orchestrate actions across 241 specialized tools. Get st
 
 ---
 
-## Using Prompts
+## Accelerate Workflows: Using Prompts
 
 In Claude Desktop or Cursor, you can invoke prompts directly:
 
@@ -67,7 +67,7 @@ Help me setup replication
 
 ---
 
-## Prompt Details
+## Deep Dive: Prompt Capabilities
 
 ### mysql_database_health_check
 
@@ -114,7 +114,7 @@ Each guide includes prerequisites, installation steps, configuration commands, a
 
 ---
 
-## See Also
+## Expand Your Knowledge (See Also)
 
 - [[Tool-Reference]] - Complete list of all 241 tools
 - [[Resources]] - Database observability resources

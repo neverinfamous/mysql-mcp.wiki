@@ -10,7 +10,7 @@ Optimize token usage for autonomous workflows.
 
 ---
 
-## Quick Start: Recommended Configuration
+## Launch Instantly: Recommended Configuration
 
 The easiest way to filter is using **whitelist mode** — simply specify the group you want, and everything else is automatically disabled.
 
@@ -36,7 +36,7 @@ The easiest way to filter is using **whitelist mode** — simply specify the gro
 
 ---
 
-## Shortcuts (Meta-Groups)
+## Optimize Tokens: Shortcuts (Meta-Groups)
 
 The **17 tool filter shortcuts** are designed to fit specific roles. They stay under the 50-tool limit. Code Mode is included in all presets by default. This massively reduces token overhead. Run with only Code Mode via `--tool-filter codemode`. The `MYSQL_MCP_TOOL_FILTER` environment variable is also supported.
 
@@ -62,7 +62,7 @@ The **17 tool filter shortcuts** are designed to fit specific roles. They stay u
 
 ---
 
-## Need More Tools?
+## Scale Effortlessly: Adding More Tools
 
 Start with a shortcut and add individual groups as needed:
 
@@ -83,7 +83,7 @@ Start with a shortcut and add individual groups as needed:
 
 ---
 
-## How Filtering Works
+## Master Control: How Filtering Works
 
 1. **Whitelist Mode (Recommended):** simpler and safer. Start with `+group` or just `group`.
    - `starter` → Enables ONLY starter tools (43).
@@ -123,7 +123,7 @@ This is useful for scripted or automated clients that need a minimal, precise se
 
 ---
 
-## All Tool Groups (28 groups)
+## Explore the Arsenal: All Tool Groups (28)
 
 If you need fine-grained control, use individual groups:
 
@@ -160,7 +160,7 @@ If you need fine-grained control, use individual groups:
 
 ---
 
-## See Also
+## Expand Your Knowledge (See Also)
 
 - [[Tools]] - Complete list of all 241 tools
 - [[Code-Mode]] - Code Mode API documentation

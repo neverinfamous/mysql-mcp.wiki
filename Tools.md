@@ -201,7 +201,7 @@ Accelerate AI workflows with self-healing tools.
 
 | Tool                         | Description                                        |
 | ---------------------------- | -------------------------------------------------- |
-| `mysql_index_recommendation` | Suggest missing indexes (supports database-wide audit). **v2.2:** `queries`, `includeRedundant`, `includeUnindexed` params |
+| `mysql_index_recommendation` | Suggest missing indexes. **v3.2.2:** Supports database-wide audit (empty payload allowed). |
 | `mysql_query_rewrite`        | Query optimization hints                           |
 | `mysql_force_index`          | Generate FORCE INDEX hints                         |
 | `mysql_optimizer_trace`      | View optimizer decisions. **v2.2:** `summary` mode |
@@ -476,7 +476,7 @@ Accelerate AI workflows with self-healing tools.
 
 ---
 
-## See Also
+## Expand Your Knowledge (See Also)
 
 - [[Tool-Filtering]] - Reduce tool count for IDE limits
 - [[Configuration]] - MCP client configuration

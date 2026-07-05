@@ -8,7 +8,7 @@ This page explains how to run `mysql-mcp` as an HTTP server supporting **two MCP
 
 ---
 
-## When to Use HTTP Mode
+## Decide When to Use HTTP Mode
 
 **Use HTTP mode when:**
 
@@ -28,7 +28,7 @@ This page explains how to run `mysql-mcp` as an HTTP server supporting **two MCP
 
 ---
 
-## Quick Start
+## Accelerate Your Deployment (Quick Start)
 
 > **Important:** HTTP transport mode requires `--allowed-io-roots` to be set to explicitly authorize filesystem access boundaries. The server will fail to start without it.
 
@@ -68,7 +68,7 @@ node dist/cli.js --transport http --port 3000 --stateless --allowed-io-roots /da
 
 ---
 
-## Transport Protocols
+## Understand Transport Protocols
 
 The HTTP transport supports two MCP protocol versions simultaneously, allowing both modern and legacy clients to connect to the same server.
 
@@ -141,7 +141,7 @@ Sessions are bound to their transport protocol. An SSE session ID cannot be used
 
 ---
 
-## Security Features
+## Fortify Your Security Features
 
 ### Security Headers
 
@@ -201,7 +201,7 @@ Default maximum body size: **1 MB** (1,048,576 bytes).
 
 ---
 
-## Configuration Options
+## Optimize Configuration Options
 
 ### Environment Variables
 
@@ -243,7 +243,7 @@ MYSQL_DATABASE=production
 
 ---
 
-## Using with OAuth 2.1
+## Secure Your Access: Using with OAuth 2.1
 
 HTTP mode supports OAuth 2.1 authentication for enterprise deployments:
 
@@ -262,7 +262,7 @@ See the [[OAuth]] page for complete setup instructions.
 
 ---
 
-## Connecting MCP Clients
+## Connect Your MCP Clients
 
 ### Using MCP Inspector
 
@@ -285,7 +285,7 @@ curl http://localhost:3000/health
 
 ---
 
-## Docker Deployment
+## Launch Your Docker Deployment
 
 ### Basic Deployment
 
@@ -341,7 +341,7 @@ volumes:
 
 ---
 
-## Cloud Deployment
+## Scale with Cloud Deployment
 
 ### AWS ECS / Fargate
 
@@ -381,7 +381,7 @@ az container create \
 
 ---
 
-## Troubleshooting
+## Resolve Issues Fast (Troubleshooting)
 
 ### Connection Refused
 
@@ -431,7 +431,7 @@ The `StreamableHTTPServerTransport` requires clients to accept both JSON and SSE
 
 ---
 
-## See Also
+## Expand Your Knowledge (See Also)
 
 - [[Configuration]] - General configuration options
 - [[OAuth]] - OAuth 2.1 authentication setup

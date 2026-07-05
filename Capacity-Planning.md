@@ -6,7 +6,7 @@ Command unparalleled performance in mission-critical environments. Scale high-co
 
 When deploying mysql-mcp in mission-critical production environments, especially for massive datasets, high-concurrency AI orchestrations, or advanced vector search, mastering its scaling characteristics is paramount for unlocking peak performance. This guide covers connection pool sizing, vector storage, schema caching, maintenance operations, InnoDB buffer pool monitoring, and token budgets.
 
-## 1. Connection Pool Sizing
+## 1. 🏊 Size Connection Pools Correctly
 
 mysql-mcp uses `mysql2` connection pooling. Each pool member holds a persistent TCP connection to the MySQL server.
 
@@ -27,7 +27,7 @@ mysql-mcp uses `mysql2` connection pooling. Each pool member holds a persistent 
 
 > **Rule of Thumb:** Set `--pool-size` to 2× the expected concurrent AI tool calls. For a single-agent setup, the default of 10 provides ample headroom.
 
-## 2. Vector Storage Capacity
+## 2. 🗄️ Optimize Vector Storage
 
 mysql-mcp's vector tools use MySQL 9.0+ native `VECTOR` columns with server-side distance computation via `DISTANCE()`. Vectors are stored in InnoDB, not in memory.
 
@@ -47,7 +47,7 @@ MySQL VECTOR columns store embeddings as compact binary arrays (4 bytes per floa
 - **Distance metrics:** COSINE (default), EUCLIDEAN, and DOT are computed server-side by MySQL — no V8 memory pressure.
 - **Pre-filter with `WHERE`:** Use the `filter` parameter on search tools to narrow the candidate set before distance computation, especially on unindexed tables.
 
-## 3. Schema Cache Footprint
+## 3. 🧠 Manage Schema Caching
 
 mysql-mcp caches schema metadata (table structures, columns, indexes, foreign keys) in memory to reduce redundant `INFORMATION_SCHEMA` queries.
 
@@ -67,7 +67,7 @@ mysql-mcp caches schema metadata (table structures, columns, indexes, foreign ke
 export METADATA_CACHE_TTL_MS=300000
 ```
 
-## 4. Maintenance Operations
+## 4. 🛠️ Perform Routine Maintenance
 
 As AI agents rapidly insert, update, and delete data, InnoDB tables can accumulate fragmentation and stale optimizer statistics.
 
@@ -91,7 +91,7 @@ If a table exceeds 50 GB or has distinct time-series segments, consider range pa
 - Partition pruning reduces scan scope for time-bounded queries.
 - `ALTER TABLE ... DROP PARTITION` is instant compared to `DELETE FROM ... WHERE date < X`.
 
-## 5. InnoDB Buffer Pool
+## 5. 🗜️ Maximize InnoDB Buffer Pool
 
 The InnoDB buffer pool is MySQL's primary memory cache for data and indexes. Its size directly impacts query performance.
 
@@ -99,7 +99,7 @@ The InnoDB buffer pool is MySQL's primary memory cache for data and indexes. Its
 - **Sizing rule of thumb:** Set `innodb_buffer_pool_size` to 70–80% of available RAM on a dedicated MySQL server.
 - **Hit rate target:** A buffer pool hit rate below 99% usually indicates the pool is too small for the working set. Check via `mysql_show_status` → `Innodb_buffer_pool_read_requests` vs `Innodb_buffer_pool_reads`.
 
-## 6. Token Budget Planning
+## 6. 📉 Slash Token Budgets
 
 Passing raw database results to an LLM context window is the most common scaling bottleneck in MCP servers.
 

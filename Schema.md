@@ -10,7 +10,7 @@ Ensure maximum reliability for all inputs.
 Eliminate hallucinations with our Dual-Schema Pattern.
 We deliver bulletproof validation and self-healing resilience.
 
-## Enterprise Validation Rules
+## Enforce Reliability: Enterprise Validation Rules
 
 To provide a secure and robust integration experience, we strictly enforce the following schemas at the MCP boundary:
 
@@ -20,7 +20,7 @@ To provide a secure and robust integration experience, we strictly enforce the f
 3. **Sandboxed File Operations**: File system interactions are strictly bounded by `ALLOWED_IO_ROOTS` to prevent directory traversal and ensure isolated, secure execution.
 4. **Dual-Schema Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a `z.preprocess()` wrapper for handler parsing to support aliases and coercion without breaking standard JSON Schema generation.
 
-## Integration Guide
+## Build with Confidence: Integration Guide
 
 Please refer to the repository source for Zod schemas (`src/adapters/mysql/schemas/`). We highly recommend using `schema.safeParse()` when building custom MCP tool execution handlers or client integrations to handle validation errors gracefully without throwing exceptions.
 

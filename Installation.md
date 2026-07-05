@@ -5,13 +5,13 @@ Deploy the ultimate AI-native MySQL agent. Automate complex data operations inst
 
 **mysql-mcp** (v3.2.2) is the premier Enterprise-grade MySQL MCP Server featuring robust OAuth 2.1 authentication, 241 Specialized Tools, and revolutionary Code Mode. It integrates seamlessly with your enterprise infrastructure, providing an unparalleled toolkit for intelligent data operations, advanced auditing, and high-performance connection pooling. Payloads are heavily token-optimized (with `summary`, `limit`, and `compact` flags) to slash your AI costs, backed by deterministic error handling for autonomous recovery.
 
-## Prerequisites
+## Check Your Prerequisites
 
 - **Node.js 24+** - Required for running the high-performance MCP server
 - **MySQL 5.7+ or 8.0+** - Enterprise server to connect to
 - **pnpm** - Package manager
 
-## Installation Methods
+## Choose Your Installation Method
 
 ### Method 1: NPM / PNPM (Recommended)
 
@@ -55,7 +55,7 @@ docker run -i --rm writenotenow/mysql-mcp:latest \
 
 For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/writenotenow/mysql-mcp).
 
-## Verifying Installation
+## Verify Your Installation
 
 Test the server responds to MCP initialization:
 
@@ -63,7 +63,7 @@ Test the server responds to MCP initialization:
 echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | node dist/cli.js --transport stdio --mysql mysql://user:pass@localhost/db
 ```
 
-## Next Steps
+## Expand Your Knowledge (Next Steps)
 
 - [[Configuration]] - Configure MCP clients and environment variables
 - [[Tool-Filtering]] - Reduce tool count for IDE limits
