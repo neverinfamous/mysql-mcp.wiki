@@ -8,10 +8,10 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-- **Build AI integrations instantly.**
+- **Deploy seamlessly via Docker.**
 - **Empower agents with secure database access.**
+- **Maximize uptime with hyper-scale connection pooling.**
 - **Execute complex logic via Code Mode.**
-- **Scale operations with robust connection pooling.**
 - **Leverage OAuth 2.1 for enterprise security.**
 
 This page covers MCP client configuration, environment variables, and database connection scenarios.
@@ -136,8 +136,8 @@ docker run -p 3001:3001 docker.io/writenotenow/mysql-mcp:latest \
 | `--mysql-password`        | `MYSQL_PASSWORD`        | MySQL password                                      |
 | `--mysql-database`        | `MYSQL_DATABASE`        | MySQL database name                                 |
 | `--pool-size`             | `MYSQL_POOL_SIZE`       | Connection pool size (default: 10)                  |
-| `--pool-timeout`          | —                       | Connection acquire timeout in ms (default: 10000)   |
-| `--pool-queue-limit`      | —                       | Queue limit for waiting requests (default: 0)       |
+| `--pool-timeout`          | `MYSQL_POOL_TIMEOUT`    | Connection acquire timeout in ms (default: 10000)   |
+| `--pool-queue-limit`      | `MYSQL_POOL_QUEUE_LIMIT`| Queue limit for waiting requests (default: 0)       |
 | `--tool-filter`, `-f`     | `TOOL_FILTER`           | Tool filter string                                  |
 | `--name`                  | —                       | Server name                                         |
 | `--auth-token`            | `MCP_AUTH_TOKEN`        | Simple bearer token for HTTP authentication         |

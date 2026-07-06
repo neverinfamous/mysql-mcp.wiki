@@ -201,7 +201,7 @@ mysqlsh --uri cluster_admin:password@localhost:3307 --js \
 - **Token Optimization**: Added `summary`, `limit`, and `compact` flags across tools for reduced token usage.
 
 ### v3.0.2 Changes
-- **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories). They return a deterministic schema: `{success, error, code, category, suggestion, recoverable}` via `formatHandlerError()`. Never raw MCP exceptions. Improved messages for common issues: connection refused, timeout, TLS certificate errors. Error payloads are strictly enforced by Zod 3.24+ / Standard Schema compliant `z.preprocess()` boundaries (Dual-Schema Pattern) to ensure predictable AI agent parsing and graceful interception via `.safeParse()`. The result is a Deterministic ErrorResponse Schema (powered by Standard Schema).
+- **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories). They return a deterministic schema: `{success, error, code, category, suggestion, recoverable}` via `formatHandlerError()`. Never raw MCP exceptions. Improved messages for common issues: connection refused, timeout, TLS certificate errors. Error payloads are strictly enforced by Zod 4 / Standard Schema compliant `z.preprocess()` boundaries (Dual-Schema Pattern) to ensure predictable AI agent parsing and graceful interception via `.safeParse()`. The result is a Deterministic ErrorResponse Schema (powered by Standard Schema).
 - **`mysql_router_pool_status`** — Fixed description to accurately reflect actual API response fields (`idleServerConnections`, `stashedServerConnections`).
 ---
 ## Expand Your Knowledge (See Also)

@@ -229,6 +229,8 @@ MYSQL_DATABASE=production
 | `--audit-backup-data` | — | `false` | Include sample data in pre-mutation snaps |
 | `--audit-backup-max-size` | — | — | Max table size in bytes for data capture |
 | — | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes |
+
+> **Note:** The `--stateless` configuration is exclusively a CLI flag and does not have an environment variable equivalent.
 ---
 ## Secure Your Access: Using with OAuth 2.1
 
@@ -240,7 +242,7 @@ npx @neverinfamous/mysql-mcp \
   --allowed-io-roots /data \
   --mysql mysql://user:password@localhost:3306/database \
   --oauth-enabled \
-  --oauth-issuer https://your-keycloak.com/realms/mysql-mcp \
+  --oauth-issuer http://localhost:8080/realms/mysql-mcp \
   --oauth-audience mysql-mcp
 ```
 See the [[OAuth]] page for complete setup instructions.

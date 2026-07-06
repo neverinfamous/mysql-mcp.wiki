@@ -8,7 +8,9 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 1. 🚀 Value Proposition
 
-*Achieve sub-microsecond latency on critical paths.* Ensure your database orchestrations run at maximum velocity. `mysql-mcp`'s V8 isolates, optimized connection pooling, and token-saving metadata caching guarantee ultra-low overhead, keeping your agents fast and your costs minimal.
+- **Achieve sub-microsecond latency on critical paths.**
+- **Ensure your database orchestrations run at maximum velocity.**
+- **Keep agents fast and costs minimal with ultra-low overhead.**
 
 ## 2. Accelerate Connection Pool Tuning
 

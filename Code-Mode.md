@@ -13,9 +13,9 @@
 
 ## 🚀 Value Proposition
 
-- **Build AI integrations instantly.**
+- **Slash LLM token consumption by up to 90% via multi-step script execution.**
+- **Execute code safely within an isolated-vm.**
 - **Empower agents with secure database access.**
-- **Execute complex logic via Code Mode.**
 - **Scale operations with robust connection pooling.**
 - **Leverage OAuth 2.1 for enterprise security.**
 
@@ -26,7 +26,6 @@ Instead of spending thousands of tokens on back-and-forth tool calls, AI agents 
 - **Synchronous Callbacks** — host-side validation prevents the sandbox from invoking unauthorized API methods
 - **Frozen prototypes** — all built-in prototypes frozen inside the vm context to prevent dynamic constructor chain escapes
 - **29 blocked patterns** — static regex rules blocking `require()`, `process`, `eval()`, `Reflect.*`, `Symbol.*`, `new Proxy()`, and filesystem/network access
-- **RPC allowlist** — host-side validation prevents the sandbox from invoking unauthorized API methods
 - **Hyper-Optimized Boundaries** — result serialization aborted mid-flight when exceeding configurable payload limit (default 100KB, max 50MB) to guarantee token waste reduction
 - **Execution Rate limiting** — 60 V8 Code Mode executions per minute per IP address (configured via `CODEMODE_RATE_LIMIT_MAX`), distributed via Redis (if `REDIS_URL` is set) with graceful in-memory fallback
 - **Readonly enforcement** — when `readonly: true`, write methods return structured errors instead of executing
@@ -42,8 +41,6 @@ Prefer Code Mode when a task requires:
 - **Conditional branching** — make decisions based on query results
 - **Data transformation** — process and aggregate across multiple tables
 - **Complex orchestrations** — loops, error handling, and multi-step workflows
----
-
 ---
 
 ## ⚡ Run Quick Example
@@ -186,4 +183,8 @@ If you control your own setup, you can run with **only Code Mode enabled** — a
 ```
 This exposes just `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK — composing queries, chaining operations across all 28 tool groups, and returning exactly the data it needs — in one execution. This mirrors the [Code Mode pattern](https://blog.cloudflare.com/code-mode-mcp/) pioneered by Cloudflare for their entire API: fixed token cost regardless of how many capabilities exist.
 ---
-## 🔗 Explore Related Topics- [[Tool-Filtering]] — Presets and custom tool filtering- [[Tools]] — Complete tool list- [[Configuration]] — MCP client configuration
+## 🔗 Explore Related Topics
+
+- [[Tool-Filtering]] — Presets and custom tool filtering
+- [[Tools]] — Complete tool list
+- [[Configuration]] — MCP client configuration

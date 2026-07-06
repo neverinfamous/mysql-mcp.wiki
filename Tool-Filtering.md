@@ -9,6 +9,7 @@
 ## 🚀 Value Proposition
 
 - **Optimize token economy for AI workflows.**
+- **Slash LLM API costs by reducing context window bloat.**
 - **Prevent LLM hallucinations proactively.**
 - **Bypass IDE tool limits effortlessly.**
 - **Curate exact agent capabilities per session.**
@@ -71,7 +72,7 @@ The easiest way to filter is using **whitelist mode** — simply specify the gro
    - `starter,+spatial` → Enables starter AND spatial tools.
 
 2. **Legacy/Exclusion Mode:** Start with `-group`.
-   - `-ecosystem` → Enables ALL 241 tools, then removes ecosystem.
+   - `-schema` → Enables ALL 241 tools, then removes schema tools.
    - **Warning:** This will exceed tool limits in most IDEs.
 
 **Syntax Reference:**
@@ -111,33 +112,33 @@ If you need fine-grained control, use individual groups:
 | Group | Tools | Description |
 |-------|-------|-------------|
 | `core` | 12 | Read/write queries, tables, indexes |
+| `schema` | 11 | Views, procedures, triggers, constraints |
 | `transactions` | 7 | BEGIN, COMMIT, ROLLBACK, savepoints |
 | `json` | 17 | JSON functions + merge, diff, stats |
+| `docstore` | 9 | JSON document collections |
 | `text` | 6 | REGEXP, LIKE, SOUNDEX |
 | `fulltext` | 5 | Natural language search |
+| `spatial` | 12 | Geometry operations, distance, GeoJSON |
+| `stats` | 20 | Statistical analysis, window functions, sampling |
 | `performance` | 11 | EXPLAIN, query analysis, anomaly detection |
 | `optimization` | 4 | Index hints, recommendations |
 | `admin` | 9 | OPTIMIZE, ANALYZE, CHECK, insights |
+| `security` | 9 | Audit, SSL, encryption, masking |
+| `roles` | 8 | MySQL 8.0 role management |
 | `monitoring` | 7 | PROCESSLIST, status variables |
+| `sysschema` | 8 | MySQL sys schema diagnostics |
 | `backup` | 7 | Export, import, mysqldump, audit backups |
 | `replication` | 5 | Master/slave, binlog |
+| `cluster` | 10 | Group Replication, InnoDB Cluster |
 | `partitioning` | 4 | Partition management |
+| `events` | 6 | Event Scheduler management |
 | `router` | 9 | MySQL Router REST API |
 | `proxysql` | 11 | Proxy management |
 | `shell` | 10 | MySQL Shell utilities |
-| **`schema`** | 12 | Views, procedures, triggers, constraints |
-| **`introspection`** | 6 | Dependency graphs, cascade simulation, snapshots |
-| **`migration`** | 6 | Schema versioning, apply, rollback, history |
-| **`events`** | 6 | Event Scheduler management |
-| **`sysschema`** | 8 | MySQL sys schema diagnostics |
-| **`stats`** | 20 | Statistical analysis, window functions, sampling |
-| **`spatial`** | 12 | Geometry operations, distance, GeoJSON |
-| **`security`** | 9 | Audit, SSL, encryption, masking |
-| **`cluster`** | 10 | Group Replication, InnoDB Cluster |
-| **`roles`** | 8 | MySQL 8.0 role management |
-| **`docstore`** | 9 | JSON document collections |
-| **`vector`** | 11 | Vector embeddings, KNN search, hybrid search |
-| **`codemode`** | 1 | Sandboxed code execution |
+| `vector` | 11 | Vector embeddings, KNN search, hybrid search |
+| `introspection` | 6 | Dependency graphs, cascade simulation, snapshots |
+| `migration` | 6 | Schema versioning, apply, rollback, history |
+| `codemode` | 1 | Sandboxed code execution |
 
 ---
 

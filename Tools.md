@@ -12,6 +12,7 @@
 - **Automate DBA tasks end-to-end.**
 - **Execute safe sandboxed scripts via Code Mode.**
 - **Query performance schema seamlessly.**
+- **Zero-hallucination execution thanks to strict deterministic boundaries.**
 
 Complete list of all **241 tools** across groups.
 
@@ -36,11 +37,11 @@ Complete list of all **241 tools** across groups.
 | `mysql_enable_versioning`  | Enable OCC on a table                   |
 | `mysql_disable_versioning` | Disable OCC on a table                  |
 | `mysql_check_version`      | Get current _version of a row           |
-| `mysql_conditional_update` | Update row conditionally based on version. **v3.2:** aliases for data and conditions |
+| `mysql_conditional_update` | Update row conditionally based on version. **v3.2.0:** aliases for data and conditions |
 
 ---
 
-## Schema (12 tools)
+## Schema (11 tools)
 
 | Tool                           | Description                  |
 | ------------------------------ | ---------------------------- |
@@ -54,7 +55,6 @@ Complete list of all **241 tools** across groups.
 | `mysql_list_functions`         | List stored functions        |
 | `mysql_list_triggers`          | List triggers                |
 | `mysql_list_constraints`       | List foreign keys and checks |
-| `mysql_list_events`            | List scheduled events        |
 
 ---
 
@@ -110,7 +110,7 @@ Complete list of all **241 tools** across groups.
 | `mysql_doc_modify`            | Modify documents matching criteria    |
 | `mysql_doc_remove`            | Remove documents matching criteria    |
 | `mysql_doc_create_index`      | Create index on JSON path             |
-| `mysql_doc_collection_info`   | Get collection stats. **v3.2:** alias handling for collectionName |
+| `mysql_doc_collection_info`   | Get collection stats. **v3.2.0:** alias handling for collectionName |
 
 ---
 
@@ -133,9 +133,9 @@ Complete list of all **241 tools** across groups.
 | ------------------------ | ----------------------------------------------------------------- |
 | `mysql_fulltext_create`  | Create FULLTEXT index                                             |
 | `mysql_fulltext_drop`    | Drop FULLTEXT index                                               |
-| `mysql_fulltext_search`  | MATCH...AGAINST natural language. **v2.2:** `maxLength` parameter |
-| `mysql_fulltext_boolean` | Boolean mode search. **v2.2:** `maxLength` parameter              |
-| `mysql_fulltext_expand`  | WITH QUERY EXPANSION. **v2.2:** `maxLength` parameter             |
+| `mysql_fulltext_search`  | MATCH...AGAINST natural language. **v2.2.0:** `maxLength` parameter |
+| `mysql_fulltext_boolean` | Boolean mode search. **v2.2.0:** `maxLength` parameter              |
+| `mysql_fulltext_expand`  | WITH QUERY EXPANSION. **v2.2.0:** `maxLength` parameter             |
 
 ---
 
@@ -189,12 +189,12 @@ Complete list of all **241 tools** across groups.
 
 | Tool                            | Description                                                           |
 | ------------------------------- | --------------------------------------------------------------------- |
-| `mysql_explain`                 | EXPLAIN query execution plan. **v2.2:** JSON/TREE/TRADITIONAL formats |
+| `mysql_explain`                 | EXPLAIN query execution plan. **v2.2.0:** JSON/TREE/TRADITIONAL formats |
 | `mysql_explain_analyze`         | EXPLAIN ANALYZE (MySQL 8.0)                                           |
 | `mysql_slow_queries`            | Query slow query log                                                  |
 | `mysql_query_stats`             | Performance schema stats                                              |
 | `mysql_index_usage`             | Index usage statistics                                                |
-| `mysql_table_stats`             | Table statistics. **v2.2:** Fast existence check                      |
+| `mysql_table_stats`             | Table statistics. **v2.2.0:** Fast existence check                      |
 | `mysql_buffer_pool_stats`       | InnoDB buffer pool info                                               |
 | `mysql_thread_stats`            | Thread activity stats                                                 |
 | `mysql_detect_query_anomalies`  | Detect unusual query execution patterns                               |
@@ -207,10 +207,10 @@ Complete list of all **241 tools** across groups.
 
 | Tool                         | Description                                        |
 | ---------------------------- | -------------------------------------------------- |
-| `mysql_index_recommendation` | Suggest missing indexes. **v2.2:** `queries`, `includeRedundant`, `includeUnindexed` params. **v3.2:** allow database-wide index audit |
+| `mysql_index_recommendation` | Suggest missing indexes. **v2.2.0:** `queries`, `includeRedundant`, `includeUnindexed` params. **v3.2.0:** allow database-wide index audit |
 | `mysql_query_rewrite`        | Query optimization hints                           |
 | `mysql_force_index`          | Generate FORCE INDEX hints                         |
-| `mysql_optimizer_trace`      | View optimizer decisions. **v2.2:** `summary` mode |
+| `mysql_optimizer_trace`      | View optimizer decisions. **v2.2.0:** `summary` mode |
 
 ---
 
@@ -225,8 +225,8 @@ Complete list of all **241 tools** across groups.
 | `mysql_flush_tables`   | FLUSH TABLES             |
 | `mysql_kill_query`     | KILL connection/query    |
 | `mysql_append_insight` | Append insight to log    |
-| `mysql_server_config`  | Manage server configs. **v3.2:** action required, audit default limit fixed |
-| `mysql_audit_search`   | Search and filter system audit logs. **v3.2:** requires at least one filter |
+| `mysql_server_config`  | Manage server configs. **v3.2.0:** action required, audit default limit fixed |
+| `mysql_audit_search`   | Search and filter system audit logs. **v3.2.0:** requires at least one filter |
 
 ---
 
@@ -237,10 +237,10 @@ Complete list of all **241 tools** across groups.
 | `mysql_security_audit`             | Audit user privileges and settings                 |
 | `mysql_security_firewall_status`   | Firewall status (Enterprise/MariaDB)               |
 | `mysql_security_firewall_rules`    | List firewall rules                                |
-| `mysql_security_mask_data`         | Mask PII data patterns. **v3.2:** alias validation at MCP boundary |
+| `mysql_security_mask_data`         | Mask PII data patterns. **v3.2.0:** alias validation at MCP boundary |
 | `mysql_security_password_validate` | check password strength policy                     |
 | `mysql_security_ssl_status`        | SSL/TLS connection status                          |
-| `mysql_security_user_privileges`   | List privileges for user. **v2.2:** `summary` mode |
+| `mysql_security_user_privileges`   | List privileges for user. **v2.2.0:** `summary` mode |
 | `mysql_security_sensitive_tables`  | Scan for sensitive table names                     |
 | `mysql_security_encryption_status` | TDE/Encryption-at-rest status                      |
 
@@ -270,7 +270,7 @@ Complete list of all **241 tools** across groups.
 | `mysql_show_processlist`   | SHOW PROCESSLIST                                    |
 | `mysql_show_status`        | SHOW STATUS variables                               |
 | `mysql_show_variables`     | SHOW VARIABLES                                      |
-| `mysql_innodb_status`      | SHOW ENGINE INNODB STATUS. **v2.2:** `summary` mode |
+| `mysql_innodb_status`      | SHOW ENGINE INNODB STATUS. **v2.2.0:** `summary` mode |
 | `mysql_replication_status` | SHOW SLAVE STATUS                                   |
 | `mysql_pool_stats`         | Connection pool statistics                          |
 | `mysql_server_health`      | Server health check                                 |
@@ -281,13 +281,13 @@ Complete list of all **241 tools** across groups.
 
 | Tool                          | Description                 |
 | ----------------------------- | --------------------------- |
-| `mysql_sys_user_summary`      | Resource usage by user. **v3.2:** strict validation and aliases      |
+| `mysql_sys_user_summary`      | Resource usage by user. **v3.2.0:** strict validation and aliases      |
 | `mysql_sys_io_summary`        | I/O usage by thread/file    |
 | `mysql_sys_statement_summary` | Statement analysis          |
 | `mysql_sys_wait_summary`      | Wait events analysis        |
 | `mysql_sys_innodb_lock_waits` | Blocked transactions info   |
 | `mysql_sys_schema_stats`      | Table/index sizes and bloat |
-| `mysql_sys_host_summary`      | Metrics by source host. **v3.2:** strict validation and aliases      |
+| `mysql_sys_host_summary`      | Metrics by source host. **v3.2.0:** strict validation and aliases      |
 | `mysql_sys_memory_summary`    | Memory usage breakdown      |
 
 ---
@@ -296,7 +296,7 @@ Complete list of all **241 tools** across groups.
 
 | Tool                         | Description                                                         |
 | ---------------------------- | ------------------------------------------------------------------- |
-| `mysql_export_table`         | Export table to SQL/CSV. **v2.2:** `limit` parameter (default: 5) |
+| `mysql_export_table`         | Export table to SQL/CSV. **v2.2.0:** `limit` parameter (default: 5) |
 | `mysql_import_data`          | LOAD DATA INFILE                                                    |
 | `mysql_create_dump`          | mysqldump command generation                                        |
 | `mysql_restore_dump`         | Restore from dump                                                   |
@@ -329,10 +329,10 @@ Complete list of all **241 tools** across groups.
 | `mysql_gr_primary`            | Get/Set primary member                                           |
 | `mysql_gr_transactions`       | Check distributed transactions                                   |
 | `mysql_gr_flow_control`       | Tuning flow control                                              |
-| `mysql_cluster_status`        | InnoDB Cluster overall status. **v2.2:** `summary` mode          |
-| `mysql_cluster_instances`     | List instance details. **v2.2:** offline node reporting          |
-| `mysql_cluster_topology`      | View cluster topology map. **v2.2:** offline instance visibility |
-| `mysql_cluster_router_status` | Connected Routers. **v2.2:** `summary` mode                      |
+| `mysql_cluster_status`        | InnoDB Cluster overall status. **v2.2.0:** `summary` mode          |
+| `mysql_cluster_instances`     | List instance details. **v2.2.0:** offline node reporting          |
+| `mysql_cluster_topology`      | View cluster topology map. **v2.2.0:** offline instance visibility |
+| `mysql_cluster_router_status` | Connected Routers. **v2.2.0:** `summary` mode                      |
 | `mysql_cluster_switchover`    | Validates switchover readiness                                   |
 
 ---
@@ -412,12 +412,12 @@ Complete list of all **241 tools** across groups.
 | `mysqlsh_version`       | Get MySQL Shell version and installation status                                     |
 | `mysqlsh_check_upgrade` | Check server upgrade compatibility                                                  |
 | `mysqlsh_export_table`  | Export table to file (CSV, TSV)                                                     |
-| `mysqlsh_import_table`  | Parallel table import. **v2.1:** `updateServerSettings` auto-enables `local_infile` |
+| `mysqlsh_import_table`  | Parallel table import. **v2.1.0:** `updateServerSettings` auto-enables `local_infile` |
 | `mysqlsh_import_json`   | Import JSON documents to collection or table                                        |
 | `mysqlsh_dump_instance` | Dump entire MySQL instance                                                          |
-| `mysqlsh_dump_schemas`  | Dump selected schemas. **v2.1:** `ddlOnly` dumps only DDL                           |
-| `mysqlsh_dump_tables`   | Dump specific tables. **v2.1:** `all` controls trigger inclusion                    |
-| `mysqlsh_load_dump`     | Load MySQL Shell dump. **v2.1:** `updateServerSettings` auto-enables `local_infile` |
+| `mysqlsh_dump_schemas`  | Dump selected schemas. **v2.1.0:** `ddlOnly` dumps only DDL                           |
+| `mysqlsh_dump_tables`   | Dump specific tables. **v2.1.0:** `all` controls trigger inclusion                    |
+| `mysqlsh_load_dump`     | Load MySQL Shell dump. **v2.1.0:** `updateServerSettings` auto-enables `local_infile` |
 | `mysqlsh_run_script`    | Execute JS/Python/SQL script via MySQL Shell                                        |
 
 ---
@@ -434,7 +434,7 @@ Complete list of all **241 tools** across groups.
 | `mysql_vector_get`             | Retrieve a vector by primary key                                            |
 | `mysql_vector_search`          | Top-k nearest neighbors (KNN) search                                        |
 | `mysql_vector_range_search`    | Find all vectors within a distance threshold                                |
-| `mysql_vector_hybrid_search`   | Combine vector distance with FULLTEXT relevance using Reciprocal Rank Fusion. **v3.1:** `metric`, `rrfK`, `select`, `filter` parameters|
+| `mysql_vector_hybrid_search`   | Combine vector distance with FULLTEXT relevance using Reciprocal Rank Fusion. **v3.1.0:** `metric`, `rrfK`, `select`, `filter` parameters|
 | `mysql_vector_info`            | View table vector columns and dimensions                                    |
 | `mysql_vector_create_index`    | Create HNSW vector index (MySQL 9.1+)                                       |
 | `mysql_vector_optimize`        | Optimize vector index statistics                                            |

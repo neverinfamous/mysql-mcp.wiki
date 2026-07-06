@@ -16,7 +16,7 @@
 ## Check Your Prerequisites
 
 - **Node.js 24+** - Required to run both the high-performance MCP server and the MCP Inspector without compatibility issues.
-- **MySQL 5.7+ or 8.0+** - Enterprise server to connect to
+- **MySQL 5.7+ or 8.0+** - Enterprise server to connect to (MySQL 9.x is not yet supported due to native driver compatibility)
 - **pnpm** - Package manager
 
 ## Choose Your Installation Method
@@ -31,7 +31,7 @@ pnpm add -g @neverinfamous/mysql-mcp
 mysql-mcp --transport stdio --mysql mysql://user:password@localhost:3306/database
 
 # Or use npx without installing
-mysql-mcp --transport stdio --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport stdio --mysql mysql://user:password@localhost:3306/database
 ```
 
 ### Method 2: Clone from GitHub
