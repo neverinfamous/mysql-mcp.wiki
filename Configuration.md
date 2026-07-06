@@ -141,7 +141,7 @@ docker run -p 3001:3001 docker.io/writenotenow/mysql-mcp:latest \
 | `--enable-hsts`           | `MCP_ENABLE_HSTS`       | Enable HTTP Strict Transport Security               |
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | Enable prometheus metrics endpoint                  |
 | `--log-level`             | `LOG_LEVEL`             | Log level: debug, info, warn, error                 |
-| `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | JSON array or comma list of allowed paths for HTTP/SSE and shell tools |
+| `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | Explicitly authorize filesystem boundaries |
 | `--audit-log`             | —                       | Path to the audit log file                          |
 | `--audit-backup`          | —                       | Enable pre-mutation snapshots                       |
 | `--audit-reads`           | —                       | Include read-scope tool calls in the audit log      |
@@ -166,10 +166,10 @@ docker run -p 3001:3001 docker.io/writenotenow/mysql-mcp:latest \
 | —                         | `MYSQL_XPORT`           | MySQL X Protocol port (default 33060)               |
 | —                         | `CODEMODE_ISOLATION`    | Code mode isolation level                           |
 | —                         | `METADATA_CACHE_TTL_MS` | Cache TTL for schema metadata                       |
-| —                         | `CODE_MODE_MAX_RESULT_SIZE` | Max Code Mode result payload in bytes             |
+| —                         | `CODE_MODE_MAX_RESULT_SIZE` | Max Code Mode result payload in bytes (default 102400) |
 | —                         | `REDIS_URL`             | Redis connection URL (used for rate limiting)       |
-| —                         | `MCP_REQUEST_TIMEOUT`   | Global request timeout in ms (default 30000)        |
-| —                         | `MCP_HEADERS_TIMEOUT`   | Global headers timeout in ms (default 5000)         |
+| —                         | `MCP_REQUEST_TIMEOUT`   | Global request timeout in ms (default 120000)        |
+| —                         | `MCP_HEADERS_TIMEOUT`   | Global headers timeout in ms (default 66000)         |
 
 ---
 
@@ -242,7 +242,7 @@ For security, use environment variables instead of connection strings:
 | `PROXYSQL_PASSWORD`  | -           | ProxySQL admin password                                        |
 | `MYSQLSH_PATH`       | -           | Path to mysqlsh executable                                     |
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
-| `ALLOWED_IO_ROOTS`   | _none_         | JSON array or comma list of allowed paths for HTTP/SSE and shell tools |
+| `ALLOWED_IO_ROOTS`   | _none_         | Explicitly authorize filesystem boundaries |
 
 
 #### OAuth

@@ -6,6 +6,7 @@
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+
 ## 🚀 Value Proposition
 High availability and low-latency routing. Command database routing instantly, monitor cluster health effortlessly, and perform zero-downtime management through the admin interface. Harness ProxySQL within our comprehensive suite of 241 tools to ensure your infrastructure scales effortlessly and routes traffic for AI workloads. Maximize efficiency with token savings while maintaining a zero-trust architecture.
 
@@ -56,7 +57,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 | `PROXYSQL_HOST`     | `localhost` | ProxySQL admin interface host                    |
 | `PROXYSQL_PORT`     | `6032`      | ProxySQL admin port                              |
 | `PROXYSQL_USER`     | `admin`     | Admin username (often `radmin` for remote admin) |
-| `PROXYSQL_PASSWORD` | `admin`     | Admin password                                   |
+| `PROXYSQL_PASSWORD` | `<YOUR_ADMIN_PASSWORD>` | Admin password                                   |
 
 > ⚠️ **Change default ProxySQL admin credentials in production.** Use environment variables or secure secrets management.
 
@@ -74,13 +75,13 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
         "--transport",
         "stdio",
         "--mysql",
-        "mysql://user:password@localhost:3306/database"
+        "mysql://user:<YOUR_PASSWORD>@localhost:3306/database"
       ],
       "env": {
         "PROXYSQL_HOST": "localhost",
         "PROXYSQL_PORT": "6032",
         "PROXYSQL_USER": "admin",
-        "PROXYSQL_PASSWORD": "admin"
+        "PROXYSQL_PASSWORD": "<YOUR_ADMIN_PASSWORD>"
       }
     }
   }

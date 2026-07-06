@@ -193,7 +193,7 @@ Complete list of all **241 tools** across groups.
 | `mysql_slow_queries`            | Query slow query log                                                  |
 | `mysql_query_stats`             | Performance schema stats                                              |
 | `mysql_index_usage`             | Index usage statistics                                                |
-| `mysql_table_stats`             | Table statistics. **v2.2:** P154 existence check                      |
+| `mysql_table_stats`             | Table statistics. **v2.2:** Fast existence check                      |
 | `mysql_buffer_pool_stats`       | InnoDB buffer pool info                                               |
 | `mysql_thread_stats`            | Thread activity stats                                                 |
 | `mysql_detect_query_anomalies`  | Detect unusual query execution patterns                               |

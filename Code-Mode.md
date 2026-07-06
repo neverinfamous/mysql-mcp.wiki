@@ -11,7 +11,13 @@
 
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-## 🚀 Value PropositionExperience a paradigm shift in AI efficiency. **Code Mode** obliterates **70–90% of token costs**, resulting in massive monetary savings on your LLM API bills. We multiplex 241 tools into a lightning-fast V8 sandbox. Execute complex, multi-step orchestrations in one call. Eliminate massive back-and-forth token overhead. Enforce enterprise-grade security through Air-Gapped V8 Isolate Execution and execution speed.**Code Mode** (`mysql_execute_code`) revolutionizes tool access. By multiplexing 241 database tools through a single isolated JavaScript sandbox, Code Mode eliminates multi-step execution latency and slashes token consumption. This represents a massive cost reduction for high-concurrency AI orchestrations, saving 70-90% in token overhead. All presets include it by default. We multiplexed `codemode` to all tools.Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a native **isolated-vm sandbox** — a fully isolated V8 engine instance. The sandbox safely invokes host functions through synchronous reference callbacks. This provides:
+## 🚀 Value Proposition
+
+Experience a paradigm shift in AI efficiency. **Code Mode** obliterates **70–90% of token costs**, resulting in massive monetary savings on your LLM API bills. We multiplex 241 tools into a lightning-fast V8 sandbox. Execute complex, multi-step orchestrations in one call. Eliminate massive back-and-forth token overhead. Enforce enterprise-grade security through Air-Gapped V8 Isolate Execution and execution speed.
+
+**Code Mode** (`mysql_execute_code`) revolutionizes tool access. By multiplexing 241 database tools through a single isolated JavaScript sandbox, Code Mode eliminates multi-step execution latency and slashes token consumption. This represents a massive cost reduction for high-concurrency AI orchestrations, saving 70-90% in token overhead. All presets include it by default. We multiplexed `codemode` to all tools.
+
+Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a native **isolated-vm sandbox** — a fully isolated V8 engine instance. The sandbox safely invokes host functions through synchronous reference callbacks. This provides:
 - **Complete Isolation** — V8 isolates prevent prototype pollution and enforce fleet-standard restrictions
 - **Synchronous Callbacks** — host-side validation prevents the sandbox from invoking unauthorized API methods
 - **Frozen prototypes** — all built-in prototypes frozen inside the vm context to prevent dynamic constructor chain escapes
@@ -21,7 +27,9 @@
 - **Execution Rate limiting** — 60 V8 Code Mode executions per minute per client, distributed via Redis (if `REDIS_URL` is set) with graceful in-memory fallback
 - **Readonly enforcement** — when `readonly: true`, write methods return structured errors instead of executing
 - **Hard timeouts** — synchronous engine-level termination if execution exceeds the configured limit
-- **Full API access** — all other 27 tool groups are available via `mysql.*` (e.g., `mysql.core.readQuery()`, `mysql.json.extract()`)**Note:** Code Mode requires standard ES2020 JavaScript. Imports and CommonJS `require()` are not available within the sandbox.
+- **Full API access** — all other 27 tool groups are available via `mysql.*` (e.g., `mysql.core.readQuery()`, `mysql.json.extract()`)
+
+**Note:** Code Mode requires standard ES2020 JavaScript. Imports and CommonJS `require()` are not available within the sandbox.
 ---
 ## ⏱️ Know When to UsePrefer Code Mode when a task requires:
 - **3+ sequential tool calls** — batch them into one execution
@@ -241,7 +249,11 @@
 
 > **Note:**
 
- The complete Code Mode API reference, gotchas, and tool parameter aliases are also available to agents dynamically via the `mysql://help` and `mysql://help/[group]` resources.### TypeScript Type InjectionTo provide rich IntelliSense and validation within Code Mode, `mysql-mcp` automatically injects TypeScript type definitions into the sandbox context. This allows you to write type-safe code that is validated before execution. The types are dynamically generated based on the active tool filter, ensuring that only the tools you have access to are available in the sandbox.### Runtime Schema IntrospectionCode Mode replaces multiple sequential tool calls with one execution:
+ The complete Code Mode API reference, gotchas, and tool parameter aliases are also available to agents dynamically via the `mysql://help` and `mysql://help/[group]` resources.
+
+### TypeScript Type InjectionTo provide rich IntelliSense and validation within Code Mode, `mysql-mcp` automatically injects TypeScript type definitions into the sandbox context. This allows you to write type-safe code that is validated before execution. The types are dynamically generated based on the active tool filter, ensuring that only the tools you have access to are available in the sandbox.
+
+### Runtime Schema IntrospectionCode Mode replaces multiple sequential tool calls with one execution:
 | Approach         | Tool Calls  
 | Typical Tokens |
 | 

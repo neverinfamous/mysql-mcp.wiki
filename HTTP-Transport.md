@@ -21,7 +21,9 @@
 
 > **Important:**
 
- HTTP transport mode requires `--allowed-io-roots` to be set to explicitly authorize filesystem access boundaries. The server will fail to start without it.### Local Installation
+ HTTP transport mode requires `--allowed-io-roots` to be set to explicitly authorize filesystem access boundaries. The server will fail to start without it.
+
+### Local Installation
 ```bash
 # Build the project firstpnpm run build# Start HTTP server on port 3001npx @neverinfamous/mysql-mcp --transport http --port 3001 --server-host 0.0.0.0 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
@@ -30,16 +32,20 @@
 # Run with port mappingdocker run -p 3001:3001 writenotenow/mysql-mcp:latest \  --transport http \  --port 3001 \  --server-host 0.0.0.0 \  --allowed-io-roots /data \  --mysql mysql://user:password@host.docker.internal:3306/database
 ```
 ### With Simple Bearer Auth
-```bashnpx
+```bash
+npx
  @neverinfamous/mysql-mcp --transport http --port 3001 --allowed-io-roots /data --auth-token my-secret --mysql mysql://user:password@localhost:3306/database
 ```
 ### Stateless Mode
-```bashnpx
+```bash
+npx
  @neverinfamous/mysql-mcp --transport http --port 3001 --stateless --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 
 ---
-## Understand Transport ProtocolsThe HTTP transport supports two MCP protocol versions simultaneously, allowing both modern and legacy clients to connect to the same server.### Streamable HTTP (Recommended)Modern protocol (MCP 2025-03-26) — single endpoint, session-based:
+## Understand Transport ProtocolsThe HTTP transport supports two MCP protocol versions simultaneously, allowing both modern and legacy clients to connect to the same server.
+
+### Streamable HTTP (Recommended)Modern protocol (MCP 2025-03-26) — single endpoint, session-based:
 | Method   | Endpoint 
 | Purpose                                          |
 | 
@@ -90,17 +96,21 @@
 | SSE stream for server notifications              |
 | `DELETE` | `/mcp`   
 | Session termination                              |In **stateless mode** (`--stateless`): `GET /mcp` returns 405, `DELETE /mcp` returns 204, `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport with no session persistence, relying exclusively on synchronous HTTP request-response cycles.Sessions are managed via the `Mcp-Session-Id` header. The server returns a session ID in the response to `initialize`, and clients must include it in subsequent requests.**Example — Initialize a session:**
-```bashcurl
+```bash
+curl
  -X POST http://localhost:3001/mcp \  -H "Content-Type: application/json" \  -H "Accept: application/json, text/event-stream" \  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"my-client","version":"1.0.0"}}}'
 ```
 **Example — List tools (with session):**
-```bashcurl
+```bash
+curl
  -X POST http://localhost:3001/mcp \  -H "Content-Type: application/json" \  -H "Accept: application/json, text/event-stream" \  -H "Mcp-Session-Id: <session-id-from-initialize>" \  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
 ```
 
 > **Important:**
 
- Streamable HTTP requests must include `Accept: application/json, text/event-stream` — the server may respond with either format.### Legacy SSE (Backward Compatibility)Legacy protocol (MCP 2024-11-05) — for older MCP clients:
+ Streamable HTTP requests must include `Accept: application/json, text/event-stream` — the server may respond with either format.
+
+### Legacy SSE (Backward Compatibility)Legacy protocol (MCP 2024-11-05) — for older MCP clients:
 | Method | Endpoint                   
 | Purpose                                                       |
 | 
@@ -278,20 +288,30 @@
 
 ---
  |
-| `requestTimeout`   | 120,000 ms 
-| Maximum time for the entire request lifecycle |
-| `keepAliveTimeout` | 65,000 ms  
-| Idle time before closing keep-alive connections |
-| `headersTimeout`   | 66,000 ms  
-| Maximum time to receive complete headers      |### Session TimeoutsThe HTTP transport enforces strict session lifecycle management to prevent memory leaks from disconnected clients:
+| `requestTimeout`   | 120,000 ms | Maximum time for the entire request lifecycle |
+| `keepAliveTimeout` | 65,000 ms  | Idle time before closing keep-alive connections |
+| `headersTimeout`   | 66,000 ms  | Maximum time to receive complete headers      |
+
+### Session Timeouts
+The HTTP transport enforces strict session lifecycle management to prevent memory leaks from disconnected clients:
 - **Idle TTL:** 30 minutes. If a session receives no requests, it is terminated.
 - **Absolute TTL:** 24 hours. Hard limit for any session duration.
-- **Reaper Interval:** 1 minute. A background sweep cleans up orphaned sessions. Sessions with in-flight requests are protected from early termination.### CORSCORS is currently hardcoded to allow all origins (`*`) to facilitate easy connections from web-based clients and inspectors. Restricting origins via CLI flags is not yet supported.### Trust ProxyWhen running behind a reverse proxy (nginx, ALB, Cloudflare, etc.), enable `trustProxy` to read the client IP from `X-Forwarded-For` instead of the socket address. This ensures rate limiting and logging use the real client IP.### Rate LimitingPer-IP request throttling is enabled by default to prevent abuse. The Transport Rate limiter (100 HTTP requests/min default) uses a sliding window approach with deterministic cleanup. Rate limiting is distributed across deployments via Redis if `REDIS_URL` is provided, with a graceful in-memory fallback. (Note: This is distinct from the 60 V8 Code Mode executions/min Execution Rate limit).
+- **Reaper Interval:** 1 minute. A background sweep cleans up orphaned sessions. Sessions with in-flight requests are protected from early termination.
+
+### CORSCORS is currently hardcoded to allow all origins (`*`) to facilitate easy connections from web-based clients and inspectors. Restricting origins via CLI flags is not yet supported.
+
+### Trust ProxyWhen running behind a reverse proxy (nginx, ALB, Cloudflare, etc.), enable `trustProxy` to read the client IP from `X-Forwarded-For` instead of the socket address. This ensures rate limiting and logging use the real client IP.
+
+### Rate LimitingPer-IP request throttling is enabled by default to prevent abuse. The Transport Rate limiter (100 HTTP requests/min default) uses a sliding window approach with deterministic cleanup. Rate limiting is distributed across deployments via Redis if `REDIS_URL` is provided, with a graceful in-memory fallback. (Note: This is distinct from the 60 V8 Code Mode executions/min Execution Rate limit).
 - **`/health` bypass** — Health check requests are served before rate limiting is checked, ensuring monitoring probes always succeed regardless of per-IP quotas
 - **`Retry-After` header** — Rate-limited responses (`429 Too Many Requests`) include a `Retry-After` header indicating seconds until the window resets
-- **Environment override** — Set `MCP_RATE_LIMIT_MAX` to customize the per-IP request limit (default: 100 requests/minute)### Body Size EnforcementRequest body size is enforced with two layers:1. **Content-Length header check** — fast rejection for well-behaved clients2. **Streaming byte tracking** — catches missing/spoofed headers and chunked encodingDefault maximum body size: **1 MB** (1,048,576 bytes).
+- **Environment override** — Set `MCP_RATE_LIMIT_MAX` to customize the per-IP request limit (default: 100 requests/minute)
+
+### Body Size EnforcementRequest body size is enforced with two layers:1. **Content-Length header check** — fast rejection for well-behaved clients2. **Streaming byte tracking** — catches missing/spoofed headers and chunked encodingDefault maximum body size: **1 MB** (1,048,576 bytes).
 ---
-## Optimize Configuration Options### Environment VariablesFor production deployments, use a structured `.env` file following fleet groupings:
+## Optimize Configuration Options
+
+### Environment VariablesFor production deployments, use a structured `.env` file following fleet groupings:
 ```bash
 # ServerMCP_TRANSPORT=httpMYSQLMCP_PORT=3001MCP_HOST=0.0.0.0TRUST_PROXY=falseMCP_RATE_LIMIT_MAX=100# DatabaseMYSQL_HOST=localhostMYSQL_PORT=3306MYSQL_USER=app_userMYSQL_PASSWORD=secure_passwordMYSQL_DATABASE=production
 ```
@@ -404,45 +424,81 @@
 | `102400` | Max Code Mode result payload in bytes |
 ---
 ## Secure Your Access: Using with OAuth 2.1HTTP mode supports OAuth 2.1 authentication for enterprise deployments:
-```bashnpx
+```bash
+npx
  @neverinfamous/mysql-mcp \  --transport http \  --port 3001 \  --allowed-io-roots /data \  --mysql mysql://user:password@localhost:3306/database \  --oauth-enabled \  --oauth-issuer https://your-keycloak.com/realms/mysql-mcp \  --oauth-audience mysql-mcp
 ```
 See the [[OAuth]] page for complete setup instructions.
 ---
-## Connect Your MCP Clients### Using MCP InspectorTest your HTTP server with MCP Inspector:
+## Connect Your MCP Clients
+
+### Using MCP InspectorTest your HTTP server with MCP Inspector:
 ```bash
 # Start the servernpx @neverinfamous/mysql-mcp --transport http --port 3001 --allowed-io-roots /data --mysql mysql://...# In another terminal, connect Inspectornpx @modelcontextprotocol/inspector http://localhost:3001/sse
 ```
 ### Health Check
-```bashcurl
+```bash
+curl
  http://localhost:3001/health# {"status":"healthy","timestamp":"2026-03-05T..."}
 ```
 
 ---
-## Launch Your Docker Deployment### Basic Deployment
+## Launch Your Docker Deployment
+
+### Basic Deployment
 ```bash
 # Build imagedocker build -t mysql-mcp .# Run container with port mappingdocker run -d \  --name mysql-mcp-server \  -p 3001:3001 \  mysql-mcp \  --transport http \  --port 3001 \  --server-host 0.0.0.0 \  --allowed-io-roots /data \  --mysql mysql://user:password@host.docker.internal:3306/database
 ```
 ### Docker Compose
-```yamlservices
+```yaml
+services
 :  mysql-mcp:    image: writenotenow/mysql-mcp:latest    ports:      - "3001:3001"    command:      - --transport      - http      - --port      - "3001"      - --allowed-io-roots      - /data      - --mysql      - mysql://user:password@mysql:3306/database    environment:      - MYSQL_POOL_SIZE=20    depends_on:      - mysql  mysql:    image: mysql:8    environment:      MYSQL_ROOT_PASSWORD: password      MYSQL_DATABASE: database    volumes:      - mysql-data:/var/lib/mysqlvolumes:  mysql-data:
 ```
 
 ---
-## Scale with Cloud Deployment### AWS ECS / Fargate1. Push Docker image to ECR2. Create ECS task definition with port 3001 exposed3. Configure ALB to route traffic to the container4. Set environment variables for MySQL connection### Google Cloud Run
+## Scale with Cloud Deployment
+
+### AWS ECS / Fargate1. Push Docker image to ECR2. Create ECS task definition with port 3001 exposed3. Configure ALB to route traffic to the container4. Set environment variables for MySQL connection
+
+### Google Cloud Run
 ```bash
 # Build and push to GCRgcloud builds submit --tag gcr.io/PROJECT_ID/mysql-mcp# Deploy to Cloud Rungcloud run deploy mysql-mcp \  --image gcr.io/PROJECT_ID/mysql-mcp \  --port 3001 \  --set-env-vars MYSQL_HOST=...,MYSQL_USER=...,MYSQL_PASSWORD=... \  --command "--transport,http,--port,3001,--allowed-io-roots,/data"
 ```
 ### Azure Container Instances
-```bashaz
+```bash
+az
  container create \  --resource-group myResourceGroup \  --name mysql-mcp \  --image writenotenow/mysql-mcp:latest \  --ports 3001 \  --environment-variables \    MYSQL_HOST=... \    MYSQL_USER=... \    MYSQL_PASSWORD=... \  --command-line "--transport http --port 3001 --allowed-io-roots /data"
 ```
 
 ---
-## Resolve Issues Fast (Troubleshooting)### Connection Refused**Problem:** Client cannot connect to the server**Solutions:**- Verify server is running: `curl http://localhost:3001/health`- Check firewall rules allow port 3001- Ensure `--server-host 0.0.0.0` if connecting from another machine- Check Docker port mapping: `-p 3001:3001`### 406 Not Acceptable (Streamable HTTP)**Problem:** `POST /mcp` returns 406**Solution:** Include the required `Accept` header:
+## Resolve Issues Fast (Troubleshooting)
+
+### Connection Refused
+
+**Problem:** Client cannot connect to the server
+
+**Solutions:**- Verify server is running: `curl http://localhost:3001/health`- Check firewall rules allow port 3001- Ensure `--server-host 0.0.0.0` if connecting from another machine- Check Docker port mapping: `-p 3001:3001`
+
+### 406 Not Acceptable (Streamable HTTP)
+
+**Problem:** `POST /mcp` returns 406
+
+**Solution:** Include the required `Accept` header:
 ```
 Accept: application/json, text/event-stream
 ```
-The `StreamableHTTPServerTransport` requires clients to accept both JSON and SSE response formats.### Session Not Found**Problem:** Requests return `400 Bad Request` or `404 Not Found` with session-related errors**Solutions:**- Ensure you're sending the `Mcp-Session-Id` header from the `initialize` response- SSE sessions cannot be used on `/mcp` and vice versa (cross-protocol guard)- Sessions expire when the client disconnects### OAuth Authentication Failures**Problem:** Requests return 401 Unauthorized**Solutions:**- Verify OAuth issuer URL is correct- Check token audience matches `--oauth-audience`- Ensure JWKS URI is accessible from the server- See [[OAuth]] troubleshooting section
+The `StreamableHTTPServerTransport` requires clients to accept both JSON and SSE response formats.
+
+### Session Not Found
+
+**Problem:** Requests return `400 Bad Request` or `404 Not Found` with session-related errors
+
+**Solutions:**- Ensure you're sending the `Mcp-Session-Id` header from the `initialize` response- SSE sessions cannot be used on `/mcp` and vice versa (cross-protocol guard)- Sessions expire when the client disconnects
+
+### OAuth Authentication Failures
+
+**Problem:** Requests return 401 Unauthorized
+
+**Solutions:**- Verify OAuth issuer URL is correct- Check token audience matches `--oauth-audience`- Ensure JWKS URI is accessible from the server- See [[OAuth]] troubleshooting section
 ---
 ## Expand Your Knowledge (See Also)- [[Configuration]] - General configuration options- [[OAuth]] - OAuth 2.1 authentication setup- [[MCP-Inspector]] - Testing with MCP Inspector- [MCP Protocol Specification](https://modelcontextprotocol.io/docs/specification) - Official MCP docs
