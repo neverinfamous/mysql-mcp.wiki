@@ -181,7 +181,7 @@ Enable `trustProxy` behind reverse proxies to read the client IP from `X-Forward
 Default per-IP request throttling prevents abuse. The Transport Rate limiter uses a sliding window approach with deterministic cleanup. Redis distributes rate limiting across deployments if you provide `REDIS_URL`, with an in-memory fallback. (Note: This differs from the Code Mode rate limit).
 - **`/health` bypass** — The server handles health checks before rate limiting, ensuring monitoring probes always succeed.
 - **`Retry-After` header** — Rate-limited responses include a `Retry-After` header showing seconds until the window resets.
-- **Environment override** — Set `MCP_RATE_LIMIT_MAX` to customize the per-IP request limit.
+- **Environment override** — Set `MCP_RATE_LIMIT_MAX` (default: 100) to customize the per-IP HTTP request limit. Set `CODEMODE_RATE_LIMIT_MAX` (default: 60) to customize the per-IP Code Mode execution limit.
 
 ### Body Size Enforcement
 

@@ -16,7 +16,7 @@
 ## Prerequisites
 
 - **Node.js 24+** - Required to run the MCP server and Inspector without compatibility issues.
-- **MySQL 5.7+ or 8.0+** - Enterprise server connection (MySQL 9.x has limited support).
+- **MySQL 5.7+ or 8.0+** - Enterprise server connection (MySQL 9.0+ is fully supported and specifically required for native vector embedding capabilities).
 - **pnpm** - Package manager
 
 ## Choose Installation Method
@@ -67,7 +67,7 @@ docker run -i --rm \
 
 > **Note:** The Docker image uses the `writenotenow` namespace, whereas the GitHub repo and NPM package use `neverinfamous`.
 
-For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/neverinfamous/mysql-mcp).
+For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/writenotenow/mysql-mcp).
 
 ## Verify Installation
 

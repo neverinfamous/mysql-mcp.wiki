@@ -14,7 +14,7 @@
 - **Manage IDE tool limits.**
 - **Curate agent capabilities per session.**
 
-Master Your Token Economy: Dynamically inject context-aware agent personas. Optimize TTFT and prevent hallucinations by selectively mounting necessary tools. Use our curated shortcuts to balance capabilities.
+Optimize Your Token Economy: Dynamically inject context-aware agent personas. Optimize TTFT and prevent hallucinations by selectively mounting necessary tools. Use our curated shortcuts to balance capabilities.
 
 ---
 

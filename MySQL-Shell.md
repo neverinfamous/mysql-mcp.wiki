@@ -20,7 +20,7 @@
 
 - **Token Savings:** Maximize efficiency with token-optimized AI agent integrations.
 - **Safe Operations:** Execute complex data migrations directly from the agent.
-- **Native Capabilities:** Command your infrastructure securely and enjoy seamless schema management.
+- **Native Capabilities:** Command your infrastructure securely and facilitate seamless schema management.
 - **Full Access:** Leverage all 200+ tools while maintaining secure data pipelines.
 ---
 ## Prerequisites
@@ -53,7 +53,7 @@
 |------|--------------|
 | `mysqlsh_import_json` | Requires X Protocol (port 33060) for collection imports. NDJSON format only |
 | `mysqlsh_import_table` | Requires target tables to have a PRIMARY KEY when importing to InnoDB Cluster |
-| `mysqlsh_load_dump` | Requires `local_infile=ON` in MySQL Server config. Use `updateServerSettings` to auto-enable it. |
+| `mysqlsh_load_dump` / `mysqlsh_import_table` | Requires `local_infile=ON` in MySQL Server config. Use `updateServerSettings` to auto-enable it. |
 | `mysqlsh_check_upgrade` | User needs RELOAD, PROCESS, SELECT privileges |
 | `mysqlsh_dump_*` / `mysqlsh_load_dump` | Shell version should match server version |
 ---

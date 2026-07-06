@@ -42,7 +42,7 @@ The `--tool-filter` CLI flag selectively mounts only needed tools.
 - **No filter (all 200+ tools):** High latency, high token cost. Exceeds IDE limits.
 - **`starter` (43 tools):** Recommended default. Core CRUD, JSON, text, and Code Mode.
 - **`dba-monitor` (43 tools):** For operations/DBA agents. Performance, monitoring, sys schema, optimization.
-- **`codemode` (1 tool):** Ultimate minimalism. One tool with full database API access.
+- **`codemode` (1 tool):** Streamlined profile. One tool with full database API access.
 
 ```bash
 # Mount only the tools your agent needs
@@ -53,7 +53,7 @@ npx -y @neverinfamous/mysql-mcp --tool-filter starter
 
 ## 4. Maximize Efficiency
 
-Code Mode (`mysql_execute_code`) provides massive token savings over individual tool calls.
+Code Mode (`mysql_execute_code`) provides significant token savings over individual tool calls.
 
 ### When to Use Individual Tools
 
@@ -79,16 +79,16 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 | Tool | Purpose |
 | --- | --- |
 | `mysql_explain` | Analyze query execution plans (EXPLAIN / EXPLAIN ANALYZE) |
-| `mysql_slow_query_analysis` | Identify and analyze slow queries from the performance schema |
+| `mysql_slow_queries` | Identify and analyze slow queries from the performance schema |
 | `mysql_optimizer_trace` | Trace optimizer decisions for a specific query |
 | `mysql_index_recommendation` | Suggest missing indexes based on query patterns, now supporting full database-wide audits |
 | `mysql_buffer_pool_stats` | Monitor InnoDB buffer pool hit rates and memory usage |
-| `mysql_sysschema_*` | Expose MySQL `sys` schema diagnostics (redundant indexes, unused indexes, statement analysis) |
+| `mysql_sys_*` | Expose MySQL `sys` schema diagnostics (redundant indexes, unused indexes, statement analysis) |
 
 ### Workflow
 
-1. **Identify slow queries** via `mysql_slow_query_analysis` or `mysql_sysschema_statements_with_runtimes_in_95th_percentile`.
-2. **Analyze the plan** with `mysql_explain` using `analyze: true` for actual execution metrics.
+1. **Identify slow queries** via `mysql_slow_queries` or `mysql_sys_statement_summary`.
+2. **Analyze the plan** with the `mysql_explain_analyze` tool for actual execution metrics.
 3. **Check for missing indexes** with `mysql_index_recommendation`.
 4. **Verify improvements** by re-running `mysql_explain` after adding indexes.
 

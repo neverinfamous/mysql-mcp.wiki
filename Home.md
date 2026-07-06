@@ -16,7 +16,7 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, 200+ Specialized Tools, and C
 
 Empower your AI agents. Manage databases securely. Scale without limits. Save tokens.
 
-## ⚡ Supercharge Database Operations
+## ⚡ Optimize Database Operations
 
 The Model Context Protocol powers **mysql-mcp**. It delivers deterministic error handling using Zod 4's `.safeParse()`. It orchestrates 200+ specialized tools seamlessly. This empowers your AI to command databases autonomously. Monitor using 23 observability resources. Navigate via 16 shortcuts. Automate using 19 AI prompts.
 

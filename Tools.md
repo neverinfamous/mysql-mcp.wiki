@@ -370,15 +370,15 @@ We designed all **200+ tools** across 28 groups to handle standard CRUD to Vecto
 
 | Tool                               | Description                             |
 | ---------------------------------- | --------------------------------------- |
-| `mysql_router_status`              | Get Router process status and version   |
-| `mysql_router_routes`              | List all configured routes              |
-| `mysql_router_route_status`        | Get status of a specific route. **Params:** `routeName` |
-| `mysql_router_route_health`        | Check health/liveness of a route. **Params:** `routeName` |
-| `mysql_router_route_connections`   | List active connections on route. **Params:** `routeName` |
-| `mysql_router_route_destinations`  | List backend MySQL server destinations. **Params:** `routeName` |
-| `mysql_router_route_blocked_hosts` | List blocked IP addresses for a route. **Params:** `routeName` |
-| `mysql_router_metadata_status`     | InnoDB Cluster metadata cache status ⚠️ **Params:** `metadataName` (typically `bootstrap`) |
-| `mysql_router_pool_status`         | Connection pool statistics ⚠️ **Params:** `poolName` |
+| `mysql_router_status`              | Get Router process status and version. **Params:** `summary`, `limit`, `compact` |
+| `mysql_router_routes`              | List all configured routes. **Params:** `summary`, `limit`, `compact` |
+| `mysql_router_route_status`        | Get status of a specific route. **Params:** `routeName`, `summary`, `limit`, `compact` |
+| `mysql_router_route_health`        | Check health/liveness of a route. **Params:** `routeName`, `summary`, `limit`, `compact` |
+| `mysql_router_route_connections`   | List active connections on route. **Params:** `routeName`, `summary`, `limit`, `compact` |
+| `mysql_router_route_destinations`  | List backend MySQL server destinations. **Params:** `routeName`, `summary`, `limit`, `compact` |
+| `mysql_router_route_blocked_hosts` | List blocked IP addresses for a route. **Params:** `routeName`, `summary`, `limit`, `compact` |
+| `mysql_router_metadata_status`     | InnoDB Cluster metadata cache status ⚠️ **Params:** `metadataName` (typically `bootstrap`), `summary`, `limit`, `compact` |
+| `mysql_router_pool_status`         | Connection pool statistics ⚠️ **Params:** `poolName`, `summary`, `limit`, `compact` |
 
 ⚠️ = Requires InnoDB Cluster
 
@@ -410,16 +410,16 @@ We designed all **200+ tools** across 28 groups to handle standard CRUD to Vecto
 
 | Tool                    | Description                                                                         |
 | ----------------------- | ----------------------------------------------------------------------------------- |
-| `mysqlsh_version`       | Get MySQL Shell version and installation status                                     |
-| `mysqlsh_check_upgrade` | Check server upgrade compatibility                                                  |
-| `mysqlsh_export_table`  | Export table to file (CSV, TSV)                                                     |
-| `mysqlsh_import_table`  | Parallel table import. **v2.1.0:** `updateServerSettings` auto-enables `local_infile` |
-| `mysqlsh_import_json`   | Import JSON documents to collection or table                                        |
-| `mysqlsh_dump_instance` | Dump entire MySQL instance                                                          |
-| `mysqlsh_dump_schemas`  | Dump selected schemas. **v2.1.0:** `ddlOnly` dumps only DDL                           |
-| `mysqlsh_dump_tables`   | Dump specific tables. **v2.1.0:** `all` controls trigger inclusion                    |
-| `mysqlsh_load_dump`     | Load MySQL Shell dump. **v2.1.0:** `updateServerSettings` auto-enables `local_infile` |
-| `mysqlsh_run_script`    | Execute JS/Python/SQL script via MySQL Shell                                        |
+| `mysqlsh_version`       | Get MySQL Shell version and installation status. **Params:** `summary`, `limit`, `compact` |
+| `mysqlsh_check_upgrade` | Check server upgrade compatibility. **Params:** `targetVersion`, `summary`, `limit`, `compact` |
+| `mysqlsh_export_table`  | Export table to file (CSV, TSV). **Params:** `schema`, `table`, `file`, `summary`, `limit`, `compact` |
+| `mysqlsh_import_table`  | Parallel table import. **v2.1.0:** `updateServerSettings` auto-enables `local_infile`. **Params:** `file`, `schema`, `table`, `updateServerSettings`, `summary`, `limit`, `compact` |
+| `mysqlsh_import_json`   | Import JSON documents to collection or table. **Params:** `file`, `schema`, `collection`, `summary`, `limit`, `compact` |
+| `mysqlsh_dump_instance` | Dump entire MySQL instance. **Params:** `outputDir`, `ddlOnly`, `summary`, `limit`, `compact` |
+| `mysqlsh_dump_schemas`  | Dump selected schemas. **v2.1.0:** `ddlOnly` dumps only DDL. **Params:** `schemas`, `outputDir`, `ddlOnly`, `summary`, `limit`, `compact` |
+| `mysqlsh_dump_tables`   | Dump specific tables. **v2.1.0:** `all` controls trigger inclusion. **Params:** `schema`, `tables`, `outputDir`, `all`, `summary`, `limit`, `compact` |
+| `mysqlsh_load_dump`     | Load MySQL Shell dump. **v2.1.0:** `updateServerSettings` auto-enables `local_infile`. **Params:** `dumpDir`, `updateServerSettings`, `summary`, `limit`, `compact` |
+| `mysqlsh_run_script`    | Execute JS/Python/SQL script via MySQL Shell. **Params:** `code`, `language`, `summary`, `limit`, `compact` |
 
 ---
 

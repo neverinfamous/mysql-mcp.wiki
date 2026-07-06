@@ -34,7 +34,7 @@ AI agents use single executions to reason faster, saving thousands of tokens. Co
 
 **Note:** Code Mode requires ES2020 JavaScript. Imports and CommonJS `require()` are unavailable.
 ---
-## ⏱️ Unleash Code Mode
+## ⏱️ Empower AI Agents with Code Mode
 
 Prefer Code Mode when a task requires:
 - **3+ sequential tool calls** — batch them into one execution
@@ -83,7 +83,7 @@ The `mysql` object exposes all other **28 tool groups** via the API:
 | `mysql.sysschema`    | `sysSchemaStats`, `sysStatementSummary`, `sysIoSummary`                                  | `mysql.sysschema.sysSchemaStats({...})`   |
 | `mysql.stats`        | `descriptive`, `percentiles`, `correlation`, `regression`, `timeSeries`, `histogram`     | `mysql.stats.descriptive({...})`          |
 | `mysql.spatial`      | `distance`, `distanceSphere`, `point`, `polygon`, `buffer`                               | `mysql.spatial.point({...})`              |
-| `mysql.security`     | `sslStatus`, `userPrivileges`, `audit`, `sensitiveTables`                                | `mysql.security.sslStatus()`              |
+| `mysql.security`     | `sslStatus`, `userPrivileges`, `audit`, `auditSearch`, `auditListBackups`, `auditRestoreBackup`, `auditDiffBackup`, `sensitiveTables` | `mysql.security.sslStatus()`              |
 | `mysql.cluster`      | `clusterStatus`, `grStatus`, `grMembers`, `clusterTopology`                              | `mysql.cluster.clusterStatus()`           |
 | `mysql.roles`        | `roleCreate`, `roleGrant`, `roleAssign`, `roleList`                                      | `mysql.roles.roleList()`                  |
 | `mysql.docstore`     | `docCreateCollection`, `docFind`, `docAdd`, `docModify`                                  | `mysql.docstore.docFind({...})`           |
@@ -92,7 +92,7 @@ The `mysql` object exposes all other **28 tool groups** via the API:
 | `mysql.shell`        | `version`, `checkUpgrade`, `dumpInstance`, `runScript`                                   | `mysql.shell.version()`                   |
 | `mysql.introspection`| `dependencyGraph`, `topologicalSort`, `cascadeSimulator`, `schemaSnapshot`               | `mysql.introspection.schemaSnapshot()`    |
 | `mysql.migration`    | `migrationInit`, `migrationRecord`, `migrationApply`, `migrationRollback`                | `mysql.migration.migrationApply({...})`   |
-| `mysql.vector`       | `vectorStore`, `vectorBatchStore`, `vectorDelete`, `vectorSearch`, `vectorHybridSearch`  | `mysql.vector.vectorSearch({...})`        |
+| `mysql.vector`       | `vectorStore`, `vectorBatchStore`, `vectorDelete`, `vectorSearch`, `vectorHybridSearch`, `vectorCreateIndex` | `mysql.vector.vectorSearch({...})`        |
 
 ### Method Naming Convention
 
