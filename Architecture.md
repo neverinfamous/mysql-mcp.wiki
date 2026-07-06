@@ -8,13 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 💎 Value Proposition
 
-MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
-
-*Engineered for AI autonomy.* Empower AI Agents with **mysql-mcp's** **Adaptive Instruction Architecture**. Built for enterprise environments. Enforce zero-trust security and high scalability. Reduce token consumption with V8 sandboxing. Toggle dynamic transports seamlessly. Lock down data with OAuth 2.1. Rely on strict schema validation powered by Zod 4's `.safeParse()`.
-
-See [`code-map.md`](https://github.com/neverinfamous/mysql-mcp/blob/main/test-server/code-map.md) in the main repository for architecture, logic flows, and module trees.
-
-Our Adaptive Instruction Architecture compiles modular markdown. We transmit efficient pointer strings to clients. This reduces token bloat. It unlocks dynamic help via `mysql://help` resources.
+- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
+- **Build AI integrations instantly**.
+- **Empower agents with secure database access**.
+- **Scale operations with robust connection pooling**.
+- **Leverage OAuth 2.1** for enterprise security.
 
 ## Unlock Core Capabilities
 - **200+ Specialized Tools** distributed across **28 Tool Groups** to handle everything from CRUD to Spatial analysis.

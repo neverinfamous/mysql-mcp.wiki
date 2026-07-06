@@ -8,15 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 💎 Value Proposition
 
-MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
-
-*Monitor, diff, and rollback agent mutations in real-time to prevent production impact. Ensure compliance and security tracking without sacrificing performance. You can list, restore, and diff schema snapshots over time.*
-| Tool                         | Scope   | Parameters                                           | Description                                   |
-| ---------------------------- | ------- | ---------------------------------------------------- | --------------------------------------------- |
-| `mysql_audit_search`         | Read    | `limit`, `offset`, `filters`                         | Search and filter system audit logs           |
-| `mysql_audit_list_backups`   | Read    | (None)                                               | List available snapshots                      |
-| `mysql_audit_restore_backup` | Admin   | `backupId`, `dryRun`                                 | Restore a snapshot                            |
-| `mysql_audit_diff_backup`    | Read    | `backupId`                                           | Diff a snapshot                               |
+- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
+- **Build AI integrations instantly**.
+- **Empower agents with secure database access**.
+- **Scale operations with robust connection pooling**.
+- **Leverage OAuth 2.1** for enterprise security.
 
 ## ⚙️ Configuration
 

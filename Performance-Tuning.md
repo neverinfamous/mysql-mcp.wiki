@@ -6,11 +6,11 @@
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-## 1. 💎 Value Proposition
+## 💎 Value Proposition
 
 MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
 
-## 2. 🌊 Connection Pooling
+## 🌊 Connection Pooling
 
 The `mysql2` connection pool configuration directly impacts concurrent tool execution.
 
@@ -29,7 +29,7 @@ The `mysql2` connection pool configuration directly impacts concurrent tool exec
 - **Short-lived queries:** If your workload is mostly reads, a pool of 10–15 handles high throughput because connections are returned quickly.
 - **Long-running analytics:** Increase the pool for complex aggregations holding connections. Consider using Code Mode. It batches work into a single connection.
 
-## 3. Strategize Tool Filtering
+## Strategize Tool Filtering
 
 Exposing all 200+ tools to an LLM increases the system prompt payload. This costs more tokens and slows response time.
 
@@ -49,7 +49,7 @@ npx -y @neverinfamous/mysql-mcp --tool-filter starter
 
 *See [[Tool-Filtering]] for the complete list of 28 groups and 16 shortcuts.*
 
-## 4. Maximize Efficiency
+## Maximize Efficiency
 
 Code Mode (`mysql_execute_code`) provides significant token savings over individual tool calls.
 
@@ -68,7 +68,7 @@ Code Mode (`mysql_execute_code`) provides significant token savings over individ
 
 > *Rule of Thumb: Use Code Mode if a question requires more than two sequential queries.*
 
-## 5. Analyze Query Performance
+## Analyze Query Performance
 
 We include dedicated tools for diagnosing slow queries and optimizing execution plans.
 
@@ -90,7 +90,7 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 3. **Check for missing indexes** with `mysql_index_recommendation`.
 4. **Verify improvements** by re-running `mysql_explain` after adding indexes.
 
-## 6. Review InnoDB Tuning Quick Reference
+## Review InnoDB Tuning Quick Reference
 
 | Setting | Recommendation | Tool to Monitor |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 
 > **Note:** Tune these server-level settings in your MySQL configuration file or via `SET GLOBAL`.
 
-## 7. Verify Performance Characteristics
+## Verify Performance Characteristics
 
 Our benchmarks confirm microsecond-level overhead on critical paths:
 

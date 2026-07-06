@@ -8,7 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 💎 Value Proposition
 
-MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
+- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
+- **Build AI integrations instantly**.
+- **Empower agents with secure database access**.
+- **Scale operations with robust connection pooling**.
+- **Leverage OAuth 2.1** for enterprise security.
 
 ---
 
@@ -272,13 +276,13 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 | Tool                          | Description                 |
 | ----------------------------- | --------------------------- |
-| `mysql_sys_user_summary`      | Resource usage by user. **v3.2.0:** strict validation and aliases      |
+| `mysql_sys_user_summary`      | Resource usage by user. **v3.2.0:** Safe parsing via Standard Schema      |
 | `mysql_sys_io_summary`        | I/O usage by thread/file    |
 | `mysql_sys_statement_summary` | Statement analysis          |
 | `mysql_sys_wait_summary`      | Wait events analysis        |
 | `mysql_sys_innodb_lock_waits` | Blocked transactions info   |
 | `mysql_sys_schema_stats`      | Table/index sizes and bloat |
-| `mysql_sys_host_summary`      | Metrics by source host. **v3.2.0:** strict validation and aliases      |
+| `mysql_sys_host_summary`      | Metrics by source host. **v3.2.0:** Safe parsing via Standard Schema      |
 | `mysql_sys_memory_summary`    | Memory usage breakdown      |
 
 ---
@@ -356,7 +360,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ## Browse MySQL Router (9 tools)
 
-> **Note:** Requires MySQL Router 8.0.17+ with REST API enabled. For InnoDB Cluster deployments, the cluster must be running for REST API authentication. See [[MySQL-Router]].
+> **Note:** Requires MySQL Router 8.0.17+ with REST API enabled. For InnoDB Cluster deployments, the cluster must be running for REST API authentication. See [MySQL-Router](MySQL-Router).
 
 | Tool                               | Description                             |
 | ---------------------------------- | --------------------------------------- |
@@ -376,7 +380,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ## Browse ProxySQL (11 tools)
 
-> **Note:** Requires access to ProxySQL admin interface. See [[ProxySQL]].
+> **Note:** Requires access to ProxySQL admin interface. See [ProxySQL](ProxySQL).
 
 | Tool                        | Description                                                                                        |
 | --------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -396,7 +400,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ## Browse MySQL Shell (10 tools)
 
-> **Note:** Requires MySQL Shell 8.0+ installed. See [[MySQL-Shell]].
+> **Note:** Requires MySQL Shell 8.0+ installed. See [MySQL-Shell](MySQL-Shell).
 
 | Tool                    | Description                                                                         |
 | ----------------------- | ----------------------------------------------------------------------------------- |
@@ -465,7 +469,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ## Review Code Mode (1 tool)
 
-> Execute JavaScript in a worker-thread sandbox with access to all MySQL tools. Read [[Code-Mode]] for API documentation.
+> Execute JavaScript in a worker-thread sandbox with access to all MySQL tools. Read [Code-Mode](Code-Mode) for API documentation.
 
 | Tool                 | Description                                                          |
 | -------------------- | -------------------------------------------------------------------- |
@@ -475,8 +479,8 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ## Explore Related Topics
 
-- [[Tool-Filtering]] - Reduce tool count for IDE limits
-- [[Configuration]] - MCP client configuration
+- [Tool-Filtering](Tool-Filtering) - Reduce tool count for IDE limits
+- [Configuration](Configuration) - MCP client configuration
 
 ---
 

@@ -8,46 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 💎 Value Proposition
 
-MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
-
-### Review Core Resources
-
-| Resource | Description |
-|----------|-------------|
-| `mysql://schema` | Complete, instantaneous blueprint of all tables, views, and indexes |
-| `mysql://tables` | High-level table metadata for rapid capacity assessment |
-| `mysql://table/{name}` | Targeted metadata resource for a specific table. |
-| `mysql://variables` | Live global configuration states for immediate tuning |
-| `mysql://status` | Real-time vital metrics for anomaly detection |
-| `mysql://processlist` | Live view of executing queries and active connections |
-| `mysql://pool` | Connection pool utilization metrics to help ensure scalability |
-
-### Review Monitoring Resources
-
-| Resource | Description |
-|----------|-------------|
-| `mysql://capabilities` | Server version, supported features, and tool categories |
-| `mysql://health` | Comprehensive health status (connections, performance, InnoDB) |
-| `mysql://performance` | Query performance metrics and top queries by time |
-| `mysql://indexes` | Index usage statistics, unused indexes, duplicate detection |
-| `mysql://replication` | Replication status, lag, GTID info, connected replicas |
-| `mysql://innodb` | InnoDB buffer pool stats, row operations, I/O metrics |
-| `mysql://events` | Event Scheduler status and scheduled events |
-| `mysql://sysschema` | sys schema diagnostics summary |
-| `mysql://locks` | InnoDB lock contention detection |
-| `mysql://cluster` | Group Replication/InnoDB Cluster status |
-| `mysql://spatial` | Spatial columns and indexes |
-| `mysql://docstore` | Document Store collections |
-| `mysql://insights` | Business insights memo from mysql_append_insight |
-
-### Review Server-Level Resources
-
-| Resource | Description |
-|----------|-------------|
-| `mysql://audit-log` | Forensic audit trail and pre-mutation snapshot stats |
-| `mysql://metrics` | In-memory streaming telemetry (p50/p95/p99 latency) |
-| `mysql://help` | Critical gotchas, parameter aliases, and API reference |
-
+- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
+- **Build AI integrations instantly**.
+- **Empower agents with secure database access**.
+- **Scale operations with robust connection pooling**.
+- **Leverage OAuth 2.1** for enterprise security.
 
 ## Monitor Instantly
 

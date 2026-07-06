@@ -1,5 +1,5 @@
 
-# Code Mode
+# Code Mode (acts as the 28th tool group)
 
 ![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 
@@ -13,22 +13,12 @@
 
 ## 💎 Value Proposition
 
-MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
+- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
+- **Build AI integrations instantly**.
+- **Empower agents with secure database access**.
+- **Scale operations with robust connection pooling**.
+- **Leverage OAuth 2.1** for enterprise security.
 
-npx -y @neverinfamous/mysql-mcp multiplexes 200+ capabilities through a single isolated JavaScript sandbox. Zod 4 secures this sandbox. This reduces multi-step latency and accelerates complex orchestrations.
-
-AI agents use single executions to reason faster, saving thousands of tokens. Code executes in a native **isolated-vm sandbox**. This provides a fully isolated V8 instance. The sandbox safely invokes host functions using synchronous callbacks. This provides:
-- **Complete Isolation** — V8 isolates prevent prototype pollution and enforce restrictions.
-- **Synchronous Callbacks** — Host-side validation stops unauthorized API invocations.
-- **Frozen Prototypes** — The system freezes built-in prototypes to prevent dynamic escapes.
-- **Blocked Patterns** — Regex rules block unsafe operations like filesystem access.
-- **Strict Payload Boundaries** — The system aborts large serializations to save tokens.
-- **Rate Limiting** — Redis distributes execution rate limits across IPs.
-- **Readonly Enforcement** — Write methods return structured errors under readonly mode.
-- **Hard Timeouts** — The engine synchronously terminates executions exceeding limits.
-- **Full API Access** — Agents access 27 tool groups via `mysql.*`. (e.g., `mysql.core.readQuery()`, `mysql.json.extract()`)
-
-**Note:** Code Mode requires ES2020 JavaScript. Imports and CommonJS `require()` are unavailable.
 ---
 ## Empower AI Agents
 

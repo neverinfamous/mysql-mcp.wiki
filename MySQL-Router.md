@@ -13,7 +13,12 @@
 
 ## 💎 Value Proposition
 
-MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
+- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
+- **Build AI integrations instantly**.
+- **Empower agents with secure database access**.
+- **Scale operations with robust connection pooling**.
+- **Leverage OAuth 2.1** for enterprise security.
+
 ---
 ## Check Prerequisites
 
@@ -38,9 +43,9 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 | `mysql_router_route_destinations` | List backend MySQL server destinations | `routeName`, `summary`, `limit`, `compact` |
 | `mysql_router_route_blocked_hosts` | List blocked IP addresses for a route | `routeName`, `summary`, `limit`, `compact` |
 | `mysql_router_metadata_status` | InnoDB Cluster metadata cache status ⚠️ | `metadataName`, `summary`, `limit`, `compact` |
-| `mysql_router_pool_status` | Connection pool statistics ⚠️ | `poolName`, `summary`, `limit`, `compact` |
+| `mysql_router_pool_status` | Connection pool statistics | `poolName`, `summary`, `limit`, `compact` |
 
-⚠️ = Requires InnoDB Cluster configuration
+⚠️ = Requires InnoDB Cluster (Note: `mysql_router_pool_status` requires router connection pool configuration, not an InnoDB Cluster) configuration
 💡 = **All Router tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 ---
 ## Configure Authentication
