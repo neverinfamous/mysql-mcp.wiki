@@ -10,15 +10,15 @@
 
 MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
 
-## Prerequisites
+## Check Prerequisites
 
-- **Node.js 24+** - Required to run the MCP server and Inspector without compatibility issues.
-- **MySQL 5.7+ or 8.0+** - Enterprise server connection (MySQL 9.0+ is fully supported and specifically required for native vector embedding capabilities).
+- **Node.js 24+** - Required to run the MCP server and Inspector smoothly.
+- **MySQL 5.7+ or 8.0+** - Connect to enterprise servers. MySQL 9.0+ enables native vector embeddings.
 - **pnpm** - Package manager
 
-## Choose Installation Method
+## Choose Your Installation Method
 
-### Method 1: NPM / PNPM (Recommended)
+### Install via NPM / PNPM (Recommended)
 
 ```bash
 # Install globally
@@ -31,7 +31,7 @@ mysql-mcp --transport stdio --mysql mysql://user:password@localhost:3306/databas
 node dist/cli.js --transport stdio --mysql mysql://user:password@localhost:3306/database
 ```
 
-### Method 2: Clone from GitHub
+### Clone from GitHub
 
 ```bash
 # Clone the repository
@@ -50,7 +50,7 @@ pnpm run build
 node dist/cli.js --transport stdio --mysql mysql://user:password@localhost:3306/database
 ```
 
-### Method 3: Docker
+### Install via Docker
 
 ```bash
 docker run -i --rm \
@@ -66,7 +66,7 @@ docker run -i --rm \
 
 For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/writenotenow/mysql-mcp).
 
-## Verify Installation
+## Verify Your Installation
 
 Test the server responds to MCP initialization:
 
@@ -80,7 +80,7 @@ echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":
 echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | node dist/cli.js --transport stdio --mysql mysql://user:pass@localhost/db
 ```
 
-## Next Steps
+## Take Next Steps
 
 - [[Configuration]] - Configure MCP clients and environment variables
 - [[Tools]] - Complete tool list

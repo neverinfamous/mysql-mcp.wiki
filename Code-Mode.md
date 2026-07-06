@@ -30,7 +30,7 @@ AI agents use single executions to reason faster, saving thousands of tokens. Co
 
 **Note:** Code Mode requires ES2020 JavaScript. Imports and CommonJS `require()` are unavailable.
 ---
-## ⏱️ Empower AI Agents with Code Mode
+## Empower AI Agents
 
 Prefer Code Mode when a task requires:
 - **3+ sequential tool calls** — batch them into one execution
@@ -39,7 +39,7 @@ Prefer Code Mode when a task requires:
 - **Complex orchestrations** — loops, error handling, and multi-step workflows
 ---
 
-## ⚡ Minimize Latency
+## Minimize Latency
 
 ```javascript
 // Get all tables and their row counts in one call
@@ -56,7 +56,7 @@ return results;
 
 ---
 
-## 📚 Browse API Reference
+## Browse API Reference
 
 The `mysql` object exposes all **27** other tool groups via the API:
 
@@ -90,7 +90,7 @@ The `mysql` object exposes all **27** other tool groups via the API:
 | `mysql.migration`    | `migrationInit`, `migrationRecord`, `migrationApply`, `migrationRollback`                | `mysql.migration.migrationApply({...})`   |
 | `mysql.vector`       | `vectorStore`, `vectorBatchStore`, `vectorDelete`, `vectorSearch`, `vectorHybridSearch`, `vectorCreateIndex` | `mysql.vector.vectorSearch({...})`        |
 
-### Method Naming Convention
+### Follow Naming Conventions
 
 Tool names strip prefixes and convert to camelCase. Key exceptions exist:
 - Core tools map to `mysql.core`
@@ -104,7 +104,7 @@ Tool names strip prefixes and convert to camelCase. Key exceptions exist:
 | `mysql_stats_descriptive` | `mysql.stats.descriptive({...})` |
 | `mysqlsh_version`         | `mysql.shell.version()`          |
 
-### Positional Shorthand
+### Use Positional Shorthand
 
 Common tools accept positional arguments for convenience:
 ```javascript
@@ -113,7 +113,7 @@ await mysql.core.readQuery("SELECT * FROM users");
 await mysql.core.readQuery({ query: "SELECT * FROM users" });
 ```
 
-### Built-in Help
+### Access Built-in Help
 
 ```javascript
 // Full API overview
@@ -126,11 +126,11 @@ mysql.json.help();
 > **Note:**
 > The complete Code Mode API reference, gotchas, and tool parameter aliases are also available to agents dynamically via the `mysql://help` and `mysql://help/[group]` resources.
 
-### TypeScript Type Injection
+### Leverage TypeScript Types
 
-The server automatically injects TypeScript definitions into the sandbox. This enables rich IntelliSense and validation. You can write type-safe code validated before execution. The system dynamically generates types based on active tool filters. This ensures you only access permitted tools.
+The server automatically injects TypeScript definitions. This enables rich IntelliSense and validation. You write type-safe code validated before execution. Dynamic types enforce tool filters.
 
-### Runtime Schema Introspection
+### Introspect Runtime Schemas
 
 Code Mode replaces multiple sequential tool calls with one execution:
 
@@ -149,11 +149,11 @@ Code Mode replaces multiple sequential tool calls with one execution:
 >
 > MCP clients automatically receive server instructions during initialization. However, AntiGravity lacks MCP instruction support. Point AntiGravity agents to the [Tools](Tools) wiki page for optimal Code Mode usage.
 ---
-## 🎁 Use Built-in Shortcuts
+## Use Built-in Shortcuts
 
 The system automatically includes Code Mode in all tool filtering presets. You never need to add it manually. It remains available in every shortcut.
 ---
-## ⚡ Deploy Code Mode Only
+## Deploy Code Mode Only
 
 You can run with only Code Mode enabled. This single tool provides access to 200+ capabilities via the `mysql.*` API:
 ```json
@@ -182,7 +182,7 @@ You can run with only Code Mode enabled. This single tool provides access to 200
 ```
 This exposes only `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK. It composes queries and chains operations across all 27 groups. It returns exactly the required data in one execution. This mirrors Cloudflare's Code Mode pattern. It fixes token costs regardless of capability counts.
 ---
-## 🔗 Explore Related Topics
+## Explore Related Topics
 
 - [Tool-Filtering](Tool-Filtering) — Presets and custom tool filtering
 - [Tools](Tools) — Complete tool list

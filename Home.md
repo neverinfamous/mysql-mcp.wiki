@@ -16,15 +16,15 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, 200+ Specialized Tools, and C
 
 MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
 
-## ⚡ Optimize Database Operations
+## Optimize Database Operations
 
 The Model Context Protocol powers **mysql-mcp**. It delivers deterministic error handling using Zod 4's Standard Schema implementation. It orchestrates 200+ specialized tools seamlessly. This empowers your AI to command databases autonomously. Monitor using 23 observability resources. Navigate via 16 shortcuts. Automate using 19 AI prompts.
 
-## 🔥 Enhance AI Autonomy
+## Enhance AI Autonomy
 
 Engineered for AI autonomy, security, and scalability, this server modernizes database operations and empowers AI agents with enterprise-grade capabilities. Minimize token overhead. Execute multi-step operations via V8 isolation. Lock down your infrastructure using OAuth 2.1 authentication.
 
-## 🚀 Access Quick Links
+## Access Quick Links
 
 | Resource           | Description                                     |
 | ------------------ | ----------------------------------------------- |
@@ -37,16 +37,16 @@ Engineered for AI autonomy, security, and scalability, this server modernizes da
 | [[Prompts]]        | AI-powered workflows (19 prompts)               |
 | [[Audit-Trail]]    | JSONL forensic logging & token metrics          |
 
-## 📦 Deploy Instantly
+## Deploy Instantly
 
 - **PNPM**: `pnpm add -g @neverinfamous/mysql-mcp` (recommended)
 - **Docker**: `docker run -i --rm -e MYSQL_HOST=host.docker.internal -e MYSQL_USER=user -e MYSQL_PASSWORD=password -e MYSQL_DATABASE=database writenotenow/mysql-mcp:latest --transport stdio`
 
-## 🔥 Leverage Core Features
+## Leverage Core Features
 
 - **200+ MySQL Tools** across 28 categories (including Code Mode)
 - **Deterministic Error Handling** — Errors extend `MySQLMcpError` and return enriched `ErrorResponse` payloads. We prevent raw MCP exceptions.
-- **Adaptive Instruction Architecture** — The system dynamically loads help content based on active tool groups. This keeps clients within token limits.
+- **Adaptive Instruction Architecture** — The system dynamically loads help content based on active tools. This preserves tokens.
 - **Resource Subscriptions** — Native MCP subscriptions deliver real-time schema and status update notifications.
 - **Progress Tracking** — The system emits real-time progress notifications for long-running administrative operations.
 - **Audit Trail & Token Logging** — JSONL forensic logging with pre-mutation snapshots
@@ -61,7 +61,7 @@ Engineered for AI autonomy, security, and scalability, this server modernizes da
 - **Advanced Encryption** (TLS/SSL, masking, compliance tools)
 - **Docker Deployment** with multi-arch images
 
-## 🏗️ Understand the Architecture
+## Understand the Architecture
 
 The `mysql-mcp` project is organized into modular directories under `src/`:
 
@@ -81,7 +81,7 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 - `src/types/` — Shared TypeScript interfaces and Zod schemas
 - `src/utils/` — Helper functions and common utilities
 
-## 🛠️ Explore Tool Categories
+## Explore Tool Categories
 
 | Category           | Description                                         |
 | ------------------ | --------------------------------------------------- |
@@ -114,7 +114,7 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 | **Document Store** | JSON document collections                           |
 | **Code Mode** (`mysql_execute_code`) | Sandboxed code execution (isolated-vm V8 isolate)   |
 
-## 📚 Master Advanced Topics
+## Master Advanced Topics
 
 | Topic              | Description                          |
 | ------------------ | ------------------------------------ |
@@ -127,7 +127,7 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 | [[Capacity-Planning]]  | Database sizing, caching, maintenance, token budgets     |
 | [[Performance-Tuning]] | Connection pools, query analysis, Code Mode efficiency   |
 
-## 🚀 Track Innovations
+## Track Innovations
 
 ### v3.2.2 Updates
 - **Enterprise Security**: Implemented OAuth 2.1 validator middleware for secure integrations.
@@ -136,7 +136,7 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 - **Native Standard Schema**: Tools leverage Zod 4's Standard Schema implementation. This supports sophisticated aliases and type coercion. It preserves standard JSON Schema generation. It accelerates agent integrations.
 - **Graceful error handling**: All errors extend `MySQLMcpError` and return enriched `ErrorResponse` payloads. We never expose raw MCP exceptions. Zod 4's `.safeParse()` I/O boundaries secure these payloads. This ensures predictable AI agent parsing.
 
-## 🔗 Visit External Links
+## Visit External Links
 
 - [GitHub Repository](https://github.com/neverinfamous/mysql-mcp)
 - [Docker Hub](https://hub.docker.com/r/writenotenow/mysql-mcp)

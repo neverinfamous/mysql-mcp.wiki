@@ -13,7 +13,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Start Fast (Prerequisites)
+## Check Prerequisites
 
 - **ProxySQL 2.x+** with admin interface enabled
 - Admin interface credentials (default: admin/admin on port 6032)
@@ -21,7 +21,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## ProxySQL Tools (11)
+## Browse ProxySQL Tools (11)
 
 | Tool                        | Description                                                                                        |
 | --------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -39,9 +39,9 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Secure Access: Setting Up Admin Access
+## Secure Admin Access
 
-### Default Admin Interface
+### Configure Default Admin Interface
 
 ProxySQL enables the admin interface by default on port 6032. Connect using:
 
@@ -51,7 +51,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ---
 
-## Configure Environment
+## Configure Your Environment
 
 | Variable            | Default     | Description                                      |
 | ------------------- | ----------- | ------------------------------------------------ |
@@ -92,7 +92,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ---
 
-## Isolate Workloads: ProxySQL-Only Configuration
+## Isolate Your Workloads
 
 If you only want ProxySQL tools:
 
@@ -115,7 +115,7 @@ This exposes only the 11 ProxySQL tools.
 
 ---
 
-## Learn More (See Also)
+## Explore Related Topics
 
 - [[Tools]] - Complete tool list
 - [[Tool-Filtering]] - Custom tool filtering

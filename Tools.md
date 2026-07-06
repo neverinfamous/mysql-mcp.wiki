@@ -12,7 +12,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Core Database (12 tools)
+## Browse Core Database (12 tools)
 
 | Tool                       | Description                                                                            |
 | -------------------------- | -------------------------------------------------------------------------------------- |
@@ -31,7 +31,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Schema (11 tools)
+## Browse Schema (11 tools)
 
 | Tool                           | Description                  |
 | ------------------------------ | ---------------------------- |
@@ -49,7 +49,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Transactions (7 tools)
+## Browse Transactions (7 tools)
 
 | Tool                            | Description                            |
 | ------------------------------- | -------------------------------------- |
@@ -63,7 +63,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## JSON Operations (17 tools)
+## Browse JSON Operations (17 tools)
 
 | Tool                       | Description                            |
 | -------------------------- | -------------------------------------- |
@@ -87,7 +87,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Document Store (9 tools)
+## Browse Document Store (9 tools)
 
 > Treat MySQL like a NoSQL document database (MySQL 5.7+).
 
@@ -105,7 +105,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Text Processing (6 tools)
+## Browse Text Processing (6 tools)
 
 | Tool                      | Description               |
 | ------------------------- | ------------------------- |
@@ -118,7 +118,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## FULLTEXT Search (5 tools)
+## Browse FULLTEXT Search (5 tools)
 
 | Tool                     | Description                                                       |
 | ------------------------ | ----------------------------------------------------------------- |
@@ -130,7 +130,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Spatial / GIS (12 tools)
+## Browse Spatial / GIS (12 tools)
 
 | Tool                            | Description                        |
 | ------------------------------- | ---------------------------------- |
@@ -149,7 +149,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Statistics (20 tools)
+## Browse Statistics (20 tools)
 
 | Tool                        | Description                           |
 | --------------------------- | ------------------------------------- |
@@ -176,7 +176,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Performance (11 tools)
+## Browse Performance (11 tools)
 
 | Tool                            | Description                                                           |
 | ------------------------------- | --------------------------------------------------------------------- |
@@ -194,7 +194,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Optimization (4 tools)
+## Browse Optimization (4 tools)
 
 | Tool                         | Description                                        |
 | ---------------------------- | -------------------------------------------------- |
@@ -205,7 +205,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Admin (9 tools)
+## Browse Admin (9 tools)
 
 | Tool                   | Description                                                                   |
 | ---------------------- | ----------------------------------------------------------------------------- |
@@ -221,7 +221,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Security (9 tools)
+## Browse Security (9 tools)
 
 | Tool                               | Description                                        |
 | ---------------------------------- | -------------------------------------------------- |
@@ -237,7 +237,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Roles (8 tools)
+## Browse Roles (8 tools)
 
 > MySQL 8.0+ Role Management
 
@@ -254,7 +254,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Monitoring (7 tools)
+## Browse Monitoring (7 tools)
 
 | Tool                       | Description                                         |
 | -------------------------- | --------------------------------------------------- |
@@ -268,7 +268,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## sys Schema (8 tools)
+## Browse sys Schema (8 tools)
 
 | Tool                          | Description                 |
 | ----------------------------- | --------------------------- |
@@ -283,7 +283,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Backup (7 tools)
+## Browse Backup (7 tools)
 
 | Tool                         | Description                                                         |
 | ---------------------------- | ------------------------------------------------------------------- |
@@ -297,7 +297,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Replication (5 tools)
+## Browse Replication (5 tools)
 
 | Tool                    | Description               |
 | ----------------------- | ------------------------- |
@@ -309,7 +309,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Cluster (10 tools)
+## Browse Cluster (10 tools)
 
 > Group Replication / InnoDB Cluster
 
@@ -328,7 +328,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Partitioning (4 tools)
+## Browse Partitioning (4 tools)
 
 | Tool                         | Description           |
 | ---------------------------- | --------------------- |
@@ -339,7 +339,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Events (6 tools)
+## Browse Events (6 tools)
 
 > MySQL Event Scheduler
 
@@ -354,7 +354,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## MySQL Router (9 tools)
+## Browse MySQL Router (9 tools)
 
 > **Note:** Requires MySQL Router 8.0.17+ with REST API enabled. For InnoDB Cluster deployments, the cluster must be running for REST API authentication. See [[MySQL-Router]].
 
@@ -374,7 +374,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## ProxySQL (11 tools)
+## Browse ProxySQL (11 tools)
 
 > **Note:** Requires access to ProxySQL admin interface. See [[ProxySQL]].
 
@@ -394,7 +394,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## MySQL Shell (10 tools)
+## Browse MySQL Shell (10 tools)
 
 > **Note:** Requires MySQL Shell 8.0+ installed. See [[MySQL-Shell]].
 
@@ -413,7 +413,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Vector (11 tools)
+## Browse Vector (11 tools)
 
 > Vector embeddings, KNN search, and hybrid search (MySQL 9.0+)
 
@@ -433,7 +433,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Introspection (6 tools)
+## Browse Introspection (6 tools)
 
 > We provide pre-flight analysis, relationship mapping, and constraint validation tools to ensure safe schema modifications.
 
@@ -448,7 +448,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Migration (6 tools)
+## Browse Migration (6 tools)
 
 > We built an integrated schema versioning and deployment tracker directly into the MCP server.
 
@@ -463,7 +463,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Code Mode (1 tool)
+## Review Code Mode (1 tool)
 
 > Execute JavaScript in a worker-thread sandbox with access to all MySQL tools. Read [[Code-Mode]] for API documentation.
 
@@ -473,7 +473,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## See Also
+## Explore Related Topics
 
 - [[Tool-Filtering]] - Reduce tool count for IDE limits
 - [[Configuration]] - MCP client configuration

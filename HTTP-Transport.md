@@ -15,7 +15,7 @@
 
 MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
 
-Bridge modern and legacy AI clients with dual-protocol transport to future-proof your infrastructure. This page explains running `mysql-mcp` as an HTTP server supporting Streamable HTTP and legacy SSE.
+Bridge modern and legacy AI clients using dual-protocol transport. Future-proof your infrastructure. This page explains running `mysql-mcp` as an HTTP server. It supports Streamable HTTP and legacy SSE.
 ---
 ## Decide When to Use HTTP Mode
 
@@ -33,7 +33,7 @@ Bridge modern and legacy AI clients with dual-protocol transport to future-proof
 > **💡 Tip:**
  Most users should use stdio mode. HTTP mode is for advanced deployments.
 ---
-## Quick Start
+## Get Started Quickly
 
 > **Important:**
 
@@ -68,7 +68,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 ```
 
 ---
-## Transport Protocols
+## Understand Transport Protocols
 
 The HTTP transport supports two protocol versions, letting modern and legacy clients connect simultaneously.
 
@@ -85,10 +85,10 @@ Modern protocol (MCP 2025-03-26) — single endpoint, session-based:
 | `GET`    | `/mcp`   | SSE stream for server notifications              |
 | `DELETE` | `/mcp`   | Session termination                              |
 
-In **stateless mode** (`--stateless`): `GET /mcp` returns 405. `DELETE /mcp` returns 204. `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport relying solely on synchronous request-response cycles.
+In **stateless mode** (`--stateless`): `GET /mcp` returns 405. `DELETE /mcp` returns 204. `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport. It relies solely on synchronous request-response cycles.
 
 > [!WARNING]
-> **Stateless Limitations:** `--stateless` disables resource subscriptions and progress notifications by entirely disabling Server-Sent Events. Do not use this mode if your AI relies on long-running task updates.
+> **Stateless Limitations:** `--stateless` disables resource subscriptions and progress notifications. It entirely disables Server-Sent Events. Do not use this mode if your AI needs long-running task updates.
 
 The `Mcp-Session-Id` header manages sessions. The server returns a session ID during `initialize`. Clients must include it in subsequent requests.
 
@@ -131,7 +131,7 @@ curl -X POST "http://localhost:3001/messages?sessionId=<id>" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"my-client","version":"1.0.0"}}}'
 ```
 
-### Security Headers
+### Review Security Headers
 
 All HTTP responses include the following headers (6 base, 7 with HSTS):
 
@@ -145,10 +145,10 @@ All HTTP responses include the following headers (6 base, 7 with HSTS):
 | `Referrer-Policy`           | `no-referrer`                                |
 | `Strict-Transport-Security` | Opt-in via the `--enable-hsts` CLI flag or `MCP_ENABLE_HSTS` environment variable |
 
-### Server Timeouts (Slowloris Protection)
+### Configure Server Timeouts (Slowloris Protection)
 
 > [!WARNING]
-> **Load Balancer Trap:** Set your proxy's idle timeout lower than the server's 65,000 ms `keepAliveTimeout`. Otherwise, the proxy might close active connections and cause 502 Bad Gateway errors.
+> **Load Balancer Trap:** Set your proxy's idle timeout lower than the server's `keepAliveTimeout` (65,000 ms). Otherwise, the proxy might close active connections. This causes 502 Bad Gateway errors.
 
 The HTTP server applies three timeout layers to prevent slow-connection DoS attacks:
 
@@ -158,28 +158,28 @@ The HTTP server applies three timeout layers to prevent slow-connection DoS atta
 | `keepAliveTimeout` | 65,000 ms  | Idle time before closing keep-alive connections |
 | `headersTimeout`   | 66,000 ms  | Maximum time to receive complete headers      |
 
-### Session Timeouts
+### Manage Session Timeouts
 The HTTP transport enforces strict session lifecycle management to prevent memory leaks:
 - **Idle TTL:** 30 minutes. The server terminates idle sessions.
 - **Absolute TTL:** 24 hours. Hard limit for any session duration.
 - **Reaper Interval:** 1 minute. A background sweep cleans up orphaned sessions. In-flight requests protect sessions from early termination.
 
-### CORS
+### Configure CORS
 
 We hardcode CORS to allow all origins (`*`) for easy web-based client connections. We do not yet support restricting origins via CLI flags.
 
-### Trust Proxy
+### Enable Trust Proxy
 
-Enable `trustProxy` behind reverse proxies to read the client IP from `X-Forwarded-For`. This ensures rate limiting and logging use the real client IP.
+Enable `trustProxy` behind reverse proxies. This reads the client IP from `X-Forwarded-For`. It ensures rate limiting and logging use the real IP.
 
-### Rate Limiting
+### Configure Rate Limiting
 
-Default per-IP request throttling prevents abuse. The Transport Rate limiter uses a sliding window approach with deterministic cleanup. Redis distributes rate limiting across deployments if you provide `REDIS_URL`, with an in-memory fallback for both Transport and Code Mode rate limits.
-- **`/health` bypass** — The server handles health checks before rate limiting, ensuring monitoring probes always succeed.
-- **`Retry-After` header** — Rate-limited responses include a `Retry-After` header showing seconds until the window resets.
-- **Environment override** — Set `MCP_RATE_LIMIT_MAX` (default: 100) to customize the per-IP HTTP request limit. Set `CODEMODE_RATE_LIMIT_MAX` (default: 60) to customize the per-IP Code Mode execution limit.
+Default per-IP request throttling prevents abuse. The Transport Rate limiter uses a sliding window with deterministic cleanup. Redis distributes rate limiting across deployments via `REDIS_URL`. An in-memory fallback exists for all rate limits.
+- **`/health` bypass** — The server processes health checks before rate limiting. This ensures monitoring probes always succeed.
+- **`Retry-After` header** — Rate-limited responses include a `Retry-After` header. It shows seconds until the window resets.
+- **Environment override** — Set `MCP_RATE_LIMIT_MAX` (default: 100) to customize the HTTP request limit. Set `CODEMODE_RATE_LIMIT_MAX` (default: 60) to customize the Code Mode execution limit.
 
-### Body Size Enforcement
+### Enforce Body Size Limits
 
 Two layers enforce request body size:
 1. **Content-Length header check** — fast rejection for well-behaved clients
@@ -187,7 +187,7 @@ Two layers enforce request body size:
 
 Default maximum body size: **1 MB** (1,048,576 bytes).
 ---
-## Configuration Options
+## Configure Your Server
 
 ### Environment Variables
 
@@ -259,7 +259,7 @@ npx -y @neverinfamous/mysql-mcp \
 ```
 See the [[OAuth]] page for complete setup instructions.
 ---
-## Connect Clients
+## Connect Your Clients
 
 ### Using MCP Inspector
 
@@ -330,7 +330,7 @@ volumes:
 ```
 
 ---
-## Scale in Cloud
+## Scale in the Cloud
 
 ### AWS ECS / Fargate
 
@@ -366,7 +366,7 @@ az container create \
 ```
 
 ---
-## Troubleshooting
+## Troubleshoot Issues
 
 ### Connection Refused
 
@@ -407,7 +407,7 @@ The server requires clients to accept JSON and SSE formats.
 - Ensure JWKS URI is accessible from the server
 - See [[OAuth]] troubleshooting section
 ---
-## See Also
+## Explore Related Topics
 - [[Configuration]] - General configuration options
 - [[OAuth]] - OAuth 2.1 authentication setup
 - [[MCP-Inspector]] - Testing with MCP Inspector

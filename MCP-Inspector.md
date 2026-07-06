@@ -19,7 +19,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
  You must use Node.js 24+ to satisfy server and Inspector requirements.
 ---
-## Quick Start
+## Get Started Quickly
 ```bash
 # Build mysql-mcp first
 cd /path/to/mysql-mcp
@@ -43,7 +43,7 @@ npx @modelcontextprotocol/inspector http://localhost:3001/sse
 
 ---
 
-## Platform Capabilities
+## Review Platform Capabilities
 
 | Tab | Capability |
 |-----|------------|
@@ -54,7 +54,7 @@ npx @modelcontextprotocol/inspector http://localhost:3001/sse
 
 ---
 
-## Tool Filtering
+## Filter Your Tools
 
 Test with specific tool subsets:
 ```bash
@@ -72,7 +72,7 @@ npx @modelcontextprotocol/inspector node dist/cli.js \
 ```
 
 ---
-## Export Configuration
+## Export Your Configuration
 
 The Inspector UI provides buttons to export your server configuration:
 - **Server Entry** — Copy a single server config for your `mcp.json`
@@ -80,7 +80,7 @@ The Inspector UI provides buttons to export your server configuration:
 
 This makes configuring clients like Cursor or Claude Desktop easy.
 ---
-## Docker Usage
+## Run with Docker
 
 ```bash
 # Start Inspector in Docker
@@ -90,10 +90,10 @@ docker run --rm --network host ghcr.io/modelcontextprotocol/inspector:latest
 
 
 
-> **Tip:** When manually testing HTTP transport endpoints, connect to the `/sse` endpoint instead of `/mcp`. The Inspector manages session negotiation for you.
+> **Tip:** Connect to the `/sse` endpoint instead of `/mcp` when manually testing HTTP transport endpoints. The Inspector manages session negotiation automatically.
 
 ---
-## See Also
+## Explore Related Topics
 
 - [[Tools]] - Complete tool list
 - [[Code-Mode]] - Code Mode documentation

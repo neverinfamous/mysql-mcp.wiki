@@ -15,7 +15,7 @@
 
 MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
 ---
-## Prerequisites
+## Check Prerequisites
 
 - **MySQL Router 8.0.17+** with REST API enabled
 - Router REST API credentials (username/password)
@@ -26,7 +26,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
  Router REST API typically authenticates against the InnoDB Cluster. Authentication fails with 401 errors if the cluster is down.
 ---
-## Available Tools (9)
+## Browse Available Tools (9)
 
 | Tool | Description | Parameters |
 |------|-------------|------------|
@@ -43,9 +43,9 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 ⚠️ = Requires InnoDB Cluster configuration
 💡 = **All Router tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 ---
-## Authentication
+## Configure Authentication
 
-### Option A: InnoDB Cluster (Recommended)
+### Authenticate via InnoDB Cluster (Recommended)
 
 Bootstrapping Router against an InnoDB Cluster uses `metadata_cache` authentication. This authenticates API users against the metadata database.
 
@@ -67,7 +67,7 @@ mysql -h localhost -P 3307 -u cluster_admin -p -e "INSERT INTO mysql_innodb_clus
 backend=metadata_cache
 ```
 
-### Option B: File-based Authentication (Standalone)
+### Authenticate via File (Standalone)
 
 For standalone Router deployments without InnoDB Cluster:
 ```ini
@@ -98,12 +98,12 @@ require_realm=default_auth_realm
 mysqlrouter_passwd set /path/to/mysqlrouter.pwd router_admin
 ```
 
-### Option C: OAuth 2.1 Integration
+### Secure with OAuth 2.1
 
-For enterprise deployments, MySQL Router operations can be secured using OAuth 2.1 validation. See the [[OAuth]] page for comprehensive setup instructions.
+Secure MySQL Router operations using OAuth 2.1 validation. See the [[OAuth]] page for setup instructions.
 
 ---
-## Environment Configuration
+## Configure Your Environment
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -115,7 +115,7 @@ For enterprise deployments, MySQL Router operations can be secured using OAuth 2
 
 > ⚠️ **Never commit Router credentials to version control.** Use environment variables or secure secrets management.
 ---
-## Integration
+## Integrate the Server
 ```json
 {
   "mcpServers": {
@@ -141,7 +141,7 @@ For enterprise deployments, MySQL Router operations can be secured using OAuth 2
 ```
 
 ---
-## Isolate Workloads
+## Isolate Your Workloads
 
 If you only want Router tools (e.g., for a dedicated monitoring agent):
 ```json
@@ -156,9 +156,9 @@ If you only want Router tools (e.g., for a dedicated monitoring agent):
 ```
 This exposes only the 9 Router management tools.
 ---
-## Troubleshooting
+## Troubleshoot Issues
 
-### "fetch failed" Error
+### Resolve "fetch failed" Error
 
 **Cause:** Router REST API is unreachable or TLS handshake failed.
 
@@ -168,7 +168,7 @@ This exposes only the 9 Router management tools.
 3. Test API manually: `curl -k -u rest_api:router_api https://localhost:8443/api/20190715/router/status`
 4. Ensure `MYSQL_ROUTER_INSECURE=true` is set for self-signed certificates
 
-### 401 Unauthorized Error
+### Resolve 401 Unauthorized Error
 
 **Cause:** Authentication failed. This usually means the InnoDB Cluster is not running.
 
@@ -178,7 +178,7 @@ This exposes only the 9 Router management tools.
 3. Restart Router to reconnect: `docker restart mysql-router`
 4. Verify credentials match the `router_rest_accounts` table
 
-### Router Shows "not an online GR member"
+### Resolve GR Member Error
 
 **Cause:** Cluster nodes are running but Group Replication is not active.
 
@@ -188,23 +188,23 @@ mysqlsh --uri cluster_admin:password@localhost:3307 --js \
   -e "dba.rebootClusterFromCompleteOutage('clusterName', {force: true})"
 ```
 
-### 404 Not Found for `mysql_router_pool_status`
+### Resolve 404 Not Found
 
 **Cause:** The connection pool name doesn't exist or connection pooling is disabled.
 
 **Solution:** This is expected if Router lacks connection pooling configuration. The tool works correctly.
 ---
-## Version History
+## Review Version History
 
 ### v3.2.2 Updates
 - **Enterprise Security**: Implemented OAuth 2.1 validator middleware for secure API integrations.
 - **Token Optimization**: Added optional flags across tools for reduced token usage.
 
 ### v3.0.2 Changes
-- **Graceful error handling** — All errors extend `MySQLMcpError` and return an enriched `ErrorResponse`. We secure error payloads with Zod 4 boundaries compliant with the Standard Schema specification for predictable parsing.
-- **`mysql_router_pool_status`** — Fixed description to accurately reflect actual API response fields (`idleServerConnections`, `stashedServerConnections`).
+- **Graceful error handling** — All errors extend `MySQLMcpError` and return an enriched `ErrorResponse`. We secure error payloads with Zod 4 boundaries. This ensures Standard Schema compliance for predictable parsing.
+- **`mysql_router_pool_status`** — Fixed description to reflect API response fields (`idleServerConnections`, `stashedServerConnections`).
 ---
-## See Also
+## Explore Related Topics
 
 - [[Tools]] - Complete tool list
 - [[Tool-Filtering]] - Custom tool filtering

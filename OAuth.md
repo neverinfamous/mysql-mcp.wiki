@@ -13,7 +13,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Quick Start
+## Get Started Quickly
 
 Enable OAuth with CLI arguments:
 
@@ -48,7 +48,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 
 ---
 
-## Configuration Options
+## Configure Options
 
 | Option | Environment | Description |
 |--------|-------------|-------------|
@@ -142,7 +142,7 @@ mysql-mcp implements:
 
 ---
 
-## See Also
+## Explore Related Topics
 
 - [[Configuration]] - General server configuration
 - [[Tool-Filtering]] - Control which tools are exposed

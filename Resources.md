@@ -10,7 +10,7 @@
 
 MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
 
-### Core Resources: Essential Intelligence
+### Review Core Resources
 
 | Resource | Description |
 |----------|-------------|
@@ -22,7 +22,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 | `mysql://processlist` | Live view of executing queries and active connections |
 | `mysql://pool` | Connection pool utilization metrics to help ensure scalability |
 
-### Monitoring Resources: Real-time Health
+### Review Monitoring Resources
 
 | Resource | Description |
 |----------|-------------|
@@ -40,7 +40,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 | `mysql://docstore` | Document Store collections |
 | `mysql://insights` | Business insights memo from mysql_append_insight |
 
-### Server-Level Resources
+### Review Server-Level Resources
 
 | Resource | Description |
 |----------|-------------|
@@ -49,7 +49,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 | `mysql://help` | Critical gotchas, parameter aliases, and API reference |
 
 
-## Monitor Instantly: Using Resources
+## Monitor Instantly
 
 MCP clients access resources automatically. In Claude Desktop or Cursor, reference them directly:
 
@@ -69,11 +69,11 @@ Show me any locking issues
 
 ---
 
-## Event-Driven Notifications: Subscribable Resources
+## Subscribe to Notifications
 
 The server supports the MCP `resources/subscribe` feature. Clients receive real-time notifications when data changes.
 
-### Subscribable URIs
+### Review Subscribable URIs
 
 | URI Pattern | Event Trigger |
 |-------------|---------------|
@@ -86,7 +86,7 @@ The server supports the MCP `resources/subscribe` feature. Clients receive real-
 
 ---
 
-## Explore Metrics: Resource Details
+## Explore Resource Metrics
 
 ### mysql://capabilities
 
@@ -186,7 +186,7 @@ Business insights and operational knowledge:
 
 ---
 
-## Learn More (See Also)
+## Explore Related Topics
 
 - [[Tools]] - Complete list of all 200+ tools
 - [[Tool-Filtering]] - Reduce tool count for IDE limits

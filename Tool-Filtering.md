@@ -12,7 +12,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 ---
 
-## Launch Instantly: Recommended Configuration
+## Launch Instantly: Use Recommended Configuration
 
 Filter easily using **whitelist mode** — specify the desired group to disable everything else automatically.
 
@@ -61,7 +61,7 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
 
 ---
 
-## Master Control: How Filtering Works
+## Control the Master Filter
 
 > **Note:** Whitelist and Exclusion modes are mutually exclusive. You cannot mix `-` with `+` together.
 
@@ -84,7 +84,7 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
 | `-` | Tool | `-mysql_drop_table` | Disable one specific tool |
 | `+` | Tool | `+mysql_explain` | Enable one specific tool |
 
-### Custom Tool Selection
+### Select Custom Tools
 
 List individual tool names (without `+` prefix) to create a fully custom whitelist. This enables only your specified tools:
 
@@ -99,11 +99,11 @@ List individual tool names (without `+` prefix) to create a fully custom whiteli
 --tool-filter "starter,+mysql_spatial_distance,+mysql_json_diff"
 ```
 
-This helps automated clients needing minimal capabilities. *Note: Filtering by a group does not auto-inject `codemode`. Include it explicitly if needed.*
+This helps automated clients needing minimal capabilities. *Note: Filtering by group does not auto-inject `codemode`. Include it explicitly.*
 
 ---
 
-## Available Shortcuts: 16 Curated Tool Groups
+## Browse 16 Curated Tool Groups
 
 Use these meta-groups to instantly load tailored tools for missions. All shortcuts include `codemode`.
 
@@ -128,7 +128,7 @@ Use these meta-groups to instantly load tailored tools for missions. All shortcu
 
 ---
 
-## Available Tool Groups (28)
+## Browse 28 Tool Groups
 
 If you need fine-grained control, use individual groups:
 
@@ -165,7 +165,7 @@ If you need fine-grained control, use individual groups:
 
 ---
 
-## Learn More (See Also)
+## Explore Related Topics
 
 - [[Tools]] - Complete list of all 200+ tools
 - [[Code-Mode]] - Code Mode API documentation

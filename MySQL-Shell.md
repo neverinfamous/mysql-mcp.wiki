@@ -16,14 +16,14 @@
 MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
 
 ---
-## Prerequisites
+## Check Prerequisites
 
 - MySQL Shell binary accessible (in PATH or via environment variable)
 - **Version Compatibility**: MySQL Shell version should match your MySQL Server version
 > ⚠️
  **Version Mismatch**: MySQL Shell 8.0.x has limited compatibility with MySQL Server 9.x. Ensure your Shell version matches your server version.
 ---
-## Available Tools (10)
+## Browse Available Tools (10)
 
 | Tool | Description | Parameters |
 |------|-------------|------------|
@@ -40,7 +40,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 
 💡 **All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 ---
-## Pre-flight Requirements
+## Review Pre-flight Requirements
 
 | Tool | Requirements |
 |------|--------------|
@@ -50,7 +50,7 @@ MySQL MCP is a production-ready integration engineered for AI agents. It minimiz
 | `mysqlsh_check_upgrade` | User needs RELOAD, PROCESS, SELECT privileges |
 | `mysqlsh_dump_*` / `mysqlsh_load_dump` | Shell version should match server version |
 ---
-## Optimizing Setup
+## Optimize Your Setup
 
 ### 1. Verify Installation
 ```bash
@@ -72,7 +72,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 ```
 
 ---
-## Environment Configuration
+## Configure Your Environment
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -81,9 +81,9 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 | `MYSQLSH_TIMEOUT` | `300000` | Command timeout in milliseconds (5 min) |
 | `MYSQL_X_PORT` | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 
-> ⚠️ **MySQL Shell commands execute as subprocesses.** Ensure proper file permissions, and configure `--allowed-io-roots` to permit sandbox access.
+> ⚠️ **MySQL Shell commands execute as subprocesses.** Ensure proper file permissions. Configure `--allowed-io-roots` to permit sandbox access.
 ---
-## Integration
+## Integrate the Server
 ```json
 {
   "mcpServers": {
@@ -105,7 +105,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 ```
 
 ---
-## Isolate Workloads
+## Isolate Your Workloads
 
 If you only want MySQL Shell tools (e.g., for a dedicated migration agent):
 ```json
@@ -118,17 +118,17 @@ If you only want MySQL Shell tools (e.g., for a dedicated migration agent):
 ```
 This exposes only the 10 MySQL Shell management tools.
 ---
-## See Also
+## Explore Related Topics
 
 - [[Tools]] - Complete tool list
 - [[Tool-Filtering]] - Custom tool filtering
 - [[Configuration]] - MCP client configuration
 
-## Safe Parsing
+## Ensure Safe Parsing
 
-The `mysqlsh_*` tools utilize Zod 4's `safeParse()` for robust input validation. This enforces strict Standard Schema specification boundaries and improves error handling for unexpected parameters, though semantic validation still depends on the database engine.
+The `mysqlsh_*` tools use Zod 4's `safeParse()` for robust input validation. This enforces strict Standard Schema boundaries. It improves error handling for unexpected parameters. Semantic validation still depends on the database engine.
 
-## Version History
+## Review Version History
 
 ### v3.2.2 Updates
 - **Enterprise Security**: Implemented OAuth 2.1 validator middleware to secure Shell operations.
@@ -136,7 +136,7 @@ The `mysqlsh_*` tools utilize Zod 4's `safeParse()` for robust input validation.
 - **Token Optimization**: Added optional flags across tools for reduced token usage.
 
 ### v3.0.2 Changes
-- **Graceful error handling** — All errors extend `MySQLMcpError` and return an enriched `ErrorResponse`. We secure error payloads with Zod 4 boundaries compliant with the Standard Schema specification for predictable parsing.
+- **Graceful error handling** — All errors extend `MySQLMcpError` and return an enriched `ErrorResponse`. We secure error payloads with Zod 4 boundaries. This ensures Standard Schema compliance for predictable parsing.
 - **`mysqlsh_check_upgrade`** — Now returns structured results instead of `{ success: true }`.
 - **`mysqlsh_run_script`** — SQL scripts with comments now execute correctly.
 - **`mysqlsh_export_table`** — JSON format removed; only CSV and TSV remain supported.
