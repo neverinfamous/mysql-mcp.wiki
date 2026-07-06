@@ -39,7 +39,7 @@ Complete list of all **241 tools** across groups.
 
 ---
 
-## Schema (10 tools)
+## Schema (11 tools)
 
 | Tool                           | Description                  |
 | ------------------------------ | ---------------------------- |
@@ -53,6 +53,7 @@ Complete list of all **241 tools** across groups.
 | `mysql_list_functions`         | List stored functions        |
 | `mysql_list_triggers`          | List triggers                |
 | `mysql_list_constraints`       | List foreign keys and checks |
+| `mysql_list_events`            | List scheduled events        |
 
 ---
 

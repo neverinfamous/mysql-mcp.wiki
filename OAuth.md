@@ -7,7 +7,7 @@
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
-Unleash impenetrable security with our zero-trust architecture. Protect your enterprise data with native OAuth 2.1 support, ensuring every AI transaction is authenticated, authorized, and compliant with modern security standards. Effortlessly integrate with existing Identity Providers like Keycloak, Auth0, or Okta, and rely on strict token validation to confidently deploy AI agents against production databases.
+Secure your infrastructure. Protect your enterprise data with native OAuth 2.1 support, ensuring every AI transaction is authenticated, authorized, and compliant with modern security standards. Effortlessly integrate with existing Identity Providers like Keycloak, Auth0, or Okta, and rely on strict token validation to confidently deploy AI agents against production databases.
 
 ---
 
@@ -16,12 +16,12 @@ Unleash impenetrable security with our zero-trust architecture. Protect your ent
 Lightweight authentication for development or single-tenant deployments. No external identity provider needed.
 
 ```bash
-npx -y @neverinfamous/mysql-mcp --transport http --port 3001 --allowed-io-roots "C:/tmp" --auth-token my-secret --mysql mysql://...
+npx -y @neverinfamous/mysql-mcp --transport http --port 3001 --allowed-io-roots "/tmp" --auth-token my-secret --mysql mysql://...
 
 # Or via environment variable
 export MCP_AUTH_TOKEN=my-secret
 export MYSQLMCP_PORT=3001
-npx -y @neverinfamous/mysql-mcp --transport http --allowed-io-roots "C:/tmp" --mysql mysql://...
+npx -y @neverinfamous/mysql-mcp --transport http --allowed-io-roots "/tmp" --mysql mysql://...
 ```
 
 Clients must include `Authorization: Bearer <token>` on all requests. `/health` and `/` are exempt. Unauthenticated requests receive `401` with `WWW-Authenticate: Bearer` headers per RFC 6750.
@@ -37,7 +37,7 @@ Enable OAuth with CLI arguments:
 ```bash
 npx -y @neverinfamous/mysql-mcp --mysql mysql://root:pass@localhost/db \
           --transport http \
-          --allowed-io-roots "C:/tmp" \
+          --allowed-io-roots "/tmp" \
           --oauth-enabled \
           --oauth-issuer http://localhost:8080/realms/mysql-mcp \
           --oauth-audience mysql-mcp
@@ -58,7 +58,7 @@ export MYSQL_USER=root
 export MYSQL_PASSWORD=pass
 export MYSQL_DATABASE=db
 
-npx -y @neverinfamous/mysql-mcp --transport http --allowed-io-roots "C:/tmp"
+npx -y @neverinfamous/mysql-mcp --transport http --allowed-io-roots "/tmp"
 ```
 
 ---
@@ -81,14 +81,6 @@ npx -y @neverinfamous/mysql-mcp --transport http --allowed-io-roots "C:/tmp"
 
 **Note:** The `codemode` scope explicitly grants access to the `mysql_execute_code` tool.
 
-### Scope Hierarchy
-
-Scopes follow a hierarchy - having a higher scope grants access to lower scopes:
-
-```
-full → admin → write → read
-```
-
 ### Pattern Scopes
 
 Fine-grained access with pattern scopes:
@@ -104,13 +96,13 @@ Fine-grained access with pattern scopes:
 
 ### Prerequisites
 
-Download Keycloak from [keycloak.org](https://www.keycloak.org/downloads) and extract to a folder (e.g., `C:\keycloak-26.4.7`).
+Download Keycloak from [keycloak.org](https://www.keycloak.org/downloads) and extract to a folder (e.g., `keycloak-26.4.7`).
 
 ### 1. Start Keycloak
 
 ```powershell
-cd C:\keycloak-26.4.7\bin
-.\kc.bat start-dev
+cd keycloak-26.4.7/bin
+../kc.sh start-dev
 ```
 
 Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8080`
@@ -124,19 +116,19 @@ Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8080`
 
 ```powershell
 # Login to admin CLI
-.\kcadm.bat config credentials --server http://localhost:8080 --realm master --user admin --password YOUR_PASSWORD
+../kcadm.sh config credentials --server http://localhost:8080 --realm master --user admin --password YOUR_PASSWORD
 
 # Create mysql-mcp realm
-.\kcadm.bat create realms -s realm=mysql-mcp -s enabled=true
+../kcadm.sh create realms -s realm=mysql-mcp -s enabled=true
 
 # Create client with client_credentials grant
-.\kcadm.bat create clients -r mysql-mcp -s clientId=mysql-mcp -s enabled=true -s clientAuthenticatorType=client-secret -s secret=test-secret -s serviceAccountsEnabled=true -s directAccessGrantsEnabled=true
+../kcadm.sh create clients -r mysql-mcp -s clientId=mysql-mcp -s enabled=true -s clientAuthenticatorType=client-secret -s secret=test-secret -s serviceAccountsEnabled=true -s directAccessGrantsEnabled=true
 
 # Create scopes
-.\kcadm.bat create client-scopes -r mysql-mcp -s name=read -s protocol=openid-connect
-.\kcadm.bat create client-scopes -r mysql-mcp -s name=write -s protocol=openid-connect
-.\kcadm.bat create client-scopes -r mysql-mcp -s name=admin -s protocol=openid-connect
-.\kcadm.bat create client-scopes -r mysql-mcp -s name=full -s protocol=openid-connect
+../kcadm.sh create client-scopes -r mysql-mcp -s name=read -s protocol=openid-connect
+../kcadm.sh create client-scopes -r mysql-mcp -s name=write -s protocol=openid-connect
+../kcadm.sh create client-scopes -r mysql-mcp -s name=admin -s protocol=openid-connect
+../kcadm.sh create client-scopes -r mysql-mcp -s name=full -s protocol=openid-connect
 ```
 
 ### 4. Verify Token Endpoint

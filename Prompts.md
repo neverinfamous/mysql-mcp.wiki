@@ -7,9 +7,9 @@
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
-Accelerate your productivity with 19 built-in, AI-powered Prompts. Eliminate guesswork and orchestrate complex, Enterprise-grade database operations with zero hesitation. 
+Accelerate your productivity with 19 built-in, AI-powered Prompts. Automate database operations.. 
 
-Our intelligent prompts orchestrate actions across 241 specialized tools. Get step-by-step guidance instantly. Perform secure schema design in seconds. Leverage **mysql-mcp**'s intelligence. Optimize your time and ensure flawless, zero-hallucination execution.
+Our intelligent prompts orchestrate actions across 241 specialized tools. Get step-by-step guidance instantly. Perform secure schema design in seconds. Leverage **mysql-mcp**'s intelligence. Optimize your time and ensure flawless, strict schema validation execution.
 
 > **Token Optimization**: Advanced prompts (like `mysql_performance_analysis`) inherently leverage Code Mode (`mysql_execute_code`) to minimize token overhead while performing deep analysis.
 

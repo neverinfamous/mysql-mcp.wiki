@@ -7,7 +7,7 @@
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
-Unleash mission-critical high availability and zero-latency routing. Command database routing instantly, monitor cluster health effortlessly, and perform zero-downtime management through the admin interface. Harness ProxySQL within our comprehensive suite of 241 tools to ensure your infrastructure scales effortlessly and routes traffic flawlessly for massive AI workloads. Maximize efficiency with immense token savings while maintaining a zero-trust architecture.
+High availability and low-latency routing. Command database routing instantly, monitor cluster health effortlessly, and perform zero-downtime management through the admin interface. Harness ProxySQL within our comprehensive suite of 241 tools to ensure your infrastructure scales effortlessly and routes traffic for AI workloads. Maximize efficiency with token savings while maintaining a zero-trust architecture.
 
 ---
 

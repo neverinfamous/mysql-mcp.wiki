@@ -7,9 +7,9 @@
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
-Supercharge your AI workloads with unparalleled speed and efficiency. **mysql-mcp** is an Enterprise-grade MySQL MCP Server engineered for massive scale and shattering performance bottlenecks. 
+Optimize your AI workloads for efficiency. **mysql-mcp** is an Enterprise-grade MySQL MCP Server designed for scalability. 
 
-Deploying in production requires tuning to unlock full potential. Tune connection pooling and schema caching. Leverage our revolutionary Code Mode. Slash token costs by up to 90%. Deliver instantaneous responses across all 241 specialized tools. This guide covers configuration knobs to maximize your architecture.
+Deploying in production requires tuning to unlock full potential. Tune connection pooling and schema caching. Leverage our revolutionary Code Mode. Reduce token costs by up to 90%. Provide fast responses across all 241 specialized tools. This guide covers configuration knobs to maximize your architecture.
 
 ## 1. Optimize Schema Caching (`METADATA_CACHE_TTL_MS`)
 
@@ -85,11 +85,6 @@ mysql-mcp offers two paradigms for database interaction: individual tool calls (
 - **Token efficiency:** 70–90% token savings. The sandboxed script processes data server-side and returns only the final answer, instead of the LLM receiving large intermediate results.
 - **Performance:** Eliminates network latency of multi-step LLM reasoning loops. The script runs in a native V8 isolate with fleet-standard restrictions, enforced heap limits, hard timeouts, and rate limiting.
 - **Unbeatable ROI:** Instantaneous execution of complex data pipelines means you pay a fraction of the cost for exponentially faster answers.
-
-### Code Mode Limits
-
-Code Mode enforces constraints to ensure stability and security. You can adjust the result payload limit via environment variables if necessary:
-- `CODE_MODE_MAX_RESULT_SIZE`: Max result size in bytes (default: 102400). Exceeding this limit truncates the result payload.
 
 > *Rule of Thumb: If a question requires more than two sequential queries to answer, prompt the agent to use Code Mode.*
 

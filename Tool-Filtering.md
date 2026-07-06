@@ -32,43 +32,6 @@ The easiest way to filter is using **whitelist mode** — simply specify the gro
     }
   }
 }
-```
-
-> **Note:** If you provide no `--tool-filter` argument, it defaults to `starter` automatically.
-
----
-
-## Optimize Tokens: Shortcuts (Meta-Groups)
-
-The **16 tool filter shortcuts** are designed to fit specific roles. They stay under the 50-tool limit. Code Mode is included in all presets by default. Code Mode (`mysql_execute_code`) dramatically reduces token usage (70–90%). Run with only Code Mode via `--tool-filter codemode`. The `TOOL_FILTER` environment variable is also supported.
-
-| Shortcut | Tools | Use Case | What's Included |
-|----------|-------|----------|-----------------|
-| `starter`         | **43** | 🌟 **Recommended**  | core, json, transactions, text, codemode |
-| `essential`       | 20     | Minimal footprint   | core, transactions, codemode |
-| `dev-power`       | 46     | Power Developer     | core, schema, performance, fulltext, transactions, codemode |
-| `dev-analytics`   | 44     | Developer Analytics | core, stats, performance, codemode |
-| `ai-data-nosql`   | 39     | AI Data NoSQL       | core, json, docstore, codemode |
-| `ai-search`       | 35     | AI Search           | core, text, fulltext, vector, codemode |
-| `ai-spatial`      | 32     | AI Spatial Analyst  | core, spatial, transactions, codemode |
-| `ai-vector`       | 29     | AI Vector Analyst   | core, vector, fulltext, codemode |
-| `dba-monitor`     | 43     | DBA Monitoring      | core, monitoring, performance, sysschema, optimization, codemode |
-| `dba-manage`      | 44     | DBA Management      | core, admin, backup, replication, partitioning, events, codemode |
-| `dba-secure`      | 37     | DBA Security        | core, security, roles, transactions, codemode |
-| `dba-schema`      | 35     | DBA Schema          | core, schema, introspection, migration, codemode |
-| `base-relational` | 36     | Base Relational     | core, transactions, text, schema, codemode |
-| `base-analytics`  | 27     | Base Analytics      | stats, events, codemode |
-| `base-nosql`      | 33     | Base NoSQL          | docstore, spatial, vector, codemode |
-| `ecosystem`       | 41     | External Tools      | cluster, proxysql, router, shell, codemode |
-
----
-
-## Scale Effortlessly: Adding More Tools
-
-Start with a shortcut and add individual groups as needed:
-
-**Starter + Fulltext (__48__ tools):**
-```json
 "--tool-filter", "starter,+fulltext"
 ```
 
@@ -145,7 +108,7 @@ If you need fine-grained control, use individual groups:
 | `router` | 9 | MySQL Router REST API |
 | `proxysql` | 11 | Proxy management |
 | `shell` | 10 | MySQL Shell utilities |
-| **`schema`** | 10 | Views, procedures, triggers, constraints |
+| **`schema`** | 11 | Views, procedures, triggers, constraints |
 | **`introspection`** | 6 | Dependency graphs, cascade simulation, snapshots |
 | **`migration`** | 6 | Schema versioning, apply, rollback, history |
 | **`events`** | 6 | Event Scheduler management |

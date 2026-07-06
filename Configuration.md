@@ -170,8 +170,6 @@ docker run -p 3001:3001 docker.io/writenotenow/mysql-mcp:latest \
 | —                         | `REDIS_URL`             | Redis connection URL (used for rate limiting)       |
 | —                         | `MCP_REQUEST_TIMEOUT`   | Global request timeout in ms (default 30000)        |
 | —                         | `MCP_HEADERS_TIMEOUT`   | Global headers timeout in ms (default 5000)         |
-| `--max-body-size`         | `MAX_BODY_SIZE`         | Maximum HTTP request body size in bytes             |
-| —                         | `CODE_MODE_TIMEOUT_MS`  | Code Mode execution hard timeout in ms              |
 
 ---
 
@@ -245,8 +243,6 @@ For security, use environment variables instead of connection strings:
 | `MYSQLSH_PATH`       | -           | Path to mysqlsh executable                                     |
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 | `ALLOWED_IO_ROOTS`   | _none_         | JSON array or comma list of allowed paths for HTTP/SSE and shell tools |
-| `MAX_BODY_SIZE`      | -           | Maximum HTTP request body size in bytes                        |
-| `CODE_MODE_TIMEOUT_MS`| `30000`    | Code Mode execution hard timeout in ms                         |
 
 
 #### OAuth
@@ -267,8 +263,6 @@ For security, use environment variables instead of connection strings:
 | `METADATA_CACHE_TTL_MS`     | `30000`  | Cache TTL for schema metadata (ms)                                        |
 | `LOG_LEVEL`                 | `info`   | Log verbosity: `debug`, `info`, `warn`, `error`                        |
 | `CODEMODE_ISOLATION`        | `isolate` | Sandbox mode (only native `isolate` is supported) |
-| `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Maximum Code Mode result payload in bytes (default 100KB, cap 50MB)       |
-| `CODE_MODE_RATE_LIMIT`      | `60`     | Hardcoded V8 isolate limitation for max Code Mode executions per minute   |
 
 
 > **Tip:** Lower `METADATA_CACHE_TTL_MS` for development (e.g., `5000`), or increase for production with stable schemas (e.g., `300000` = 5 min).
