@@ -13,14 +13,14 @@
 
 ## 🚀 Value Proposition
 
-- **Visualize all 241 tools instantly.**
+- **Explore all 241 tools visually.**
 - **Test endpoints without writing code.**
-- **Debug connections and payloads visually.**
-- **Export working configurations directly.**
+- **Debug connections and payloads.**
+- **Export configurations directly.**
 
 > **Note:**
 
- We recommend Node.js 24+ to satisfy both the mysql-mcp server and MCP Inspector requirements simultaneously.
+ Node.js 24+ is required to satisfy both the mysql-mcp server and MCP Inspector requirements simultaneously.
 ---
 ## Accelerate Your Testing (Quick Start)
 ```bash

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 1. 🚀 Value Proposition
 
-- **Achieve microsecond-level latency overhead on critical paths.**
+- **Ultra-Low Latency: Achieve microsecond-level overhead on critical database paths.**
 - **Ensure your database orchestrations run at maximum velocity.**
 - **Keep agents fast and costs minimal with ultra-low token overhead.**
 
@@ -46,12 +46,12 @@ The `--tool-filter` CLI flag (or `TOOL_FILTER` env var) selectively mounts only 
 
 ```bash
 # Mount only the tools your agent needs
-node dist/cli.js --tool-filter starter
+npx -y @neverinfamous/mysql-mcp --tool-filter starter
 ```
 
 *See [[Tool-Filtering]] for the complete list of 28 groups and 16 shortcuts.*
 
-## 4. Maximize Efficiency: Obliterate Costs with Code Mode
+## 4. Maximize Efficiency: Drastically Reduce AI Token Costs with Code Mode
 
 mysql-mcp offers two paradigms for database interaction: individual tool calls (`mysql_read_query`) and sandboxed JavaScript (`mysql_execute_code`).
 

@@ -9,9 +9,9 @@
 
 ## 🚀 Value Proposition
 
-- **Secure agents with enterprise-grade OAuth 2.1.**
+- **Secure agents with OAuth 2.1 authentication.**
 - **Enforce RFC-compliant authorization.**
-- **Implement Keycloak seamlessly.**
+- **Integrate with Keycloak and other providers.**
 - **Apply granular scope constraints.**
 
 ---
@@ -23,6 +23,7 @@ Enable OAuth with CLI arguments:
 ```bash
 npx -y @neverinfamous/mysql-mcp --mysql mysql://root:pass@localhost/db \
           --transport http \
+          --server-host 0.0.0.0 \
           --allowed-io-roots "/tmp" \
           --oauth-enabled \
           --oauth-issuer http://localhost:8080/realms/mysql-mcp \
@@ -44,7 +45,7 @@ export MYSQL_USER=root
 export MYSQL_PASSWORD=pass
 export MYSQL_DATABASE=db
 
-npx -y @neverinfamous/mysql-mcp --transport http --allowed-io-roots "/tmp"
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --allowed-io-roots "/tmp"
 ```
 
 ---

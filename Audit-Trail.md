@@ -30,6 +30,8 @@ To activate the Audit Trail on your server, you must pass the appropriate flags 
 - `--audit-reads`: Includes read-scope tool calls (like SELECTs) in the audit log.
 - `--audit-redact`: Automatically redacts sensitive parameters from the JSONL output.
 - `--audit-log-max-size`: Maximum size for the audit log file.
+- `--audit-backup-data`: Includes sample data in pre-mutation snapshots.
+- `--audit-backup-max-size`: Maximum table size in bytes for data capture.
 
 For a complete list of audit configuration options (including max file sizes and redaction rules), please refer to the [Configuration](Configuration) guide.
 

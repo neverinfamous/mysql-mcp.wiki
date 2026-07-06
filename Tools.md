@@ -8,17 +8,15 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-- **Equip AI with 241 Expert Agent Capabilities.**
-- **Automate DBA tasks end-to-end with precision.**
-- **Execute sandboxed scripts via Code Mode for optimized efficiency.**
-- **Query performance schema seamlessly.**
-- **Mitigate hallucinations via strict deterministic boundaries.**
+- **Equip AI with 241 tools.**
+- **Automate DBA tasks.**
+- **Execute scripts via Code Mode.**
+- **Query performance schema.**
+- **Mitigate hallucinations via deterministic boundaries.**
 
-Complete list of all **241 tools** across groups.
+Complete list of all **241 tools** across 28 specialized groups designed to handle everything from standard CRUD to Vector Search and Schema Introspection.
 
-*Equip your AI with advanced capabilities.* Explore the complete set of all **241 tools** across 28 specialized groups designed to handle everything from standard CRUD to complex Vector Search and Schema Introspection.
-
-> 🚀 **Core Features:** Enjoy enterprise-grade capabilities like **OAuth 2.1** for robust security, **Code Mode** for execution speed, and advanced **Connection Pooling** for performance. Every tool returns structured `{success, error}` responses — no raw exceptions, no silent failures. See the README for details.
+> **Core Features:** Features include **OAuth 2.1** for security, **Code Mode** for execution speed, and **Connection Pooling** for performance. Every tool returns structured `{success, error}` responses.
 
 ---
 

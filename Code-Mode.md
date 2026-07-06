@@ -19,7 +19,7 @@
 - **Scale operations with robust connection pooling.**
 - **Leverage OAuth 2.1 for enterprise security.**
 
-**Code Mode** (`mysql_execute_code`) is the ultimate cost-killer for enterprise AI. By seamlessly multiplexing our 241 specialized database capabilities through a single isolated JavaScript sandbox—secured by Zod 4's `.safeParse()` architecture—Code Mode obliterates multi-step execution latency and slashes token consumption by up to 90%.
+**Code Mode** (`mysql_execute_code`) is a highly efficient cost-reduction engine for enterprise AI. By seamlessly multiplexing our 241 specialized database capabilities through a single isolated JavaScript sandbox—secured by Zod 4's `.safeParse()` architecture—Code Mode significantly reduces multi-step execution latency and slashes token consumption by up to 90%.
 
 Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a native **isolated-vm sandbox** — a fully isolated V8 engine instance. The sandbox safely invokes host functions through synchronous reference callbacks. This provides:
 - **Complete Isolation** — V8 isolates prevent prototype pollution and enforce fleet-standard restrictions
@@ -29,7 +29,7 @@ Instead of spending thousands of tokens on back-and-forth tool calls, AI agents 
 - **Hyper-Optimized Boundaries** — result serialization aborted mid-flight when exceeding configurable payload limit (default 100KB, max 50MB) to guarantee token waste reduction
 - **Execution Rate limiting** — 60 V8 Code Mode executions per minute per IP address (configured via `CODEMODE_RATE_LIMIT_MAX`), distributed via Redis (if `REDIS_URL` is set) with graceful in-memory fallback
 - **Readonly enforcement** — when `readonly: true`, write methods return structured errors instead of executing
-- **Hard timeouts** — synchronous engine-level termination if execution exceeds the configured limit
+- **Hard timeouts** — synchronous engine-level termination if execution exceeds the configured limit (configured via `CODEMODE_TIMEOUT_MS`, default 30000ms)
 - **Full API access** — all other 27 tool groups are available via `mysql.*` (e.g., `mysql.core.readQuery()`, `mysql.json.extract()`)
 
 **Note:** Code Mode requires standard ES2020 JavaScript. Imports and CommonJS `require()` are not available within the sandbox.

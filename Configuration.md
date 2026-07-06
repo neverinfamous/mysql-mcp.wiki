@@ -30,9 +30,10 @@ The server environment supports external configuration files. Reference `.env.ex
 {
   "mcpServers": {
     "mysql-mcp": {
-      "command": "node",
+      "command": "npx",
       "args": [
-        "C:/path/to/mysql-mcp/dist/cli.js",
+        "-y",
+        "@neverinfamous/mysql-mcp",
         "--transport",
         "stdio",
         "--mysql",
@@ -51,9 +52,10 @@ The server environment supports external configuration files. Reference `.env.ex
 {
   "mcpServers": {
     "mysql-mcp": {
-      "command": "node",
+      "command": "npx",
       "args": [
-        "/path/to/mysql-mcp/dist/cli.js",
+        "-y",
+        "@neverinfamous/mysql-mcp",
         "--transport",
         "stdio",
         "--mysql",
@@ -102,7 +104,7 @@ For remote deployments, you can run `mysql-mcp` as an HTTP server instead of usi
 
 ```bash
 # Local installation
-node dist/cli.js --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 
 # Docker with port mapping
 docker run -p 3001:3001 \
@@ -162,6 +164,8 @@ docker run -p 3001:3001 \
 | `--audit-reads`           | `AUDIT_READS`           | Include read-scope tool calls in the audit log      |
 | `--audit-redact`          | `AUDIT_REDACT`          | Redact sensitive arguments in the audit log         |
 | `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | Max file size before rotation (bytes)               |
+| `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | Include sample data in pre-mutation snapshots       |
+| `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | Max table size in bytes for data capture            |
 | `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth 2.1 authentication                     |
 | `--oauth-issuer` | `OAUTH_ISSUER` | `http://localhost:8080/realms/mysql-mcp` | OAuth 2.1 issuer URL |
 | `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth 2.1 audience |
@@ -195,8 +199,8 @@ For security, use environment variables instead of connection strings:
 {
   "mcpServers": {
     "mysql-mcp": {
-      "command": "node",
-      "args": ["C:/path/to/mysql-mcp/dist/cli.js", "--transport", "stdio"],
+      "command": "npx",
+      "args": ["-y", "@neverinfamous/mysql-mcp", "--transport", "stdio"],
       "env": {
         "MYSQL_HOST": "localhost",
         "MYSQL_PORT": "3306",

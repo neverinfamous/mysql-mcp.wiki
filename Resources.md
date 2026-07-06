@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-*Event-Driven Autonomous State Sync.* Resources provide your AI agents with a comprehensive, read-only blueprint of your database's live state. Empower your workflows with real-time telemetry, metadata extraction, and proactive anomaly detection—all without consuming tool execution tokens.
+Resources provide AI agents with a read-only blueprint of your database's live state. Enable workflows with telemetry, metadata extraction, and anomaly detection without consuming tool execution tokens.
 
 ### Core Resources: Essential Intelligence
 

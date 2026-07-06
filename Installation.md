@@ -8,10 +8,10 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-- **Deploy locally in seconds via NPX.**
-- **Spin up isolated Docker containers instantly.**
-- **Clone and build from source effortlessly.**
-- **Validate setups with zero-configuration health checks.**
+- **Deploy locally via NPX.**
+- **Run isolated Docker containers.**
+- **Build from source.**
+- **Validate setups with health checks.**
 
 ## Check Your Prerequisites
 
@@ -74,7 +74,7 @@ For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/nev
 Test the server responds to MCP initialization:
 
 ```bash
-echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | npx -y @neverinfamous/mysql-mcp --transport stdio --mysql mysql://user:pass@localhost/db
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | npx -y @neverinfamous/mysql-mcp --transport stdio --mysql mysql://user:pass@localhost/db
 ```
 
 ## Expand Your Knowledge (Next Steps)

@@ -226,7 +226,7 @@ MYSQL_DATABASE=production
 | `--allowed-io-roots` | `ALLOWED_IO_ROOTS` | — | Explicitly authorize filesystem boundaries |
 | `--oauth-enabled`, `-o` | `OAUTH_ENABLED` | `false` | Enable OAuth 2.1 authentication |
 | `--oauth-issuer` | `OAUTH_ISSUER` | — | OAuth 2.1 issuer URL |
-| `--oauth-audience` | `OAUTH_AUDIENCE` | — | OAuth 2.1 audience |
+| `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth 2.1 audience |
 | `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | — | JWKS URI (auto-discovered) |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | 60 | Clock tolerance in seconds |
 | `--audit-log` | — | — | Enable JSONL forensic logging and tokens |
@@ -240,6 +240,9 @@ MYSQL_DATABASE=production
 | `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | `30000` | Connection pool timeout in ms |
 | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | `0` | Connection pool queue limit |
 | — | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes |
+| — | `MCP_REQUEST_TIMEOUT` | `120000` | Global request timeout in ms |
+| — | `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
+| — | `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms |
 
 > **Note:** The `--stateless` configuration is exclusively a CLI flag and does not have an environment variable equivalent.
 ---

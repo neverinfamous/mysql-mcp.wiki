@@ -105,6 +105,7 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 | **Spatial/GIS**    | Geometry operations, distance, GeoJSON              |
 | **Vector**         | Vector embeddings, KNN search, hybrid search        |
 | **Security**       | Audit, SSL, encryption, masking                     |
+| **Audit**          | Search, list backups, restore, diff                 |
 | **Cluster**        | Group Replication, InnoDB Cluster                   |
 | **Roles**          | MySQL 8.0 role management                           |
 | **Document Store** | JSON document collections                           |

@@ -9,10 +9,7 @@
 
 ## 🚀 Value Proposition
 
-- **Monitor ProxySQL traffic in real-time.**
-- **Manage query routing rules autonomously.**
-- **Track connection pool performance instantly.**
-- **Detect and mitigate backend failures seamlessly.**
+- **Empower your AI with real-time ProxySQL telemetry. Dynamically route traffic, instantly detect backend degradation, and autonomously orchestrate connection pools—all without human intervention.**
 
 *Command your routing layer with precision.* The ProxySQL tools provide your AI agents with real-time insight into query routing, connection pools, and backend server health, enabling autonomous load balancing and performance tuning.
 
