@@ -14,7 +14,7 @@
 - **Manage IDE tool limits.**
 - **Curate agent capabilities per session.**
 
-*Curate your agent's capabilities.* Optimize Time-To-First-Token (TTFT) and prevent AI hallucinations by selectively mounting only the necessary tools required for the task. Use our 16 curated shortcuts to balance capability with token economy.
+Master Your Token Economy: Dynamically inject context-aware agent personas... Optimize Time-To-First-Token (TTFT) and prevent AI hallucinations by selectively mounting only the necessary tools required for the task. Use our 16 curated shortcuts to balance capability with token economy.
 
 ---
 
@@ -103,7 +103,7 @@ You can list individual tool names (without `+` prefix) to create a fully custom
 --tool-filter "starter,+mysql_spatial_distance,+mysql_json_diff"
 ```
 
-This is useful for scripted or automated clients that need a minimal, precise set of capabilities.
+This is useful for scripted or automated clients that need a minimal, precise set of capabilities. *Note: Filtering by a specific group (e.g., `proxysql`) does not auto-inject `codemode`. It must be explicitly included if needed.*
 
 ---
 

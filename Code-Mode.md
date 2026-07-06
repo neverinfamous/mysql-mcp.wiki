@@ -19,7 +19,7 @@
 - **Scale operations with robust connection pooling.**
 - **Leverage OAuth 2.1 for enterprise security.**
 
-**Code Mode** (`mysql_execute_code`) is a highly efficient cost-reduction engine for enterprise AI. By seamlessly multiplexing our 241 specialized database capabilities through a single isolated JavaScript sandbox—secured by Zod 3.x's `.safeParse()` architecture—Code Mode significantly reduces multi-step execution latency and slashes token consumption by up to 90%.
+**Code Mode** (`mysql_execute_code`) is a revolutionary, V8-sandboxed execution engine that obliterates token bloat. By seamlessly multiplexing our 241 specialized database capabilities through a single isolated JavaScript sandbox—secured by Zod 4's `.safeParse()` architecture—Code Mode significantly reduces multi-step execution latency and slashes token consumption by up to 90%.
 
 Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a native **isolated-vm sandbox** — a fully isolated V8 engine instance. The sandbox safely invokes host functions through synchronous reference callbacks. This provides:
 - **Complete Isolation** — V8 isolates prevent prototype pollution and enforce fleet-standard restrictions
@@ -96,7 +96,10 @@ The `mysql` object exposes all other **27 tool groups** via the API:
 
 ### Method Naming Convention
 
-Tool names map to methods by stripping the prefix and converting to camelCase:
+Tool names map to methods by stripping the prefix and converting to camelCase. There are a few key exceptions:
+- Core tools map to `mysql.core`
+- Shell tools map to `mysql.shell`
+- `mysql_audit_*` tools map to the `admin` group or their specific aliases
 
 | Tool Name | API Call |
 |-----------|----------|

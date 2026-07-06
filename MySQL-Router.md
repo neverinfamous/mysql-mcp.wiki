@@ -155,7 +155,7 @@ If you only want Router tools (e.g., for a dedicated monitoring agent):
 ```
 This exposes only the 9 Router management tools.
 ---
-## Resolve Issues Fast (Troubleshooting)
+## Rapid Incident Resolution
 
 ### "fetch failed" Error
 
@@ -197,7 +197,6 @@ mysqlsh --uri cluster_admin:password@localhost:3307 --js \
 
 ### v3.2.2 Updates
 - **Enterprise Security**: Implemented OAuth 2.1 validator middleware for secure REST API integrations.
-- **Improved Testing**: Strengthened anti-hallucination guardrails across coordinator workflows (including strict list_dir requirements and task.md checklists).
 - **Token Optimization**: Added `summary`, `limit`, and `compact` flags across tools for reduced token usage.
 
 ### v3.0.2 Changes

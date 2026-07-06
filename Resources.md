@@ -69,7 +69,7 @@ Show me any locking issues
 
 ---
 
-## Automate Monitoring: Resource Subscriptions
+## Event-Driven AI Orchestration: Instantly awaken autonomous agents...
 
 The server supports the native MCP `resources/subscribe` feature, allowing clients to receive real-time notifications (`notifications/resources/updated`) when underlying data changes.
 
@@ -156,6 +156,27 @@ Lock contention analysis:
 - Currently blocked transactions
 - Blocking transaction ID and query
 - Wait duration
+
+### mysql://events
+
+Event Scheduler status and scheduled events:
+- Scheduler ON/OFF status
+- List of scheduled events and their definitions
+- Last execution times and statuses
+
+### mysql://spatial
+
+Spatial columns and indexes:
+- Table columns with spatial data types
+- SRID configurations
+- Spatial indexes presence
+
+### mysql://docstore
+
+Document Store collections:
+- JSON collection list
+- Collection metadata and sizes
+- Document count estimates
 
 ### mysql://insights
 

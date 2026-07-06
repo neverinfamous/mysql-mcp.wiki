@@ -19,7 +19,7 @@
 - **Leverage OAuth 2.1 for ironclad enterprise security.**
 - **Scale operations seamlessly across distributed autonomous agents.**
 
-Bridge the gap between modern and legacy AI clients with robust dual-protocol transport. This page explains how to run `mysql-mcp` as an HTTP server supporting **two MCP transport protocols simultaneously** — Streamable HTTP for modern clients and legacy SSE for backward compatibility.
+Future-proof your AI infrastructure by bridging the gap between modern and legacy AI clients with robust dual-protocol transport. This page explains how to run `mysql-mcp` as an HTTP server supporting **two MCP transport protocols simultaneously** — Streamable HTTP for modern clients and legacy SSE for backward compatibility.
 ---
 ## Decide When to Use HTTP Mode
 
@@ -46,7 +46,7 @@ Bridge the gap between modern and legacy AI clients with robust dual-protocol tr
 ### Local Installation
 ```bash
 # Local installation
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+npx -y @writenotenow/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 ### Docker
 ```bash
@@ -56,7 +56,7 @@ docker run -p 3001:3001 \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
-  neverinfamous/mysql-mcp:latest \
+  writenotenow/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3001 \
@@ -64,11 +64,11 @@ docker run -p 3001:3001 \
 ```
 ### With Simple Bearer Auth
 ```bash
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --auth-token my-secret --mysql mysql://user:password@localhost:3306/database
+npx -y @writenotenow/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --auth-token my-secret --mysql mysql://user:password@localhost:3306/database
 ```
 ### Stateless Mode
 ```bash
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --stateless --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+npx -y @writenotenow/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --stateless --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 
 ---
@@ -250,7 +250,7 @@ MYSQL_DATABASE=production
 
 HTTP mode supports OAuth 2.1 authentication for enterprise deployments:
 ```bash
-npx -y @neverinfamous/mysql-mcp \
+npx -y @writenotenow/mysql-mcp \
   --transport http \
   --port 3001 \
   --allowed-io-roots /data \
@@ -268,7 +268,7 @@ See the [[OAuth]] page for complete setup instructions.
 Test your HTTP server with MCP Inspector:
 ```bash
 # Start the server
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://...
+npx -y @writenotenow/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://...
 # In another terminal, connect Inspector
 npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
 ```
@@ -291,7 +291,7 @@ docker run -d \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
-  neverinfamous/mysql-mcp:latest \
+  writenotenow/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3001 \
@@ -302,7 +302,7 @@ docker run -d \
 # Note: Always include a healthcheck when deploying HTTP transport
 services:
   mysql-mcp:
-    image: neverinfamous/mysql-mcp:latest
+    image: writenotenow/mysql-mcp:latest
     ports:
       - "3001:3001"
     command:
@@ -358,7 +358,7 @@ gcloud run deploy mysql-mcp \
 az container create \
   --resource-group myResourceGroup \
   --name mysql-mcp \
-  --image neverinfamous/mysql-mcp:latest \
+  --image writenotenow/mysql-mcp:latest \
   --ports 3001 \
   --environment-variables \
     MYSQL_HOST=... \

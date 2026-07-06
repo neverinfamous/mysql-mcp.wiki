@@ -70,7 +70,7 @@ mysql-mcp offers two paradigms for database interaction: individual tool calls (
 
 > *Rule of Thumb: If a question requires more than two sequential queries to answer, prompt the agent to use Code Mode.*
 
-## 5. Analyze Query Performance: Zero-Latency Execution
+## 5. Analyze Query Performance: Microsecond-Latency Execution
 
 mysql-mcp includes dedicated tools for diagnosing slow queries and optimizing execution plans.
 

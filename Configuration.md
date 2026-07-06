@@ -14,7 +14,7 @@
 - **Execute complex logic via Code Mode.**
 - **Leverage OAuth 2.1 for enterprise security.**
 
-This page covers MCP client configuration, environment variables, and database connection scenarios.
+This page covers production-grade MCP client configurations and zero-trust environment variables, as well as database connection scenarios.
 
 ---
 
@@ -33,7 +33,7 @@ The server environment supports external configuration files. Reference `.env.ex
       "command": "npx",
       "args": [
         "-y",
-        "@neverinfamous/mysql-mcp",
+        "@writenotenow/mysql-mcp",
         "--transport",
         "stdio",
         "--mysql",
@@ -55,7 +55,7 @@ The server environment supports external configuration files. Reference `.env.ex
       "command": "npx",
       "args": [
         "-y",
-        "@neverinfamous/mysql-mcp",
+        "@writenotenow/mysql-mcp",
         "--transport",
         "stdio",
         "--mysql",
@@ -85,7 +85,7 @@ The server environment supports external configuration files. Reference `.env.ex
         "MYSQL_PASSWORD=password",
         "-e",
         "MYSQL_DATABASE=database",
-        "docker.io/neverinfamous/mysql-mcp:latest",
+        "docker.io/writenotenow/mysql-mcp:latest",
         "--transport",
         "stdio"
       ]
@@ -104,7 +104,7 @@ For remote deployments, you can run `mysql-mcp` as an HTTP server instead of usi
 
 ```bash
 # Local installation
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+npx -y @writenotenow/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 
 # Docker with port mapping
 docker run -p 3001:3001 \
@@ -112,7 +112,7 @@ docker run -p 3001:3001 \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
-  docker.io/neverinfamous/mysql-mcp:latest \
+  docker.io/writenotenow/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3001 \
@@ -200,7 +200,7 @@ For security, use environment variables instead of connection strings:
   "mcpServers": {
     "mysql-mcp": {
       "command": "npx",
-      "args": ["-y", "@neverinfamous/mysql-mcp", "--transport", "stdio"],
+      "args": ["-y", "@writenotenow/mysql-mcp", "--transport", "stdio"],
       "env": {
         "MYSQL_HOST": "localhost",
         "MYSQL_PORT": "3306",

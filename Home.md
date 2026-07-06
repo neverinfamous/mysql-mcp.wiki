@@ -6,7 +6,7 @@
 
 _Enterprise-grade MySQL MCP Server with OAuth 2.1, 241 Specialized Tools, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
 
-[![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp) [![Docker Pulls](https://img.shields.io/docker/pulls/neverinfamous/mysql-mcp)](https://hub.docker.com/r/neverinfamous/mysql-mcp) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp) [![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/mysql-mcp)](https://hub.docker.com/r/writenotenow/mysql-mcp) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 <br>
 [![Version](https://img.shields.io/github/v/release/neverinfamous/mysql-mcp?color=green&label=version)](https://github.com/neverinfamous/mysql-mcp/releases/latest) [![MCP](https://img.shields.io/badge/MCP-Ready-blue)](https://modelcontextprotocol.io)
 
@@ -18,7 +18,7 @@ Powered by the Model Context Protocol, **mysql-mcp** delivers bulletproof determ
 
 ## 🔥 Unleash Enterprise AI Superpowers
 
-The Ultimate Enterprise MySQL MCP Server: Engineered for absolute AI autonomy, zero-trust security, and hyper-scale execution. mysql-mcp transforms legacy database operations into high-velocity AI workflows. Eliminate token bloat, execute multi-step operations via V8 isolation, and lock down your infrastructure with true OAuth 2.1 authentication.
+The Definitive Enterprise MySQL MCP Server: Engineered for uncompromising AI autonomy, ironclad zero-trust security, and limitless hyper-scale execution. mysql-mcp transforms legacy database operations into high-velocity AI workflows. Eliminate token bloat, execute multi-step operations via V8 isolation, and lock down your infrastructure with true OAuth 2.1 authentication.
 
 ## 🚀 Access Quick Links
 
@@ -122,6 +122,15 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 | [[MCP-Inspector]]      | Visual debugging guide                                   |
 | [[Capacity-Planning]]  | Database sizing, caching, maintenance, token budgets     |
 | [[Performance-Tuning]] | Connection pools, query analysis, Code Mode efficiency   |
+
+## 🚀 Track Innovations (Version History)
+
+### v3.2.2 Updates
+- **Enterprise Security**: Implemented OAuth 2.1 validator middleware for secure integrations.
+
+### v3.0.2 Changes
+- **Native Standard Schema**: Tools leverage Zod 4's native Standard Schema implementation to seamlessly support sophisticated aliases and advanced type coercion without breaking standard JSON Schema generation, accelerating robust agent integrations.
+- **Graceful error handling**: All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions. These error payloads are secured by Zod 4's `.safeParse()` I/O boundaries to ensure predictable AI agent parsing.
 
 ## 🔗 Visit External Links
 

@@ -18,7 +18,10 @@
 - **Dump and load massive instances seamlessly.**
 - **Run Python and JavaScript scripts natively.**
 
-Minimize token usage with our Enterprise-grade MySQL Shell integration. Execute efficient migrations and zero-downtime operations directly from the AI agent. Empower your AI agents with native capabilities to execute complex data operations seamlessly, command your infrastructure securely, enjoy seamless schema management, and access all 241 Specialized Tools. Maximize efficiency with token savings while maintaining secure data pipelines.
+- **Token Savings:** Maximize efficiency and minimize costs with token-optimized AI agent integrations.
+- **Zero-Downtime Operations:** Execute efficient, complex data migrations and operations directly from the AI agent.
+- **Native Capabilities:** Command your infrastructure securely and enjoy seamless schema management.
+- **Full Access:** Leverage all 241 Specialized Tools while maintaining secure data pipelines.
 ---
 ## Accelerate Deployment (Prerequisites)
 
@@ -129,7 +132,7 @@ This exposes only the 10 MySQL Shell management tools.
 
 ## Safe Parsing and Zero-Hallucination Guardrails
 
-By enforcing impenetrable I/O boundaries via Zod 3.x's `.safeParse()` architecture, `mysqlsh_*` tools utilize `safeParse()` strictly for **input validation**. This guarantees graceful failures and prevents LLM parameter hallucinations from causing misconfigurations during dump or load operations.
+By enforcing impenetrable I/O boundaries via Zod 4's `.safeParse()` architecture, `mysqlsh_*` tools utilize `safeParse()` strictly for **input validation**. This guarantees graceful failures and prevents LLM parameter hallucinations from causing misconfigurations during dump or load operations.
 
 ## Track Innovations (Version History)
 
@@ -139,7 +142,7 @@ By enforcing impenetrable I/O boundaries via Zod 3.x's `.safeParse()` architectu
 - **Token Optimization**: Added `summary`, `limit`, and `compact` flags across tools for reduced token usage.
 
 ### v3.0.2 Changes
-- **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions. These error payloads are secured by Zod 3.x's `.safeParse()` I/O boundaries to ensure predictable AI agent parsing.
+- **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions. These error payloads are secured by Zod 4's `.safeParse()` I/O boundaries to ensure predictable AI agent parsing.
 - **`mysqlsh_check_upgrade`** — Now returns structured results (`errorCount`, `warningCount`, `noticeCount`, `checksPerformed`, `serverVersion`, `targetVersion`) instead of `{ success: true }`.
 - **`mysqlsh_run_script`** — SQL scripts with comments now execute correctly (uses `--file` instead of `-e`).
 - **`mysqlsh_export_table`** — JSON format removed; only CSV and TSV are supported by MySQL Shell's `util.exportTable()`.

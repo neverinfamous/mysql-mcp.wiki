@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-Achieve robust scalability. Enterprise Capacity Planning guarantees rock-solid stability during multi-agent orchestration. Dynamically adapt to extreme connection throughput, enforce optimized vector indexing, and optimize your token budget with precision Code Mode scaling.
+Unleash infinite scale. Our Enterprise Capacity Planning framework guarantees rock-solid resilience during multi-agent orchestration. Dynamically adapt to extreme connection throughput, enforce optimized vector indexing, and optimize your token budget with precision Code Mode scaling.
 
 Mastering scaling characteristics unlocks peak performance. This is paramount for massive datasets and high-concurrency AI orchestrations. This guide covers connection pool sizing and vector storage. We also cover schema caching and maintenance operations. Maximize your token budget and effortlessly monitor your InnoDB buffer pool to guarantee flawless execution.
 
@@ -44,7 +44,7 @@ mysql-mcp caches schema metadata (table structures, columns, indexes, foreign ke
 
 - **Default TTL:** `30000` ms (30 seconds), controlled via `METADATA_CACHE_TTL_MS`.
 - **Footprint:** A database with 200 tables and 2,000 columns will consume approximately 5–15 MB of memory for the cached metadata.
-- **Invalidation:** The cache is automatically invalidated when DDL tools (`mysql_create_table`, `mysql_schema_apply_migration`, etc.) execute. You can also manually clear it with the `mysql_clear_cache` tool.
+- **Invalidation:** The cache is automatically invalidated when DDL tools (`mysql_create_table`, `mysql_schema_apply_migration`, etc.) execute. You can also manually clear it with the `mysql_admin_clear_cache` tool.
 
 ### Recommended TTLs
 

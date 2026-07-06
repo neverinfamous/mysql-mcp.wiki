@@ -16,6 +16,8 @@
 
 Complete list of all **241 tools** across 28 specialized groups designed to handle everything from standard CRUD to Vector Search and Schema Introspection.
 
+> **Hero Feature: Code Mode** - Execute JavaScript in a secure sandbox with direct access to all MySQL tools for 70-90% token savings and ultra-fast data processing.
+>
 > **Core Features:** Features include **OAuth 2.1** for security, **Code Mode** for execution speed, and **Connection Pooling** for performance. Every tool returns structured `{success, error, code, category, suggestion, recoverable}` responses.
 
 ---
@@ -396,7 +398,7 @@ Complete list of all **241 tools** across 28 specialized groups designed to hand
 | `proxysql_users`            | List configured MySQL users                                                                        |
 | `proxysql_global_variables` | Get global variables (mysql-* and admin-*). **v3.0.2:** `limit`, `like` params; credential redaction |
 | `proxysql_runtime_status`   | Get runtime configuration status. **v3.0.2:** `summary` mode; credential redaction                   |
-| `proxysql_memory_stats`     | Get memory usage metrics                                                                           |
+| `proxysql_memory_stats`     | Get memory usage metrics. **v3.0.2:** Added count field                                            |
 | `proxysql_commands`         | Execute LOAD/SAVE admin commands                                                                   |
 | `proxysql_process_list`     | Get active sessions                                                                                |
 

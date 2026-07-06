@@ -12,7 +12,7 @@
 
 - **Safe Parsing**: Always use Zod 4's `.safeParse(input)` instead of `.parse()` at I/O boundaries to avoid throwing exceptions and to gracefully handle invalid inputs.
 
-## Zero-Trust Agent Guardrails: Mitigating Hallucinations at the Edge.
+## Engineered for Autonomous Reliability: Our Zero-Trust Data Boundary intercepts, coerces, and corrects LLM hallucinations at the I/O edge...
 
 We frame Zod validation as a **Zero-Trust Data Boundary**. Every parameter entering the system is strictly validated. Furthermore, `z.coerce` is used extensively to coerce common LLM hallucinations (such as passing strings for booleans or numbers) into the correct types, ensuring deterministic and resilient workflows.
 

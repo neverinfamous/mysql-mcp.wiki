@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-- **Build unshakeable trust with dry-runnable visibility.**
+- **Forge unshakeable trust with zero-trust, dry-runnable visibility and immutable AI forensics.**
 - **Track database drift instantly.**
 - **Enforce SOC2, HIPAA, and GDPR compliance with built-in redaction.**
 - **Safely simulate disaster recovery with dry-run capabilities.**
