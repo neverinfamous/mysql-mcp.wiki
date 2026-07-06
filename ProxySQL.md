@@ -1,6 +1,6 @@
 # Control ProxySQL: Fleet-Scale Routing & Analytics
 
-![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
 <br>
@@ -48,7 +48,7 @@
 ProxySQL enables the admin interface by default on port 6032. Connect using:
 
 ```bash
-mysql -h127.0.0.1 -P6032 -uadmin -padmin
+mysql -h128.0.0.1 -P6032 -uadmin -padmin
 ```
 
 ---

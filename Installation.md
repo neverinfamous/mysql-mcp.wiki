@@ -1,6 +1,6 @@
 # Enterprise Rollout
 
-![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
 <br>
@@ -75,12 +75,12 @@ Test the server responds to MCP initialization:
 
 **Global Installation (`mysql-mcp`):**
 ```bash
-echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | mysql-mcp --transport stdio --mysql mysql://user:pass@localhost/db
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | mysql-mcp --transport stdio --mysql mysql://user:pass@localhost/db
 ```
 
 **Local Installation (`node dist/cli.js`):**
 ```bash
-echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | node dist/cli.js --transport stdio --mysql mysql://user:pass@localhost/db
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | node dist/cli.js --transport stdio --mysql mysql://user:pass@localhost/db
 ```
 
 ## Next Steps

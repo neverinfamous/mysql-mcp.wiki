@@ -19,7 +19,7 @@ Empower your AI agents. Manage databases securely. Scale without limits. Save to
 - [HTTP & SSE Transports](HTTP-Transport)
 - [Tool Filtering](Tool-Filtering)
 - [Code Mode](Code-Mode)
-- [Tool Reference (241)](Tools)
+- [Tool Reference (200+)](Tools)
 
 ---
 

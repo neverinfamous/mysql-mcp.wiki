@@ -1,7 +1,7 @@
 
 # Enterprise HTTP Transport
 
-![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 
@@ -16,7 +16,7 @@
 - **Global reach for modern and legacy clients.**
 - **Hyper-scale to cloud and serverless environments.**
 - **Enable high-velocity stateless JSON-RPC endpoints.**
-- **Leverage OAuth 2.1 for ironclad enterprise security.**
+- **Leverage OAuth 2.1 for enterprise security.**
 - **Scale operations seamlessly across distributed autonomous agents.**
 
 Bridge modern and legacy AI clients with dual-protocol transport to future-proof your infrastructure. This page explains running `mysql-mcp` as an HTTP server supporting Streamable HTTP and legacy SSE.
@@ -46,7 +46,7 @@ Bridge modern and legacy AI clients with dual-protocol transport to future-proof
 ### Local Installation
 ```bash
 # Local installation
-npx -y @writenotenow/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 ### Docker
 ```bash
@@ -64,11 +64,11 @@ docker run -p 3001:3001 \
 ```
 ### With Simple Bearer Auth
 ```bash
-npx -y @writenotenow/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --auth-token my-secret --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --auth-token my-secret --mysql mysql://user:password@localhost:3306/database
 ```
 ### Stateless Mode
 ```bash
-npx -y @writenotenow/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --stateless --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --stateless --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 
 ---
@@ -250,7 +250,7 @@ MYSQL_DATABASE=production
 
 HTTP mode supports OAuth 2.1 authentication for enterprise deployments:
 ```bash
-npx -y @writenotenow/mysql-mcp \
+npx -y @neverinfamous/mysql-mcp \
   --transport http \
   --port 3001 \
   --allowed-io-roots /data \
@@ -268,7 +268,7 @@ See the [[OAuth]] page for complete setup instructions.
 Test your HTTP server with MCP Inspector:
 ```bash
 # Start the server
-npx -y @writenotenow/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://...
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://...
 # In another terminal, connect Inspector
 npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
 ```

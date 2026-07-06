@@ -1,6 +1,6 @@
 # Unleash Full Power: The most comprehensive MySQL arsenal ever built for AI
 
-![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
 <br>
@@ -8,13 +8,13 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-- **Equip AI with 241 tools.**
+- **Equip AI with 200+ tools.**
 - **Automate DBA tasks.**
 - **Execute scripts via Code Mode.**
 - **Query performance schema.**
 - **Mitigate hallucinations via deterministic boundaries.**
 
-We designed all **241 tools** across 28 groups to handle standard CRUD to Vector Search.
+We designed all **200+ tools** across 28 groups to handle standard CRUD to Vector Search.
 
 > **Hero Feature: Code Mode** - Execute JavaScript in a secure sandbox with direct MySQL tool access. This saves 70-90% in tokens and speeds up data processing.
 >

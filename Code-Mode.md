@@ -1,7 +1,7 @@
 
 # Code Mode
 
-![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 
@@ -19,7 +19,7 @@
 - **Scale operations with robust connection pooling.**
 - **Leverage OAuth 2.1 for enterprise security.**
 
-Code Mode multiplexes 241 capabilities through a single isolated JavaScript sandbox. Zod 4 secures this sandbox. This reduces multi-step latency. It slashes token consumption by up to 90%.
+Code Mode multiplexes 200+ capabilities through a single isolated JavaScript sandbox. Zod 4 secures this sandbox. This reduces multi-step latency. It slashes token consumption by up to 90%.
 
 AI agents use single executions to reason faster, saving thousands of tokens. Code executes in a native **isolated-vm sandbox**. This provides a fully isolated V8 instance. The sandbox safely invokes host functions using synchronous callbacks. This provides:
 - **Complete Isolation** — V8 isolates prevent prototype pollution and enforce restrictions.
@@ -30,7 +30,7 @@ AI agents use single executions to reason faster, saving thousands of tokens. Co
 - **Rate Limiting** — Redis distributes execution rate limits across IPs.
 - **Readonly Enforcement** — Write methods return structured errors under readonly mode.
 - **Hard Timeouts** — The engine synchronously terminates executions exceeding limits.
-- **Full API Access** — Agents access 27 tool groups via `mysql.*`. (e.g., `mysql.core.readQuery()`, `mysql.json.extract()`)
+- **Full API Access** — Agents access 28 tool groups via `mysql.*`. (e.g., `mysql.core.readQuery()`, `mysql.json.extract()`)
 
 **Note:** Code Mode requires ES2020 JavaScript. Imports and CommonJS `require()` are unavailable.
 ---
@@ -62,7 +62,7 @@ return results;
 
 ## 📚 Browse API Reference
 
-The `mysql` object exposes all other **27 tool groups** via the API:
+The `mysql` object exposes all other **28 tool groups** via the API:
 
 | Group | Methods | Example |
 |-------|---------|---------|
@@ -159,7 +159,7 @@ The system automatically includes Code Mode in all tool filtering presets. You n
 ---
 ## ⚡ Deploy Code Mode Only
 
-You can run with only Code Mode enabled. This single tool provides access to 241 capabilities via the `mysql.*` API:
+You can run with only Code Mode enabled. This single tool provides access to 200+ capabilities via the `mysql.*` API:
 ```json
 {
   "mcpServers": {

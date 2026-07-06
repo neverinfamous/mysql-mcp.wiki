@@ -1,6 +1,6 @@
 # Configuration
 
-![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
 <br>
@@ -10,7 +10,7 @@
 
 - **Deploy seamlessly via Docker.**
 - **Empower agents with secure database access.**
-- **Maximize uptime with hyper-scale connection pooling.**
+- **Maximize uptime with scale connection pooling.**
 - **Execute complex logic via Code Mode.**
 - **Leverage OAuth 2.1 for enterprise security.**
 
@@ -33,7 +33,7 @@ The server environment supports external configuration files. Review the reposit
       "command": "npx",
       "args": [
         "-y",
-        "@writenotenow/mysql-mcp",
+        "@neverinfamous/mysql-mcp",
         "--transport",
         "stdio",
         "--mysql",
@@ -55,7 +55,7 @@ The server environment supports external configuration files. Review the reposit
       "command": "npx",
       "args": [
         "-y",
-        "@writenotenow/mysql-mcp",
+        "@neverinfamous/mysql-mcp",
         "--transport",
         "stdio",
         "--mysql",
@@ -105,7 +105,7 @@ Run `mysql-mcp` as an HTTP server for remote deployments instead of using stdio:
 
 ```bash
 # Local installation
-npx -y @writenotenow/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 
 # Docker with port mapping
 docker run -p 3001:3001 \
@@ -201,7 +201,7 @@ For security, use environment variables instead of connection strings:
   "mcpServers": {
     "mysql-mcp": {
       "command": "npx",
-      "args": ["-y", "@writenotenow/mysql-mcp", "--transport", "stdio"],
+      "args": ["-y", "@neverinfamous/mysql-mcp", "--transport", "stdio"],
       "env": {
         "MYSQL_HOST": "localhost",
         "MYSQL_PORT": "3306",

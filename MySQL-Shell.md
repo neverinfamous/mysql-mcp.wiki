@@ -1,7 +1,7 @@
 
 # MySQL Shell
 
-![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 
@@ -21,7 +21,7 @@
 - **Token Savings:** Maximize efficiency with token-optimized AI agent integrations.
 - **Zero-Downtime Operations:** Execute complex data migrations directly from the agent.
 - **Native Capabilities:** Command your infrastructure securely and enjoy seamless schema management.
-- **Full Access:** Leverage all 241 tools while maintaining secure data pipelines.
+- **Full Access:** Leverage all 200+ tools while maintaining secure data pipelines.
 ---
 ## Prerequisites
 

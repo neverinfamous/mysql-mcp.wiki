@@ -1,6 +1,6 @@
 # Unleash Enterprise Performance
 
-![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
 <br>
@@ -33,13 +33,13 @@ The `mysql2` connection pool configuration directly impacts concurrent tool exec
 
 ## 3. Tool Filtering Strategies
 
-Exposing all 241 tools to an LLM increases the system prompt payload. This costs more tokens and slows response time.
+Exposing all 200+ tools to an LLM increases the system prompt payload. This costs more tokens and slows response time.
 
 ### The Impact of Filters
 
 The `--tool-filter` CLI flag selectively mounts only needed tools.
 
-- **No filter (all 241 tools):** High latency, high token cost. Exceeds IDE limits.
+- **No filter (all 200+ tools):** High latency, high token cost. Exceeds IDE limits.
 - **`starter` (43 tools):** Recommended default. Core CRUD, JSON, text, and Code Mode.
 - **`dba-monitor` (43 tools):** For operations/DBA agents. Performance, monitoring, sys schema, optimization.
 - **`codemode` (1 tool):** Ultimate minimalism. One tool with full database API access.

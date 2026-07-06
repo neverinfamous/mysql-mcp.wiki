@@ -1,6 +1,6 @@
 # Token Economy: Instant Agent Personas
 
-![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
 <br>
@@ -76,7 +76,7 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
    - `starter,+spatial` → Enables starter AND spatial tools.
 
 2. **Legacy/Exclusion Mode:** Start with `-group`.
-   - `-schema` → Enables ALL 241 tools, then removes schema tools.
+   - `-schema` → Enables ALL 200+ tools, then removes schema tools.
    - **Warning:** This will exceed tool limits in most IDEs.
 
 **Syntax Reference:**
@@ -173,6 +173,6 @@ If you need fine-grained control, use individual groups:
 
 ## Learn More (See Also)
 
-- [[Tools]] - Complete list of all 241 tools
+- [[Tools]] - Complete list of all 200+ tools
 - [[Code-Mode]] - Code Mode API documentation
 - [[Configuration]] - MCP client configuration
