@@ -13,11 +13,10 @@
 
 ## 🚀 Value Proposition
 
-- **Build AI integrations instantly.**
-- **Empower agents with secure database access.**
-- **Execute complex logic via Code Mode.**
-- **Scale operations with robust connection pooling.**
-- **Leverage OAuth 2.1 for enterprise security.**
+- **Visualize all 241 tools instantly.**
+- **Test endpoints without writing code.**
+- **Debug connections and payloads visually.**
+- **Export working configurations directly.**
 
 > **Note:**
 

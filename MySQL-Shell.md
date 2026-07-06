@@ -13,11 +13,10 @@
 
 ## 🚀 Value Proposition
 
-- **Build AI integrations instantly.**
-- **Empower agents with secure database access.**
-- **Execute complex logic via Code Mode.**
-- **Scale operations with robust connection pooling.**
-- **Leverage OAuth 2.1 for enterprise security.**
+- **Execute complex data migrations.**
+- **Import/Export JSON and TSV instantly.**
+- **Dump and load massive instances seamlessly.**
+- **Run Python and JavaScript scripts natively.**
 
 Unlock the full potential of your database with our Enterprise-grade MySQL Shell integration. Execute efficient migrations and zero-downtime operations directly from the AI agent. Empower your AI agents with native capabilities to execute complex data operations seamlessly, command your infrastructure securely, enjoy seamless schema management, and access all 241 specialized tools. Maximize efficiency with token savings while maintaining a zero-trust architecture.
 ---
@@ -136,7 +135,7 @@ This exposes only the 10 MySQL Shell management tools.
 - **Token Optimization**: Added `summary`, `limit`, and `compact` flags across tools for reduced token usage.
 
 ### v3.0.2 Changes
-- **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()` (including success, error, code, category, suggestion, and recoverable fields). Never raw MCP exceptions. Errors include a `suggestion` field with remediation guidance and a `recoverable` flag for autonomous healing. These enriched error payloads are strictly enforced by Zod 4 Standard Schema compliant `z.preprocess()` boundaries to ensure predictable AI agent parsing. The result is a Deterministic ErrorResponse Schema (powered by Standard Schema).
+- **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()` (including success, error, code, category, suggestion, and recoverable fields). Never raw MCP exceptions. Errors include a `suggestion` field with remediation guidance and a `recoverable` flag for autonomous healing. These enriched error payloads are strictly enforced by Zod 3.24+ / Standard Schema compliant `z.preprocess()` boundaries to ensure predictable AI agent parsing. The result is a Deterministic ErrorResponse Schema (powered by Standard Schema).
 - **`mysqlsh_check_upgrade`** — Now returns structured results (`errorCount`, `warningCount`, `noticeCount`, `checksPerformed`, `serverVersion`, `targetVersion`) instead of `{ success: true }`.
 - **`mysqlsh_run_script`** — SQL scripts with comments now execute correctly (uses `--file` instead of `-e`).
 - **`mysqlsh_export_table`** — JSON format removed; only CSV and TSV are supported by MySQL Shell's `util.exportTable()`.

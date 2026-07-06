@@ -8,11 +8,10 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-- **Build AI integrations instantly.**
-- **Empower agents with secure database access.**
-- **Execute complex logic via Code Mode.**
-- **Scale operations with robust connection pooling.**
-- **Leverage OAuth 2.1 for enterprise security.**
+- **Deploy locally in seconds via NPX.**
+- **Spin up isolated Docker containers instantly.**
+- **Clone and build from source effortlessly.**
+- **Validate setups with zero-configuration health checks.**
 
 ## Check Your Prerequisites
 
@@ -71,7 +70,7 @@ For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/wri
 Test the server responds to MCP initialization:
 
 ```bash
-echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | node dist/cli.js --transport stdio --mysql mysql://user:pass@localhost/db
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | node dist/cli.js --transport stdio --mysql mysql://user:pass@localhost/db
 ```
 
 ## Expand Your Knowledge (Next Steps)

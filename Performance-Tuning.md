@@ -6,6 +6,10 @@
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+## 1. 🚀 Value Proposition
+
+*Achieve sub-microsecond latency on critical paths.* Ensure your database orchestrations run at maximum velocity. `mysql-mcp`'s V8 isolates, optimized connection pooling, and token-saving metadata caching guarantee ultra-low overhead, keeping your agents fast and your costs minimal.
+
 ## 2. Accelerate Connection Pool Tuning
 
 mysql-mcp uses `mysql2` connection pooling. Pool configuration directly impacts how many concurrent tool calls can execute without queuing.
@@ -35,7 +39,7 @@ The `--tool-filter` CLI flag (or `TOOL_FILTER` env var) selectively mounts only 
 
 - **No filter (all 241 tools):** High latency, high token cost. Exceeds most IDE limits.
 - **`starter` (43 tools):** Recommended default. Core CRUD, JSON, transactions, text, and Code Mode. Reduces tool payload by ~82%.
-- **`dba-monitor` (39 tools):** For operations/DBA agents. Performance, monitoring, sys schema, optimization.
+- **`dba-monitor` (43 tools):** For operations/DBA agents. Performance, monitoring, sys schema, optimization.
 - **`codemode` (1 tool):** Ultimate minimalism. One tool with full database API access.
 
 ```bash

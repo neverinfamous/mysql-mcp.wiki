@@ -9,11 +9,10 @@
 
 ## 🚀 Value Proposition
 
-- **Build AI integrations instantly.**
-- **Empower agents with secure database access.**
-- **Execute complex logic via Code Mode.**
-- **Scale operations with robust connection pooling.**
-- **Leverage OAuth 2.1 for enterprise security.**
+- **Automate complex database workflows.**
+- **Deploy expert-curated AI queries instantly.**
+- **Hydrate context with lazy-loaded resources.**
+- **Accelerate diagnostics without writing SQL.**
 
 ## Discover Workflows: Available Prompts (19 total)
 
