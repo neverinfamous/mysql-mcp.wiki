@@ -13,7 +13,11 @@
 
 ## 🚀 Value Proposition
 
-Transform your cluster monitoring with our enterprise-grade REST API integration. Manage, monitor, and route with low latency. Enforce zero-trust security while driving token savings across LLM operations.
+- **Build AI integrations instantly.**
+- **Empower agents with secure database access.**
+- **Execute complex logic via Code Mode.**
+- **Scale operations with robust connection pooling.**
+- **Leverage OAuth 2.1 for enterprise security.**
 ---
 ## Accelerate Deployment (Prerequisites)
 
@@ -140,7 +144,6 @@ mysqlrouter_passwd set /path/to/mysqlrouter.pwd router_admin
 ## Isolate Workloads: Router-Only Configuration
 
 If you only want Router tools (e.g., for a dedicated monitoring agent):
-```json
 ```json
 {
   "args": [

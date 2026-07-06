@@ -8,7 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-Maintain surgical precision over your AI agent's capabilities. With fine-grained tool filtering, you can seamlessly navigate restrictive AI IDE tool limits and ensure zero-token waste. Instantly tailor our comprehensive suite of 241 specialized tools into hyper-focused, domain-specific toolkits—optimizing context windows and empowering autonomous workflows to execute with unmatched efficiency and control.
+- **Build AI integrations instantly.**
+- **Empower agents with secure database access.**
+- **Execute complex logic via Code Mode.**
+- **Scale operations with robust connection pooling.**
+- **Leverage OAuth 2.1 for enterprise security.**
 
 ---
 
@@ -25,10 +29,36 @@ The easiest way to filter is using **whitelist mode** — simply specify the gro
       "command": "node",
       "args": [
         "C:/path/to/mysql-mcp/dist/cli.js",
+        "--transport",
+        "stdio",
+        "--mysql",
+        "mysql://user:<YOUR_PASSWORD>@localhost:3306/database",
+        "--tool-filter",
+        "starter"
+      ]
+    }
+  }
+}
+```
 
 **Starter + Spatial/GIS (__55__ tools):**
 ```json
-"--tool-filter", "starter,+spatial"
+{
+  "mcpServers": {
+    "mysql-mcp": {
+      "command": "node",
+      "args": [
+        "C:/path/to/mysql-mcp/dist/cli.js",
+        "--transport",
+        "stdio",
+        "--mysql",
+        "mysql://user:<YOUR_PASSWORD>@localhost:3306/database",
+        "--tool-filter",
+        "starter,+spatial"
+      ]
+    }
+  }
+}
 ```
 
 ---

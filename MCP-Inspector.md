@@ -13,9 +13,11 @@
 
 ## 🚀 Value Proposition
 
-Accelerate your development cycle by visually testing all 241 tools in real-time. Debug complex AI workflows, securely verify OAuth 2.1 integrations, and interactively inspect Code Mode executions with unprecedented clarity. With one-click configuration exports for instant IDE integration, the MCP Inspector transforms troubleshooting into a seamless, high-velocity experience.
-
-Use the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) to visually test and debug **mysql-mcp**. Test our Enterprise-grade toolkit interactively. Access all 241 specialized tools. Evaluate our Code Mode (`mysql_execute_code`). Code Mode dramatically reduces token usage (70–90%). Verify highly secure OAuth 2.1 integration. The Inspector provides an interactive web UI. Browse tools, resources, and prompts effortlessly.
+- **Build AI integrations instantly.**
+- **Empower agents with secure database access.**
+- **Execute complex logic via Code Mode.**
+- **Scale operations with robust connection pooling.**
+- **Leverage OAuth 2.1 for enterprise security.**
 
 > **Note:**
 

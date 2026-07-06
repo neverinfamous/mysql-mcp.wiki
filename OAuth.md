@@ -6,14 +6,6 @@
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-export MYSQLMCP_PORT=3001
-npx -y @neverinfamous/mysql-mcp --transport http --allowed-io-roots "/tmp" --mysql mysql://...
-```
-
-Clients must include `Authorization: Bearer <token>` on all requests. `/health` and `/` are exempt. Unauthenticated requests receive `401` with `WWW-Authenticate: Bearer` headers per RFC 6750.
-
-> **Priority:** When both `--auth-token` and `--oauth-enabled` are set, OAuth 2.1 takes precedence. The bearer token middleware is skipped when OAuth is active.
-
 ---
 
 ## Accelerate OAuth 2.1 Quick Start

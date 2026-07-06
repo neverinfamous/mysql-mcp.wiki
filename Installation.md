@@ -7,13 +7,12 @@
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
-Deploy the ultimate AI-native MySQL agent and instantly automate complex, mission-critical data operations. Accelerate enterprise database management by securely exposing 241 specialized tools directly to your AI workflows. 
 
-**mysql-mcp** is the premier Enterprise-grade MySQL MCP Server:
-- **Impenetrable Security**: Full OAuth 2.1 authentication and zero-trust execution.
-- **High-Performance**: Connection pooling and token-optimized payloads that slash AI execution costs.
-- **Cost Reduction**: Harness the revolutionary Code Mode (`mysql_execute_code`) to reduce token usage by 70–90%.
-- **Deterministic Reliability**: Rely on strict schema validation (`.safeParse()`) to guarantee autonomous, self-healing recovery across your entire infrastructure.
+- **Build AI integrations instantly.**
+- **Empower agents with secure database access.**
+- **Execute complex logic via Code Mode.**
+- **Scale operations with robust connection pooling.**
+- **Leverage OAuth 2.1 for enterprise security.**
 
 ## Check Your Prerequisites
 

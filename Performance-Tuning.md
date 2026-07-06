@@ -6,20 +6,6 @@
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-
-- **Production (stable schema): `30000` (30 seconds)**
-  Eliminates introspection overhead. AI agents receive cached metadata instantly.
-- **Active development: `5000`–`10000` (5–10 seconds)**
-  Keeps the AI agent in sync with schema changes while still reducing query volume.
-- **Disabled: `0`**
-  Every introspection call queries `INFORMATION_SCHEMA` live. Use only during active migration scripts.
-
-```bash
-export METADATA_CACHE_TTL_MS=30000
-```
-
-*You can manually bust the cache at any time using the `mysql_clear_cache` tool.*
-
 ## 2. Accelerate Connection Pool Tuning
 
 mysql-mcp uses `mysql2` connection pooling. Pool configuration directly impacts how many concurrent tool calls can execute without queuing.

@@ -13,7 +13,11 @@
 
 ## 🚀 Value Proposition
 
-Experience a paradigm shift in AI efficiency. **Code Mode** obliterates **70–90% of token costs**, resulting in massive monetary savings on your LLM API bills. We multiplex 241 tools into a lightning-fast V8 sandbox. Execute complex, multi-step orchestrations in one call. Eliminate massive back-and-forth token overhead. Enforce enterprise-grade security through Air-Gapped V8 Isolate Execution and execution speed.
+- **Build AI integrations instantly.**
+- **Empower agents with secure database access.**
+- **Execute complex logic via Code Mode.**
+- **Scale operations with robust connection pooling.**
+- **Leverage OAuth 2.1 for enterprise security.**
 
 **Code Mode** (`mysql_execute_code`) revolutionizes tool access. By multiplexing 241 database tools through a single isolated JavaScript sandbox, Code Mode eliminates multi-step execution latency and slashes token consumption. This represents a massive cost reduction for high-concurrency AI orchestrations, saving 70-90% in token overhead. All presets include it by default. We multiplexed all 241 tools into the single Code Mode sandbox.
 

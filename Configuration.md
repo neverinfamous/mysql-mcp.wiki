@@ -8,7 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-Seamlessly deploy **mysql-mcp** across any infrastructure with ultimate flexibility. Run locally via `stdio`. Scale out with streamable HTTP transports. Our zero-friction configuration adapts to your needs. Lock down connections with OAuth 2.1 and TLS. Manage high-performance connection pools effortlessly. Fine-tune parameters for blistering speed and safety.
+- **Build AI integrations instantly.**
+- **Empower agents with secure database access.**
+- **Execute complex logic via Code Mode.**
+- **Scale operations with robust connection pooling.**
+- **Leverage OAuth 2.1 for enterprise security.**
 
 This page covers MCP client configuration, environment variables, and database connection scenarios.
 
