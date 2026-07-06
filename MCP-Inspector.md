@@ -19,7 +19,14 @@
 ---
 ## Accelerate Your Testing (Quick Start)
 ```bash
-# Build mysql-mcp firstcd /path/to/mysql-mcppnpm run build# Launch Inspector with mysql-mcpnpx @modelcontextprotocol/inspector npx @neverinfamous/mysql-mcp \  --transport stdio \  --mysql mysql://user:password@localhost:3306/database
+# Build mysql-mcp first
+cd /path/to/mysql-mcp
+npm run build
+
+# Launch Inspector with mysql-mcp
+npx @modelcontextprotocol/inspector node dist/cli.js \
+  --transport stdio \
+  --mysql mysql://user:password@localhost:3306/database
 ```
 Open **http://localhost:5173** in your browser.
 ---
@@ -42,7 +49,17 @@ Open **http://localhost:5173** in your browser.
 ---
 ## Optimize With Tool FilteringTest with specific tool subsets:
 ```bash
-# Test with starter tools only (43 tools)npx @modelcontextprotocol/inspector npx @neverinfamous/mysql-mcp \  --transport stdio \  --mysql mysql://user:pass@localhost:3306/db \  --tool-filter "starter"# Test with DBA Monitoring tools (43 tools)npx @modelcontextprotocol/inspector npx @neverinfamous/mysql-mcp \  --transport stdio \  --mysql mysql://user:pass@localhost:3306/db \  --tool-filter "dba-monitor"
+# Test with starter tools only (43 tools)
+npx @modelcontextprotocol/inspector node dist/cli.js \
+  --transport stdio \
+  --mysql mysql://user:pass@localhost:3306/db \
+  --tool-filter "starter"
+
+# Test with DBA Monitoring tools (43 tools)
+npx @modelcontextprotocol/inspector node dist/cli.js \
+  --transport stdio \
+  --mysql mysql://user:pass@localhost:3306/db \
+  --tool-filter "dba-monitor"
 ```
 
 ---
@@ -56,4 +73,6 @@ Open **http://localhost:5173** in your browser.
 ```
 
 ---
-## Expand Your Knowledge- [[Tools]] - Complete tool list- [[Code-Mode]] - Code Mode documentation### External Resources- [MCP Inspector GitHub](https://github.com/modelcontextprotocol/inspector)- [MCP Inspector Documentation](https://modelcontextprotocol.io/docs/tools/inspector)- [MCP Debugging Guide](https://modelcontextprotocol.io/docs/tools/debugging)
+## Expand Your Knowledge- [[Tools]] - Complete tool list- [[Code-Mode]] - Code Mode documentation
+
+### External Resources- [MCP Inspector GitHub](https://github.com/modelcontextprotocol/inspector)- [MCP Inspector Documentation](https://modelcontextprotocol.io/docs/tools/inspector)- [MCP Debugging Guide](https://modelcontextprotocol.io/docs/tools/debugging)

@@ -81,7 +81,9 @@
 | `mysqlsh_check_upgrade` | User needs RELOAD, PROCESS, SELECT privileges |
 | `mysqlsh_dump_*` / `mysqlsh_load_dump` | Shell version should match server version |
 ---
-## Optimize Your Setup: Setting Up MySQL Shell### 1. Verify Installation
+## Optimize Your Setup: Setting Up MySQL Shell
+
+### 1. Verify Installation
 ```bashmysqlsh
  --version# Expected: mysqlsh   Ver 8.0.x for ...
 ```
@@ -147,11 +149,15 @@ This exposes only the 10 MySQL Shell management tools.
 ---
 ## Expand Your Knowledge (See Also)- [[Tools]] - Complete tool list- [[Tool-Filtering]] - Custom tool filtering- [[Configuration]] - General configuration
 ---
-## Track Innovations (Version History)### v3.2.2 Updates
+## Track Innovations (Version History)
+
+### v3.2.2 Updates
 - **Enterprise Security**: Implemented OAuth 2.1 validator middleware to secure powerful Shell operations.
 - **Improved Testing**: Strengthened anti-hallucination guardrails across coordinator workflows (including strict list_dir requirements and task.md checklists).
-- **Token Optimization**: Added `summary`, `limit`, and `compact` flags across tools for reduced token usage.### v3.0.2 Changes
-- **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()` (including success, error, code, category, suggestion, and recoverable fields). Never raw MCP exceptions. Errors include a `suggestion` field with remediation guidance and a `recoverable` flag for autonomous healing. These enriched error payloads are strictly enforced by Standard Schema compliant Zod 4 validation boundaries. The result is a Deterministic ErrorResponse Schema (powered by Standard Schema).
+- **Token Optimization**: Added `summary`, `limit`, and `compact` flags across tools for reduced token usage.
+
+### v3.0.2 Changes
+- **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()` (including success, error, code, category, suggestion, and recoverable fields). Never raw MCP exceptions. Errors include a `suggestion` field with remediation guidance and a `recoverable` flag for autonomous healing. These enriched error payloads are strictly enforced by Standard Schema compliant Zod 3 validation boundaries. The result is a Deterministic ErrorResponse Schema (powered by Standard Schema).
 - **`mysqlsh_check_upgrade`** — Now returns structured results (`errorCount`, `warningCount`, `noticeCount`, `checksPerformed`, `serverVersion`, `targetVersion`) instead of `{ success: true }`.
 - **`mysqlsh_run_script`** — SQL scripts with comments now execute correctly (uses `--file` instead of `-e`).
 - **`mysqlsh_export_table`** — JSON format removed; only CSV and TSV are supported by MySQL Shell's `util.exportTable()`.
