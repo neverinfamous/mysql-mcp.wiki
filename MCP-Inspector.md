@@ -1,11 +1,11 @@
 
-# Total Visibility: The MCP Inspector
+# Visual Debugging Paradigm: The MCP Inspector
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 
-![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-23-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 
@@ -52,7 +52,7 @@ npx @modelcontextprotocol/inspector http://localhost:3001/sse
 |-----|------------|
 | **Tools** | Browse all 241 tools, view schemas, test with custom inputs |
 | **Resources** | View all 23 observability resource endpoints and their current content |
-| **Prompts** | Test all 19 prompts with custom arguments |
+| **Prompts** | Test all 23 prompts with custom arguments |
 | **Notifications** | View server logs and notifications in real-time |
 
 ---
@@ -91,7 +91,7 @@ docker run --rm --network host ghcr.io/modelcontextprotocol/inspector:latest
 # Then configure it to connect to your mysql-mcp instance
 ```
 
-> **Tip:** When testing Streamable HTTP transport endpoints manually (e.g., via `curl`), you must include the `-H "Mcp-Session-Id"` header obtained from the `/mcp` initialize response. The MCP Inspector automatically manages this session negotiation for you.
+> **Tip:** When testing Streamable HTTP transport endpoints manually (e.g., via `curl`), you should connect to the Server-Sent Events (SSE) endpoint at `/sse` rather than `/mcp` with `Mcp-Session-Id`. The MCP Inspector automatically manages this session negotiation for you.
 
 ---
 ## Expand Your Knowledge

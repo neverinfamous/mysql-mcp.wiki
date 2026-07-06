@@ -5,7 +5,7 @@
 
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 
-![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-23-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 
@@ -257,7 +257,7 @@ npx -y @writenotenow/mysql-mcp \
   --mysql mysql://user:password@localhost:3306/database \
   --oauth-enabled \
   --oauth-issuer http://localhost:8080/realms/mysql-mcp \
-  --oauth-audience mysql-mcp
+  --oauth-audience mysql-mcp-client
 ```
 See the [[OAuth]] page for complete setup instructions.
 ---

@@ -2,7 +2,7 @@
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-23-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
@@ -271,7 +271,7 @@ For security, use environment variables instead of connection strings:
 | `OAUTH_ISSUER`       | `http://localhost:8080/realms/mysql-mcp` | OAuth issuer URL (local development default)                   |
 | `OAUTH_AUDIENCE`     | `mysql-mcp-client` | OAuth audience                                                 |
 | `OAUTH_JWKS_URI`     | -           | JWKS URI (auto-discovered)                                     |
-| `OAUTH_CLOCK_TOLERANCE` | -        | Clock tolerance in seconds                                     |
+| `OAUTH_CLOCK_TOLERANCE` | `60`       | Clock tolerance in seconds                                     |
 
 
 

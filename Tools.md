@@ -1,8 +1,8 @@
-# The most comprehensive MySQL arsenal ever built for AI
+# Unleash Full Power: The most comprehensive MySQL arsenal ever built for AI
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-23-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
@@ -18,25 +18,25 @@ Complete list of all **241 tools** across 28 specialized groups designed to hand
 
 > **Hero Feature: Code Mode** - Execute JavaScript in a secure sandbox with direct access to all MySQL tools for 70-90% token savings and ultra-fast data processing.
 >
-> **Core Features:** Features include **OAuth 2.1** for security, **Code Mode** for execution speed, and **Connection Pooling** for performance. Every tool returns structured `{success, error, code, category, suggestion, recoverable}` responses.
+> **Core Features:** Features include **OAuth 2.1** for security, **Code Mode** for execution speed, and **Connection Pooling** for performance. Every tool returns structured `{success: false, error, code, category, suggestion, recoverable}` payloads for Error Responses.
 
 ---
 
 ## Core Database (12 tools)
 
-| Tool                   | Description                           |
-| ---------------------- | ------------------------------------- |
-| `mysql_read_query`     | Execute SELECT with parameter binding |
-| `mysql_write_query`    | Execute INSERT/UPDATE/DELETE          |
-| `mysql_list_tables`    | List tables with metadata             |
-| `mysql_describe_table` | Get column definitions                |
-| `mysql_create_table`   | CREATE TABLE with engine/charset      |
-| `mysql_drop_table`         | DROP TABLE with IF EXISTS               |
-| `mysql_create_index`       | CREATE INDEX (BTREE, HASH, FULLTEXT)    |
-| `mysql_get_indexes`        | SHOW INDEX FROM table                   |
-| `mysql_enable_versioning`  | Enable OCC on a table                   |
-| `mysql_disable_versioning` | Disable OCC on a table                  |
-| `mysql_check_version`      | Get current _version of a row           |
+| Tool                       | Description                                                                            |
+| -------------------------- | -------------------------------------------------------------------------------------- |
+| `mysql_read_query`         | Execute SELECT with parameter binding                                                  |
+| `mysql_write_query`        | Execute INSERT/UPDATE/DELETE                                                           |
+| `mysql_list_tables`        | List tables with metadata                                                              |
+| `mysql_describe_table`     | Get column definitions                                                                 |
+| `mysql_create_table`       | CREATE TABLE with engine/charset                                                       |
+| `mysql_drop_table`         | DROP TABLE with IF EXISTS                                                              |
+| `mysql_create_index`       | CREATE INDEX (BTREE, HASH, FULLTEXT)                                                   |
+| `mysql_get_indexes`        | SHOW INDEX FROM table                                                                  |
+| `mysql_enable_versioning`  | Enable OCC on a table                                                                  |
+| `mysql_disable_versioning` | Disable OCC on a table                                                                 |
+| `mysql_check_version`      | Get current _version of a row                                                          |
 | `mysql_conditional_update` | Update row conditionally based on version. **v3.2.0:** aliases for data and conditions |
 
 ---
@@ -217,15 +217,15 @@ Complete list of all **241 tools** across 28 specialized groups designed to hand
 
 ## Admin (9 tools)
 
-| Tool                   | Description              |
-| ---------------------- | ------------------------ |
-| `mysql_optimize_table` | OPTIMIZE TABLE           |
-| `mysql_analyze_table`  | ANALYZE TABLE statistics |
-| `mysql_check_table`    | CHECK TABLE integrity    |
-| `mysql_repair_table`   | REPAIR TABLE (MyISAM)    |
-| `mysql_flush_tables`   | FLUSH TABLES             |
-| `mysql_kill_query`     | KILL connection/query    |
-| `mysql_append_insight` | Append insight to log    |
+| Tool                   | Description                                                                   |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| `mysql_optimize_table` | OPTIMIZE TABLE                                                                |
+| `mysql_analyze_table`  | ANALYZE TABLE statistics                                                      |
+| `mysql_check_table`    | CHECK TABLE integrity                                                         |
+| `mysql_repair_table`   | REPAIR TABLE (MyISAM)                                                         |
+| `mysql_flush_tables`   | FLUSH TABLES                                                                  |
+| `mysql_kill_query`     | KILL connection/query                                                         |
+| `mysql_append_insight` | Append insight to log. Feeds the `mysql://insights` resource                  |
 | `mysql_server_config`  | Manage server configs. **v3.2.0:** action required, audit default limit fixed |
 | `mysql_audit_search`   | Search and filter system audit logs. **v3.2.0:** requires at least one filter |
 

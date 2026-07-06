@@ -2,7 +2,7 @@
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-23-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
@@ -17,7 +17,7 @@ Our Adaptive Instruction Architecture statically compiles modular markdown into 
 ## ⚡ Unlock Core Capabilities
 - **241 Specialized Tools** distributed across **28 Tool Groups** to handle everything from CRUD to Spatial analysis.
 - **16 Shortcuts** (Tool Filtering) to easily configure context-friendly setups.
-- **23 Observability Resources** and **19 AI-Powered Prompts** to empower proactive agent workflows.
+- **23 Observability Resources** and **23 AI-Powered Prompts** to empower proactive agent workflows.
 
 ## 🏗️ Scale Infrastructure Seamlessly
 - **Code Mode Execution**: Powered by an `isolated-vm` sandbox, massively reducing token overhead—translating to massive cost savings for enterprise scaling—with a configurable payload cap (default 100KB, up to 50MB) and built-in rate limiting.

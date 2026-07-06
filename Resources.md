@@ -1,14 +1,14 @@
-# Resources
+# 📡 Deep Data Telemetry: Autonomous Resources
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-23-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-Resources provide a read-only view of your database's live state. Enable workflows with telemetry, metadata extraction, and anomaly detection without consuming tool execution tokens.
+Deep data telemetry feeds autonomous resources, providing a read-only view of your database's live state. Enable autonomous workflows with deep telemetry, metadata extraction, and continuous anomaly detection without consuming tool execution tokens.
 
 ### Core Resources: Essential Intelligence
 

@@ -30,7 +30,7 @@
 ### 🤖 AI Integration
 
 - [Resources (23)](Resources)
-- [Prompts (19)](Prompts)
+- [Prompts (23)](Prompts)
 
 ---
 

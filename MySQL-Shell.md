@@ -1,11 +1,11 @@
 
-# MySQL Shell Configuration
+# Zero-Downtime Data Gravity: MySQL Shell Configuration
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 
-![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-23-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 
@@ -37,12 +37,12 @@
 | `mysqlsh_version` | Get MySQL Shell version and installation status | `summary`, `limit`, `compact` |
 | `mysqlsh_check_upgrade` | Check server upgrade compatibility | `targetVersion`, `summary`, `limit`, `compact` |
 | `mysqlsh_export_table` | Export table to file (CSV, TSV) | `schema`, `table`, `file`, `summary`, `limit`, `compact` |
-| `mysqlsh_import_table` | Parallel table import from file. **v2.1:** `updateServerSettings` auto-enables `local_infile` | `file`, `schema`, `table`, `updateServerSettings`, `summary`, `limit`, `compact` |
+| `mysqlsh_import_table` | Parallel table import from file. `updateServerSettings` auto-enables `local_infile` | `file`, `schema`, `table`, `updateServerSettings`, `summary`, `limit`, `compact` |
 | `mysqlsh_import_json` | Import JSON documents to collection or table | `file`, `schema`, `collection`, `summary`, `limit`, `compact` |
 | `mysqlsh_dump_instance` | Dump entire MySQL instance | `outputDir`, `ddlOnly`, `summary`, `limit`, `compact` |
-| `mysqlsh_dump_schemas` | Dump selected schemas. **v2.1:** `ddlOnly` dumps only DDL | `schemas`, `outputDir`, `ddlOnly`, `summary`, `limit`, `compact` |
-| `mysqlsh_dump_tables` | Dump specific tables. **v2.1:** `all` controls trigger inclusion | `schema`, `tables`, `outputDir`, `all`, `summary`, `limit`, `compact` |
-| `mysqlsh_load_dump` | Load MySQL Shell dump. **v2.1:** `updateServerSettings` auto-enables `local_infile` | `dumpDir`, `updateServerSettings`, `summary`, `limit`, `compact` |
+| `mysqlsh_dump_schemas` | Dump selected schemas. `ddlOnly` dumps only DDL | `schemas`, `outputDir`, `ddlOnly`, `summary`, `limit`, `compact` |
+| `mysqlsh_dump_tables` | Dump specific tables. `all` controls trigger inclusion | `schema`, `tables`, `outputDir`, `all`, `summary`, `limit`, `compact` |
+| `mysqlsh_load_dump` | Load MySQL Shell dump. `updateServerSettings` auto-enables `local_infile` | `dumpDir`, `updateServerSettings`, `summary`, `limit`, `compact` |
 | `mysqlsh_run_script` | Execute JS/Python/SQL script via MySQL Shell | `code`, `language`, `summary`, `limit`, `compact` |
 
 💡 **All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
@@ -51,7 +51,7 @@
 
 | Tool | Requirements |
 |------|--------------|
-| `mysqlsh_import_json` | Requires X Protocol (port 33060) for collection imports. **v3.0:** NDJSON format only |
+| `mysqlsh_import_json` | Requires X Protocol (port 33060) for collection imports. NDJSON format only |
 | `mysqlsh_load_dump` | Requires `local_infile=ON` in MySQL Server config. Use `updateServerSettings` to auto-enable it for a zero-friction developer experience. |
 | `mysqlsh_check_upgrade` | User needs RELOAD, PROCESS, SELECT privileges |
 | `mysqlsh_dump_*` / `mysqlsh_load_dump` | Shell version should match server version |

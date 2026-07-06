@@ -6,7 +6,7 @@
 
 _Enterprise-grade MySQL MCP Server with OAuth 2.1, 241 Specialized Tools, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
 
-[![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp) [![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/mysql-mcp)](https://hub.docker.com/r/writenotenow/mysql-mcp) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp) [![Docker Pulls](https://img.shields.io/docker/pulls/neverinfamous/mysql-mcp)](https://hub.docker.com/r/neverinfamous/mysql-mcp) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 <br>
 [![Version](https://img.shields.io/github/v/release/neverinfamous/mysql-mcp?color=green&label=version)](https://github.com/neverinfamous/mysql-mcp/releases/latest) [![MCP](https://img.shields.io/badge/MCP-Ready-blue)](https://modelcontextprotocol.io)
 
@@ -14,7 +14,7 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, 241 Specialized Tools, and Co
 
 ## 🤔 Discover mysql-mcp
 
-Powered by the Model Context Protocol, **mysql-mcp** delivers bulletproof deterministic error handling (powered by Zod 4's `.safeParse()` architecture) and seamless orchestration across **241 Specialized Tools**, empowering your AI to command mission-critical databases with absolute autonomy and precision. Monitor with **23 Observability Resources**. Navigate via **16 Shortcuts**. Automate with **19 AI-powered prompts**.
+Powered by the Model Context Protocol, **mysql-mcp** delivers bulletproof deterministic error handling (powered by Zod 4's `.safeParse()` architecture) and seamless orchestration across **241 Specialized Tools**, empowering your AI to command mission-critical databases with absolute autonomy and precision. Monitor with **23 Observability Resources**. Navigate via **16 Shortcuts**. Automate with **23 AI-powered prompts**.
 
 ## 🔥 Unleash Enterprise AI Superpowers
 
@@ -30,13 +30,13 @@ The Definitive Enterprise MySQL MCP Server: Engineered for uncompromising AI aut
 | [[Tools]] | Complete list of all 241 tools                  |
 | [[Code-Mode]]      | Sandboxed code execution (`mysql_execute_code`) (Up to 90% token savings) |
 | [[Resources]]      | Database observability (23 resources)           |
-| [[Prompts]]        | AI-powered workflows (19 prompts)               |
+| [[Prompts]]        | AI-powered workflows (23 prompts)               |
 | [[Audit-Trail]]    | JSONL forensic logging & token metrics          |
 
 ## 📦 Deploy Instantly
 
 - **PNPM**: `pnpm add -g @neverinfamous/mysql-mcp` (recommended)
-- **Docker**: `docker run -i --rm -e MYSQL_HOST=host.docker.internal -e MYSQL_USER=user -e MYSQL_PASSWORD=password -e MYSQL_DATABASE=database writenotenow/mysql-mcp:latest`
+- **Docker**: `docker run -i --rm -e MYSQL_HOST=host.docker.internal -e MYSQL_USER=user -e MYSQL_PASSWORD=password -e MYSQL_DATABASE=database neverinfamous/mysql-mcp:latest`
 
 ## 🔥 Leverage Core Features
 
@@ -48,7 +48,7 @@ The Definitive Enterprise MySQL MCP Server: Engineered for uncompromising AI aut
 - **Audit Trail & Token Logging** — JSONL forensic logging with pre-mutation snapshots
 - **23 Observability Resources** for database observability
 - **16 Shortcuts** for rapid tool filtering
-- **19 AI-Powered Prompts** for guided workflows
+- **23 AI-Powered Prompts** for guided workflows
 - **Native Sandbox Isolation** — Code Mode (`mysql_execute_code`) executes in a native isolated-vm V8 instance with synchronous callbacks, enforced heap limits, Code Mode payload limits, and hard timeouts
 - **Token-Optimized Payloads** — Tools with large responses offer optional `summary`, `limit`, and `compact` flags to reduce token usage
 - **Tool Filtering Shortcuts** (starter, dev-power, dba-monitor, etc.)
