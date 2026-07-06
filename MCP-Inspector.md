@@ -13,7 +13,7 @@
 
 ## 💎 Value Proposition
 
-The enterprise-grade MySQL integration for AI agents. Drastically reduce LLM token overhead with sandboxed Code Mode execution, scale seamlessly with built-in connection pooling, and enforce zero-trust security via strict OAuth 2.1 access controls.
+MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
 
 > **Note:**
 
@@ -88,7 +88,7 @@ docker run --rm --network host ghcr.io/modelcontextprotocol/inspector:latest
 # Then configure it to connect to your mysql-mcp instance
 ```
 
-> **Note:** The Docker image uses the `writenotenow` namespace, whereas the GitHub repo and NPM package use `neverinfamous`.
+
 
 > **Tip:** When manually testing HTTP transport endpoints, connect to the `/sse` endpoint instead of `/mcp`. The Inspector manages session negotiation for you.
 

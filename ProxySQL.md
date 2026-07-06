@@ -9,7 +9,7 @@
 
 ## 💎 Value Proposition
 
-The enterprise-grade MySQL integration for AI agents. Drastically reduce LLM token overhead with sandboxed Code Mode execution, scale seamlessly with built-in connection pooling, and enforce zero-trust security via strict OAuth 2.1 access controls.
+MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
 
 ---
 
@@ -111,14 +111,7 @@ This exposes only the 11 ProxySQL tools.
 
 ---
 
-## Track Innovations (Version History)
 
-### v3.0.2 Changes
-
-- **`proxysql_status`** — New `summary` mode returns only key metrics. It reduces payload from ~4KB to ~500B.
-- **`proxysql_global_variables`** — Added `limit` and `like` filter. We automatically redact variables containing passwords. Response includes `totalVarsAvailable` count.
-- **`proxysql_runtime_status`** — New `summary` mode. Credential redaction for admin variables. Full admin variable listing (removed 20-row truncation).
-- **`proxysql_memory_stats`** — Added `count` field to response.
 
 ---
 

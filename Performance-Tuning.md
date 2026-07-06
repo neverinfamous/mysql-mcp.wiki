@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 1. 💎 Value Proposition
 
-The enterprise-grade MySQL integration for AI agents. Drastically reduce LLM token overhead with sandboxed Code Mode execution, scale seamlessly with built-in connection pooling, and enforce zero-trust security via strict OAuth 2.1 access controls.
+MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
 
 ## 2. 🌊 Connection Pooling
 
@@ -86,7 +86,7 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 ### Workflow
 
 1. **Identify slow queries** via `mysql_slow_queries` or `mysql_sys_statement_summary`.
-2. **Analyze the plan** with the `mysql_explain_analyze` tool for actual execution metrics.
+2. **Analyze the plan** with the `mysql_explain` tool for actual execution metrics.
 3. **Check for missing indexes** with `mysql_index_recommendation`.
 4. **Verify improvements** by re-running `mysql_explain` after adding indexes.
 

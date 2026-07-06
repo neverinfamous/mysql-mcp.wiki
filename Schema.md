@@ -8,17 +8,17 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 💎 Value Proposition
 
-The enterprise-grade MySQL integration for AI agents. Drastically reduce LLM token overhead with sandboxed Code Mode execution, scale seamlessly with built-in connection pooling, and enforce zero-trust security via strict OAuth 2.1 access controls.
+MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
 
 ## Reliable Data Processing: Handling Invalid Inputs
 
-We treat schema validation as a strict data boundary. We strictly validate every input parameter. We use `z.coerce` to fix LLM hallucinations, ensuring reliable workflows.
+We treat schema validation as a strict data boundary. We strictly validate every input parameter, ensuring reliable workflows.
 
 ## Enforce Reliability: Enterprise Validation Rules
 
 We strictly enforce these schemas at the MCP boundary for secure integrations:
 
-1. **Strict Error Responses**: Failing tools return structured error responses. Errors extend `MySQLMcpError` and use `formatHandlerError()`. Our design prevents unhandled exceptions, empowering autonomous workflows. The schema is:
+1. **Strict Error Responses**: Failing tools return structured error responses. Errors extend `MySQLMcpError` and use `formatHandlerError()`. This empowers autonomous workflows. The schema is:
    `{ success: false, error: string, code: string, category: string, suggestion: string, recoverable: boolean }`
 2. **Deterministic Table Queries**: Table queries return `{ exists: false, table: string }` for missing tables. This enables graceful fallback handling in AI workflows.
 3. **Sandboxed File Operations**: We bound file interactions using `ALLOWED_IO_ROOTS`. This prevents directory traversal and ensures isolated, secure execution.

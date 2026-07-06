@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 💎 Value Proposition
 
-The enterprise-grade MySQL integration for AI agents. Drastically reduce LLM token overhead with sandboxed Code Mode execution, scale seamlessly with built-in connection pooling, and enforce zero-trust security via strict OAuth 2.1 access controls.
+MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
 
 Our Capacity Planning framework supports resilience during multi-agent orchestration. You can seamlessly scale for high-throughput workloads. Enforce optimized vector indexing. Optimize token budgets using precision Code Mode scaling.
 
@@ -96,7 +96,7 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 
 Passing raw results to an LLM context window causes scaling bottlenecks in MCP servers.
 
-- **Code Mode is your primary defense against context bloat:** Use `mysql_execute_code` for data aggregation. Do not fetch 10,000 rows to find anomalies. Instruct your agent to write a script. Process rows inside the V8 sandbox. We enforce strict `isolated-vm` restrictions, payload caps, and rate limits. Return only summaries.
+- **Code Mode is your primary defense against context bloat:** Use `mysql_execute_code` for data aggregation. Fetching 10,000 rows to find anomalies wastes tokens. Instead, instruct your agent to write a script and process rows inside the V8 sandbox. We enforce strict `isolated-vm` restrictions, payload caps, and rate limits. Return only summaries.
 - **Default limit:** mysql-mcp enforces a default `LIMIT 50` on `mysql_read_query`.
 - **Cursor pagination:** Use the `cursor` parameter for scanning large tables instead of `OFFSET`. `OFFSET 100000` forces MySQL to scan and discard 100,000 rows. Cursor pagination uses keyset ordering. This executes in O(1) time on indexed columns.
 - **Token-saving flags:** Many tools support `compact`, `summary`, and `limit` flags. These reduce YAML encoding overhead. Truncating tools return `limited` and `totalAvailable` flags. This informs agents about capped results.

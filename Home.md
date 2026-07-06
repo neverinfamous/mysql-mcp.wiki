@@ -14,21 +14,15 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, 200+ Specialized Tools, and C
 
 ## 💎 Value Proposition
 
-The enterprise-grade MySQL integration for AI agents. Drastically reduce LLM token overhead with sandboxed Code Mode execution, scale seamlessly with built-in connection pooling, and enforce zero-trust security via strict OAuth 2.1 access controls.
-
-- **Execute complex logic natively via Code Mode**, reducing LLM token consumption by up to 90%.
-- **Accelerate agentic workflows** with a comprehensive suite of 200+ specialized tools.
-- **Provision secure, sandboxed database access** engineered specifically for AI agents.
-- **Scale enterprise operations** seamlessly with highly optimized connection pooling.
-- **Ensure uncompromising security** with native OAuth 2.1 integration.
+MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
 
 ## ⚡ Optimize Database Operations
 
-The Model Context Protocol powers **mysql-mcp**. It delivers deterministic error handling using Zod 4's `.safeParse()`. It orchestrates 200+ specialized tools seamlessly. This empowers your AI to command databases autonomously. Monitor using 23 observability resources. Navigate via 16 shortcuts. Automate using 19 AI prompts.
+The Model Context Protocol powers **mysql-mcp**. It delivers deterministic error handling using Zod 4's Standard Schema implementation. It orchestrates 200+ specialized tools seamlessly. This empowers your AI to command databases autonomously. Monitor using 23 observability resources. Navigate via 16 shortcuts. Automate using 19 AI prompts.
 
 ## 🔥 Enhance AI Autonomy
 
-This is the definitive MySQL MCP server. We engineered it for AI autonomy, security, and scalability. It transforms legacy operations into high-velocity AI workflows. Minimize token overhead. Execute multi-step operations via V8 isolation. Lock down your infrastructure using OAuth 2.1 authentication.
+Engineered for AI autonomy, security, and scalability, this server modernizes database operations and empowers AI agents with enterprise-grade capabilities. Minimize token overhead. Execute multi-step operations via V8 isolation. Lock down your infrastructure using OAuth 2.1 authentication.
 
 ## 🚀 Access Quick Links
 

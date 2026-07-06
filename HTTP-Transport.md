@@ -13,13 +13,7 @@
 
 ## 💎 Value Proposition
 
-The enterprise-grade MySQL integration for AI agents. Drastically reduce LLM token overhead with sandboxed Code Mode execution, scale seamlessly with built-in connection pooling, and enforce zero-trust security via strict OAuth 2.1 access controls.
-
-- **Execute complex logic natively via Code Mode**, reducing LLM token consumption by up to 90%.
-- **Accelerate agentic workflows** with a comprehensive suite of 200+ specialized tools.
-- **Provision secure, sandboxed database access** engineered specifically for AI agents.
-- **Scale enterprise operations** seamlessly with highly optimized connection pooling.
-- **Ensure uncompromising security** with native OAuth 2.1 integration.
+MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
 
 Bridge modern and legacy AI clients with dual-protocol transport to future-proof your infrastructure. This page explains running `mysql-mcp` as an HTTP server supporting Streamable HTTP and legacy SSE.
 ---
@@ -243,7 +237,7 @@ MYSQL_DATABASE=production
 | `--pool-size` | `MYSQL_POOL_SIZE` | `10` | Maximum connection pool size |
 | `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | `30000` | Connection pool timeout in ms |
 | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | `0` | Connection pool queue limit |
-| — | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes |
+| — | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (up to 100MB) |
 | — | `MCP_REQUEST_TIMEOUT` | `120000` | Global request timeout in ms |
 | — | `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
 | — | `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms |
