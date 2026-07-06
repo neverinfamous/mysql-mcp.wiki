@@ -8,7 +8,7 @@
 
 ## 🚀 Value Proposition
 
-Empower your AI agents. Manage databases securely. Scale without limits. Save tokens.
+Empower your AI agents. Manage databases securely. Scale predictably across distributed environments. Save tokens.
 
 ---
 
@@ -41,7 +41,7 @@ Empower your AI agents. Manage databases securely. Scale without limits. Save to
 ### 🔐 Fortify Your Setup
 
 - [OAuth 2.1](OAuth)
-- [Zero-Hallucination Boundaries](Schema)
+- [Strict Schema Boundaries](Schema)
 - [Audit Trail](Audit-Trail)
 - [MCP Inspector](MCP-Inspector)
 

@@ -21,7 +21,7 @@
 - **Token Savings:** Maximize efficiency with token-optimized AI agent integrations.
 - **Safe Operations:** Execute complex data migrations directly from the agent.
 - **Native Capabilities:** Command your infrastructure securely and facilitate seamless schema management.
-- **Full Access:** Leverage all 200+ tools while maintaining secure data pipelines.
+- **Focused Access:** Leverage the `--tool-filter shell` profile to execute focused shell operations while maintaining secure data pipelines.
 ---
 ## Prerequisites
 
@@ -133,7 +133,7 @@ This exposes only the 10 MySQL Shell management tools.
 
 ## Safe Parsing
 
-The `mysqlsh_*` tools utilize Zod's `safeParse()` for robust input validation. This enforces strict schema boundaries and improves error handling for unexpected parameters, though semantic validation still depends on the database engine.
+The `mysqlsh_*` tools utilize Zod 4's `safeParse()` for robust input validation. This enforces strict Standard Schema specification boundaries and improves error handling for unexpected parameters, though semantic validation still depends on the database engine.
 
 ## Version History
 
@@ -143,7 +143,7 @@ The `mysqlsh_*` tools utilize Zod's `safeParse()` for robust input validation. T
 - **Token Optimization**: Added optional flags across tools for reduced token usage.
 
 ### v3.0.2 Changes
-- **Graceful error handling** — All errors extend `MySQLMcpError` and return an enriched `ErrorResponse`. We secure error payloads with Zod boundaries for predictable parsing.
+- **Graceful error handling** — All errors extend `MySQLMcpError` and return an enriched `ErrorResponse`. We secure error payloads with Zod 4 boundaries compliant with the Standard Schema specification for predictable parsing.
 - **`mysqlsh_check_upgrade`** — Now returns structured results instead of `{ success: true }`.
 - **`mysqlsh_run_script`** — SQL scripts with comments now execute correctly.
 - **`mysqlsh_export_table`** — JSON format removed; only CSV and TSV remain supported.

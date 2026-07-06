@@ -9,10 +9,11 @@
 
 ## 🚀 Value Proposition
 
-- **Secure agents with OAuth 2.1 authentication.**
-- **Enforce RFC-compliant authorization.**
-- **Integrate with Keycloak and other providers.**
-- **Apply granular scope constraints.**
+- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
+- **Build AI integrations instantly**.
+- **Empower agents with secure database access**.
+- **Scale operations with robust connection pooling**.
+- **Leverage OAuth 2.1** for enterprise security.
 
 ---
 

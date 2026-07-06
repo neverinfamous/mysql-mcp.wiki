@@ -17,6 +17,7 @@
 - **Automated fleet management.**
 - **Monitor metadata cache status in real-time.**
 - **Scale Read/Write workloads seamlessly.**
+- **Leverage OAuth 2.1 for enterprise security.**
 ---
 ## Prerequisites
 
@@ -100,6 +101,10 @@ require_realm=default_auth_realm
 # Generate password hash (prompts for password)
 mysqlrouter_passwd set /path/to/mysqlrouter.pwd router_admin
 ```
+
+### Option C: OAuth 2.1 Integration
+
+For enterprise deployments, MySQL Router operations can be secured using OAuth 2.1 validation. See the [[OAuth]] page for comprehensive setup instructions.
 
 ---
 ## Environment Configuration
@@ -200,7 +205,7 @@ mysqlsh --uri cluster_admin:password@localhost:3307 --js \
 - **Token Optimization**: Added optional flags across tools for reduced token usage.
 
 ### v3.0.2 Changes
-- **Graceful error handling** — All errors extend `MySQLMcpError` and return an enriched `ErrorResponse`. We secure error payloads with schema boundaries for predictable parsing.
+- **Graceful error handling** — All errors extend `MySQLMcpError` and return an enriched `ErrorResponse`. We secure error payloads with Zod 4 boundaries compliant with the Standard Schema specification for predictable parsing.
 - **`mysql_router_pool_status`** — Fixed description to accurately reflect actual API response fields (`idleServerConnections`, `stashedServerConnections`).
 ---
 ## See Also

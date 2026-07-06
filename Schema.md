@@ -8,9 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-*Secure AI integrations.* We enforce strict validation at every I/O boundary. Our architecture provides deterministic payloads and resilient workflows, avoiding raw exceptions.
-
-- **Safe Parsing**: Always use Zod's `.safeParse(input)` at I/O boundaries. It avoids throwing exceptions and handles invalid inputs gracefully.
+- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
+- **Build AI integrations instantly**.
+- **Empower agents with secure database access**.
+- **Scale operations with robust connection pooling**.
+- **Leverage OAuth 2.1** for enterprise security.
 
 ## Reliable Data Processing: Handling Invalid Inputs
 
@@ -25,9 +27,11 @@ We strictly enforce these schemas at the MCP boundary for secure integrations:
 2. **Deterministic Table Queries**: Table queries return `{ exists: false, table: string }` for missing tables. This enables graceful fallback handling in AI workflows.
 3. **Sandboxed File Operations**: We bound file interactions using `ALLOWED_IO_ROOTS`. This prevents directory traversal and ensures isolated, secure execution.
 4. **Standard Schema Interoperability**: Tools use Zod's Standard Schema implementation. This supports sophisticated aliases and type coercion while maintaining JSON Schema compatibility.
+5. **Static Schemas**: All schemas must be defined statically as constants at the module level.
+6. **Environment Validation**: Enforce the validation of `process.env` at startup using Zod.
 
 ## Build with Confidence: Integration Guide
 
 See the repository source for Zod schemas (`src/adapters/mysql/schemas/`). We recommend using Zod's `.safeParse(input)` to handle validation errors gracefully without exceptions.
 
-For runtime schema introspection, see the [Code Mode](Code-Mode) documentation. It lets you discover API parameters programmatically using the `.schema()` introspection method.
+For runtime schema introspection, see the [[Code-Mode]] documentation. It lets you discover API parameters programmatically using the `.schema()` introspection method.

@@ -8,13 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-- **Optimize token economy for AI workflows.**
-- **Reduce API costs by limiting context window bloat.**
-- **Prevent hallucinations.**
-- **Manage IDE tool limits.**
-- **Curate agent capabilities per session.**
-
-Optimize Your Token Economy: Dynamically inject context-aware agent personas. Optimize TTFT and prevent hallucinations by selectively mounting necessary tools. Use our curated shortcuts to balance capabilities.
+- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
+- **Build AI integrations instantly**.
+- **Empower agents with secure database access**.
+- **Scale operations with robust connection pooling**.
+- **Leverage OAuth 2.1** for enterprise security.
 
 ---
 
@@ -173,6 +171,6 @@ If you need fine-grained control, use individual groups:
 
 ## Learn More (See Also)
 
-- [Tools](Tools) - Complete list of all 200+ tools
-- [Code-Mode](Code-Mode) - Code Mode API documentation
-- [Configuration](Configuration) - MCP client configuration
+- [[Tools]] - Complete list of all 200+ tools
+- [[Code-Mode]] - Code Mode API documentation
+- [[Configuration]] - MCP client configuration

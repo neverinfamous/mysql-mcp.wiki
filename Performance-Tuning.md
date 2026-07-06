@@ -8,9 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 1. 🚀 Value Proposition
 
-- **Low Latency: Achieve minimal overhead on critical database paths.**
-- **Optimize your database orchestrations for high performance.**
-- **Keep agents fast and costs minimal with ultra-low token overhead.**
+- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
+- **Build AI integrations instantly**.
+- **Empower agents with secure database access**.
+- **Scale operations with robust connection pooling**.
+- **Leverage OAuth 2.1** for enterprise security.
 
 ## 2. 🌊 Connection Pooling
 
@@ -117,7 +119,7 @@ Our benchmarks confirm microsecond-level overhead on critical paths:
 
 Run `pnpm run bench` locally for full results on your hardware.
 
-> **Note:** Zod schemas compile lazily to maintain validation boundaries without impacting boot times.
+> **Note:** Zod schemas are defined statically for instant boot times.
 
 ---
 

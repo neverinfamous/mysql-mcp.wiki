@@ -14,7 +14,11 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, 200+ Specialized Tools, and C
 
 ## 🚀 Value Proposition
 
-Empower your AI agents. Manage databases securely. Scale without limits. Save tokens.
+- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
+- **Build AI integrations instantly**.
+- **Empower agents with secure database access**.
+- **Scale operations with robust connection pooling**.
+- **Leverage OAuth 2.1** for enterprise security.
 
 ## ⚡ Optimize Database Operations
 
@@ -28,14 +32,14 @@ This is the definitive MySQL MCP server. We engineered it for AI autonomy, secur
 
 | Resource           | Description                                     |
 | ------------------ | ----------------------------------------------- |
-| [Installation](Installation)   | Prerequisites and setup guide                   |
-| [Configuration](Configuration)  | Environment variables, MCP client configs       |
-| [Tool-Filtering](Tool-Filtering) | Reduce tool count for IDE limits                |
-| [Tools](Tools)             | Complete list of all 200+ tools                  |
-| [Code-Mode](Code-Mode)      | Sandboxed code execution (`mysql_execute_code`) (Up to 90% token savings) |
-| [Resources](Resources)      | Database observability (23 resources)           |
-| [Prompts](Prompts)        | AI-powered workflows (19 prompts)               |
-| [Audit-Trail](Audit-Trail)    | JSONL forensic logging & token metrics          |
+| [[Installation]]   | Prerequisites and setup guide                   |
+| [[Configuration]]  | Environment variables, MCP client configs       |
+| [[Tool-Filtering]] | Reduce tool count for IDE limits                |
+| [[Tools]]             | Complete list of all 200+ tools                  |
+| [[Code-Mode]]      | Sandboxed code execution (`mysql_execute_code`) (Up to 90% token savings) |
+| [[Resources]]      | Database observability (23 resources)           |
+| [[Prompts]]        | AI-powered workflows (19 prompts)               |
+| [[Audit-Trail]]    | JSONL forensic logging & token metrics          |
 
 ## 📦 Deploy Instantly
 
@@ -118,14 +122,14 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 
 | Topic              | Description                          |
 | ------------------ | ------------------------------------ |
-| [OAuth](OAuth)          | OAuth 2.1 enterprise authentication  |
-| [HTTP-Transport](HTTP-Transport) | Dual HTTP transport deployment guide |
-| [MySQL-Router](MySQL-Router)   | Configure MySQL Router tool access   |
-| [ProxySQL](ProxySQL)       | Configure ProxySQL admin access      |
-| [MySQL-Shell](MySQL-Shell)    | Configure MySQL Shell integration    |
-| [MCP-Inspector](MCP-Inspector)      | Visual debugging guide                                   |
-| [Capacity-Planning](Capacity-Planning)  | Database sizing, caching, maintenance, token budgets     |
-| [Performance-Tuning](Performance-Tuning) | Connection pools, query analysis, Code Mode efficiency   |
+| [[OAuth]]          | OAuth 2.1 enterprise authentication  |
+| [[HTTP-Transport]] | Dual HTTP transport deployment guide |
+| [[MySQL-Router]]   | Configure MySQL Router tool access   |
+| [[ProxySQL]]       | Configure ProxySQL admin access      |
+| [[MySQL-Shell]]    | Configure MySQL Shell integration    |
+| [[MCP-Inspector]]      | Visual debugging guide                                   |
+| [[Capacity-Planning]]  | Database sizing, caching, maintenance, token budgets     |
+| [[Performance-Tuning]] | Connection pools, query analysis, Code Mode efficiency   |
 
 ## 🚀 Track Innovations
 

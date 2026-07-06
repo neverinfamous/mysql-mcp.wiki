@@ -10,7 +10,7 @@
 
 - **Deploy seamlessly via Docker.**
 - **Empower agents with secure database access.**
-- **Maximize uptime with scale connection pooling.**
+- **Maximize uptime with scalable connection pooling.**
 - **Execute complex logic via Code Mode.**
 - **Leverage OAuth 2.1 for enterprise security.**
 
@@ -168,7 +168,7 @@ docker run -p 3001:3001 \
 | `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | Include sample data in pre-mutation snapshots       |
 | `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | Max table size in bytes for data capture            |
 | `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth 2.1 authentication                     |
-| `--oauth-issuer`          | `OAUTH_ISSUER`          | OAuth 2.1 issuer URL (default: http://localhost:8080/realms/mysql-mcp) |
+| `--oauth-issuer`          | `OAUTH_ISSUER`          | OAuth 2.1 issuer URL |
 | `--oauth-audience`        | `OAUTH_AUDIENCE`        | OAuth 2.1 audience (default: mysql-mcp-client)                         |
 | `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | JWKS URI (auto-discovered)                          |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | Clock tolerance in seconds                          |
@@ -247,7 +247,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQLMCP_PORT`      | `3001`      | HTTP port for http/sse transports (Alias: `PORT`)              |
 | `MCP_AUTH_TOKEN`     | -           | Simple bearer token for HTTP authentication                    |
 | `MCP_RATE_LIMIT_MAX` | `100`       | Max HTTP requests per minute per IP address                    |
-| `CODEMODE_RATE_LIMIT_MAX` | `60`       | Code Mode executions per minute per IP address (requires REDIS_URL for distributed tracking) |
+| `CODEMODE_RATE_LIMIT_MAX` | `60`       | Code Mode executions per minute per IP address (requires REDIS_URL for distributed tracking, falls back to in-memory) |
 | `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
 | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |
@@ -269,7 +269,7 @@ For security, use environment variables instead of connection strings:
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.1 authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
-| `OAUTH_ISSUER`       | `http://localhost:8080/realms/mysql-mcp` | OAuth issuer URL (local development default)                   |
+| `OAUTH_ISSUER`       | `-` | OAuth issuer URL                   |
 | `OAUTH_AUDIENCE`     | `mysql-mcp-client` | OAuth audience                                                 |
 | `OAUTH_JWKS_URI`     | -           | JWKS URI (auto-discovered)                                     |
 | `OAUTH_CLOCK_TOLERANCE` | `60`       | Clock tolerance in seconds                                     |

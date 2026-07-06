@@ -8,17 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-- **Equip AI with 200+ tools.**
-- **Automate DBA tasks.**
-- **Execute scripts via Code Mode.**
-- **Query performance schema.**
-- **Mitigate hallucinations via deterministic boundaries.**
-
-We designed all **200+ tools** across 28 groups to handle standard CRUD to Vector Search.
-
-> **Key Feature: Code Mode** - Execute JavaScript in a secure sandbox with direct MySQL tool access. This saves 70-90% in tokens and speeds up data processing.
->
-> **Core Features:** We include **OAuth 2.1** for security, **Code Mode**, and **Connection Pooling**. Every tool returns structured `{success: false, error, code, category, suggestion, recoverable}` payloads for errors.
+- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
+- **Build AI integrations instantly**.
+- **Empower agents with secure database access**.
+- **Scale operations with robust connection pooling**.
+- **Leverage OAuth 2.1** for enterprise security.
 
 ---
 

@@ -9,9 +9,11 @@
 
 ## 🚀 Value Proposition
 
-- **Empower AI with real-time ProxySQL telemetry. Route traffic, detect backend degradation, and orchestrate connection pools.**
-
-*Manage ProxySQL routing and analytics efficiently.* ProxySQL tools give AI agents real-time routing and health insights. This enables autonomous load balancing and performance tuning.
+- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
+- **Build AI integrations instantly**.
+- **Empower agents with secure database access**.
+- **Scale operations with robust connection pooling**.
+- **Leverage OAuth 2.1** for enterprise security.
 
 ---
 
@@ -33,7 +35,7 @@
 | `proxysql_query_digest`     | Get query digest statistics (top queries)                                                          |
 | `proxysql_connection_pool`  | Get connection pool statistics per server                                                          |
 | `proxysql_users`            | List configured MySQL users                                                                        |
-| `proxysql_global_variables` | Get global variables. **v3.0.2:** `limit`, `like` params; credential redaction                       |
+| `proxysql_global_variables` | Get global variables (mysql-* and admin-*). **v3.0.2:** `limit`, `like` params; credential redaction |
 | `proxysql_runtime_status`   | Get runtime configuration status. **v3.0.2:** `summary` mode; credential redaction                   |
 | `proxysql_memory_stats`     | Get memory usage metrics. **v3.0.2:** Added count field                                            |
 | `proxysql_commands`         | Execute LOAD/SAVE admin commands                                                                   |
@@ -48,7 +50,7 @@
 ProxySQL enables the admin interface by default on port 6032. Connect using:
 
 ```bash
-mysql -h128.0.0.1 -P6032 -uadmin -padmin
+mysql -h127.0.0.1 -P6032 -uadmin -padmin
 ```
 
 ---

@@ -12,7 +12,7 @@
 
 See [`code-map.md`](https://github.com/neverinfamous/mysql-mcp/blob/main/test-server/code-map.md) in the main repository for architecture, logic flows, and module trees.
 
-Our Adaptive Instruction Architecture compiles modular markdown into an ultra-lean artifact. We transmit pristine pointer strings to clients. This reduces token bloat. It unlocks dynamic help via `mysql://help` resources.
+Our Adaptive Instruction Architecture compiles modular markdown into a streamlined artifact. We transmit efficient pointer strings to clients. This reduces token bloat. It unlocks dynamic help via `mysql://help` resources.
 
 ## ⚡ Unlock Core Capabilities
 - **200+ Specialized Tools** distributed across **28 Tool Groups** to handle everything from CRUD to Spatial analysis.
@@ -32,5 +32,5 @@ Our Adaptive Instruction Architecture compiles modular markdown into an ultra-le
 - `fix(optimization)`: allow database-wide index audit in indexRecommendation by removing empty payload validation.
 - `test(http)`: streamable and http transport tests added.
 
-## 🛡️ Enforce Ironclad Security
+## 🛡️ Enforce Robust Security
 - **Dual-Schema Validation Pattern**: Tools use a Base schema for visibility. They use a Derived schema for parsing. This supports aliases without breaking JSON Schema. Integrates Standard Schema interfaces via Zod's safe parsing patterns to strictly enforce tool boundaries. This robustly rejects invalid or hallucinated payloads at the MCP boundary, ensuring predictable AI agent execution.

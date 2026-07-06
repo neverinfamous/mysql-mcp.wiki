@@ -9,10 +9,11 @@
 
 ## 🚀 Value Proposition
 
-- **Automate complex database workflows.**
-- **Deploy curated AI queries.**
-- **Provide context with lazy-loaded resources.**
-- **Accelerate diagnostics and troubleshooting without writing SQL.**
+- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
+- **Build AI integrations instantly**.
+- **Empower agents with secure database access**.
+- **Scale operations with robust connection pooling**.
+- **Leverage OAuth 2.1** for enterprise security.
 
 ## ⚡ Instant Workflows: Available Prompts (19)
 
@@ -127,5 +128,5 @@ Each guide includes prerequisites, installation steps, configuration commands, a
 
 ## Learn More (See Also)
 
-- [Tools](Tools) - Complete list of all 200+ tools
-- [Resources](Resources) - Database observability resources
+- [[Tools]] - Complete list of all 200+ tools
+- [[Resources]] - Database observability resources

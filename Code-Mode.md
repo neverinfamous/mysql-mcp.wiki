@@ -26,11 +26,11 @@ AI agents use single executions to reason faster, saving thousands of tokens. Co
 - **Synchronous Callbacks** — Host-side validation stops unauthorized API invocations.
 - **Frozen Prototypes** — The system freezes built-in prototypes to prevent dynamic escapes.
 - **Blocked Patterns** — Regex rules block unsafe operations like filesystem access.
-- **Hyper-Optimized Boundaries** — The system aborts large serializations to save tokens.
+- **Strict Payload Boundaries** — The system aborts large serializations to save tokens.
 - **Rate Limiting** — Redis distributes execution rate limits across IPs.
 - **Readonly Enforcement** — Write methods return structured errors under readonly mode.
 - **Hard Timeouts** — The engine synchronously terminates executions exceeding limits.
-- **Full API Access** — Agents access 28 tool groups via `mysql.*`. (e.g., `mysql.core.readQuery()`, `mysql.json.extract()`)
+- **Full API Access** — Agents access 27 tool groups via `mysql.*`. (e.g., `mysql.core.readQuery()`, `mysql.json.extract()`)
 
 **Note:** Code Mode requires ES2020 JavaScript. Imports and CommonJS `require()` are unavailable.
 ---
@@ -62,7 +62,7 @@ return results;
 
 ## 📚 Browse API Reference
 
-The `mysql` object exposes all other **28 tool groups** via the API:
+The `mysql` object exposes all **27** other tool groups via the API:
 
 | Group | Methods | Example |
 |-------|---------|---------|
@@ -183,7 +183,7 @@ You can run with only Code Mode enabled. This single tool provides access to 200
   }
 }
 ```
-This exposes only `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK. It composes queries and chains operations across all 28 groups. It returns exactly the required data in one execution. This mirrors Cloudflare's Code Mode pattern. It fixes token costs regardless of capability counts.
+This exposes only `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK. It composes queries and chains operations across all 27 groups. It returns exactly the required data in one execution. This mirrors Cloudflare's Code Mode pattern. It fixes token costs regardless of capability counts.
 ---
 ## 🔗 Explore Related Topics
 

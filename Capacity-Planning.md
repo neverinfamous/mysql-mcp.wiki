@@ -10,7 +10,7 @@
 
 Our Capacity Planning framework supports resilience during multi-agent orchestration. You can seamlessly scale for high-throughput workloads. Enforce optimized vector indexing. Optimize token budgets using precision Code Mode scaling.
 
-Mastering scaling characteristics unlocks peak performance. This secures massive datasets and high-concurrency AI orchestrations. This guide covers connection pool sizing and vector storage. It also details schema caching and maintenance. Maximize your token budget. Monitor your InnoDB buffer pool to guarantee flawless execution.
+Mastering scaling characteristics unlocks peak performance. This secures massive datasets and high-concurrency AI orchestrations. This guide covers connection pool sizing and vector storage. It also details schema caching and maintenance. Maximize your token budget. Monitor your InnoDB buffer pool to ensure reliable execution.
 
 ## 1. 🏊 Scale Connection Pooling
 
@@ -78,7 +78,7 @@ InnoDB does not automatically reclaim disk space from deleted rows. `OPTIMIZE TA
 
 ### Partitioned Tables
 
-Consider range partitioning for tables exceeding 50 GB or time-series segments. Use `mysql_partition_*` tools to manage them. Benefits:
+Consider range partitioning for tables exceeding 50 GB or time-series segments. Use the `mysql_partition_info` tool to manage them. Benefits:
 - Partition pruning reduces scan scope for time-bounded queries.
 - `ALTER TABLE ... DROP PARTITION` is instant compared to `DELETE FROM ... WHERE date < X`.
 
@@ -94,7 +94,7 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 
 Passing raw results to an LLM context window causes scaling bottlenecks in MCP servers.
 
-- **Code Mode is your primary shield:** Use `mysql_execute_code` for data aggregation. Do not fetch 10,000 rows to find anomalies. Instruct your agent to write a script. Process rows inside the V8 sandbox. We enforce strict `isolated-vm` restrictions, payload caps, and rate limits. Return only summaries.
+- **Code Mode is your primary defense against context bloat:** Use `mysql_execute_code` for data aggregation. Do not fetch 10,000 rows to find anomalies. Instruct your agent to write a script. Process rows inside the V8 sandbox. We enforce strict `isolated-vm` restrictions, payload caps, and rate limits. Return only summaries.
 - **Default limit:** mysql-mcp enforces a default `LIMIT 50` on `mysql_read_query`.
 - **Cursor pagination:** Use the `cursor` parameter for scanning large tables instead of `OFFSET`. `OFFSET 100000` forces MySQL to scan and discard 100,000 rows. Cursor pagination uses keyset ordering. This executes in O(1) time on indexed columns.
 - **Token-saving flags:** Many tools support `compact`, `summary`, and `limit` flags. These reduce YAML encoding overhead. Truncating tools return `limited` and `totalAvailable` flags. This informs agents about capped results.

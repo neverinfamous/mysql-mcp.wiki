@@ -18,6 +18,7 @@
 - **Enable high-velocity stateless JSON-RPC endpoints.**
 - **Leverage OAuth 2.1 for enterprise security.**
 - **Scale operations seamlessly across distributed autonomous agents.**
+- **Protect resources with configurable sliding-window rate limiting.**
 
 Bridge modern and legacy AI clients with dual-protocol transport to future-proof your infrastructure. This page explains running `mysql-mcp` as an HTTP server supporting Streamable HTTP and legacy SSE.
 ---
@@ -178,7 +179,7 @@ Enable `trustProxy` behind reverse proxies to read the client IP from `X-Forward
 
 ### Rate Limiting
 
-Default per-IP request throttling prevents abuse. The Transport Rate limiter uses a sliding window approach with deterministic cleanup. Redis distributes rate limiting across deployments if you provide `REDIS_URL`, with an in-memory fallback. (Note: This differs from the Code Mode rate limit).
+Default per-IP request throttling prevents abuse. The Transport Rate limiter uses a sliding window approach with deterministic cleanup. Redis distributes rate limiting across deployments if you provide `REDIS_URL`, with an in-memory fallback for both Transport and Code Mode rate limits.
 - **`/health` bypass** — The server handles health checks before rate limiting, ensuring monitoring probes always succeed.
 - **`Retry-After` header** — Rate-limited responses include a `Retry-After` header showing seconds until the window resets.
 - **Environment override** — Set `MCP_RATE_LIMIT_MAX` (default: 100) to customize the per-IP HTTP request limit. Set `CODEMODE_RATE_LIMIT_MAX` (default: 60) to customize the per-IP Code Mode execution limit.
@@ -213,9 +214,11 @@ MYSQL_DATABASE=production
 
 ### CLI Arguments
 
+> **Note:** This table only highlights HTTP-relevant arguments. See [[Configuration]] for the complete list of CLI arguments.
+
 | Argument | Environment Variable | Default | Description |
 |----------|----------------------|---------|-------------|
-| `--transport`, `-t` | `MCP_TRANSPORT` | `stdio` | Transport type (`stdio`, `http`, or `sse`) |
+| `--transport`, `-t` | `—` | `stdio` | Transport type (`stdio`, `http`, or `sse`) |
 | `--port` | `MYSQLMCP_PORT` | `3001` | HTTP server port |
 | `--server-host` | `MCP_HOST` | `localhost` | Host to bind HTTP transport to |
 | `--auth-token` | `MCP_AUTH_TOKEN` | — | Simple bearer token for HTTP auth |
@@ -229,13 +232,13 @@ MYSQL_DATABASE=production
 | `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth 2.1 audience |
 | `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | — | JWKS URI (auto-discovered) |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | 60 | Clock tolerance in seconds |
-| `--audit-log` | — | — | Enable JSONL forensic logging and tokens |
-| `--audit-backup` | — | `false` | Enable audit backups |
-| `--audit-reads` | — | `false` | Include read-scope tool calls in audit log |
-| `--audit-redact` | — | `false` | Redact sensitive arguments in audit log |
-| `--audit-log-max-size` | — | — | Max file size before rotation (bytes) |
-| `--audit-backup-data` | — | `false` | Include sample data in pre-mutation snaps |
-| `--audit-backup-max-size` | — | — | Max table size in bytes for data capture |
+| `--audit-log` | `AUDIT_LOG` | — | Enable JSONL forensic logging and tokens |
+| `--audit-backup` | `AUDIT_BACKUP` | `false` | Enable audit backups |
+| `--audit-reads` | `AUDIT_READS` | `false` | Include read-scope tool calls in audit log |
+| `--audit-redact` | `AUDIT_REDACT` | `false` | Redact sensitive arguments in audit log |
+| `--audit-log-max-size` | `AUDIT_LOG_MAX_SIZE` | — | Max file size before rotation (bytes) |
+| `--audit-backup-data` | `AUDIT_BACKUP_DATA` | `false` | Include sample data in pre-mutation snaps |
+| `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | — | Max table size in bytes for data capture |
 | `--pool-size` | `MYSQL_POOL_SIZE` | `10` | Maximum connection pool size |
 | `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | `30000` | Connection pool timeout in ms |
 | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | `0` | Connection pool queue limit |
