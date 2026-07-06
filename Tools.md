@@ -39,7 +39,7 @@ Complete list of all **241 tools** across groups.
 
 ---
 
-## Schema Management (10 tools)
+## Schema Management (11 tools)
 
 | Tool                           | Description                  |
 | ------------------------------ | ---------------------------- |
@@ -51,6 +51,7 @@ Complete list of all **241 tools** across groups.
 | `mysql_drop_view`              | DROP VIEW                    |
 | `mysql_list_stored_procedures` | List stored procedures       |
 | `mysql_list_functions`         | List stored functions        |
+| `mysql_list_events`            | List scheduled events        |
 | `mysql_list_triggers`          | List triggers                |
 | `mysql_list_constraints`       | List foreign keys and checks |
 
@@ -355,7 +356,7 @@ Complete list of all **241 tools** across groups.
 | `mysql_event_create`     | CREATE EVENT                 |
 | `mysql_event_alter`      | ALTER EVENT                  |
 | `mysql_event_drop`       | DROP EVENT                   |
-| `mysql_list_events`       | SHOW EVENTS                  |
+| `mysql_event_list`       | SHOW EVENTS                  |
 | `mysql_event_status`     | Check event last run/status  |
 | `mysql_scheduler_status` | Check if scheduler is ON/OFF |
 

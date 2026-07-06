@@ -16,6 +16,6 @@ Ensure total database compliance and security tracking without sacrificing perfo
 | `mysql_audit_restore_backup` | Admin   | `backupId`, `dryRun`                                 | Restore a snapshot                            |
 | `mysql_audit_diff_backup`    | Read    | `backupId`                                           | Diff a snapshot                               |
 
-- **[Resources](Resources)** — `mysql://audit` resource details
+- **[Resources](Resources)** — `mysql://audit-log` resource details
 - **[Code Mode](Code-Mode)** — Admin scope requirements and native isolated-vm sandbox
 - **[Tools](Tools)** — Full tool list with scope groups

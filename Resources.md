@@ -47,7 +47,7 @@ Experience unparalleled visibility and control with Enterprise-grade observabili
 
 | Resource | Description |
 |----------|-------------|
-| `mysql://audit` | Forensic audit trail and pre-mutation snapshot stats |
+| `mysql://audit-log` | Forensic audit trail and pre-mutation snapshot stats |
 | `mysql://metrics` | In-memory streaming telemetry (p50/p95/p99 latency) |
 | `mysql://help` | Critical gotchas, parameter aliases, and API reference |
 
