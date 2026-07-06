@@ -147,13 +147,13 @@ docker run -p 3001:3001 docker.io/writenotenow/mysql-mcp:latest \
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | Enable prometheus metrics endpoint                  |
 | `--log-level`             | `LOG_LEVEL`             | Log level: debug, info, warn, error                 |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | Explicitly authorize filesystem boundaries |
-| `--audit-log`             | —                       | Path to the audit log file                          |
-| `--audit-backup`          | —                       | Enable pre-mutation snapshots                       |
-| `--audit-reads`           | —                       | Include read-scope tool calls in the audit log      |
-| `--audit-redact`          | —                       | Redact sensitive arguments in the audit log         |
-| `--audit-log-max-size`    | —                       | Max file size before rotation (bytes)               |
-| `--audit-backup-data`     | —                       | Include sample data in pre-mutation snapshots       |
-| `--audit-backup-max-size` | —                       | Max table size in bytes for data capture            |
+| `--audit-log`             | `AUDIT_LOG`             | Path to the audit log file                          |
+| `--audit-backup`          | `AUDIT_BACKUP`          | Enable pre-mutation snapshots                       |
+| `--audit-reads`           | `AUDIT_READS`           | Include read-scope tool calls in the audit log      |
+| `--audit-redact`          | `AUDIT_REDACT`          | Redact sensitive arguments in the audit log         |
+| `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | Max file size before rotation (bytes)               |
+| `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | Include sample data in pre-mutation snapshots       |
+| `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | Max table size in bytes for data capture            |
 | `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth 2.1 authentication                     |
 | `--oauth-issuer`          | `OAUTH_ISSUER`          | Authorization server URL                            |
 | `--oauth-audience`        | `OAUTH_AUDIENCE`        | Expected token audience                             |
@@ -233,7 +233,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQLMCP_PORT`      | `3001`      | HTTP port for http/sse transports (Alias: `PORT`)              |
 | `MCP_AUTH_TOKEN`     | -           | Simple bearer token for HTTP authentication                    |
 | `MCP_RATE_LIMIT_MAX` | `100`       | Max HTTP requests per minute per IP address                    |
-| `CODEMODE_RATE_LIMIT_MAX` | `60`       | Code Mode executions per minute per IP address (hardcoded but utilizes `REDIS_URL`) |
+| `CODEMODE_RATE_LIMIT_MAX` | `60`       | Code Mode executions per minute per IP address (utilizes `REDIS_URL`) |
 | `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
 | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |

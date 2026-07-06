@@ -67,13 +67,13 @@ As AI agents rapidly insert, update, and delete data, InnoDB tables can accumula
 InnoDB does not automatically reclaim disk space from deleted rows. `OPTIMIZE TABLE` rebuilds the table and its indexes, defragmenting the data file.
 
 - **When to use:** After large bulk deletes, archival operations, or significant churn.
-- **How:** Use the `mysql_table_maintenance` tool with `operation: "optimize"`, or execute via Code Mode.
+- **How:** Use the `mysql_admin_optimize_table` tool, or execute `mysql.admin.optimizeTable()` via Code Mode.
 - **Note:** `OPTIMIZE TABLE` locks the table (online DDL in MySQL 8.0+, but still I/O-intensive). Schedule during low-traffic windows.
 
 ### `ANALYZE TABLE`
 
 - **When to use:** After bulk loads that change data distribution significantly. Stale statistics cause the query optimizer to choose suboptimal indexes.
-- **How:** Use `mysql_table_maintenance` with `operation: "analyze"`.
+- **How:** Use the `mysql_admin_analyze_table` tool, or execute `mysql.admin.analyzeTable()` via Code Mode.
 - **Note:** For MySQL 8.0+, consider using histogram statistics (`ANALYZE TABLE ... UPDATE HISTOGRAM ON ...`) for columns with skewed distributions.
 
 ### Partitioned Tables

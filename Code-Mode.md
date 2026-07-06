@@ -28,7 +28,7 @@ Instead of spending thousands of tokens on back-and-forth tool calls, AI agents 
 - **29 blocked patterns** — static regex rules blocking `require()`, `process`, `eval()`, `Reflect.*`, `Symbol.*`, `new Proxy()`, and filesystem/network access
 - **RPC allowlist** — host-side validation prevents the sandbox from invoking unauthorized API methods
 - **Hyper-Optimized Boundaries** — result serialization aborted mid-flight when exceeding configurable payload limit (default 100KB, max 50MB) to guarantee token waste reduction
-- **Execution Rate limiting** — 60 V8 Code Mode executions per minute per client, distributed via Redis (if `REDIS_URL` is set) with graceful in-memory fallback
+- **Execution Rate limiting** — 60 V8 Code Mode executions per minute per IP address (configured via `CODEMODE_RATE_LIMIT_MAX`), distributed via Redis (if `REDIS_URL` is set) with graceful in-memory fallback
 - **Readonly enforcement** — when `readonly: true`, write methods return structured errors instead of executing
 - **Hard timeouts** — synchronous engine-level termination if execution exceeds the configured limit
 - **Full API access** — all other 27 tool groups are available via `mysql.*` (e.g., `mysql.core.readQuery()`, `mysql.json.extract()`)

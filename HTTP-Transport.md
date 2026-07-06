@@ -13,11 +13,11 @@
 
 ## 🚀 Value Proposition
 
-- **Build AI integrations instantly.**
-- **Empower agents with secure database access.**
-- **Execute complex logic via Code Mode.**
-- **Scale operations with robust connection pooling.**
+- **Support modern and legacy clients.**
+- **Deploy to cloud and serverless environments.**
+- **Enable stateless JSON-RPC endpoints.**
 - **Leverage OAuth 2.1 for enterprise security.**
+- **Scale operations across distributed agents.**
 
 This page explains how to run `mysql-mcp` as an HTTP server supporting **two MCP transport protocols simultaneously** — Streamable HTTP for modern clients and legacy SSE for backward compatibility.
 ---
@@ -142,6 +142,9 @@ All HTTP responses include the following headers (6 base, 7 with HSTS):
 | `Strict-Transport-Security` | Opt-in via `enableHSTS` (for HTTPS)          |
 
 ### Server Timeouts (Slowloris Protection)
+
+> [!WARNING]
+> **Load Balancer Trap:** If deploying behind an ALB or reverse proxy, your proxy's idle timeout MUST be strictly greater than the server's 65,000 ms `keepAliveTimeout` (e.g., set ALB to 70s). Otherwise, the proxy may prematurely close active connections, resulting in random 502 Bad Gateway errors.
 
 The HTTP server applies three timeout layers to prevent slow-connection DoS attacks:
 
