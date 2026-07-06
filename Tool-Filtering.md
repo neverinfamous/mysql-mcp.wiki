@@ -8,11 +8,10 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-- **Build AI integrations instantly.**
-- **Empower agents with secure database access.**
-- **Execute complex logic via Code Mode.**
-- **Scale operations with robust connection pooling.**
-- **Leverage OAuth 2.1 for enterprise security.**
+- **Optimize token economy for AI workflows.**
+- **Prevent LLM hallucinations proactively.**
+- **Bypass IDE tool limits effortlessly.**
+- **Curate exact agent capabilities per session.**
 
 *Curate your agent's capabilities.* Optimize Time-To-First-Token (TTFT) and prevent AI hallucinations by selectively mounting only the exact tools required for the mission. Use our 16 curated shortcuts to effortlessly balance capability with token economy.
 
@@ -126,7 +125,7 @@ If you need fine-grained control, use individual groups:
 | `router` | 9 | MySQL Router REST API |
 | `proxysql` | 11 | Proxy management |
 | `shell` | 10 | MySQL Shell utilities |
-| **`schema`** | 11 | Views, procedures, triggers, constraints |
+| **`schema`** | 12 | Views, procedures, triggers, constraints |
 | **`introspection`** | 6 | Dependency graphs, cascade simulation, snapshots |
 | **`migration`** | 6 | Schema versioning, apply, rollback, history |
 | **`events`** | 6 | Event Scheduler management |

@@ -9,11 +9,10 @@
 
 ## 🚀 Value Proposition
 
-- **Build AI integrations instantly.**
-- **Empower agents with secure database access.**
-- **Execute complex logic via Code Mode.**
-- **Scale operations with robust connection pooling.**
-- **Leverage OAuth 2.1 for enterprise security.**
+- **Monitor ProxySQL traffic in real-time.**
+- **Manage query routing rules autonomously.**
+- **Track connection pool performance instantly.**
+- **Detect and mitigate backend failures seamlessly.**
 
 *Command your routing layer with precision.* The ProxySQL tools provide your AI agents with real-time insight into query routing, connection pools, and backend server health, enabling autonomous load balancing and performance tuning.
 

@@ -8,11 +8,10 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-- **Build AI integrations instantly.**
-- **Empower agents with secure database access.**
-- **Execute complex logic via Code Mode.**
-- **Scale operations with robust connection pooling.**
-- **Leverage OAuth 2.1 for enterprise security.**
+- **Equip AI with 241 expert MySQL capabilities.**
+- **Automate DBA tasks end-to-end.**
+- **Execute safe sandboxed scripts via Code Mode.**
+- **Query performance schema seamlessly.**
 
 Complete list of all **241 tools** across groups.
 
@@ -41,7 +40,7 @@ Complete list of all **241 tools** across groups.
 
 ---
 
-## Schema (11 tools)
+## Schema (12 tools)
 
 | Tool                           | Description                  |
 | ------------------------------ | ---------------------------- |
