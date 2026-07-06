@@ -35,7 +35,7 @@ The `--tool-filter` CLI flag (or `TOOL_FILTER` env var) selectively mounts only 
 
 - **No filter (all 241 tools):** High latency, high token cost. Exceeds most IDE limits.
 - **`starter` (43 tools):** Recommended default. Core CRUD, JSON, transactions, text, and Code Mode. Reduces tool payload by ~82%.
-- **`dba-monitor` (43 tools):** For operations/DBA agents. Performance, monitoring, sys schema, optimization.
+- **`dba-monitor` (39 tools):** For operations/DBA agents. Performance, monitoring, sys schema, optimization.
 - **`codemode` (1 tool):** Ultimate minimalism. One tool with full database API access.
 
 ```bash

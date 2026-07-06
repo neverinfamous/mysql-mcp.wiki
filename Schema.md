@@ -6,6 +6,10 @@
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+## 🚀 Value Proposition
+
+*Bulletproof your AI integrations.* We mandate strict Zod validation at every I/O boundary. Our Standard Schema compliant architecture guarantees deterministic payloads, eliminating raw exceptions and ensuring predictable, self-healing agent workflows.
+
 - **Safe Parsing**: Always use `schema.safeParse()` instead of `.parse()` at I/O boundaries to avoid throwing exceptions and to gracefully handle invalid inputs.
 
 ## Enforce Reliability: Enterprise Validation Rules

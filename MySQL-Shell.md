@@ -13,6 +13,12 @@
 
 ## 🚀 Value Proposition
 
+- **Build AI integrations instantly.**
+- **Empower agents with secure database access.**
+- **Execute complex logic via Code Mode.**
+- **Scale operations with robust connection pooling.**
+- **Leverage OAuth 2.1 for enterprise security.**
+
 Unlock the full potential of your database with our Enterprise-grade MySQL Shell integration. Execute efficient migrations and zero-downtime operations directly from the AI agent. Empower your AI agents with native capabilities to execute complex data operations seamlessly, command your infrastructure securely, enjoy seamless schema management, and access all 241 specialized tools. Maximize efficiency with token savings while maintaining a zero-trust architecture.
 ---
 ## Accelerate Deployment (Prerequisites)

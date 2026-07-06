@@ -14,21 +14,6 @@ Mastering scaling characteristics unlocks peak performance. This is paramount fo
 
 ## 1. 🏊 Size Connection Pools Correctly
 
-mysql-mcp uses `mysql2` connection pooling. Each pool member holds a persistent TCP connection to the MySQL server.
-
-### Defaults
-
-| Parameter                | Default  | CLI Flag             | Env Var             |
-| ------------------------ | -------- | -------------------- | ------------------- |
-| Pool size (max conns)    | `10`     | `--pool-size`        | `MYSQL_POOL_SIZE`   |
-| Acquire timeout          | `10000`  | `--pool-timeout`     |                     |
-| Queue limit              | `0` (∞)  | `--pool-queue-limit` |                     |
-
-### Recommended Configurations
-
-- **Single-agent (stdio):** Default pool of 10 is sufficient. Most agents issue queries sequentially.
-- **Multi-agent (HTTP):** Increase to `20–50` when multiple AI clients connect simultaneously. Each concurrent tool call requires its own connection.
-- **Docker deployments:** Ensure the MySQL server's `max_connections` exceeds the sum of all MCP server pools pointing at it, plus headroom for admin connections.
 - **Connection lifecycle:** Idle connections are kept alive by `mysql2`. There is no idle timeout in the pool — connections persist until the server process exits or MySQL closes them via `wait_timeout`.
 
 > **Rule of Thumb:** Set `--pool-size` to 2× the expected concurrent AI tool calls. For a single-agent setup, the default of 10 provides ample headroom.

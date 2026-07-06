@@ -16,6 +16,8 @@
 
 Complete list of all **241 tools** across groups.
 
+*Equip your AI with superpowers.* Explore the complete arsenal of all **241 tools** across 28 specialized groups designed to handle everything from standard CRUD to complex Vector Search and Schema Introspection.
+
 > 🚀 **Core Features:** Enjoy enterprise-grade capabilities like **OAuth 2.1** for robust security, **Code Mode** for execution speed, and advanced **Connection Pooling** for performance. Every tool returns structured `{success, error}` responses — no raw exceptions, no silent failures. See the README for details.
 
 ---
@@ -388,14 +390,14 @@ Complete list of all **241 tools** across groups.
 
 | Tool                        | Description                                                                                        |
 | --------------------------- | -------------------------------------------------------------------------------------------------- |
-| `proxysql_status`           | Get ProxySQL version, uptime, and runtime stats. **v2.2:** `summary` mode                          |
+| `proxysql_status`           | Get ProxySQL version, uptime, and runtime stats. **v3.0.2:** `summary` mode                          |
 | `proxysql_servers`          | List configured backend MySQL servers                                                              |
 | `proxysql_query_rules`      | List query routing rules                                                                           |
 | `proxysql_query_digest`     | Get query digest statistics (top queries)                                                          |
 | `proxysql_connection_pool`  | Get connection pool statistics per server                                                          |
 | `proxysql_users`            | List configured MySQL users                                                                        |
-| `proxysql_global_variables` | Get global variables (mysql-_ and admin-_). **v2.2:** `limit`, `like` params; credential redaction |
-| `proxysql_runtime_status`   | Get runtime configuration status. **v2.2:** `summary` mode; credential redaction                   |
+| `proxysql_global_variables` | Get global variables (mysql-_ and admin-_). **v3.0.2:** `limit`, `like` params; credential redaction |
+| `proxysql_runtime_status`   | Get runtime configuration status. **v3.0.2:** `summary` mode; credential redaction                   |
 | `proxysql_memory_stats`     | Get memory usage metrics                                                                           |
 | `proxysql_commands`         | Execute LOAD/SAVE admin commands                                                                   |
 | `proxysql_process_list`     | Get active sessions                                                                                |

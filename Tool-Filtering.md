@@ -14,6 +14,8 @@
 - **Scale operations with robust connection pooling.**
 - **Leverage OAuth 2.1 for enterprise security.**
 
+*Curate your agent's capabilities.* Optimize Time-To-First-Token (TTFT) and prevent AI hallucinations by selectively mounting only the exact tools required for the mission. Use our 16 curated shortcuts to effortlessly balance capability with token economy.
+
 ---
 
 ## Launch Instantly: Recommended Configuration

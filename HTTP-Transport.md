@@ -264,27 +264,85 @@ curl http://localhost:3001/health
 
 ### Basic Deployment
 ```bash
-# Build imagedocker build -t mysql-mcp .# Run container with port mappingdocker run -d \  --name mysql-mcp-server \  -p 3001:3001 \  mysql-mcp \  --transport http \  --port 3001 \  --server-host 0.0.0.0 \  --allowed-io-roots /data \  --mysql mysql://user:password@host.docker.internal:3306/database
+# Build image
+docker build -t mysql-mcp .
+
+# Run container with port mapping
+docker run -d \
+  --name mysql-mcp-server \
+  -p 3001:3001 \
+  mysql-mcp \
+  --transport http \
+  --port 3001 \
+  --server-host 0.0.0.0 \
+  --allowed-io-roots /data \
+  --mysql mysql://user:password@host.docker.internal:3306/database
 ```
 ### Docker Compose
 ```yaml
-services
-:  mysql-mcp:    image: writenotenow/mysql-mcp:latest    ports:      - "3001:3001"    command:      - --transport      - http      - --port      - "3001"      - --allowed-io-roots      - /data      - --mysql      - mysql://user:password@mysql:3306/database    environment:      - MYSQL_POOL_SIZE=20    depends_on:      - mysql  mysql:    image: mysql:8    environment:      MYSQL_ROOT_PASSWORD: password      MYSQL_DATABASE: database    volumes:      - mysql-data:/var/lib/mysqlvolumes:  mysql-data:
+services:
+  mysql-mcp:
+    image: writenotenow/mysql-mcp:latest
+    ports:
+      - "3001:3001"
+    command:
+      - --transport
+      - http
+      - --port
+      - "3001"
+      - --allowed-io-roots
+      - /data
+      - --mysql
+      - mysql://user:password@mysql:3306/database
+    environment:
+      - MYSQL_POOL_SIZE=20
+    depends_on:
+      - mysql
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: database
+    volumes:
+      - mysql-data:/var/lib/mysql
+volumes:
+  mysql-data:
 ```
 
 ---
 ## Scale with Cloud Deployment
 
-### AWS ECS / Fargate1. Push Docker image to ECR2. Create ECS task definition with port 3001 exposed3. Configure ALB to route traffic to the container4. Set environment variables for MySQL connection
+### AWS ECS / Fargate
+
+1. Push Docker image to ECR
+2. Create ECS task definition with port 3001 exposed
+3. Configure ALB to route traffic to the container
+4. Set environment variables for MySQL connection
 
 ### Google Cloud Run
 ```bash
-# Build and push to GCRgcloud builds submit --tag gcr.io/PROJECT_ID/mysql-mcp# Deploy to Cloud Rungcloud run deploy mysql-mcp \  --image gcr.io/PROJECT_ID/mysql-mcp \  --port 3001 \  --set-env-vars MYSQL_HOST=...,MYSQL_USER=...,MYSQL_PASSWORD=... \  --command "--transport,http,--port,3001,--allowed-io-roots,/data"
+# Build and push to GCR
+gcloud builds submit --tag gcr.io/PROJECT_ID/mysql-mcp
+
+# Deploy to Cloud Run
+gcloud run deploy mysql-mcp \
+  --image gcr.io/PROJECT_ID/mysql-mcp \
+  --port 3001 \
+  --set-env-vars MYSQL_HOST=...,MYSQL_USER=...,MYSQL_PASSWORD=... \
+  --command "--transport,http,--port,3001,--allowed-io-roots,/data"
 ```
 ### Azure Container Instances
 ```bash
-az
- container create \  --resource-group myResourceGroup \  --name mysql-mcp \  --image writenotenow/mysql-mcp:latest \  --ports 3001 \  --environment-variables \    MYSQL_HOST=... \    MYSQL_USER=... \    MYSQL_PASSWORD=... \  --command-line "--transport http --port 3001 --allowed-io-roots /data"
+az container create \
+  --resource-group myResourceGroup \
+  --name mysql-mcp \
+  --image writenotenow/mysql-mcp:latest \
+  --ports 3001 \
+  --environment-variables \
+    MYSQL_HOST=... \
+    MYSQL_USER=... \
+    MYSQL_PASSWORD=... \
+  --command-line "--transport http --port 3001 --allowed-io-roots /data"
 ```
 
 ---
@@ -294,7 +352,11 @@ az
 
 **Problem:** Client cannot connect to the server
 
-**Solutions:**- Verify server is running: `curl http://localhost:3001/health`- Check firewall rules allow port 3001- Ensure `--server-host 0.0.0.0` if connecting from another machine- Check Docker port mapping: `-p 3001:3001`
+**Solutions:**
+- Verify server is running: `curl http://localhost:3001/health`
+- Check firewall rules allow port 3001
+- Ensure `--server-host 0.0.0.0` if connecting from another machine
+- Check Docker port mapping: `-p 3001:3001`
 
 ### 406 Not Acceptable (Streamable HTTP)
 
@@ -310,12 +372,23 @@ The `StreamableHTTPServerTransport` requires clients to accept both JSON and SSE
 
 **Problem:** Requests return `400 Bad Request` or `404 Not Found` with session-related errors
 
-**Solutions:**- Ensure you're sending the `Mcp-Session-Id` header from the `initialize` response- SSE sessions cannot be used on `/mcp` and vice versa (cross-protocol guard)- Sessions expire when the client disconnects
+**Solutions:**
+- Ensure you're sending the `Mcp-Session-Id` header from the `initialize` response
+- SSE sessions cannot be used on `/mcp` and vice versa (cross-protocol guard)
+- Sessions expire when the client disconnects
 
 ### OAuth Authentication Failures
 
 **Problem:** Requests return 401 Unauthorized
 
-**Solutions:**- Verify OAuth issuer URL is correct- Check token audience matches `--oauth-audience`- Ensure JWKS URI is accessible from the server- See [[OAuth]] troubleshooting section
+**Solutions:**
+- Verify OAuth issuer URL is correct
+- Check token audience matches `--oauth-audience`
+- Ensure JWKS URI is accessible from the server
+- See [[OAuth]] troubleshooting section
 ---
-## Expand Your Knowledge (See Also)- [[Configuration]] - General configuration options- [[OAuth]] - OAuth 2.1 authentication setup- [[MCP-Inspector]] - Testing with MCP Inspector- [MCP Protocol Specification](https://modelcontextprotocol.io/docs/specification) - Official MCP docs
+## Expand Your Knowledge (See Also)
+- [[Configuration]] - General configuration options
+- [[OAuth]] - OAuth 2.1 authentication setup
+- [[MCP-Inspector]] - Testing with MCP Inspector
+- [MCP Protocol Specification](https://modelcontextprotocol.io/docs/specification) - Official MCP docs

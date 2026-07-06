@@ -145,9 +145,14 @@ Code Mode replaces multiple sequential tool calls with one execution:
 
 > [!TIP]
 > **Maximize Token Savings:**
- Instruct your AI agent to prefer Code Mode over individual tool calls:>> _"When using mysql-mcp, prefer `mysql_execute_code` (Code Mode) for multi-step database operations to minimize token usage."_>> For maximum savings, use `--tool-filter codemode` to run with Code Mode as your only tool. See the section below for configuration.
+> Instruct your AI agent to prefer Code Mode over individual tool calls:
+>
+> _"When using mysql-mcp, prefer `mysql_execute_code` (Code Mode) for multi-step database operations to minimize token usage."_
+>
+> For maximum savings, use `--tool-filter codemode` to run with Code Mode as your only tool. See the section below for configuration.
+>
 > **AntiGravity Users:**
- Server instructions are automatically sent to MCP clients during initialization. However, AntiGravity does not currently support MCP server instructions. For optimal Code Mode usage in AntiGravity, point the agent to the [[Tools]] wiki page.
+> Server instructions are automatically sent to MCP clients during initialization. However, AntiGravity does not currently support MCP server instructions. For optimal Code Mode usage in AntiGravity, point the agent to the [[Tools]] wiki page.
 ---
 ## 🎁 Enjoy Automatic Inclusion
 
@@ -157,7 +162,27 @@ Code Mode (`codemode` group) is **automatically included in all tool filtering p
 
 If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to 241 tools' worth of capability through the `mysql.*` API:
 ```json
-{  "mcpServers": {    "mysql-mcp": {      "command": "node",      "args": [        "/path/to/mysql-mcp/dist/cli.js",        "--transport",        "stdio",        "--tool-filter",        "codemode"      ],      "env": {        "MYSQL_HOST": "localhost",        "MYSQL_PORT": "3306",        "MYSQL_USER": "your_user",        "MYSQL_PASSWORD": "your_password",        "MYSQL_DATABASE": "your_database"      }    }  }}
+{
+  "mcpServers": {
+    "mysql-mcp": {
+      "command": "node",
+      "args": [
+        "/path/to/mysql-mcp/dist/cli.js",
+        "--transport",
+        "stdio",
+        "--tool-filter",
+        "codemode"
+      ],
+      "env": {
+        "MYSQL_HOST": "localhost",
+        "MYSQL_PORT": "3306",
+        "MYSQL_USER": "your_user",
+        "MYSQL_PASSWORD": "your_password",
+        "MYSQL_DATABASE": "your_database"
+      }
+    }
+  }
+}
 ```
 This exposes just `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK — composing queries, chaining operations across all 28 tool groups, and returning exactly the data it needs — in one execution. This mirrors the [Code Mode pattern](https://blog.cloudflare.com/code-mode-mcp/) pioneered by Cloudflare for their entire API: fixed token cost regardless of how many capabilities exist.
 ---
