@@ -1,7 +1,7 @@
 
 # MCP Inspector
 
-![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-240%2B-blue?style=for-the-badge)
 
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 
@@ -13,7 +13,7 @@
 
 ## 🚀 Value Proposition
 
-- **Visualize all 200+ tools instantly.**
+- **Visualize all 241+ tools instantly.**
 - **Test endpoints without writing code.**
 - **Debug connections and payloads visually.**
 - **Export working configurations directly.**
@@ -29,7 +29,7 @@ cd /path/to/mysql-mcp
 pnpm run build
 
 # Launch Inspector with mysql-mcp
-npx @modelcontextprotocol/inspector node dist/cli.js \
+npx @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
   --mysql mysql://user:password@localhost:3306/database
 ```
@@ -41,7 +41,7 @@ Open **http://localhost:5173** in your browser.
 
 | Tab | Capability |
 |-----|------------|
-| **Tools** | Browse all 200+ tools, view schemas, test with custom inputs |
+| **Tools** | Browse all 241+ tools, view schemas, test with custom inputs |
 | **Resources** | View all 23 observability resource endpoints and their current content |
 | **Prompts** | Test all 19 prompts with custom arguments |
 | **Notifications** | View server logs and notifications in real-time |
@@ -53,13 +53,13 @@ Open **http://localhost:5173** in your browser.
 Test with specific tool subsets:
 ```bash
 # Test with starter tools only (43 tools)
-npx @modelcontextprotocol/inspector node dist/cli.js \
+npx @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
   --mysql mysql://user:pass@localhost:3306/db \
   --tool-filter "starter"
 
 # Test with DBA Monitoring tools (43 tools)
-npx @modelcontextprotocol/inspector node dist/cli.js \
+npx @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
   --mysql mysql://user:pass@localhost:3306/db \
   --tool-filter "dba-monitor"

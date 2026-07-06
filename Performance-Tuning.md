@@ -31,7 +31,7 @@ mysql-mcp uses `mysql2` connection pooling. Pool configuration directly impacts 
 - **Short-lived queries:** If your workload is mostly reads, a pool of 10–15 handles high throughput because connections are returned quickly.
 - **Long-running analytics:** Increase the pool if agents run complex aggregations that hold connections for seconds. Consider using Code Mode to batch work into a single connection.
 
-## 3. Implement Tool Filtering Strategies
+## 3. Implement Tool Filtering Strategies: Curate Laser-Focused Agent Capability
 
 Exposing all 200+ tools to an LLM simultaneously carries a severe performance penalty. It increases the system prompt payload, costing more tokens and slowing Time-To-First-Token (TTFT).
 
@@ -51,7 +51,7 @@ node dist/cli.js --tool-filter starter
 
 *See [[Tool-Filtering]] for the complete list of 28 groups and 16 shortcuts.*
 
-## 4. Maximize Efficiency: Code Mode vs Individual Tools
+## 4. Maximize Efficiency: Obliterate Costs with Code Mode
 
 mysql-mcp offers two paradigms for database interaction: individual tool calls (`mysql_read_query`) and sandboxed JavaScript (`mysql_execute_code`).
 
@@ -70,7 +70,7 @@ mysql-mcp offers two paradigms for database interaction: individual tool calls (
 
 > *Rule of Thumb: If a question requires more than two sequential queries to answer, prompt the agent to use Code Mode.*
 
-## 5. Analyze Query Performance
+## 5. Analyze Query Performance: Zero-Latency Execution
 
 mysql-mcp includes dedicated tools for diagnosing slow queries and optimizing execution plans.
 

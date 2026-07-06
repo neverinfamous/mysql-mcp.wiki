@@ -50,7 +50,7 @@ pnpm install
 pnpm run build
 
 # Run the server
-node dist/cli.js --transport stdio --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport stdio --mysql mysql://user:password@localhost:3306/database
 ```
 
 ### Method 3: Docker
@@ -74,7 +74,7 @@ For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/nev
 Test the server responds to MCP initialization:
 
 ```bash
-echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | node dist/cli.js --transport stdio --mysql mysql://user:pass@localhost/db
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | npx -y @neverinfamous/mysql-mcp --transport stdio --mysql mysql://user:pass@localhost/db
 ```
 
 ## Expand Your Knowledge (Next Steps)

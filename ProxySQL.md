@@ -119,7 +119,7 @@ This exposes only the 11 ProxySQL management tools.
 
 ### v3.2.2 Updates
 - **Enterprise Security**: Implemented OAuth 2.1 validator middleware for secure integrations.
-- **Dual-Schema Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a `z.preprocess()` wrapper for handler parsing to support aliases and coercion without breaking standard JSON Schema generation.
+- **Dual-Schema Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a Standard Schema pipelines wrapper for handler parsing to support aliases and coercion without breaking standard JSON Schema generation.
 - **Graceful error handling**: All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()` (including success, error, code, category, suggestion, and recoverable fields). Never raw MCP exceptions. Errors include a `suggestion` field for remediation and a `recoverable` flag for autonomous healing.
 
 ### v3.0.2 Changes

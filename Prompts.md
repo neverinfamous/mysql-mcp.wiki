@@ -112,6 +112,10 @@ Diagnostics using the MySQL sys schema:
 ### Setup Prompts
 
 The setup prompts provide step-by-step guides for advanced MySQL features:
+- **Router (`mysql_setup_router`)**: Configure MySQL Router REST API endpoints and integrate with InnoDB Cluster.
+- **ProxySQL (`mysql_setup_proxysql`)**: Deploy query routing rules, digest stats, and connection pooling.
+- **Replication (`mysql_setup_replication`)**: Initialize source/replica architectures, measure lag, and handle failover.
+- **Shell (`mysql_setup_shell`)**: Leverage MySQL Shell utilities for robust schema dumps and parallel imports.
 - **Cluster**: InnoDB Cluster and Group Replication setup
 - **Spatial**: Enabling GIS features and creating spatial indexes
 - **DocStore**: Using MySQL as a NoSQL document store

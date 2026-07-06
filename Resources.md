@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-*Achieve absolute observability.* Resources provide your AI agents with a comprehensive, instantaneous read-only blueprint of your database's live state. Empower your workflows with real-time telemetry, surgical metadata extraction, and proactive anomaly detection—all without consuming tool execution tokens.
+*Event-Driven Autonomous State Sync.* Resources provide your AI agents with a comprehensive, instantaneous read-only blueprint of your database's live state. Empower your workflows with real-time telemetry, surgical metadata extraction, and proactive anomaly detection—all without consuming tool execution tokens.
 
 ### Core Resources: Essential Intelligence
 

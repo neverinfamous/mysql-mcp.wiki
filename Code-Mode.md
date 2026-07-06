@@ -73,17 +73,18 @@ The `mysql` object exposes all other **27 tool groups** via the API:
 | `mysql.fulltext`     | `fulltextSearch`, `fulltextCreate`, `fulltextBoolean`, `fulltextExpand`                  | `mysql.fulltext.fulltextSearch({...})`    |
 | `mysql.performance`  | `explain`, `explainAnalyze`, `slowQueries`, `bufferPoolStats`, `tableStats`              | `mysql.performance.explain({...})`        |
 | `mysql.optimization` | `indexRecommendation`, `queryRewrite`, `forceIndex`, `optimizerTrace`                    | `mysql.optimization.indexRecommendation({...})`       |
-| `mysql.admin`        | `optimizeTable`, `analyzeTable`, `checkTable`, `repairTable`, `flushTables`, `killQuery` | `mysql.admin.analyzeTable({...})`         |
+| `mysql.admin`        | `optimizeTable`, `analyzeTable`, `checkTable`, `repairTable`, `flushTables`, `killQuery`, `clearCache` | `mysql.admin.analyzeTable({...})`         |
 | `mysql.monitoring`   | `showProcesslist`, `showStatus`, `showVariables`, `innodbStatus`, `poolStats`            | `mysql.monitoring.showStatus({...})`      |
 | `mysql.backup`       | `createDump`, `exportTable`, `importData`, `restoreDump`                                 | `mysql.backup.exportTable({...})`         |
 | `mysql.replication`  | `masterStatus`, `slaveStatus`, `binlogEvents`, `gtidStatus`, `replicationLag`            | `mysql.replication.gtidStatus()`          |
 | `mysql.partitioning` | `partitionInfo`, `addPartition`, `dropPartition`, `reorganizePartition`                  | `mysql.partitioning.partitionInfo({...})` |
 | `mysql.schema`       | `listSchemas`, `createView`, `listFunctions`, `listTriggers`                             | `mysql.schema.listSchemas()`              |
-| `mysql.events`       | `eventCreate`, `eventAlter`, `eventDrop`, `eventList`, `schedulerStatus`                 | `mysql.events.eventList()`                |
+| `mysql.events`       | `eventCreate`, `eventAlter`, `eventDrop`, `eventList`, `schedulerStatus`                 | `mysql.events.list()`                     |
 | `mysql.sysschema`    | `sysSchemaStats`, `sysStatementSummary`, `sysIoSummary`                                  | `mysql.sysschema.sysSchemaStats({...})`   |
 | `mysql.stats`        | `descriptive`, `percentiles`, `correlation`, `regression`, `timeSeries`, `histogram`     | `mysql.stats.descriptive({...})`          |
 | `mysql.spatial`      | `distance`, `distanceSphere`, `point`, `polygon`, `buffer`                               | `mysql.spatial.point({...})`              |
 | `mysql.security`     | `sslStatus`, `userPrivileges`, `audit`, `sensitiveTables`                                | `mysql.security.sslStatus()`              |
+| `mysql.audit`        | `search`, `listBackups`, `restoreBackup`, `diffBackup`                                   | `mysql.audit.search({...})`               |
 | `mysql.cluster`      | `clusterStatus`, `grStatus`, `grMembers`, `clusterTopology`                              | `mysql.cluster.clusterStatus()`           |
 | `mysql.roles`        | `roleCreate`, `roleGrant`, `roleAssign`, `roleList`                                      | `mysql.roles.roleList()`                  |
 | `mysql.docstore`     | `docCreateCollection`, `docFind`, `docAdd`, `docModify`                                  | `mysql.docstore.docFind({...})`           |

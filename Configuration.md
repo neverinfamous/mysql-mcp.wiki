@@ -22,7 +22,7 @@ This page covers MCP client configuration, environment variables, and database c
 
 The server environment supports external configuration files. Reference `.env.example`, `mcp-config-example.json`, and `docker-compose.yml` in the repository root for fully working templates.
 
-## 🔌 Connect MCP Clients Easily
+## 🔌 Frictionless AI Agent Integration: Deploy Anywhere, Connect Instantly
 
 ### Cursor IDE
 

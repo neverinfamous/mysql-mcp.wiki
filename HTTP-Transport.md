@@ -45,10 +45,8 @@ Bridge the gap between modern and legacy AI clients with robust dual-protocol tr
 
 ### Local Installation
 ```bash
-# Build the project first
-pnpm run build
-# Start HTTP server on port 3001
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --server-host 0.0.0.0 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+# Local installation
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 ### Docker
 ```bash
@@ -77,6 +75,9 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 ## Understand Transport Protocols
 
 The HTTP transport supports two MCP protocol versions simultaneously, allowing both modern and legacy clients to connect to the same server.
+
+- **`/mcp` (Streamable HTTP):** The modern, highly-efficient protocol using a single endpoint for all JSON-RPC communication and server events.
+- **`/sse` (Legacy SSE):** The backward-compatible protocol establishing a long-lived Server-Sent Events connection and responding with a unique `/messages?sessionId=<id>` endpoint for JSON-RPC payloads.
 
 ### Streamable HTTP (Recommended)
 
@@ -300,6 +301,8 @@ services:
     command:
       - --transport
       - http
+      - --server-host
+      - "0.0.0.0"
       - --port
       - "3001"
       - --allowed-io-roots
