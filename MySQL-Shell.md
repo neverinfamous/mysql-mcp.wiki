@@ -14,7 +14,7 @@
 ## 🚀 Value Proposition
 
 - **Execute complex data migrations.**
-- **Import/Export JSON and TSV instantly.**
+- **Import JSON and Export CSV/TSV instantly.**
 - **Dump and load massive instances seamlessly.**
 - **Run Python and JavaScript scripts natively.**
 
@@ -34,12 +34,12 @@ Unlock the full potential of your database with our Enterprise-grade MySQL Shell
 | `mysqlsh_version` | Get MySQL Shell version and installation status | `summary`, `limit`, `compact` |
 | `mysqlsh_check_upgrade` | Check server upgrade compatibility | `targetVersion`, `summary`, `limit`, `compact` |
 | `mysqlsh_export_table` | Export table to file (CSV, TSV) | `schema`, `table`, `file`, `summary`, `limit`, `compact` |
-| `mysqlsh_import_table` | Parallel table import from file. **v2.1:** `updateServerSettings` auto-enables `local_infile` | `file`, `schema`, `table`, `summary`, `limit`, `compact` |
+| `mysqlsh_import_table` | Parallel table import from file. **v2.1:** `updateServerSettings` auto-enables `local_infile` | `file`, `schema`, `table`, `updateServerSettings`, `summary`, `limit`, `compact` |
 | `mysqlsh_import_json` | Import JSON documents to collection or table | `file`, `schema`, `collection`, `summary`, `limit`, `compact` |
-| `mysqlsh_dump_instance` | Dump entire MySQL instance | `outputDir`, `summary`, `limit`, `compact` |
-| `mysqlsh_dump_schemas` | Dump selected schemas. **v2.1:** `ddlOnly` dumps only DDL | `schemas`, `outputDir`, `summary`, `limit`, `compact` |
-| `mysqlsh_dump_tables` | Dump specific tables. **v2.1:** `all` controls trigger inclusion | `schema`, `tables`, `outputDir`, `summary`, `limit`, `compact` |
-| `mysqlsh_load_dump` | Load MySQL Shell dump. **v2.1:** `updateServerSettings` auto-enables `local_infile` | `dumpDir`, `summary`, `limit`, `compact` |
+| `mysqlsh_dump_instance` | Dump entire MySQL instance | `outputDir`, `ddlOnly`, `summary`, `limit`, `compact` |
+| `mysqlsh_dump_schemas` | Dump selected schemas. **v2.1:** `ddlOnly` dumps only DDL | `schemas`, `outputDir`, `ddlOnly`, `summary`, `limit`, `compact` |
+| `mysqlsh_dump_tables` | Dump specific tables. **v2.1:** `all` controls trigger inclusion | `schema`, `tables`, `outputDir`, `all`, `summary`, `limit`, `compact` |
+| `mysqlsh_load_dump` | Load MySQL Shell dump. **v2.1:** `updateServerSettings` auto-enables `local_infile` | `dumpDir`, `updateServerSettings`, `summary`, `limit`, `compact` |
 | `mysqlsh_run_script` | Execute JS/Python/SQL script via MySQL Shell | `code`, `language`, `summary`, `limit`, `compact` |
 
 💡 **All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
@@ -125,8 +125,12 @@ This exposes only the 10 MySQL Shell management tools.
 
 - [[Tools]] - Complete tool list
 - [[Tool-Filtering]] - Custom tool filtering
-- [[Configuration]] - General configuration
----
+- [[Configuration]] - MCP client configuration
+
+## Safe Parsing and Zero-Hallucination Guardrails
+
+By enforcing impenetrable I/O boundaries via Zod's Standard Schema implementation, `mysqlsh_*` tools utilize `safeParse()` strictly for **input validation**. This guarantees graceful failures and prevents LLM parameter hallucinations from causing misconfigurations during dump or load operations.
+
 ## Track Innovations (Version History)
 
 ### v3.2.2 Updates

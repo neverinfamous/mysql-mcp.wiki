@@ -18,7 +18,7 @@ This page covers MCP client configuration, environment variables, and database c
 
 ---
 
-## 🛠️ Deploy Zero-Trust Remote Execution
+## 🛠️ Secure Your Database Perimeters with Zero-Trust Execution
 
 The server environment supports external configuration files. Reference `.env.example`, `mcp-config-example.json`, and `docker-compose.yml` in the repository root for fully working templates.
 
@@ -139,7 +139,7 @@ docker run -p 3001:3001 docker.io/writenotenow/mysql-mcp:latest \
 | `--pool-timeout`          | `MYSQL_POOL_TIMEOUT`    | Connection acquire timeout in ms (default: 10000)   |
 | `--pool-queue-limit`      | `MYSQL_POOL_QUEUE_LIMIT`| Queue limit for waiting requests (default: 0)       |
 | `--tool-filter`, `-f`     | `TOOL_FILTER`           | Tool filter string                                  |
-| `--name`                  | —                       | Server name                                         |
+| `--name`                  | `MCP_SERVER_NAME`       | Server name                                         |
 | `--auth-token`            | `MCP_AUTH_TOKEN`        | Simple bearer token for HTTP authentication         |
 | `--stateless`             | —                       | Enable stateless HTTP mode (no sessions, no SSE)    |
 | `--trust-proxy`           | `TRUST_PROXY`           | Trust X-Forwarded-For for client IP                 |
@@ -155,8 +155,8 @@ docker run -p 3001:3001 docker.io/writenotenow/mysql-mcp:latest \
 | `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | Include sample data in pre-mutation snapshots       |
 | `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | Max table size in bytes for data capture            |
 | `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth 2.1 authentication                     |
-| `--oauth-issuer`          | `OAUTH_ISSUER`          | Authorization server URL                            |
-| `--oauth-audience`        | `OAUTH_AUDIENCE`        | Expected token audience                             |
+| `--oauth-issuer` | `OAUTH_ISSUER` | `http://localhost:8080/realms/mysql-mcp` | OAuth 2.1 issuer URL |
+| `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth 2.1 audience |
 | `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | JWKS URI (auto-discovered)                          |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | Clock tolerance in seconds                          |
 | —                         | `MYSQL_ROUTER_URL`      | MySQL Router URL                                    |
@@ -171,10 +171,11 @@ docker run -p 3001:3001 docker.io/writenotenow/mysql-mcp:latest \
 | —                         | `MYSQL_XPORT`           | MySQL X Protocol port (default 33060)               |
 | —                         | `CODEMODE_ISOLATION`    | Code mode isolation level                           |
 | —                         | `METADATA_CACHE_TTL_MS` | Cache TTL for schema metadata                       |
-| —                         | `CODE_MODE_MAX_RESULT_SIZE` | Max Code Mode result payload in bytes (default 102400) |
+| —                         | `CODE_MODE_MAX_RESULT_SIZE` | Max Code Mode result payload in bytes (default 102400, up to 50MB limit) |
 | —                         | `REDIS_URL`             | Redis connection URL (used for rate limiting)       |
 | —                         | `MCP_REQUEST_TIMEOUT`   | Global request timeout in ms (default 120000)        |
 | —                         | `MCP_HEADERS_TIMEOUT`   | Global headers timeout in ms (default 66000)         |
+| —                         | `MCP_KEEPALIVE_TIMEOUT` | Keep-alive timeout in ms (default 65000)             |
 
 ---
 

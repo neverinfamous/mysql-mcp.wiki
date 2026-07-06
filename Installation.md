@@ -16,7 +16,7 @@
 ## Check Your Prerequisites
 
 - **Node.js 24+** - Required to run both the high-performance MCP server and the MCP Inspector without compatibility issues.
-- **MySQL 5.7+ or 8.0+** - Enterprise server to connect to (MySQL 9.x is not yet supported due to native driver compatibility)
+- **MySQL 5.7+ or 8.0+** - Enterprise server to connect to (MySQL 9.x is supported with limitations regarding MySQL Shell driver version mismatches)
 - **pnpm** - Package manager
 
 ## Choose Your Installation Method

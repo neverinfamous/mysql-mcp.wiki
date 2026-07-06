@@ -12,6 +12,10 @@
 
 - **Safe Parsing**: Always use `schema.safeParse()` instead of `.parse()` at I/O boundaries to avoid throwing exceptions and to gracefully handle invalid inputs.
 
+## Zero-Trust Data Boundary
+
+We frame Zod validation as a **Zero-Trust Data Boundary**. Every parameter entering the system is strictly validated. Furthermore, `z.preprocess()` is used extensively to coerce common LLM hallucinations (such as passing strings for booleans or numbers) into the correct types, ensuring deterministic and resilient workflows.
+
 ## Enforce Reliability: Enterprise Validation Rules
 
 To provide a secure and robust integration experience, we strictly enforce the following schemas at the MCP boundary:

@@ -19,7 +19,7 @@
 - **Leverage OAuth 2.1 for enterprise security.**
 - **Scale operations across distributed agents.**
 
-This page explains how to run `mysql-mcp` as an HTTP server supporting **two MCP transport protocols simultaneously** — Streamable HTTP for modern clients and legacy SSE for backward compatibility.
+Bridge the gap between modern and legacy AI clients with robust dual-protocol transport. This page explains how to run `mysql-mcp` as an HTTP server supporting **two MCP transport protocols simultaneously** — Streamable HTTP for modern clients and legacy SSE for backward compatibility.
 ---
 ## Decide When to Use HTTP Mode
 
@@ -243,7 +243,7 @@ npx @neverinfamous/mysql-mcp \
   --mysql mysql://user:password@localhost:3306/database \
   --oauth-enabled \
   --oauth-issuer http://localhost:8080/realms/mysql-mcp \
-  --oauth-audience mysql-mcp
+  --oauth-audience mysql-mcp-client
 ```
 See the [[OAuth]] page for complete setup instructions.
 ---

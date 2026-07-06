@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 1. 🚀 Value Proposition
 
-- **Achieve sub-microsecond latency on critical paths.**
+- **Achieve microsecond-level latency overhead on critical paths.**
 - **Ensure your database orchestrations run at maximum velocity.**
 - **Keep agents fast and costs minimal with ultra-low overhead.**
 
@@ -105,7 +105,7 @@ mysql-mcp includes dedicated tools for diagnosing slow queries and optimizing ex
 
 ## 7. Verify Performance Characteristics
 
-mysql-mcp's internal benchmarks (Vitest bench) confirm sub-microsecond overhead on critical hot paths:
+mysql-mcp's internal benchmarks (Vitest bench) confirm microsecond-level overhead on critical hot paths:
 
 | Area | Key Metric | Notes |
 | --- | --- | --- |

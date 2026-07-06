@@ -33,4 +33,4 @@ Our Adaptive Instruction Architecture statically compiles modular markdown into 
 - `test(http)`: streamable and http transport tests added.
 
 ## 📏 Enforce Builder Standards
-- **Dual-Schema Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a `z.preprocess()` and `.transform()` wrapper for handler parsing to support aliases and coercion without breaking standard JSON Schema generation. By enforcing impenetrable I/O boundaries via Zod 4's native Standard Schema implementation and strict `.safeParse()` execution, we guarantee zero-hallucination parameter parsing and trap validation errors at the MCP boundary.
+- **Dual-Schema Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a `z.preprocess()` and `.transform()` wrapper for handler parsing to support aliases and coercion without breaking standard JSON Schema generation. By enforcing impenetrable I/O boundaries via Zod's Standard Schema implementation (v3.24+) and strict `.safeParse()` execution, we guarantee zero-hallucination parameter parsing and trap validation errors at the MCP boundary.

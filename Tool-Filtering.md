@@ -105,6 +105,31 @@ This is useful for scripted or automated clients that need a minimal, precise se
 
 ---
 
+## Explore the Arsenal: 16 Curated Shortcuts
+
+Use one of these meta-groups to instantly load a tailored suite of tools for your agent's current mission. `codemode` is included in all shortcuts.
+
+| Shortcut | Included Groups |
+|----------|-----------------|
+| `starter` | `core`, `json`, `transactions`, `text` |
+| `essential` | `core`, `transactions` |
+| `dev-power` | `core`, `schema`, `performance`, `fulltext`, `transactions` |
+| `dev-analytics` | `core`, `stats`, `performance` |
+| `ai-data-nosql` | `core`, `json`, `docstore` |
+| `ai-search` | `core`, `text`, `fulltext`, `vector` |
+| `ai-spatial` | `core`, `spatial`, `transactions` |
+| `ai-vector` | `core`, `vector`, `fulltext` |
+| `dba-monitor` | `core`, `monitoring`, `performance`, `sysschema`, `optimization` |
+| `dba-manage` | `core`, `admin`, `backup`, `replication`, `partitioning`, `events` |
+| `dba-secure` | `core`, `security`, `roles`, `transactions` |
+| `dba-schema` | `core`, `schema`, `introspection`, `migration` |
+| `base-relational`| `core`, `transactions`, `text`, `schema` |
+| `base-analytics` | `stats`, `events` |
+| `base-nosql` | `docstore`, `spatial`, `vector` |
+| `ecosystem` | `router`, `proxysql`, `shell`, `cluster` |
+
+---
+
 ## Explore the Arsenal: All Tool Groups (28)
 
 If you need fine-grained control, use individual groups:

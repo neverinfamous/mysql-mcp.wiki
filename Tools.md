@@ -55,6 +55,7 @@ Complete list of all **241 tools** across groups.
 | `mysql_list_functions`         | List stored functions        |
 | `mysql_list_triggers`          | List triggers                |
 | `mysql_list_constraints`       | List foreign keys and checks |
+| `mysql_list_events`            | List scheduled events        |
 
 ---
 
@@ -395,7 +396,7 @@ Complete list of all **241 tools** across groups.
 | `proxysql_query_digest`     | Get query digest statistics (top queries)                                                          |
 | `proxysql_connection_pool`  | Get connection pool statistics per server                                                          |
 | `proxysql_users`            | List configured MySQL users                                                                        |
-| `proxysql_global_variables` | Get global variables (mysql-_ and admin-_). **v3.0.2:** `limit`, `like` params; credential redaction |
+| `proxysql_global_variables` | Get global variables (mysql-* and admin-*). **v3.0.2:** `limit`, `like` params; credential redaction |
 | `proxysql_runtime_status`   | Get runtime configuration status. **v3.0.2:** `summary` mode; credential redaction                   |
 | `proxysql_memory_stats`     | Get memory usage metrics                                                                           |
 | `proxysql_commands`         | Execute LOAD/SAVE admin commands                                                                   |
