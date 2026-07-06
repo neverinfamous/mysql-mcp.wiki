@@ -1,4 +1,4 @@
-# Bulletproof Authorization
+# Robust Authorization
 
 ![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -23,6 +23,7 @@ Enable OAuth with CLI arguments:
 ```bash
 npx -y @neverinfamous/mysql-mcp --mysql mysql://root:pass@localhost/db \
           --transport http \
+          --port 3001 \
           --server-host 0.0.0.0 \
           --allowed-io-roots "/tmp" \
           --oauth-enabled \
@@ -45,7 +46,7 @@ export MYSQL_USER=root
 export MYSQL_PASSWORD=pass
 export MYSQL_DATABASE=db
 
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --allowed-io-roots "/tmp"
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots "/tmp"
 ```
 
 ---

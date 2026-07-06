@@ -1,4 +1,4 @@
-# Unleash Full Power: The most comprehensive MySQL arsenal ever built for AI
+# Comprehensive MySQL Toolset: Extensive Database Capabilities for AI
 
 ![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -16,7 +16,7 @@
 
 We designed all **200+ tools** across 28 groups to handle standard CRUD to Vector Search.
 
-> **Hero Feature: Code Mode** - Execute JavaScript in a secure sandbox with direct MySQL tool access. This saves 70-90% in tokens and speeds up data processing.
+> **Key Feature: Code Mode** - Execute JavaScript in a secure sandbox with direct MySQL tool access. This saves 70-90% in tokens and speeds up data processing.
 >
 > **Core Features:** We include **OAuth 2.1** for security, **Code Mode**, and **Connection Pooling**. Every tool returns structured `{success: false, error, code, category, suggestion, recoverable}` payloads for errors.
 

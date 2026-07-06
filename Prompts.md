@@ -1,4 +1,4 @@
-# Smart Prompts: Speed Up Workflows
+# Workflow Automation: Available Prompts
 
 ![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -116,10 +116,10 @@ The setup prompts provide step-by-step guides for advanced MySQL features:
 - **ProxySQL (`mysql_setup_proxysql`)**: Deploy query routing rules, digest stats, and connection pooling.
 - **Replication (`mysql_setup_replication`)**: Initialize source/replica architectures, measure lag, and handle failover.
 - **Shell (`mysql_setup_shell`)**: Leverage MySQL Shell utilities for robust schema dumps and parallel imports.
-- **Cluster**: InnoDB Cluster and Group Replication setup
-- **Spatial**: Enabling GIS features and creating spatial indexes
-- **DocStore**: Using MySQL as a NoSQL document store
-- **Events**: Configuring the Event Scheduler
+- **Cluster (`mysql_setup_cluster`)**: InnoDB Cluster and Group Replication setup
+- **Spatial (`mysql_setup_spatial`)**: Enabling GIS features and creating spatial indexes
+- **DocStore (`mysql_setup_docstore`)**: Using MySQL as a NoSQL document store
+- **Events (`mysql_setup_events`)**: Configuring the Event Scheduler
 
 Each guide includes prerequisites, installation steps, configuration commands, and verification tools.
 
@@ -127,5 +127,5 @@ Each guide includes prerequisites, installation steps, configuration commands, a
 
 ## Learn More (See Also)
 
-- [[Tools]] - Complete list of all 200+ tools
-- [[Resources]] - Database observability resources
+- [Tools](Tools) - Complete list of all 200+ tools
+- [Resources](Resources) - Database observability resources

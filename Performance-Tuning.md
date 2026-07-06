@@ -1,4 +1,4 @@
-# Unleash Enterprise Performance
+# Enterprise Performance Tuning
 
 ![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -8,8 +8,8 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 1. 🚀 Value Proposition
 
-- **Ultra-Low Latency: Achieve microsecond-level overhead on critical database paths.**
-- **Ensure your database orchestrations run at maximum velocity.**
+- **Low Latency: Achieve minimal overhead on critical database paths.**
+- **Optimize your database orchestrations for high performance.**
 - **Keep agents fast and costs minimal with ultra-low token overhead.**
 
 ## 2. 🌊 Connection Pooling
@@ -66,7 +66,7 @@ Code Mode (`mysql_execute_code`) provides massive token savings over individual 
 - **Multi-step data pipelines:** Query tables and process results in JavaScript.
 - **Token efficiency:** 70–90% token savings. The script returns only the final answer.
 - **Performance:** Eliminates network latency of multi-step reasoning loops. The script runs in a native V8 isolate.
-- **Unbeatable ROI:** Instantaneous execution of complex data pipelines slashes costs.
+- **High Efficiency:** Batching complex data pipelines reduces token usage and overhead.
 
 > *Rule of Thumb: Use Code Mode if a question requires more than two sequential queries.*
 
@@ -121,4 +121,4 @@ Run `pnpm run bench` locally for full results on your hardware.
 
 ---
 
-*See also: [[Capacity-Planning]] · [[Tool-Filtering]] · [[Code-Mode]] · [[Configuration]]*
+*See also: [Capacity-Planning](Capacity-Planning) · [Tool-Filtering](Tool-Filtering) · [Code-Mode](Code-Mode) · [Configuration](Configuration)*

@@ -1,4 +1,4 @@
-# Control ProxySQL: Fleet-Scale Routing & Analytics
+# ProxySQL Management: Fleet-Scale Routing & Analytics
 
 ![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -11,7 +11,7 @@
 
 - **Empower AI with real-time ProxySQL telemetry. Route traffic, detect backend degradation, and orchestrate connection pools.**
 
-*Command your routing layer with precision.* ProxySQL tools give AI agents real-time routing and health insights. This enables autonomous load balancing and performance tuning.
+*Manage ProxySQL routing and analytics efficiently.* ProxySQL tools give AI agents real-time routing and health insights. This enables autonomous load balancing and performance tuning.
 
 ---
 
@@ -23,7 +23,7 @@
 
 ---
 
-## Command Proxy: Available Tools (11)
+## ProxySQL Tools (11)
 
 | Tool                        | Description                                                                                        |
 | --------------------------- | -------------------------------------------------------------------------------------------------- |

@@ -6,7 +6,7 @@
 
 _Enterprise-grade MySQL MCP Server with OAuth 2.1, 200+ Specialized Tools, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
 
-[![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp) [![Docker Pulls](https://img.shields.io/docker/pulls/neverinfamous/mysql-mcp)](https://hub.docker.com/r/neverinfamous/mysql-mcp) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp) [![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/mysql-mcp)](https://hub.docker.com/r/writenotenow/mysql-mcp) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 <br>
 [![Version](https://img.shields.io/github/v/release/neverinfamous/mysql-mcp?color=green&label=version)](https://github.com/neverinfamous/mysql-mcp/releases/latest) [![MCP](https://img.shields.io/badge/MCP-Ready-blue)](https://modelcontextprotocol.io)
 
@@ -20,27 +20,27 @@ Empower your AI agents. Manage databases securely. Scale without limits. Save to
 
 The Model Context Protocol powers **mysql-mcp**. It delivers deterministic error handling using Zod 4's `.safeParse()`. It orchestrates 200+ specialized tools seamlessly. This empowers your AI to command databases autonomously. Monitor using 23 observability resources. Navigate via 16 shortcuts. Automate using 19 AI prompts.
 
-## 🔥 Unleash AI Superpowers
+## 🔥 Enhance AI Autonomy
 
-This is the definitive MySQL MCP server. We engineered it for AI autonomy, security, and scalability. It transforms legacy operations into high-velocity AI workflows. Eliminate token bloat. Execute multi-step operations via V8 isolation. Lock down your infrastructure using OAuth 2.1 authentication.
+This is the definitive MySQL MCP server. We engineered it for AI autonomy, security, and scalability. It transforms legacy operations into high-velocity AI workflows. Minimize token overhead. Execute multi-step operations via V8 isolation. Lock down your infrastructure using OAuth 2.1 authentication.
 
 ## 🚀 Access Quick Links
 
 | Resource           | Description                                     |
 | ------------------ | ----------------------------------------------- |
-| [[Installation]]   | Prerequisites and setup guide                   |
-| [[Configuration]]  | Environment variables, MCP client configs       |
-| [[Tool-Filtering]] | Reduce tool count for IDE limits                |
-| [[Tools]] | Complete list of all 200+ tools                  |
-| [[Code-Mode]]      | Sandboxed code execution (`mysql_execute_code`) (Up to 90% token savings) |
-| [[Resources]]      | Database observability (23 resources)           |
-| [[Prompts]]        | AI-powered workflows (19 prompts)               |
-| [[Audit-Trail]]    | JSONL forensic logging & token metrics          |
+| [Installation](Installation)   | Prerequisites and setup guide                   |
+| [Configuration](Configuration)  | Environment variables, MCP client configs       |
+| [Tool-Filtering](Tool-Filtering) | Reduce tool count for IDE limits                |
+| [Tools](Tools)             | Complete list of all 200+ tools                  |
+| [Code-Mode](Code-Mode)      | Sandboxed code execution (`mysql_execute_code`) (Up to 90% token savings) |
+| [Resources](Resources)      | Database observability (23 resources)           |
+| [Prompts](Prompts)        | AI-powered workflows (19 prompts)               |
+| [Audit-Trail](Audit-Trail)    | JSONL forensic logging & token metrics          |
 
 ## 📦 Deploy Instantly
 
 - **PNPM**: `pnpm add -g @neverinfamous/mysql-mcp` (recommended)
-- **Docker**: `docker run -i --rm -e MYSQL_HOST=host.docker.internal -e MYSQL_USER=user -e MYSQL_PASSWORD=password -e MYSQL_DATABASE=database neverinfamous/mysql-mcp:latest`
+- **Docker**: `docker run -i --rm -e MYSQL_HOST=host.docker.internal -e MYSQL_USER=user -e MYSQL_PASSWORD=password -e MYSQL_DATABASE=database writenotenow/mysql-mcp:latest`
 
 ## 🔥 Leverage Core Features
 
@@ -118,14 +118,14 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 
 | Topic              | Description                          |
 | ------------------ | ------------------------------------ |
-| [[OAuth]]          | OAuth 2.1 enterprise authentication  |
-| [[HTTP-Transport]] | Dual HTTP transport deployment guide |
-| [[MySQL-Router]]   | Configure MySQL Router tool access   |
-| [[ProxySQL]]       | Configure ProxySQL admin access      |
-| [[MySQL-Shell]]    | Configure MySQL Shell integration    |
-| [[MCP-Inspector]]      | Visual debugging guide                                   |
-| [[Capacity-Planning]]  | Database sizing, caching, maintenance, token budgets     |
-| [[Performance-Tuning]] | Connection pools, query analysis, Code Mode efficiency   |
+| [OAuth](OAuth)          | OAuth 2.1 enterprise authentication  |
+| [HTTP-Transport](HTTP-Transport) | Dual HTTP transport deployment guide |
+| [MySQL-Router](MySQL-Router)   | Configure MySQL Router tool access   |
+| [ProxySQL](ProxySQL)       | Configure ProxySQL admin access      |
+| [MySQL-Shell](MySQL-Shell)    | Configure MySQL Shell integration    |
+| [MCP-Inspector](MCP-Inspector)      | Visual debugging guide                                   |
+| [Capacity-Planning](Capacity-Planning)  | Database sizing, caching, maintenance, token budgets     |
+| [Performance-Tuning](Performance-Tuning) | Connection pools, query analysis, Code Mode efficiency   |
 
 ## 🚀 Track Innovations
 
@@ -139,7 +139,7 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 ## 🔗 Visit External Links
 
 - [GitHub Repository](https://github.com/neverinfamous/mysql-mcp)
-- [Docker Hub](https://hub.docker.com/r/neverinfamous/mysql-mcp)
+- [Docker Hub](https://hub.docker.com/r/writenotenow/mysql-mcp)
 - [Changelog](https://github.com/neverinfamous/mysql-mcp/blob/main/CHANGELOG.md)
 - [Security Policy](https://github.com/neverinfamous/mysql-mcp/blob/main/SECURITY.md)
 

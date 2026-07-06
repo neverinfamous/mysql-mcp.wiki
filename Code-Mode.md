@@ -13,13 +13,13 @@
 
 ## 🚀 Value Proposition
 
-- **Slash LLM token consumption by up to 90% via multi-step script execution.**
+- **Optimize LLM token consumption by up to 90% via multi-step script execution.**
 - **Execute code safely within an isolated-vm.**
 - **Empower agents with secure database access.**
 - **Scale operations with robust connection pooling.**
 - **Leverage OAuth 2.1 for enterprise security.**
 
-Code Mode multiplexes 200+ capabilities through a single isolated JavaScript sandbox. Zod 4 secures this sandbox. This reduces multi-step latency. It slashes token consumption by up to 90%.
+Code Mode multiplexes 200+ capabilities through a single isolated JavaScript sandbox. Zod 4 secures this sandbox. This reduces multi-step latency. It significantly reduces token consumption by up to 90%.
 
 AI agents use single executions to reason faster, saving thousands of tokens. Code executes in a native **isolated-vm sandbox**. This provides a fully isolated V8 instance. The sandbox safely invokes host functions using synchronous callbacks. This provides:
 - **Complete Isolation** — V8 isolates prevent prototype pollution and enforce restrictions.
@@ -43,7 +43,7 @@ Prefer Code Mode when a task requires:
 - **Complex orchestrations** — loops, error handling, and multi-step workflows
 ---
 
-## ⚡ Obliterate Latency
+## ⚡ Minimize Latency
 
 ```javascript
 // Get all tables and their row counts in one call
@@ -151,7 +151,7 @@ Code Mode replaces multiple sequential tool calls with one execution:
 >
 > For maximum savings, use `--tool-filter codemode` to run Code Mode exclusively. See configuration details below.
 >
-> MCP clients automatically receive server instructions during initialization. However, AntiGravity lacks MCP instruction support. Point AntiGravity agents to the [[Tools]] wiki page for optimal Code Mode usage.
+> MCP clients automatically receive server instructions during initialization. However, AntiGravity lacks MCP instruction support. Point AntiGravity agents to the [Tools](Tools) wiki page for optimal Code Mode usage.
 ---
 ## 🎁 Use Built-in Shortcuts
 
@@ -187,6 +187,6 @@ This exposes only `mysql_execute_code`. The agent writes JavaScript against the 
 ---
 ## 🔗 Explore Related Topics
 
-- [[Tool-Filtering]] — Presets and custom tool filtering
-- [[Tools]] — Complete tool list
-- [[Configuration]] — MCP client configuration
+- [Tool-Filtering](Tool-Filtering) — Presets and custom tool filtering
+- [Tools](Tools) — Complete tool list
+- [Configuration](Configuration) — MCP client configuration

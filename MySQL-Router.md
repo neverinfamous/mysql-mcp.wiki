@@ -14,7 +14,7 @@
 ## 🚀 Value Proposition
 
 - **Programmatically manage MySQL InnoDB clusters.**
-- **Autonomous fleet management.**
+- **Automated fleet management.**
 - **Monitor metadata cache status in real-time.**
 - **Scale Read/Write workloads seamlessly.**
 ---
@@ -200,7 +200,7 @@ mysqlsh --uri cluster_admin:password@localhost:3307 --js \
 - **Token Optimization**: Added optional flags across tools for reduced token usage.
 
 ### v3.0.2 Changes
-- **Graceful error handling** — All errors extend `MySQLMcpError` and return an enriched `ErrorResponse`. We secure error payloads with Zod boundaries for predictable parsing.
+- **Graceful error handling** — All errors extend `MySQLMcpError` and return an enriched `ErrorResponse`. We secure error payloads with schema boundaries for predictable parsing.
 - **`mysql_router_pool_status`** — Fixed description to accurately reflect actual API response fields (`idleServerConnections`, `stashedServerConnections`).
 ---
 ## See Also

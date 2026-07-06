@@ -101,4 +101,4 @@ Passing raw results to an LLM context window causes scaling bottlenecks in MCP s
 
 ---
 
-*See also: [[Performance-Tuning]] · [[Configuration]] · [[Tool-Filtering]]*
+*See also: [Performance-Tuning](Performance-Tuning) · [Configuration](Configuration) · [Tool-Filtering](Tool-Filtering)*

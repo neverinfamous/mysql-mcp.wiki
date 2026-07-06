@@ -14,12 +14,12 @@
 ## 🚀 Value Proposition
 
 - **Execute complex data migrations.**
-- **Import JSON and Export CSV/TSV instantly.**
-- **Dump and load massive instances seamlessly.**
+- **Import JSON and Export CSV/TSV efficiently.**
+- **Dump and load large instances reliably.**
 - **Run Python and JavaScript scripts natively.**
 
 - **Token Savings:** Maximize efficiency with token-optimized AI agent integrations.
-- **Zero-Downtime Operations:** Execute complex data migrations directly from the agent.
+- **Safe Operations:** Execute complex data migrations directly from the agent.
 - **Native Capabilities:** Command your infrastructure securely and enjoy seamless schema management.
 - **Full Access:** Leverage all 200+ tools while maintaining secure data pipelines.
 ---
@@ -52,6 +52,7 @@
 | Tool | Requirements |
 |------|--------------|
 | `mysqlsh_import_json` | Requires X Protocol (port 33060) for collection imports. NDJSON format only |
+| `mysqlsh_import_table` | Requires target tables to have a PRIMARY KEY when importing to InnoDB Cluster |
 | `mysqlsh_load_dump` | Requires `local_infile=ON` in MySQL Server config. Use `updateServerSettings` to auto-enable it. |
 | `mysqlsh_check_upgrade` | User needs RELOAD, PROCESS, SELECT privileges |
 | `mysqlsh_dump_*` / `mysqlsh_load_dump` | Shell version should match server version |
@@ -132,7 +133,7 @@ This exposes only the 10 MySQL Shell management tools.
 
 ## Safe Parsing
 
-The `mysqlsh_*` tools utilize `safeParse()` strictly for input validation. This guarantees graceful failures and prevents LLM parameter hallucinations from causing misconfigurations.
+The `mysqlsh_*` tools utilize Zod's `safeParse()` for robust input validation. This enforces strict schema boundaries and improves error handling for unexpected parameters, though semantic validation still depends on the database engine.
 
 ## Version History
 

@@ -8,11 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-*Engineered for uncompromising AI autonomy.* Unleash your AI agents with **mysql-mcp's** **Adaptive Instruction Architecture**. Built for mission-critical enterprise environments. It guarantees zero-trust security and limitless scalability. Slash token consumption with V8 sandboxing. Toggle dynamic transports seamlessly. Lock down data with OAuth 2.1. Rely on strict schema validation powered by Zod 4's `.safeParse()` architecture.
+*Engineered for AI autonomy.* Unleash your AI agents with **mysql-mcp's** **Adaptive Instruction Architecture**. Built for mission-critical enterprise environments. It guarantees zero-trust security and high scalability. Slash token consumption with V8 sandboxing. Toggle dynamic transports seamlessly. Lock down data with OAuth 2.1. Rely on strict schema validation powered by Zod 4's `.safeParse()` architecture.
 
 See [`code-map.md`](https://github.com/neverinfamous/mysql-mcp/blob/main/test-server/code-map.md) in the main repository for architecture, logic flows, and module trees.
 
-Our Adaptive Instruction Architecture compiles modular markdown into an ultra-lean artifact. We transmit pristine pointer strings to clients. This obliterates token bloat. It unlocks dynamic help via `mysql://help` resources.
+Our Adaptive Instruction Architecture compiles modular markdown into an ultra-lean artifact. We transmit pristine pointer strings to clients. This reduces token bloat. It unlocks dynamic help via `mysql://help` resources.
 
 ## ⚡ Unlock Core Capabilities
 - **200+ Specialized Tools** distributed across **28 Tool Groups** to handle everything from CRUD to Spatial analysis.
@@ -33,4 +33,4 @@ Our Adaptive Instruction Architecture compiles modular markdown into an ultra-le
 - `test(http)`: streamable and http transport tests added.
 
 ## 🛡️ Enforce Ironclad Security
-- **Dual-Schema Validation Pattern**: Tools use a Base schema for visibility. They use a Derived schema for parsing. This supports aliases without breaking JSON Schema. Zod 4's `.safeParse()` architecture enforces impenetrable boundaries. We guarantee zero-hallucination parsing. We trap errors at the MCP boundary. This enforces graceful degradation.
+- **Dual-Schema Validation Pattern**: Tools use a Base schema for visibility. They use a Derived schema for parsing. This supports aliases without breaking JSON Schema. Integrates Standard Schema interfaces via Zod's safe parsing patterns to strictly enforce tool boundaries. This robustly rejects invalid or hallucinated payloads at the MCP boundary, ensuring predictable AI agent execution.

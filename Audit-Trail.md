@@ -8,12 +8,12 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-- **Forge unshakeable trust with zero-trust, dry-runnable visibility and immutable AI forensics.**
+- **Provide clear visibility and AI forensics with dry-run capabilities.**
 - **Track database drift instantly.**
 - **Enforce SOC2, HIPAA, and GDPR compliance with built-in redaction.**
 - **Safely simulate disaster recovery with dry-run capabilities.**
 
-*Transform your database into a zero-trust environment using immutable AI forensics. You can monitor, diff, and rollback agent mutations in real-time. This prevents production impact. Ensure total compliance and security tracking without sacrificing performance. Audit Trail tools empower your AI. You can list, restore, and diff schema snapshots over time.*
+*Monitor, diff, and rollback agent mutations in real-time to prevent production impact. Ensure compliance and security tracking without sacrificing performance. You can list, restore, and diff schema snapshots over time.*
 | Tool                         | Scope   | Parameters                                           | Description                                   |
 | ---------------------------- | ------- | ---------------------------------------------------- | --------------------------------------------- |
 | `mysql_audit_search`         | Read    | `limit`, `offset`, `filters`                         | Search and filter system audit logs           |

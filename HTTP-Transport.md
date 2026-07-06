@@ -14,7 +14,7 @@
 ## 🚀 Value Proposition
 
 - **Global reach for modern and legacy clients.**
-- **Hyper-scale to cloud and serverless environments.**
+- **Scale efficiently to cloud and serverless environments.**
 - **Enable high-velocity stateless JSON-RPC endpoints.**
 - **Leverage OAuth 2.1 for enterprise security.**
 - **Scale operations seamlessly across distributed autonomous agents.**
@@ -147,7 +147,7 @@ All HTTP responses include the following headers (6 base, 7 with HSTS):
 | `Content-Security-Policy`   | `default-src 'none'; frame-ancestors 'none'` |
 | `Permissions-Policy`        | `camera=(), microphone=(), geolocation=()`   |
 | `Referrer-Policy`           | `no-referrer`                                |
-| `Strict-Transport-Security` | Opt-in via `enableHSTS` (for HTTPS)          |
+| `Strict-Transport-Security` | Opt-in via the `--enable-hsts` CLI flag or `MCP_ENABLE_HSTS` environment variable |
 
 ### Server Timeouts (Slowloris Protection)
 

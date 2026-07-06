@@ -1,4 +1,4 @@
-# Token Economy: Instant Agent Personas
+# Token Optimization: Context-Aware Tooling
 
 ![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -44,7 +44,7 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
 }
 ```
 
-**Starter + Spatial/GIS (__55__ tools):**
+**Starter + Spatial/GIS (**55** tools):**
 ```json
 {
   "mcpServers": {
@@ -109,7 +109,7 @@ This helps automated clients needing minimal capabilities. *Note: Filtering by a
 
 ---
 
-## Explore Arsenal: 16 Curated Shortcuts
+## Available Shortcuts: 16 Curated Tool Groups
 
 Use these meta-groups to instantly load tailored tools for missions. All shortcuts include `codemode`.
 
@@ -134,7 +134,7 @@ Use these meta-groups to instantly load tailored tools for missions. All shortcu
 
 ---
 
-## Explore Arsenal: All Tool Groups (28)
+## Available Tool Groups (28)
 
 If you need fine-grained control, use individual groups:
 
@@ -173,6 +173,6 @@ If you need fine-grained control, use individual groups:
 
 ## Learn More (See Also)
 
-- [[Tools]] - Complete list of all 200+ tools
-- [[Code-Mode]] - Code Mode API documentation
-- [[Configuration]] - MCP client configuration
+- [Tools](Tools) - Complete list of all 200+ tools
+- [Code-Mode](Code-Mode) - Code Mode API documentation
+- [Configuration](Configuration) - MCP client configuration

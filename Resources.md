@@ -1,4 +1,4 @@
-# 📡 Deep Data: Autonomous Resources
+# 📡 Database Telemetry: Autonomous Resources
 
 ![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -16,7 +16,7 @@ Deep data telemetry feeds autonomous resources, providing a live database view. 
 |----------|-------------|
 | `mysql://schema` | Complete, instantaneous blueprint of all tables, views, and indexes |
 | `mysql://tables` | High-level table metadata for rapid capacity assessment |
-| `mysql://table/{name}` | Dynamic, highly-targeted subset of tables resource for surgical precision |
+| `mysql://table/{name}` | Targeted metadata resource for a specific table. |
 | `mysql://variables` | Live global configuration states for immediate tuning |
 | `mysql://status` | Real-time vital metrics for anomaly detection |
 | `mysql://processlist` | Live view of executing queries and active connections |
@@ -69,7 +69,7 @@ Show me any locking issues
 
 ---
 
-## Event-Driven Orchestration: Awaken Agents...
+## Event-Driven Notifications: Subscribable Resources
 
 The server supports the MCP `resources/subscribe` feature. Clients receive real-time notifications when data changes.
 
