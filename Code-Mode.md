@@ -1,7 +1,7 @@
 
 # Code Mode
 
-![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 
@@ -19,7 +19,7 @@
 - **Scale operations with robust connection pooling.**
 - **Leverage OAuth 2.1 for enterprise security.**
 
-**Code Mode** (`mysql_execute_code`) is the ultimate cost-killer for enterprise AI. By seamlessly multiplexing our 241 specialized database capabilities through a single isolated JavaScript sandbox, Code Mode obliterates multi-step execution latency and slashes token consumption by up to 90%.
+**Code Mode** (`mysql_execute_code`) is the ultimate cost-killer for enterprise AI. By seamlessly multiplexing our 200+ specialized database capabilities through a single isolated JavaScript sandbox, Code Mode obliterates multi-step execution latency and slashes token consumption by up to 90%.
 
 Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a native **isolated-vm sandbox** — a fully isolated V8 engine instance. The sandbox safely invokes host functions through synchronous reference callbacks. This provides:
 - **Complete Isolation** — V8 isolates prevent prototype pollution and enforce fleet-standard restrictions
@@ -157,7 +157,7 @@ Code Mode (`codemode` group) is **automatically included in all tool filtering p
 ---
 ## ⚡ Deploy Code Mode Only
 
-If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to 241 tools' worth of capability through the `mysql.*` API:
+If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to 200+ tools' worth of capability through the `mysql.*` API:
 ```json
 {
   "mcpServers": {

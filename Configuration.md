@@ -1,6 +1,6 @@
 # Configuration
 
-![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
 <br>
@@ -75,11 +75,17 @@ The server environment supports external configuration files. Reference `.env.ex
         "run",
         "-i",
         "--rm",
-        "docker.io/writenotenow/mysql-mcp:latest",
+        "-e",
+        "MYSQL_HOST=host.docker.internal",
+        "-e",
+        "MYSQL_USER=user",
+        "-e",
+        "MYSQL_PASSWORD=password",
+        "-e",
+        "MYSQL_DATABASE=database",
+        "docker.io/neverinfamous/mysql-mcp:latest",
         "--transport",
-        "stdio",
-        "--mysql",
-        "mysql://user:password@host.docker.internal:3306/database"
+        "stdio"
       ]
     }
   }
@@ -96,15 +102,19 @@ For remote deployments, you can run `mysql-mcp` as an HTTP server instead of usi
 
 ```bash
 # Local installation
-node dist/cli.js --transport http --port 3001 --server-host 0.0.0.0 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+node dist/cli.js --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 
 # Docker with port mapping
-docker run -p 3001:3001 docker.io/writenotenow/mysql-mcp:latest \
+docker run -p 3001:3001 \
+  -e MYSQL_HOST=host.docker.internal \
+  -e MYSQL_USER=user \
+  -e MYSQL_PASSWORD=password \
+  -e MYSQL_DATABASE=database \
+  docker.io/neverinfamous/mysql-mcp:latest \
   --transport http \
-  --port 3001 \
   --server-host 0.0.0.0 \
-  --allowed-io-roots /data \
-  --mysql mysql://user:password@host.docker.internal:3306/database
+  --port 3001 \
+  --allowed-io-roots /data
 ```
 
 **When to use HTTP mode:**

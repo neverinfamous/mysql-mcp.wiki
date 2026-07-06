@@ -1,7 +1,7 @@
 
 # HTTP Transport
 
-![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 
@@ -48,25 +48,29 @@ Bridge the gap between modern and legacy AI clients with robust dual-protocol tr
 # Build the project first
 pnpm run build
 # Start HTTP server on port 3001
-npx -y @neverinfamous/mysql-mcp --transport http --port 3001 --server-host 0.0.0.0 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --server-host 0.0.0.0 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 ### Docker
 ```bash
 # Run with port mapping
-docker run -p 3001:3001 writenotenow/mysql-mcp:latest \
+docker run -p 3001:3001 \
+  -e MYSQL_HOST=host.docker.internal \
+  -e MYSQL_USER=user \
+  -e MYSQL_PASSWORD=password \
+  -e MYSQL_DATABASE=database \
+  neverinfamous/mysql-mcp:latest \
   --transport http \
-  --port 3001 \
   --server-host 0.0.0.0 \
-  --allowed-io-roots /data \
-  --mysql mysql://user:password@host.docker.internal:3306/database
+  --port 3001 \
+  --allowed-io-roots /data
 ```
 ### With Simple Bearer Auth
 ```bash
-npx -y @neverinfamous/mysql-mcp --transport http --port 3001 --allowed-io-roots /data --auth-token my-secret --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --auth-token my-secret --mysql mysql://user:password@localhost:3306/database
 ```
 ### Stateless Mode
 ```bash
-npx -y @neverinfamous/mysql-mcp --transport http --port 3001 --stateless --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --stateless --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 
 ---
@@ -257,7 +261,7 @@ See the [[OAuth]] page for complete setup instructions.
 Test your HTTP server with MCP Inspector:
 ```bash
 # Start the server
-npx -y @neverinfamous/mysql-mcp --transport http --port 3001 --allowed-io-roots /data --mysql mysql://...
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://...
 # In another terminal, connect Inspector
 npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
 ```
@@ -276,18 +280,21 @@ curl http://localhost:3001/health
 docker run -d \
   --name mysql-mcp-server \
   -p 3001:3001 \
-  writenotenow/mysql-mcp:latest \
+  -e MYSQL_HOST=host.docker.internal \
+  -e MYSQL_USER=user \
+  -e MYSQL_PASSWORD=password \
+  -e MYSQL_DATABASE=database \
+  neverinfamous/mysql-mcp:latest \
   --transport http \
-  --port 3001 \
   --server-host 0.0.0.0 \
-  --allowed-io-roots /data \
-  --mysql mysql://user:password@host.docker.internal:3306/database
+  --port 3001 \
+  --allowed-io-roots /data
 ```
 ### Docker Compose
 ```yaml
 services:
   mysql-mcp:
-    image: writenotenow/mysql-mcp:latest
+    image: neverinfamous/mysql-mcp:latest
     ports:
       - "3001:3001"
     command:
@@ -341,13 +348,13 @@ gcloud run deploy mysql-mcp \
 az container create \
   --resource-group myResourceGroup \
   --name mysql-mcp \
-  --image writenotenow/mysql-mcp:latest \
+  --image neverinfamous/mysql-mcp:latest \
   --ports 3001 \
   --environment-variables \
     MYSQL_HOST=... \
     MYSQL_USER=... \
     MYSQL_PASSWORD=... \
-  --command-line "--transport http --port 3001 --allowed-io-roots /data"
+  --command-line "--transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data"
 ```
 
 ---

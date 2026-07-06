@@ -1,6 +1,6 @@
 # Tool Reference
 
-![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
 <br>
@@ -8,15 +8,15 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-- **Equip AI with 241 expert MySQL superpowers.**
+- **Equip AI with 200+ expert MySQL superpowers.**
 - **Automate complex DBA tasks end-to-end with absolute precision.**
 - **Execute safe sandboxed scripts via Code Mode for hyper-scale velocity.**
 - **Query performance schema seamlessly.**
 - **Zero-hallucination guarantee thanks to strict deterministic boundaries.**
 
-Complete list of all **241 tools** across groups.
+Complete list of all **200+ tools** across groups.
 
-*Equip your AI with superpowers.* Explore the complete arsenal of all **241 tools** across 28 specialized groups designed to handle everything from standard CRUD to complex Vector Search and Schema Introspection.
+*Equip your AI with superpowers.* Explore the complete arsenal of all **200+ tools** across 28 specialized groups designed to handle everything from standard CRUD to complex Vector Search and Schema Introspection.
 
 > 🚀 **Core Features:** Enjoy enterprise-grade capabilities like **OAuth 2.1** for robust security, **Code Mode** for execution speed, and advanced **Connection Pooling** for performance. Every tool returns structured `{success, error}` responses — no raw exceptions, no silent failures. See the README for details.
 

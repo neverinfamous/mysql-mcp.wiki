@@ -1,6 +1,6 @@
 # Performance Tuning Guide
 
-![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
 <br>
@@ -33,13 +33,13 @@ mysql-mcp uses `mysql2` connection pooling. Pool configuration directly impacts 
 
 ## 3. Implement Tool Filtering Strategies
 
-Exposing all 241 tools to an LLM simultaneously carries a severe performance penalty. It increases the system prompt payload, costing more tokens and slowing Time-To-First-Token (TTFT).
+Exposing all 200+ tools to an LLM simultaneously carries a severe performance penalty. It increases the system prompt payload, costing more tokens and slowing Time-To-First-Token (TTFT).
 
 ### The Impact of Filters
 
 The `--tool-filter` CLI flag (or `TOOL_FILTER` env var) selectively mounts only the tools your agent needs.
 
-- **No filter (all 241 tools):** High latency, high token cost. Exceeds most IDE limits.
+- **No filter (all 200+ tools):** High latency, high token cost. Exceeds most IDE limits.
 - **`starter` (43 tools):** Recommended default. Core CRUD, JSON, transactions, text, and Code Mode. Reduces tool payload by ~82%.
 - **`dba-monitor` (43 tools):** For operations/DBA agents. Performance, monitoring, sys schema, optimization.
 - **`codemode` (1 tool):** Ultimate minimalism. One tool with full database API access.

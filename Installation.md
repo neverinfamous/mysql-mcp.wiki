@@ -1,6 +1,6 @@
 # Installation
 
-![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
 <br>
@@ -56,14 +56,18 @@ node dist/cli.js --transport stdio --mysql mysql://user:password@localhost:3306/
 ### Method 3: Docker
 
 ```bash
-docker run -i --rm writenotenow/mysql-mcp:latest \
-  --transport stdio \
-  --mysql mysql://user:password@host.docker.internal:3306/database
+docker run -i --rm \
+  -e MYSQL_HOST=host.docker.internal \
+  -e MYSQL_USER=user \
+  -e MYSQL_PASSWORD=password \
+  -e MYSQL_DATABASE=database \
+  neverinfamous/mysql-mcp:latest \
+  --transport stdio
 ```
 
-> **Note:** The `writenotenow` Docker namespace is the official organization publishing the container image for `@neverinfamous/mysql-mcp`.
+> **Note:** The `neverinfamous` Docker namespace is the official organization publishing the container image for `@neverinfamous/mysql-mcp`.
 
-For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/writenotenow/mysql-mcp).
+For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/neverinfamous/mysql-mcp).
 
 ## Verify Your Installation
 
