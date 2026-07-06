@@ -13,7 +13,7 @@
 
 ## 🚀 Value Proposition
 
-- **Command MySQL InnoDB clusters with zero human intervention.**
+- **Programmatically manage MySQL InnoDB clusters.**
 - **Autonomous fleet management.**
 - **Monitor metadata cache status in real-time.**
 - **Scale Read/Write workloads seamlessly.**

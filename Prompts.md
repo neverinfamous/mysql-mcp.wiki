@@ -9,9 +9,9 @@
 
 ## 🚀 Value Proposition
 
-- **Automate complex database workflows with expert precision.**
-- **Deploy expert-curated AI queries instantly.**
-- **Hydrate context with lazy-loaded resources.**
+- **Automate complex database workflows.**
+- **Deploy curated AI queries.**
+- **Provide context with lazy-loaded resources.**
 - **Accelerate diagnostics and troubleshooting without writing SQL.**
 
 ## ⚡ Instant AI Workflows: Available Prompts (19 total)

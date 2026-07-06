@@ -16,7 +16,7 @@
 
 Complete list of all **241 tools** across 28 specialized groups designed to handle everything from standard CRUD to Vector Search and Schema Introspection.
 
-> **Core Features:** Features include **OAuth 2.1** for security, **Code Mode** for execution speed, and **Connection Pooling** for performance. Every tool returns structured `{success, error}` responses.
+> **Core Features:** Features include **OAuth 2.1** for security, **Code Mode** for execution speed, and **Connection Pooling** for performance. Every tool returns structured `{success, error, code, category, suggestion, recoverable}` responses.
 
 ---
 

@@ -1,4 +1,4 @@
-# Hyper-Scale Capacity Planning
+# Enterprise Capacity Planning
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-Command limitless scale. Hyper-Scale Capacity Planning guarantees rock-solid stability during aggressive multi-agent orchestration. Dynamically adapt to extreme connection throughput, enforce hyper-optimized vector indexing, and maximize your token budget with precision Code Mode scaling.
+Achieve robust scalability. Enterprise Capacity Planning guarantees rock-solid stability during multi-agent orchestration. Dynamically adapt to extreme connection throughput, enforce optimized vector indexing, and optimize your token budget with precision Code Mode scaling.
 
 Mastering scaling characteristics unlocks peak performance. This is paramount for massive datasets and high-concurrency AI orchestrations. This guide covers connection pool sizing and vector storage. We also cover schema caching and maintenance operations. Maximize your token budget and effortlessly monitor your InnoDB buffer pool to guarantee flawless execution.
 
@@ -18,7 +18,7 @@ Mastering scaling characteristics unlocks peak performance. This is paramount fo
 
 > **Rule of Thumb:** Set `--pool-size` to 2× the expected concurrent AI tool calls. For a single-agent setup, the default of 10 provides ample headroom.
 
-## 2. 🗄️ Optimize Vector Storage: Hyper-Scale AI Embeddings
+## 2. 🗄️ Optimize Vector Storage: Enterprise AI Embeddings
 
 mysql-mcp's vector tools use MySQL 9.0+ native `VECTOR` columns with server-side distance computation via `DISTANCE()`. Vectors are stored in InnoDB, not in memory.
 
@@ -90,7 +90,7 @@ The InnoDB buffer pool is MySQL's primary memory cache for data and indexes. Its
 - **Sizing rule of thumb:** Set `innodb_buffer_pool_size` to 70–80% of available RAM on a dedicated MySQL server.
 - **Hit rate target:** A buffer pool hit rate below 99% usually indicates the pool is too small for the working set. Check via `mysql_show_status` → `Innodb_buffer_pool_read_requests` vs `Innodb_buffer_pool_reads`.
 
-## 6. 📉 Slash Token Budgets: Obliterate AI Costs
+## 6. 📉 Optimize Token Budgets: Reduce AI Costs
 
 Passing raw database results to an LLM context window is the most common scaling bottleneck in MCP servers.
 

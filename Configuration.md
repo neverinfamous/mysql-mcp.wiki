@@ -167,8 +167,8 @@ docker run -p 3001:3001 \
 | `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | Include sample data in pre-mutation snapshots       |
 | `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | Max table size in bytes for data capture            |
 | `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth 2.1 authentication                     |
-| `--oauth-issuer` | `OAUTH_ISSUER` | `http://localhost:8080/realms/mysql-mcp` | OAuth 2.1 issuer URL |
-| `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth 2.1 audience |
+| `--oauth-issuer`          | `OAUTH_ISSUER`          | OAuth 2.1 issuer URL (default: http://localhost:8080/realms/mysql-mcp) |
+| `--oauth-audience`        | `OAUTH_AUDIENCE`        | OAuth 2.1 audience (default: mysql-mcp-client)                         |
 | `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | JWKS URI (auto-discovered)                          |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | Clock tolerance in seconds                          |
 | —                         | `MYSQL_ROUTER_URL`      | MySQL Router URL                                    |

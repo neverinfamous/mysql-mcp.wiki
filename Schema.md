@@ -24,7 +24,7 @@ To provide a secure and robust integration experience, we strictly enforce the f
    `{ success: false, error: string, code: string, category: string, suggestion: string, recoverable: boolean }`
 2. **Deterministic Table Queries**: Tools that query tables will return `{ exists: false, table: string }` if the table does not exist, enabling graceful fallback handling in your LLM workflows.
 3. **Sandboxed File Operations**: File system interactions are strictly bounded by `ALLOWED_IO_ROOTS` to prevent directory traversal and ensure isolated, secure execution.
-4. **Standard Schema Interoperability Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a Standard Schema pipelines wrapper for handler parsing to support aliases and coercion without breaking standard JSON Schema generation.
+4. **Standard Schema Interoperability Pattern**: Tools leverage Zod 4's native Standard Schema implementation to seamlessly support sophisticated aliases and advanced type coercion without breaking standard JSON Schema generation.
 
 ## Build with Confidence: Integration Guide
 

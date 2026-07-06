@@ -9,12 +9,12 @@
 ## 🚀 Value Proposition
 
 - **Optimize token economy for AI workflows.**
-- **Reduce LLM API costs by limiting context window bloat.**
-- **Prevent LLM hallucinations proactively.**
-- **Bypass IDE tool limits effortlessly.**
-- **Curate exact agent capabilities per session.**
+- **Reduce API costs by limiting context window bloat.**
+- **Prevent hallucinations.**
+- **Manage IDE tool limits.**
+- **Curate agent capabilities per session.**
 
-*Curate your agent's capabilities.* Optimize Time-To-First-Token (TTFT) and prevent AI hallucinations by selectively mounting only the exact tools required for the mission. Use our 16 curated shortcuts to effortlessly balance capability with token economy.
+*Curate your agent's capabilities.* Optimize Time-To-First-Token (TTFT) and prevent AI hallucinations by selectively mounting only the necessary tools required for the task. Use our 16 curated shortcuts to balance capability with token economy.
 
 ---
 

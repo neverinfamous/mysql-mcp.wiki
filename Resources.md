@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-Resources provide AI agents with a read-only blueprint of your database's live state. Enable workflows with telemetry, metadata extraction, and anomaly detection without consuming tool execution tokens.
+Resources provide a read-only view of your database's live state. Enable workflows with telemetry, metadata extraction, and anomaly detection without consuming tool execution tokens.
 
 ### Core Resources: Essential Intelligence
 

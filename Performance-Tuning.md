@@ -12,7 +12,7 @@
 - **Ensure your database orchestrations run at maximum velocity.**
 - **Keep agents fast and costs minimal with ultra-low token overhead.**
 
-## 2. 🌊 Achieve Limitless Concurrency: Hyper-Scale Connection Pooling
+## 2. 🌊 Achieve Scalable Concurrency: Hyper-Scale Connection Pooling
 
 mysql-mcp uses `mysql2` connection pooling. Pool configuration directly impacts how many concurrent tool calls can execute without queuing.
 
@@ -21,8 +21,8 @@ mysql-mcp uses `mysql2` connection pooling. Pool configuration directly impacts 
 | Parameter | Default | CLI | Environment Variable | Effect |
 | --- | --- | --- | --- | --- |
 | `connectionLimit` | 10 | `--pool-size` | `MYSQL_POOL_SIZE` | Max simultaneous connections |
-| `acquireTimeout` | 30000 ms | `--pool-timeout` | | How long to wait for a free connection |
-| `queueLimit` | 0 (∞) | `--pool-queue-limit` | | Max requests waiting in queue |
+| `acquireTimeout` | 30000 ms | `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | How long to wait for a free connection |
+| `queueLimit` | 0 (∞) | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | Max requests waiting in queue |
 
 ### Guidance
 

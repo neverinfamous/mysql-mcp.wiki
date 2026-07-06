@@ -120,7 +120,7 @@ This exposes only the 11 ProxySQL management tools.
 
 ### v3.0.2 Changes
 
-- **Dual-Schema Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a Standard Schema pipelines wrapper for handler parsing to support aliases and coercion without breaking standard JSON Schema generation.
+- **Native Standard Schema**: Tools leverage Zod 4's native Standard Schema implementation to seamlessly support sophisticated aliases and advanced type coercion without breaking standard JSON Schema generation, accelerating robust agent integrations.
 - **Graceful error handling**: All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions. These error payloads are secured by Zod 4's `.safeParse()` I/O boundaries to ensure predictable AI agent parsing.
 
 - **`proxysql_status`** — New `summary` mode returns only key metrics (uptime, queries, connections, buffer sizes) instead of all ~77 status variables. Reduces payload from ~4KB to ~500B.

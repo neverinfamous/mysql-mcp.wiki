@@ -109,6 +109,7 @@ Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8080`
 ../kcadm.sh create realms -s realm=mysql-mcp -s enabled=true
 
 # Create client with client_credentials grant
+# Note: The default audience is mysql-mcp-client, but we are explicitly overriding it here by naming the client mysql-mcp.
 ../kcadm.sh create clients -r mysql-mcp -s clientId=mysql-mcp -s enabled=true -s clientAuthenticatorType=client-secret -s secret=test-secret -s serviceAccountsEnabled=true -s directAccessGrantsEnabled=true
 
 # Create scopes
@@ -116,6 +117,7 @@ Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8080`
 ../kcadm.sh create client-scopes -r mysql-mcp -s name=write -s protocol=openid-connect
 ../kcadm.sh create client-scopes -r mysql-mcp -s name=admin -s protocol=openid-connect
 ../kcadm.sh create client-scopes -r mysql-mcp -s name=full -s protocol=openid-connect
+../kcadm.sh create client-scopes -r mysql-mcp -s name=codemode -s protocol=openid-connect
 ```
 
 ### 4. Verify Token Endpoint
