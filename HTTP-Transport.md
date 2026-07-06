@@ -11,14 +11,15 @@
 
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-## 🚀 Value Proposition
+## 💎 Value Proposition
 
-- **Global reach for modern and legacy clients.**
-- **Scale efficiently to cloud and serverless environments.**
-- **Enable high-velocity stateless JSON-RPC endpoints.**
-- **Leverage OAuth 2.1 for enterprise security.**
-- **Scale operations seamlessly across distributed autonomous agents.**
-- **Protect resources with configurable sliding-window rate limiting.**
+The enterprise-grade MySQL integration for AI agents. Drastically reduce LLM token overhead with sandboxed Code Mode execution, scale seamlessly with built-in connection pooling, and enforce zero-trust security via strict OAuth 2.1 access controls.
+
+- **Execute complex logic natively via Code Mode**, reducing LLM token consumption by up to 90%.
+- **Accelerate agentic workflows** with a comprehensive suite of 200+ specialized tools.
+- **Provision secure, sandboxed database access** engineered specifically for AI agents.
+- **Scale enterprise operations** seamlessly with highly optimized connection pooling.
+- **Ensure uncompromising security** with native OAuth 2.1 integration.
 
 Bridge modern and legacy AI clients with dual-protocol transport to future-proof your infrastructure. This page explains running `mysql-mcp` as an HTTP server supporting Streamable HTTP and legacy SSE.
 ---

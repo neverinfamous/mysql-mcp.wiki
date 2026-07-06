@@ -6,12 +6,9 @@
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-## 🚀 Value Proposition
+## 💎 Value Proposition
 
-- **Provide clear visibility and AI forensics with dry-run capabilities.**
-- **Track database drift instantly.**
-- **Enforce SOC2, HIPAA, and GDPR compliance with built-in redaction.**
-- **Safely simulate disaster recovery with dry-run capabilities.**
+The enterprise-grade MySQL integration for AI agents. Drastically reduce LLM token overhead with sandboxed Code Mode execution, scale seamlessly with built-in connection pooling, and enforce zero-trust security via strict OAuth 2.1 access controls.
 
 *Monitor, diff, and rollback agent mutations in real-time to prevent production impact. Ensure compliance and security tracking without sacrificing performance. You can list, restore, and diff schema snapshots over time.*
 | Tool                         | Scope   | Parameters                                           | Description                                   |

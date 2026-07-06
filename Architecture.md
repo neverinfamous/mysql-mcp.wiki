@@ -6,7 +6,9 @@
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-## 🚀 Value Proposition
+## 💎 Value Proposition
+
+The enterprise-grade MySQL integration for AI agents. Drastically reduce LLM token overhead with sandboxed Code Mode execution, scale seamlessly with built-in connection pooling, and enforce zero-trust security via strict OAuth 2.1 access controls.
 
 *Engineered for AI autonomy.* Empower AI Agents with **mysql-mcp's** **Adaptive Instruction Architecture**. Built for enterprise environments. It enforces zero-trust security boundaries and high scalability. Significantly reduce token consumption with V8 sandboxing. Toggle dynamic transports seamlessly. Lock down data with OAuth 2.1. Rely on strict schema validation powered by Zod 4's `.safeParse()` architecture.
 

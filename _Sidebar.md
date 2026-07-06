@@ -6,9 +6,9 @@
 
 **[🏠 Home](Home)**
 
-## 🚀 Value Proposition
+## 💎 Value Proposition
 
-Empower your AI agents. Manage databases securely. Scale predictably across distributed environments. Save tokens.
+The enterprise-grade MySQL integration for AI agents. Drastically reduce LLM token overhead with sandboxed Code Mode execution, scale seamlessly with built-in connection pooling, and enforce zero-trust security via strict OAuth 2.1 access controls.
 
 ---
 

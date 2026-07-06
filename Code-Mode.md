@@ -11,15 +11,17 @@
 
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-## 🚀 Value Proposition
+## 💎 Value Proposition
 
-- **Optimize LLM token consumption by up to 90% via multi-step script execution.**
-- **Execute code safely within an isolated-vm.**
-- **Empower agents with secure database access.**
-- **Scale operations with robust connection pooling.**
-- **Leverage OAuth 2.1 for enterprise security.**
+The enterprise-grade MySQL integration for AI agents. Drastically reduce LLM token overhead with sandboxed Code Mode execution, scale seamlessly with built-in connection pooling, and enforce zero-trust security via strict OAuth 2.1 access controls.
 
-Code Mode multiplexes 200+ capabilities through a single isolated JavaScript sandbox. Zod 4 secures this sandbox. This reduces multi-step latency. It significantly reduces token consumption by up to 90%.
+- **Execute complex logic natively via Code Mode**, reducing LLM token consumption by up to 90%.
+- **Accelerate agentic workflows** with a comprehensive suite of 200+ specialized tools.
+- **Provision secure, sandboxed database access** engineered specifically for AI agents.
+- **Scale enterprise operations** seamlessly with highly optimized connection pooling.
+- **Ensure uncompromising security** with native OAuth 2.1 integration.
+
+npx -y @neverinfamous/mysql-mcp multiplexes 200+ capabilities through a single isolated JavaScript sandbox. Zod 4 secures this sandbox. This reduces multi-step latency. It significantly reduces token consumption by up to 90%.
 
 AI agents use single executions to reason faster, saving thousands of tokens. Code executes in a native **isolated-vm sandbox**. This provides a fully isolated V8 instance. The sandbox safely invokes host functions using synchronous callbacks. This provides:
 - **Complete Isolation** — V8 isolates prevent prototype pollution and enforce restrictions.

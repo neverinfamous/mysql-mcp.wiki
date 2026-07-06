@@ -11,17 +11,10 @@
 
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-## 🚀 Value Proposition
+## 💎 Value Proposition
 
-- **Execute complex data migrations.**
-- **Import JSON and Export CSV/TSV efficiently.**
-- **Dump and load large instances reliably.**
-- **Run Python and JavaScript scripts natively.**
+The enterprise-grade MySQL integration for AI agents. Drastically reduce LLM token overhead with sandboxed Code Mode execution, scale seamlessly with built-in connection pooling, and enforce zero-trust security via strict OAuth 2.1 access controls.
 
-- **Token Savings:** Maximize efficiency with token-optimized AI agent integrations.
-- **Safe Operations:** Execute complex data migrations directly from the agent.
-- **Native Capabilities:** Command your infrastructure securely and facilitate seamless schema management.
-- **Focused Access:** Leverage the `--tool-filter shell` profile to execute focused shell operations while maintaining secure data pipelines.
 ---
 ## Prerequisites
 

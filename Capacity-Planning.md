@@ -6,7 +6,9 @@
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-## 🚀 Value Proposition
+## 💎 Value Proposition
+
+The enterprise-grade MySQL integration for AI agents. Drastically reduce LLM token overhead with sandboxed Code Mode execution, scale seamlessly with built-in connection pooling, and enforce zero-trust security via strict OAuth 2.1 access controls.
 
 Our Capacity Planning framework supports resilience during multi-agent orchestration. You can seamlessly scale for high-throughput workloads. Enforce optimized vector indexing. Optimize token budgets using precision Code Mode scaling.
 

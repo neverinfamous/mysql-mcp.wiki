@@ -11,13 +11,9 @@
 
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-## 🚀 Value Proposition
+## 💎 Value Proposition
 
-- **Programmatically manage MySQL InnoDB clusters.**
-- **Automated fleet management.**
-- **Monitor metadata cache status in real-time.**
-- **Scale Read/Write workloads seamlessly.**
-- **Leverage OAuth 2.1 for enterprise security.**
+The enterprise-grade MySQL integration for AI agents. Drastically reduce LLM token overhead with sandboxed Code Mode execution, scale seamlessly with built-in connection pooling, and enforce zero-trust security via strict OAuth 2.1 access controls.
 ---
 ## Prerequisites
 

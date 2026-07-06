@@ -11,12 +11,9 @@
 
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-## 🚀 Value Proposition
+## 💎 Value Proposition
 
-- **Explore all 200+ tools visually.**
-- **Test endpoints without writing code.**
-- **Debug connections and payloads.**
-- **Export configurations directly.**
+The enterprise-grade MySQL integration for AI agents. Drastically reduce LLM token overhead with sandboxed Code Mode execution, scale seamlessly with built-in connection pooling, and enforce zero-trust security via strict OAuth 2.1 access controls.
 
 > **Note:**
 

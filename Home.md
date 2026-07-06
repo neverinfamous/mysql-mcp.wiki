@@ -12,13 +12,15 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, 200+ Specialized Tools, and C
 
 ---
 
-## 🚀 Value Proposition
+## 💎 Value Proposition
 
-- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
-- **Build AI integrations instantly**.
-- **Empower agents with secure database access**.
-- **Scale operations with robust connection pooling**.
-- **Leverage OAuth 2.1** for enterprise security.
+The enterprise-grade MySQL integration for AI agents. Drastically reduce LLM token overhead with sandboxed Code Mode execution, scale seamlessly with built-in connection pooling, and enforce zero-trust security via strict OAuth 2.1 access controls.
+
+- **Execute complex logic natively via Code Mode**, reducing LLM token consumption by up to 90%.
+- **Accelerate agentic workflows** with a comprehensive suite of 200+ specialized tools.
+- **Provision secure, sandboxed database access** engineered specifically for AI agents.
+- **Scale enterprise operations** seamlessly with highly optimized connection pooling.
+- **Ensure uncompromising security** with native OAuth 2.1 integration.
 
 ## ⚡ Optimize Database Operations
 
@@ -44,7 +46,7 @@ This is the definitive MySQL MCP server. We engineered it for AI autonomy, secur
 ## 📦 Deploy Instantly
 
 - **PNPM**: `pnpm add -g @neverinfamous/mysql-mcp` (recommended)
-- **Docker**: `docker run -i --rm -e MYSQL_HOST=host.docker.internal -e MYSQL_USER=user -e MYSQL_PASSWORD=password -e MYSQL_DATABASE=database writenotenow/mysql-mcp:latest`
+- **Docker**: `docker run -i --rm -e MYSQL_HOST=host.docker.internal -e MYSQL_USER=user -e MYSQL_PASSWORD=password -e MYSQL_DATABASE=database writenotenow/mysql-mcp:latest --transport stdio`
 
 ## 🔥 Leverage Core Features
 
