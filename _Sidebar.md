@@ -12,7 +12,7 @@
 
 - [Installation](Installation)
 - [Configuration](Configuration)
-- [Dual HTTP & SSE Transport](HTTP-Transport)
+- [HTTP & SSE Transports](HTTP-Transport)
 - [Tool Filtering](Tool-Filtering)
 - [Code Mode](Code-Mode)
 - [Tool Reference (241)](Tools)

@@ -19,7 +19,7 @@
 - **Scale operations with robust connection pooling.**
 - **Leverage OAuth 2.1 for enterprise security.**
 
-**Code Mode** (`mysql_execute_code`) revolutionizes tool access. By multiplexing 241 database tools through a single isolated JavaScript sandbox, Code Mode eliminates multi-step execution latency and slashes token consumption. This represents a massive cost reduction for high-concurrency AI orchestrations, saving 70-90% in token overhead. All presets include it by default. We multiplexed all 241 tools into the single Code Mode sandbox.
+**Code Mode** (`mysql_execute_code`) is the ultimate cost-killer for enterprise AI. By seamlessly multiplexing our 240 specialized database capabilities through a single isolated JavaScript sandbox, Code Mode obliterates multi-step execution latency and slashes token consumption by up to 90%.
 
 Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a native **isolated-vm sandbox** — a fully isolated V8 engine instance. The sandbox safely invokes host functions through synchronous reference callbacks. This provides:
 - **Complete Isolation** — V8 isolates prevent prototype pollution and enforce fleet-standard restrictions

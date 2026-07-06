@@ -233,7 +233,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQLMCP_PORT`      | `3001`      | HTTP port for http/sse transports (Alias: `PORT`)              |
 | `MCP_AUTH_TOKEN`     | -           | Simple bearer token for HTTP authentication                    |
 | `MCP_RATE_LIMIT_MAX` | `100`       | Max HTTP requests per minute per IP address                    |
-| `CODEMODE_RATE_LIMIT_MAX` | `60`       | Code Mode executions per minute per IP address (utilizes `REDIS_URL`) |
+| `CODEMODE_RATE_LIMIT_MAX` | `60`       | Code Mode executions per minute per IP address (requires REDIS_URL for distributed tracking) |
 | `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
 | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |

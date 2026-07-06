@@ -18,7 +18,7 @@ Powered by the Model Context Protocol, **mysql-mcp** delivers bulletproof determ
 
 ## 🚀 Value Proposition
 
-*Command your infrastructure with absolute autonomy.* mysql-mcp transforms database interactions for AI agents. It eliminates multi-step token bloat. Achieve 70–90% token savings. Use Code Mode (`mysql_execute_code`) and Token-Optimized Payloads. Maintain complete enterprise-grade security with OAuth 2.1. Execute complex, multi-step operations safely, seamlessly, and instantly.
+The Ultimate Enterprise MySQL MCP Server: Engineered for absolute AI autonomy, zero-trust security, and hyper-scale execution. mysql-mcp transforms legacy database operations into high-velocity AI workflows. Eliminate token bloat, execute multi-step operations via V8 isolation, and lock down your infrastructure with true OAuth 2.1 authentication.
 
 ## 🚀 Access Quick Links
 

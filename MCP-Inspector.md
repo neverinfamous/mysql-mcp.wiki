@@ -26,7 +26,7 @@
 ```bash
 # Build mysql-mcp first
 cd /path/to/mysql-mcp
-npm run build
+pnpm run build
 
 # Launch Inspector with mysql-mcp
 npx @modelcontextprotocol/inspector node dist/cli.js \

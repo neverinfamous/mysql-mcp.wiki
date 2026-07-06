@@ -220,7 +220,7 @@ MYSQL_DATABASE=production
 | `--oauth-issuer` | `OAUTH_ISSUER` | — | OAuth 2.1 issuer URL |
 | `--oauth-audience` | `OAUTH_AUDIENCE` | — | OAuth 2.1 audience |
 | `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | — | JWKS URI (auto-discovered) |
-| `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | — | Clock tolerance in seconds |
+| `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | 60 | Clock tolerance in seconds |
 | `--audit-log` | — | — | Enable JSONL forensic logging and tokens |
 | `--audit-backup` | — | `false` | Enable audit backups |
 | `--audit-reads` | — | `false` | Include read-scope tool calls in audit log |
