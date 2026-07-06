@@ -9,14 +9,14 @@
 ## 🚀 Value Proposition
 
 - **Equip AI with 241 Expert Agent Capabilities.**
-- **Automate complex DBA tasks end-to-end with absolute precision.**
-- **Execute safe sandboxed scripts via Code Mode for hyper-scale velocity.**
+- **Automate DBA tasks end-to-end with precision.**
+- **Execute sandboxed scripts via Code Mode for optimized efficiency.**
 - **Query performance schema seamlessly.**
-- **Zero-hallucination guarantee thanks to strict deterministic boundaries.**
+- **Mitigate hallucinations via strict deterministic boundaries.**
 
 Complete list of all **241 tools** across groups.
 
-*Equip your AI with superpowers.* Explore the complete arsenal of all **241 tools** across 28 specialized groups designed to handle everything from standard CRUD to complex Vector Search and Schema Introspection.
+*Equip your AI with advanced capabilities.* Explore the complete set of all **241 tools** across 28 specialized groups designed to handle everything from standard CRUD to complex Vector Search and Schema Introspection.
 
 > 🚀 **Core Features:** Enjoy enterprise-grade capabilities like **OAuth 2.1** for robust security, **Code Mode** for execution speed, and advanced **Connection Pooling** for performance. Every tool returns structured `{success, error}` responses — no raw exceptions, no silent failures. See the README for details.
 

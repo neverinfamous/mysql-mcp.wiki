@@ -129,7 +129,7 @@ This exposes only the 10 MySQL Shell management tools.
 
 ## Safe Parsing and Zero-Hallucination Guardrails
 
-By enforcing impenetrable I/O boundaries via Zod's Standard Schema implementation, `mysqlsh_*` tools utilize `safeParse()` strictly for **input validation**. This guarantees graceful failures and prevents LLM parameter hallucinations from causing misconfigurations during dump or load operations.
+By enforcing impenetrable I/O boundaries via Zod 4's `.safeParse()` architecture, `mysqlsh_*` tools utilize `safeParse()` strictly for **input validation**. This guarantees graceful failures and prevents LLM parameter hallucinations from causing misconfigurations during dump or load operations.
 
 ## Track Innovations (Version History)
 
@@ -139,7 +139,7 @@ By enforcing impenetrable I/O boundaries via Zod's Standard Schema implementatio
 - **Token Optimization**: Added `summary`, `limit`, and `compact` flags across tools for reduced token usage.
 
 ### v3.0.2 Changes
-- **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()` (including success, error, code, category, suggestion, and recoverable fields). Never raw MCP exceptions. Errors include a `suggestion` field with remediation guidance and a `recoverable` flag for autonomous healing. These enriched error payloads are strictly enforced by Standard Schema compliant `.safeParse()` I/O boundaries to ensure predictable AI agent parsing. The result is a Deterministic ErrorResponse Schema (powered by Standard Schema).
+- **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions. These error payloads are secured by Zod 4's `.safeParse()` I/O boundaries to ensure predictable AI agent parsing.
 - **`mysqlsh_check_upgrade`** — Now returns structured results (`errorCount`, `warningCount`, `noticeCount`, `checksPerformed`, `serverVersion`, `targetVersion`) instead of `{ success: true }`.
 - **`mysqlsh_run_script`** — SQL scripts with comments now execute correctly (uses `--file` instead of `-e`).
 - **`mysqlsh_export_table`** — JSON format removed; only CSV and TSV are supported by MySQL Shell's `util.exportTable()`.

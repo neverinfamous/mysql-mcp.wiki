@@ -26,11 +26,9 @@
 To activate the Audit Trail on your server, you must pass the appropriate flags when starting `mysql-mcp`:
 
 - `--audit-log <path>`: Enables the audit log and specifies the file path (e.g., `--audit-log /var/log/mcp-audit.jsonl`).
-- `--audit-backup`: Enables pre-mutation snapshots for DDL and data changes.
+- `--audit-backup`: Enables pre-mutation snapshots for DDL changes.
 - `--audit-reads`: Includes read-scope tool calls (like SELECTs) in the audit log.
 - `--audit-redact`: Automatically redacts sensitive parameters from the JSONL output.
-- `--audit-backup-data`: Enable full backup of modified rows.
-- `--audit-backup-max-size`: Maximum size for backup data.
 - `--audit-log-max-size`: Maximum size for the audit log file.
 
 For a complete list of audit configuration options (including max file sizes and redaction rules), please refer to the [Configuration](Configuration) guide.

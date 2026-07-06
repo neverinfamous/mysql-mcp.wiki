@@ -8,11 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-*Bulletproof your AI integrations.* We mandate strict Zod validation at every I/O boundary. Our Standard Schema compliant architecture guarantees deterministic payloads, eliminating raw exceptions and ensuring predictable, self-healing agent workflows.
+*Secure your AI integrations.* We enforce strict Zod 4 validation at every I/O boundary. Our architecture provides deterministic payloads, minimizing raw exceptions and supporting resilient agent workflows.
 
-- **Safe Parsing**: Always use `~standard.validate(input)` instead of `.parse()` at I/O boundaries to avoid throwing exceptions and to gracefully handle invalid inputs.
+- **Safe Parsing**: Always use Zod 4's `.safeParse(input)` instead of `.parse()` at I/O boundaries to avoid throwing exceptions and to gracefully handle invalid inputs.
 
-## Zero-Trust Agent Guardrails: Eradicating Hallucinations at the Edge.
+## Zero-Trust Agent Guardrails: Mitigating Hallucinations at the Edge.
 
 We frame Zod validation as a **Zero-Trust Data Boundary**. Every parameter entering the system is strictly validated. Furthermore, `z.coerce` is used extensively to coerce common LLM hallucinations (such as passing strings for booleans or numbers) into the correct types, ensuring deterministic and resilient workflows.
 
@@ -28,6 +28,6 @@ To provide a secure and robust integration experience, we strictly enforce the f
 
 ## Build with Confidence: Integration Guide
 
-Please refer to the repository source for Zod schemas (`src/adapters/mysql/schemas/`). We highly recommend using `~standard.validate(input)` when building custom MCP tool execution handlers or client integrations to handle validation errors gracefully without throwing exceptions.
+Please refer to the repository source for Zod schemas (`src/adapters/mysql/schemas/`). We highly recommend using Zod 4's `.safeParse(input)` when building custom MCP tool execution handlers or client integrations to handle validation errors gracefully without throwing exceptions.
 
 For runtime schema introspection, see the [Code Mode](Code-Mode) documentation, which allows you to programmatically discover API parameters and return types using the `.schema()` introspection method.

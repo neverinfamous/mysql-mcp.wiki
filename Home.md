@@ -14,7 +14,7 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, 241 Specialized Tools, and Co
 
 ## 🤔 Discover mysql-mcp
 
-Powered by the Model Context Protocol, **mysql-mcp** delivers bulletproof deterministic error handling (via Zod's `.safeParse()`) and seamless orchestration across **241 Specialized Tools**, empowering your AI to command mission-critical databases with absolute autonomy and precision. Monitor with **23 Observability Resources**. Navigate via **16 Shortcuts**. Automate with **19 AI-powered prompts**.
+Powered by the Model Context Protocol, **mysql-mcp** delivers bulletproof deterministic error handling (powered by Zod 4's `.safeParse()` architecture) and seamless orchestration across **241 Specialized Tools**, empowering your AI to command mission-critical databases with absolute autonomy and precision. Monitor with **23 Observability Resources**. Navigate via **16 Shortcuts**. Automate with **19 AI-powered prompts**.
 
 ## 🔥 Unleash Enterprise AI Superpowers
 
@@ -108,7 +108,6 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 | **Cluster**        | Group Replication, InnoDB Cluster                   |
 | **Roles**          | MySQL 8.0 role management                           |
 | **Document Store** | JSON document collections                           |
-| **Audit**          | search, listBackups, restoreBackup, diffBackup      |
 | **Code Mode** (`mysql_execute_code`) | Sandboxed code execution (isolated-vm V8 isolate)   |
 
 ## 📚 Master Advanced Topics

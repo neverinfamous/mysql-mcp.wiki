@@ -91,6 +91,9 @@ Modern protocol (MCP 2025-03-26) — single endpoint, session-based:
 
 In **stateless mode** (`--stateless`): `GET /mcp` returns 405, `DELETE /mcp` returns 204, `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport with no session persistence, relying exclusively on synchronous HTTP request-response cycles.
 
+> [!WARNING]
+> **Stateless Limitations:** Running with `--stateless` disables resource subscriptions and progress notifications because it entirely disables Server-Sent Events (SSE). Do not use this mode if your AI relies on long-running task updates.
+
 Sessions are managed via the `Mcp-Session-Id` header. The server returns a session ID in the response to `initialize`, and clients must include it in subsequent requests.
 
 **Example — Initialize a session:**
@@ -293,6 +296,7 @@ docker run -d \
 ```
 ### Docker Compose
 ```yaml
+# Note: Always include a healthcheck when deploying HTTP transport
 services:
   mysql-mcp:
     image: neverinfamous/mysql-mcp:latest

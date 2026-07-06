@@ -158,12 +158,10 @@ docker run -p 3001:3001 \
 | `--log-level`             | `LOG_LEVEL`             | Log level: debug, info, warn, error                 |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | Explicitly authorize filesystem boundaries |
 | `--audit-log`             | `AUDIT_LOG`             | Path to the audit log file                          |
-| `--audit-backup`          | `AUDIT_BACKUP`          | Enable pre-mutation snapshots                       |
+| `--audit-backup`          | `AUDIT_BACKUP`          | Enable pre-mutation snapshots for DDL changes       |
 | `--audit-reads`           | `AUDIT_READS`           | Include read-scope tool calls in the audit log      |
 | `--audit-redact`          | `AUDIT_REDACT`          | Redact sensitive arguments in the audit log         |
 | `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | Max file size before rotation (bytes)               |
-| `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | Include sample data in pre-mutation snapshots       |
-| `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | Max table size in bytes for data capture            |
 | `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth 2.1 authentication                     |
 | `--oauth-issuer` | `OAUTH_ISSUER` | `http://localhost:8080/realms/mysql-mcp` | OAuth 2.1 issuer URL |
 | `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth 2.1 audience |
@@ -223,7 +221,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_PASSWORD`     | -           | MySQL password                                                 |
 | `MYSQL_DATABASE`     | -           | Default database                                               |
 | `MYSQL_POOL_SIZE`    | `10`        | Max connections in pool                                        |
-| `MYSQL_POOL_TIMEOUT` | `10000`     | Connection timeout (ms)                                        |
+| `MYSQL_POOL_TIMEOUT` | `30000`     | Connection timeout (ms)                                        |
 | `MYSQL_POOL_QUEUE_LIMIT` | `0`         | Queue limit for waiting requests                               |
 
 #### GitHub
@@ -280,6 +278,7 @@ For security, use environment variables instead of connection strings:
 | `METADATA_CACHE_TTL_MS`     | `30000`  | Cache TTL for schema metadata (ms)                                        |
 | `LOG_LEVEL`                 | `info`   | Log verbosity: `debug`, `info`, `warn`, `error`                        |
 | `CODEMODE_ISOLATION`        | `isolate` | Sandbox mode (only native `isolate` is supported) |
+| `CODEMODE_TIMEOUT_MS`       | `30000`  | Code mode execution timeout (ms)                                          |
 
 
 > **Tip:** Lower `METADATA_CACHE_TTL_MS` for development (e.g., `5000`), or increase for production with stable schemas (e.g., `300000` = 5 min).

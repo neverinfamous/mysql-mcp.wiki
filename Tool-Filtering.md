@@ -9,7 +9,7 @@
 ## 🚀 Value Proposition
 
 - **Optimize token economy for AI workflows.**
-- **Slash LLM API costs by reducing context window bloat.**
+- **Reduce LLM API costs by limiting context window bloat.**
 - **Prevent LLM hallucinations proactively.**
 - **Bypass IDE tool limits effortlessly.**
 - **Curate exact agent capabilities per session.**
