@@ -14,7 +14,7 @@
 
 ## Zero-Trust Data Boundary
 
-We frame Zod validation as a **Zero-Trust Data Boundary**. Every parameter entering the system is strictly validated. Furthermore, `z.preprocess()` is used extensively to coerce common LLM hallucinations (such as passing strings for booleans or numbers) into the correct types, ensuring deterministic and resilient workflows.
+We frame Zod validation as a **Zero-Trust Data Boundary**. Every parameter entering the system is strictly validated. Furthermore, `z.coerce` is used extensively to coerce common LLM hallucinations (such as passing strings for booleans or numbers) into the correct types, ensuring deterministic and resilient workflows.
 
 ## Enforce Reliability: Enterprise Validation Rules
 
@@ -24,7 +24,7 @@ To provide a secure and robust integration experience, we strictly enforce the f
    `{ success: false, error: string, code: string, category: string, suggestion: string, recoverable: boolean }`
 2. **Deterministic Table Queries**: Tools that query tables will return `{ exists: false, table: string }` if the table does not exist, enabling graceful fallback handling in your LLM workflows.
 3. **Sandboxed File Operations**: File system interactions are strictly bounded by `ALLOWED_IO_ROOTS` to prevent directory traversal and ensure isolated, secure execution.
-4. **Dual-Schema Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a `z.preprocess()` wrapper for handler parsing to support aliases and coercion without breaking standard JSON Schema generation.
+4. **Zod 4 Base-to-Derived Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a Derived schema wrapper for handler parsing to support aliases and coercion without breaking standard JSON Schema generation.
 
 ## Build with Confidence: Integration Guide
 

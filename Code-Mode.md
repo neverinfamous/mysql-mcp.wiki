@@ -34,7 +34,7 @@ Instead of spending thousands of tokens on back-and-forth tool calls, AI agents 
 
 **Note:** Code Mode requires standard ES2020 JavaScript. Imports and CommonJS `require()` are not available within the sandbox.
 ---
-## ⏱️ Know When to Use
+## ⏱️ Know When to Unleash Code Mode
 
 Prefer Code Mode when a task requires:
 - **3+ sequential tool calls** — batch them into one execution
@@ -43,7 +43,7 @@ Prefer Code Mode when a task requires:
 - **Complex orchestrations** — loops, error handling, and multi-step workflows
 ---
 
-## ⚡ Run Quick Example
+## ⚡ Run Quick Example: Obliterate Latency
 
 ```javascript
 // Get all tables and their row counts in one call
@@ -60,7 +60,7 @@ return results;
 
 ---
 
-## 📚 Browse API Reference
+## 📚 Browse Full API Reference
 
 The `mysql` object exposes all other **27 tool groups** via the API:
 
@@ -151,7 +151,7 @@ Code Mode replaces multiple sequential tool calls with one execution:
 > **AntiGravity Users:**
 > Server instructions are automatically sent to MCP clients during initialization. However, AntiGravity does not currently support MCP server instructions. For optimal Code Mode usage in AntiGravity, point the agent to the [[Tools]] wiki page.
 ---
-## 🎁 Enjoy Automatic Inclusion
+## 🎁 Enjoy Automatic Inclusion in All Shortcuts
 
 Code Mode (`codemode` group) is **automatically included in all tool filtering presets**. You never need to add it manually — it's available in `starter`, `essential`, `dev-power`, and every other shortcut.
 ---

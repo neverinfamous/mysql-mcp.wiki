@@ -10,9 +10,9 @@
 
 - **Achieve microsecond-level latency overhead on critical paths.**
 - **Ensure your database orchestrations run at maximum velocity.**
-- **Keep agents fast and costs minimal with ultra-low overhead.**
+- **Keep agents fast and costs minimal with ultra-low token overhead.**
 
-## 2. Accelerate Connection Pool Tuning
+## 2. 🌊 Achieve Limitless Concurrency: Hyper-Scale Connection Pooling
 
 mysql-mcp uses `mysql2` connection pooling. Pool configuration directly impacts how many concurrent tool calls can execute without queuing.
 

@@ -8,11 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-- **Equip AI with 241 expert MySQL capabilities.**
-- **Automate DBA tasks end-to-end.**
-- **Execute safe sandboxed scripts via Code Mode.**
+- **Equip AI with 241 expert MySQL superpowers.**
+- **Automate complex DBA tasks end-to-end with absolute precision.**
+- **Execute safe sandboxed scripts via Code Mode for hyper-scale velocity.**
 - **Query performance schema seamlessly.**
-- **Zero-hallucination execution thanks to strict deterministic boundaries.**
+- **Zero-hallucination guarantee thanks to strict deterministic boundaries.**
 
 Complete list of all **241 tools** across groups.
 
@@ -239,7 +239,7 @@ Complete list of all **241 tools** across groups.
 | `mysql_security_firewall_status`   | Firewall status (Enterprise/MariaDB)               |
 | `mysql_security_firewall_rules`    | List firewall rules                                |
 | `mysql_security_mask_data`         | Mask PII data patterns. **v3.2.0:** alias validation at MCP boundary |
-| `mysql_security_password_validate` | check password strength policy                     |
+| `mysql_security_password_validate` | Check password strength policy                     |
 | `mysql_security_ssl_status`        | SSL/TLS connection status                          |
 | `mysql_security_user_privileges`   | List privileges for user. **v2.2.0:** `summary` mode |
 | `mysql_security_sensitive_tables`  | Scan for sensitive table names                     |
@@ -368,17 +368,17 @@ Complete list of all **241 tools** across groups.
 
 > **Note:** Requires MySQL Router 8.0.17+ with REST API enabled. For InnoDB Cluster deployments, the cluster must be running for REST API authentication. See [[MySQL-Router]].
 
-| Tool                               | Description                             | Parameters                             |
-| ---------------------------------- | --------------------------------------- | -------------------------------------- |
-| `mysql_router_status`              | Get Router process status and version   | None                                   |
-| `mysql_router_routes`              | List all configured routes              | None                                   |
-| `mysql_router_route_status`        | Get status of a specific route          | `routeName`                            |
-| `mysql_router_route_health`        | Check health/liveness of a route        | `routeName`                            |
-| `mysql_router_route_connections`   | List active connections on route        | `routeName`                            |
-| `mysql_router_route_destinations`  | List backend MySQL server destinations  | `routeName`                            |
-| `mysql_router_route_blocked_hosts` | List blocked IP addresses for a route   | `routeName`                            |
-| `mysql_router_metadata_status`     | InnoDB Cluster metadata cache status ⚠️ | `metadataName` (typically `bootstrap`) |
-| `mysql_router_pool_status`         | Connection pool statistics ⚠️           | `poolName`                             |
+| Tool                               | Description                             |
+| ---------------------------------- | --------------------------------------- |
+| `mysql_router_status`              | Get Router process status and version   |
+| `mysql_router_routes`              | List all configured routes              |
+| `mysql_router_route_status`        | Get status of a specific route. **Params:** `routeName` |
+| `mysql_router_route_health`        | Check health/liveness of a route. **Params:** `routeName` |
+| `mysql_router_route_connections`   | List active connections on route. **Params:** `routeName` |
+| `mysql_router_route_destinations`  | List backend MySQL server destinations. **Params:** `routeName` |
+| `mysql_router_route_blocked_hosts` | List blocked IP addresses for a route. **Params:** `routeName` |
+| `mysql_router_metadata_status`     | InnoDB Cluster metadata cache status ⚠️ **Params:** `metadataName` (typically `bootstrap`) |
+| `mysql_router_pool_status`         | Connection pool statistics ⚠️ **Params:** `poolName` |
 
 ⚠️ = Requires InnoDB Cluster
 
@@ -435,7 +435,7 @@ Complete list of all **241 tools** across groups.
 | `mysql_vector_get`             | Retrieve a vector by primary key                                            |
 | `mysql_vector_search`          | Top-k nearest neighbors (KNN) search                                        |
 | `mysql_vector_range_search`    | Find all vectors within a distance threshold                                |
-| `mysql_vector_hybrid_search`   | Combine vector distance with FULLTEXT relevance using Reciprocal Rank Fusion. **v3.1.0:** `metric`, `rrfK`, `select`, `filter` parameters|
+| `mysql_vector_hybrid_search`   | Combine vector distance with FULLTEXT relevance using Reciprocal Rank Fusion. **v3.1.0:** `metric`, `rrfK`, `select`, `filter` parameters |
 | `mysql_vector_info`            | View table vector columns and dimensions                                    |
 | `mysql_vector_create_index`    | Create HNSW vector index (MySQL 9.1+)                                       |
 | `mysql_vector_optimize`        | Optimize vector index statistics                                            |

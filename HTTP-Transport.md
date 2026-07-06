@@ -13,11 +13,11 @@
 
 ## 🚀 Value Proposition
 
-- **Support modern and legacy clients.**
-- **Deploy to cloud and serverless environments.**
-- **Enable stateless JSON-RPC endpoints.**
-- **Leverage OAuth 2.1 for enterprise security.**
-- **Scale operations across distributed agents.**
+- **Global reach for modern and legacy clients.**
+- **Hyper-scale to cloud and serverless environments.**
+- **Enable high-velocity stateless JSON-RPC endpoints.**
+- **Leverage OAuth 2.1 for ironclad enterprise security.**
+- **Scale operations seamlessly across distributed autonomous agents.**
 
 Bridge the gap between modern and legacy AI clients with robust dual-protocol transport. This page explains how to run `mysql-mcp` as an HTTP server supporting **two MCP transport protocols simultaneously** — Streamable HTTP for modern clients and legacy SSE for backward compatibility.
 ---
@@ -48,7 +48,7 @@ Bridge the gap between modern and legacy AI clients with robust dual-protocol tr
 # Build the project first
 pnpm run build
 # Start HTTP server on port 3001
-npx @neverinfamous/mysql-mcp --transport http --port 3001 --server-host 0.0.0.0 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --port 3001 --server-host 0.0.0.0 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 ### Docker
 ```bash
@@ -62,11 +62,11 @@ docker run -p 3001:3001 writenotenow/mysql-mcp:latest \
 ```
 ### With Simple Bearer Auth
 ```bash
-npx @neverinfamous/mysql-mcp --transport http --port 3001 --allowed-io-roots /data --auth-token my-secret --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --port 3001 --allowed-io-roots /data --auth-token my-secret --mysql mysql://user:password@localhost:3306/database
 ```
 ### Stateless Mode
 ```bash
-npx @neverinfamous/mysql-mcp --transport http --port 3001 --stateless --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --port 3001 --stateless --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 
 ---
@@ -228,6 +228,9 @@ MYSQL_DATABASE=production
 | `--audit-log-max-size` | — | — | Max file size before rotation (bytes) |
 | `--audit-backup-data` | — | `false` | Include sample data in pre-mutation snaps |
 | `--audit-backup-max-size` | — | — | Max table size in bytes for data capture |
+| `--pool-size` | `MYSQL_POOL_SIZE` | `10` | Maximum connection pool size |
+| `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | `60000` | Connection pool timeout in ms |
+| `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | `0` | Connection pool queue limit |
 | — | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes |
 
 > **Note:** The `--stateless` configuration is exclusively a CLI flag and does not have an environment variable equivalent.
@@ -236,14 +239,14 @@ MYSQL_DATABASE=production
 
 HTTP mode supports OAuth 2.1 authentication for enterprise deployments:
 ```bash
-npx @neverinfamous/mysql-mcp \
+npx -y @neverinfamous/mysql-mcp \
   --transport http \
   --port 3001 \
   --allowed-io-roots /data \
   --mysql mysql://user:password@localhost:3306/database \
   --oauth-enabled \
   --oauth-issuer http://localhost:8080/realms/mysql-mcp \
-  --oauth-audience mysql-mcp-client
+  --oauth-audience mysql-mcp
 ```
 See the [[OAuth]] page for complete setup instructions.
 ---
@@ -254,9 +257,9 @@ See the [[OAuth]] page for complete setup instructions.
 Test your HTTP server with MCP Inspector:
 ```bash
 # Start the server
-npx @neverinfamous/mysql-mcp --transport http --port 3001 --allowed-io-roots /data --mysql mysql://...
+npx -y @neverinfamous/mysql-mcp --transport http --port 3001 --allowed-io-roots /data --mysql mysql://...
 # In another terminal, connect Inspector
-npx @modelcontextprotocol/inspector http://localhost:3001/sse
+npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
 ```
 ### Health Check
 ```bash
@@ -269,14 +272,11 @@ curl http://localhost:3001/health
 
 ### Basic Deployment
 ```bash
-# Build image
-docker build -t mysql-mcp .
-
 # Run container with port mapping
 docker run -d \
   --name mysql-mcp-server \
   -p 3001:3001 \
-  mysql-mcp \
+  writenotenow/mysql-mcp:latest \
   --transport http \
   --port 3001 \
   --server-host 0.0.0.0 \

@@ -8,7 +8,12 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-*Build unshakeable trust. Empower teams with complete, dry-runnable visibility into AI-driven database mutations before they happen.* Ensure total database compliance and security tracking without sacrificing performance. `mysql-mcp`'s Audit Trail tools empower your AI to seamlessly list, restore, and diff schema snapshots over time. Track database drift instantly, enforce SOC2, HIPAA, and GDPR compliance using built-in sensitive data redaction, and safely simulate disaster recovery with dry-run capabilities.
+- **Build unshakeable trust with dry-runnable visibility.**
+- **Track database drift instantly.**
+- **Enforce SOC2, HIPAA, and GDPR compliance with built-in redaction.**
+- **Safely simulate disaster recovery with dry-run capabilities.**
+
+*Empower teams with complete visibility into AI-driven database mutations before they happen. Ensure total database compliance and security tracking without sacrificing performance. `mysql-mcp`'s Audit Trail tools empower your AI to seamlessly list, restore, and diff schema snapshots over time.*
 | Tool                         | Scope   | Parameters                                           | Description                                   |
 | ---------------------------- | ------- | ---------------------------------------------------- | --------------------------------------------- |
 | `mysql_audit_search`         | Read    | `limit`, `offset`, `filters`                         | Search and filter system audit logs           |

@@ -124,8 +124,8 @@ Use one of these meta-groups to instantly load a tailored suite of tools for you
 | `dba-secure` | `core`, `security`, `roles`, `transactions` |
 | `dba-schema` | `core`, `schema`, `introspection`, `migration` |
 | `base-relational`| `core`, `transactions`, `text`, `schema` |
-| `base-analytics` | `stats`, `events` |
-| `base-nosql` | `docstore`, `spatial`, `vector` |
+| `base-analytics` | `core`, `stats`, `events` |
+| `base-nosql` | `core`, `docstore`, `spatial`, `vector` |
 | `ecosystem` | `router`, `proxysql`, `shell`, `cluster` |
 
 ---

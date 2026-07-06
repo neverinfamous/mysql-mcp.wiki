@@ -32,5 +32,5 @@ Our Adaptive Instruction Architecture statically compiles modular markdown into 
 - `fix(optimization)`: allow database-wide index audit in indexRecommendation by removing empty payload validation.
 - `test(http)`: streamable and http transport tests added.
 
-## 📏 Enforce Builder Standards
-- **Dual-Schema Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a `z.preprocess()` and `.transform()` wrapper for handler parsing to support aliases and coercion without breaking standard JSON Schema generation. By enforcing impenetrable I/O boundaries via Zod's Standard Schema implementation (v3.24+) and strict `.safeParse()` execution, we guarantee zero-hallucination parameter parsing and trap validation errors at the MCP boundary.
+## 🛡️ Ironclad Security: Enforce Zero-Hallucination Boundaries
+- **Zod 4 Base-to-Derived Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a Derived schema for handler parsing to support aliases and coercion without breaking standard JSON Schema generation. By enforcing impenetrable I/O boundaries via Zod 4's native standard schema implementation and strict `.safeParse()` execution, we guarantee zero-hallucination parameter parsing and trap validation errors at the MCP boundary. This enforces strict `{ success: false, error }` graceful degradation.

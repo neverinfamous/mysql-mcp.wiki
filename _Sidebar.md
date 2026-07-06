@@ -39,7 +39,6 @@
 - [OAuth 2.1](OAuth)
 - [Zero-Hallucination Boundaries](Schema)
 - [Audit Trail](Audit-Trail)
-- [Schema](Schema)
 - [MCP Inspector](MCP-Inspector)
 
 ---

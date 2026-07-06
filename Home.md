@@ -16,7 +16,7 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, 241 Specialized Tools, and Co
 
 Powered by the Model Context Protocol, **mysql-mcp** delivers bulletproof deterministic error handling (via Zod's `.safeParse()`) and seamless orchestration across **241 Specialized Tools**, empowering your AI to command mission-critical databases with absolute autonomy and precision. Monitor with **23 Observability Resources**. Navigate via **16 Shortcuts**. Automate with **19 AI-powered prompts**.
 
-## 🚀 Value Proposition
+## 🔥 Unleash Enterprise AI Superpowers
 
 The Ultimate Enterprise MySQL MCP Server: Engineered for absolute AI autonomy, zero-trust security, and hyper-scale execution. mysql-mcp transforms legacy database operations into high-velocity AI workflows. Eliminate token bloat, execute multi-step operations via V8 isolation, and lock down your infrastructure with true OAuth 2.1 authentication.
 
@@ -28,7 +28,7 @@ The Ultimate Enterprise MySQL MCP Server: Engineered for absolute AI autonomy, z
 | [[Configuration]]  | Environment variables, MCP client configs       |
 | [[Tool-Filtering]] | Reduce tool count for IDE limits                |
 | [[Tools]] | Complete list of all 241 tools                  |
-| [[Code-Mode]]      | Sandboxed code execution (`mysql_execute_code`) (70-90% token savings) |
+| [[Code-Mode]]      | Sandboxed code execution (`mysql_execute_code`) (Up to 90% token savings) |
 | [[Resources]]      | Database observability (23 resources)           |
 | [[Prompts]]        | AI-powered workflows (19 prompts)               |
 | [[Audit-Trail]]    | JSONL forensic logging & token metrics          |
