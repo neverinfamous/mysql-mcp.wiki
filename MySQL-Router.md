@@ -44,7 +44,7 @@
 | `mysql_router_pool_status` | Connection pool statistics ⚠️ | `poolName`, `summary`, `limit`, `compact` |
 
 ⚠️ = Requires InnoDB Cluster configuration
-💡 = **All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
+💡 = **All Router tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 ---
 ## Secure Your Access: Setting Up Authentication
 

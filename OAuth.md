@@ -1,4 +1,4 @@
-# OAuth 2.1 Authentication
+# Bulletproof Authorization: Lock down your AI operations
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -110,7 +110,7 @@ Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8080`
 
 # Create client with client_credentials grant
 # Note: The default audience is mysql-mcp-client, but we are explicitly overriding it here by naming the client mysql-mcp.
-../kcadm.sh create clients -r mysql-mcp -s clientId=mysql-mcp -s enabled=true -s clientAuthenticatorType=client-secret -s secret=test-secret -s serviceAccountsEnabled=true -s directAccessGrantsEnabled=true
+../kcadm.sh create clients -r mysql-mcp -s clientId=mysql-mcp -s enabled=true -s clientAuthenticatorType=client-secret -s secret=test-secret -s serviceAccountsEnabled=true
 
 # Create scopes
 ../kcadm.sh create client-scopes -r mysql-mcp -s name=read -s protocol=openid-connect

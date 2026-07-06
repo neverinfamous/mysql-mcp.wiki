@@ -1,4 +1,4 @@
-# Audit Trail
+# Enterprise Security & Audit Trail
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -13,7 +13,7 @@
 - **Enforce SOC2, HIPAA, and GDPR compliance with built-in redaction.**
 - **Safely simulate disaster recovery with dry-run capabilities.**
 
-*Empower teams with complete visibility into AI-driven database mutations before they happen. Ensure total database compliance and security tracking without sacrificing performance. `mysql-mcp`'s Audit Trail tools empower your AI to seamlessly list, restore, and diff schema snapshots over time.*
+*Transform your database into a zero-trust environment with immutable AI forensics. Monitor, diff, and rollback agent mutations in real-time before they impact production. Ensure total database compliance and security tracking without sacrificing performance. `mysql-mcp`'s Audit Trail tools empower your AI to seamlessly list, restore, and diff schema snapshots over time.*
 | Tool                         | Scope   | Parameters                                           | Description                                   |
 | ---------------------------- | ------- | ---------------------------------------------------- | --------------------------------------------- |
 | `mysql_audit_search`         | Read    | `limit`, `offset`, `filters`                         | Search and filter system audit logs           |

@@ -1,4 +1,4 @@
-# Tool Reference
+# The most comprehensive MySQL arsenal ever built for AI
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)

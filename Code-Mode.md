@@ -19,7 +19,7 @@
 - **Scale operations with robust connection pooling.**
 - **Leverage OAuth 2.1 for enterprise security.**
 
-**Code Mode** (`mysql_execute_code`) is a highly efficient cost-reduction engine for enterprise AI. By seamlessly multiplexing our 241 specialized database capabilities through a single isolated JavaScript sandbox—secured by Zod 4's `.safeParse()` architecture—Code Mode significantly reduces multi-step execution latency and slashes token consumption by up to 90%.
+**Code Mode** (`mysql_execute_code`) is a highly efficient cost-reduction engine for enterprise AI. By seamlessly multiplexing our 241 specialized database capabilities through a single isolated JavaScript sandbox—secured by Zod 3.x's `.safeParse()` architecture—Code Mode significantly reduces multi-step execution latency and slashes token consumption by up to 90%.
 
 Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a native **isolated-vm sandbox** — a fully isolated V8 engine instance. The sandbox safely invokes host functions through synchronous reference callbacks. This provides:
 - **Complete Isolation** — V8 isolates prevent prototype pollution and enforce fleet-standard restrictions
@@ -84,7 +84,6 @@ The `mysql` object exposes all other **27 tool groups** via the API:
 | `mysql.stats`        | `descriptive`, `percentiles`, `correlation`, `regression`, `timeSeries`, `histogram`     | `mysql.stats.descriptive({...})`          |
 | `mysql.spatial`      | `distance`, `distanceSphere`, `point`, `polygon`, `buffer`                               | `mysql.spatial.point({...})`              |
 | `mysql.security`     | `sslStatus`, `userPrivileges`, `audit`, `sensitiveTables`                                | `mysql.security.sslStatus()`              |
-| `mysql.audit`        | `search`, `listBackups`, `restoreBackup`, `diffBackup`                                   | `mysql.audit.search({...})`               |
 | `mysql.cluster`      | `clusterStatus`, `grStatus`, `grMembers`, `clusterTopology`                              | `mysql.cluster.clusterStatus()`           |
 | `mysql.roles`        | `roleCreate`, `roleGrant`, `roleAssign`, `roleList`                                      | `mysql.roles.roleList()`                  |
 | `mysql.docstore`     | `docCreateCollection`, `docFind`, `docAdd`, `docModify`                                  | `mysql.docstore.docFind({...})`           |

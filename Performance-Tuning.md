@@ -1,4 +1,4 @@
-# Performance Tuning Guide
+# Unleash Enterprise Performance: Tuning Guide
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -116,6 +116,8 @@ mysql-mcp's internal benchmarks (Vitest bench) confirm microsecond-level overhea
 | Logger (filtered debug) | ~5M+ ops/sec | Zero work when below `minLevel` |
 
 Run `pnpm run bench` locally for full results on your hardware.
+
+> **Note on Zod Validation Engine:** Zod schemas are pre-compiled and optimized lazily, resulting in near-zero impact on server boot times while maintaining impenetrable validation boundaries.
 
 ---
 

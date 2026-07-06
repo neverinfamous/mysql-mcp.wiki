@@ -36,7 +36,7 @@ The Ultimate Enterprise MySQL MCP Server: Engineered for absolute AI autonomy, z
 ## 📦 Deploy Instantly
 
 - **PNPM**: `pnpm add -g @neverinfamous/mysql-mcp` (recommended)
-- **Docker**: `docker run -i --rm -e MYSQL_HOST=host.docker.internal -e MYSQL_USER=user -e MYSQL_PASSWORD=password neverinfamous/mysql-mcp:latest`
+- **Docker**: `docker run -i --rm -e MYSQL_HOST=host.docker.internal -e MYSQL_USER=user -e MYSQL_PASSWORD=password -e MYSQL_DATABASE=database writenotenow/mysql-mcp:latest`
 
 ## 🔥 Leverage Core Features
 
@@ -105,7 +105,6 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 | **Spatial/GIS**    | Geometry operations, distance, GeoJSON              |
 | **Vector**         | Vector embeddings, KNN search, hybrid search        |
 | **Security**       | Audit, SSL, encryption, masking                     |
-| **Audit**          | Search, list backups, restore, diff                 |
 | **Cluster**        | Group Replication, InnoDB Cluster                   |
 | **Roles**          | MySQL 8.0 role management                           |
 | **Document Store** | JSON document collections                           |

@@ -1,4 +1,4 @@
-# Enterprise Capacity Planning
+# Scale for Enterprise Workloads
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -12,7 +12,7 @@ Achieve robust scalability. Enterprise Capacity Planning guarantees rock-solid s
 
 Mastering scaling characteristics unlocks peak performance. This is paramount for massive datasets and high-concurrency AI orchestrations. This guide covers connection pool sizing and vector storage. We also cover schema caching and maintenance operations. Maximize your token budget and effortlessly monitor your InnoDB buffer pool to guarantee flawless execution.
 
-## 1. 🏊 Size Connection Pools Correctly: Unleash Limitless Concurrency
+## 1. 🏊 Hyper-Scale Connection Pooling for Limitless Concurrency
 
 - **Connection lifecycle:** Idle connections are kept alive by `mysql2`. There is no idle timeout in the pool — connections persist until the server process exits or MySQL closes them via `wait_timeout`.
 
@@ -38,7 +38,7 @@ MySQL VECTOR columns store embeddings as compact binary arrays (4 bytes per floa
 - **Distance metrics:** COSINE (default), EUCLIDEAN, and DOT are computed server-side by MySQL — no V8 memory pressure.
 - **Pre-filter with `WHERE`:** Use the `filter` parameter on search tools to narrow the candidate set before distance computation, especially on unindexed tables.
 
-## 3. 🧠 Manage Schema Caching: Zero-Latency Metadata
+## 3. 🧠 Zero-Latency Schema Caching for Real-Time Agent Context
 
 mysql-mcp caches schema metadata (table structures, columns, indexes, foreign keys) in memory to reduce redundant `INFORMATION_SCHEMA` queries.
 

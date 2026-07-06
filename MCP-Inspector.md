@@ -1,5 +1,5 @@
 
-# MCP Inspector
+# Total Visibility: The MCP Inspector
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 

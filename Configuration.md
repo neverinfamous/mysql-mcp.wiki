@@ -18,7 +18,7 @@ This page covers MCP client configuration, environment variables, and database c
 
 ---
 
-## 🛠️ Secure Your Database Perimeters with Zero-Trust Execution
+## 🛡️ Zero-Trust Security Execution Environment
 
 The server environment supports external configuration files. Reference `.env.example`, `mcp-config-example.json`, and `docker-compose.yml` in the repository root for fully working templates.
 

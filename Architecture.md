@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-*Architected for ultimate agent autonomy.* Unleash your AI agents with **mysql-mcp's** **Adaptive Instruction Architecture**. Built for mission-critical enterprise environments. It guarantees efficiency, security, and scalability. Slash token consumption with V8 sandboxing. Toggle dynamic transports seamlessly. Lock down data with OAuth 2.1. Rely on strict schema validation powered by Zod 4's `.safeParse()` architecture.
+*Architected for ultimate agent autonomy.* Unleash your AI agents with **mysql-mcp's** **Adaptive Instruction Architecture**. Built for mission-critical enterprise environments. It guarantees efficiency, security, and scalability. Slash token consumption with V8 sandboxing. Toggle dynamic transports seamlessly. Lock down data with OAuth 2.1. Rely on strict schema validation powered by Zod 3.x's `.safeParse()` architecture.
 
 For the complete architectural layout, logic flows, and module tree, please see the [`code-map.md`](https://github.com/neverinfamous/mysql-mcp/blob/main/test-server/code-map.md) file in the main repository.
 
@@ -33,4 +33,4 @@ Our Adaptive Instruction Architecture statically compiles modular markdown into 
 - `test(http)`: streamable and http transport tests added.
 
 ## 🛡️ Ironclad Security: Enforce Zero-Hallucination Boundaries
-- **Dual-Schema Validation Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a Derived schema for handler parsing to support aliases and coercion without breaking standard JSON Schema generation. By enforcing impenetrable I/O boundaries via Zod 4's `.safeParse()` architecture and Standard Schema compliant transformation pipelines, we guarantee zero-hallucination parameter parsing and trap validation errors at the MCP boundary. This enforces strict `{ success: false, error }` graceful degradation.
+- **Dual-Schema Validation Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a Derived schema for handler parsing to support aliases and coercion without breaking standard JSON Schema generation. By enforcing impenetrable I/O boundaries via Zod 3.x's `.safeParse()` architecture and Standard Schema compliant transformation pipelines, we guarantee zero-hallucination parameter parsing and trap validation errors at the MCP boundary. This enforces strict `{ success: false, error }` graceful degradation.

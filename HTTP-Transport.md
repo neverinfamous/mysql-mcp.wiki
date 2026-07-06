@@ -1,5 +1,5 @@
 
-# HTTP Transport
+# Future-Proof Connectivity: Enterprise HTTP Transport
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 
@@ -152,7 +152,7 @@ All HTTP responses include the following headers (6 base, 7 with HSTS):
 ### Server Timeouts (Slowloris Protection)
 
 > [!WARNING]
-> **Load Balancer Trap:** If deploying behind an ALB or reverse proxy, your proxy's idle timeout MUST be strictly greater than the server's 65,000 ms `keepAliveTimeout` (e.g., set ALB to 70s). Otherwise, the proxy may prematurely close active connections, resulting in random 502 Bad Gateway errors.
+> **Load Balancer Trap:** If deploying behind an ALB or reverse proxy, your proxy's idle timeout MUST be strictly **less** than the server's 65,000 ms `keepAliveTimeout` (e.g., set ALB to 60s). Otherwise, the proxy may prematurely close active connections, resulting in random 502 Bad Gateway errors.
 
 The HTTP server applies three timeout layers to prevent slow-connection DoS attacks:
 
