@@ -1,7 +1,7 @@
 
 # HTTP Transport
 
-![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 
@@ -234,7 +234,7 @@ MYSQL_DATABASE=production
 | `--audit-backup-data` | — | `false` | Include sample data in pre-mutation snaps |
 | `--audit-backup-max-size` | — | — | Max table size in bytes for data capture |
 | `--pool-size` | `MYSQL_POOL_SIZE` | `10` | Maximum connection pool size |
-| `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | `60000` | Connection pool timeout in ms |
+| `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | `30000` | Connection pool timeout in ms |
 | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | `0` | Connection pool queue limit |
 | — | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes |
 

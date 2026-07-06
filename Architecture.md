@@ -1,6 +1,6 @@
 # Architecture
 
-![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
 <br>
@@ -15,7 +15,7 @@ For the complete architectural layout, logic flows, and module tree, please see 
 Our Adaptive Instruction Architecture statically compiles modular markdown into an ultra-lean build-time artifact. By transmitting a pristine pointer string to the client, we obliterate token bloat while unlocking dynamic, context-aware help via `mysql://help` resources.
 
 ## ⚡ Unlock Core Capabilities
-- **200+ Specialized Tools** distributed across **28 Tool Groups** to handle everything from CRUD to Spatial analysis.
+- **241 Specialized Tools** distributed across **28 Tool Groups** to handle everything from CRUD to Spatial analysis.
 - **16 Shortcuts** (Tool Filtering) to easily configure context-friendly setups.
 - **23 Observability Resources** and **19 AI-Powered Prompts** to empower proactive agent workflows.
 

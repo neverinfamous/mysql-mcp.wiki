@@ -1,7 +1,7 @@
 
 # MCP Inspector
 
-![Tools](https://img.shields.io/badge/Tools-240%2B-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 
@@ -13,7 +13,7 @@
 
 ## 🚀 Value Proposition
 
-- **Visualize all 241+ tools instantly.**
+- **Visualize all 241 tools instantly.**
 - **Test endpoints without writing code.**
 - **Debug connections and payloads visually.**
 - **Export working configurations directly.**
@@ -41,7 +41,7 @@ Open **http://localhost:5173** in your browser.
 
 | Tab | Capability |
 |-----|------------|
-| **Tools** | Browse all 241+ tools, view schemas, test with custom inputs |
+| **Tools** | Browse all 241 tools, view schemas, test with custom inputs |
 | **Resources** | View all 23 observability resource endpoints and their current content |
 | **Prompts** | Test all 19 prompts with custom arguments |
 | **Notifications** | View server logs and notifications in real-time |

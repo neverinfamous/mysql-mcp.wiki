@@ -4,7 +4,7 @@
 [![Model Context Protocol](https://img.shields.io/badge/MCP-Protocol-purple.svg)](https://modelcontextprotocol.io/) [![Docker Support](https://img.shields.io/badge/Docker-Ready-blue.svg)](https://www.docker.com/)
 
 
-_Enterprise-grade MySQL MCP Server with OAuth 2.1, 241+ Specialized Tools, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
+_Enterprise-grade MySQL MCP Server with OAuth 2.1, 241 Specialized Tools, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
 
 [![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp) [![Docker Pulls](https://img.shields.io/docker/pulls/neverinfamous/mysql-mcp)](https://hub.docker.com/r/neverinfamous/mysql-mcp) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 <br>
@@ -14,7 +14,7 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, 241+ Specialized Tools, and C
 
 ## 🤔 Discover mysql-mcp
 
-Powered by the Model Context Protocol, **mysql-mcp** delivers bulletproof deterministic error handling (via Zod's `.safeParse()`) and seamless orchestration across **241+ Specialized Tools**, empowering your AI to command mission-critical databases with absolute autonomy and precision. Monitor with **23 Observability Resources**. Navigate via **16 Shortcuts**. Automate with **19 AI-powered prompts**.
+Powered by the Model Context Protocol, **mysql-mcp** delivers bulletproof deterministic error handling (via Zod's `.safeParse()`) and seamless orchestration across **241 Specialized Tools**, empowering your AI to command mission-critical databases with absolute autonomy and precision. Monitor with **23 Observability Resources**. Navigate via **16 Shortcuts**. Automate with **19 AI-powered prompts**.
 
 ## 🔥 Unleash Enterprise AI Superpowers
 
@@ -27,7 +27,7 @@ The Ultimate Enterprise MySQL MCP Server: Engineered for absolute AI autonomy, z
 | [[Installation]]   | Prerequisites and setup guide                   |
 | [[Configuration]]  | Environment variables, MCP client configs       |
 | [[Tool-Filtering]] | Reduce tool count for IDE limits                |
-| [[Tools]] | Complete list of all 241+ tools                  |
+| [[Tools]] | Complete list of all 241 tools                  |
 | [[Code-Mode]]      | Sandboxed code execution (`mysql_execute_code`) (Up to 90% token savings) |
 | [[Resources]]      | Database observability (23 resources)           |
 | [[Prompts]]        | AI-powered workflows (19 prompts)               |
@@ -40,7 +40,7 @@ The Ultimate Enterprise MySQL MCP Server: Engineered for absolute AI autonomy, z
 
 ## 🔥 Leverage Core Features
 
-- **241+ MySQL Tools** across 29 categories
+- **241 MySQL Tools** across 28 categories (including Code Mode)
 - **Deterministic Error Handling** — all errors extend `MySQLMcpError` (9 categories) returning enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions.
 - **Adaptive Instruction Architecture** — dynamic loading of help content based on active tool groups to ensure clients stay within token limits
 - **Resource Subscriptions** — native MCP subscriptions (`resources/subscribe`) for real-time schema and status update notifications

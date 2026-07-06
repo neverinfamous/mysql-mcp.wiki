@@ -15,7 +15,7 @@
 - [HTTP & SSE Transports](HTTP-Transport)
 - [Tool Filtering](Tool-Filtering)
 - [Code Mode](Code-Mode)
-- [Tool Reference (200+)](Tools)
+- [Tool Reference (241)](Tools)
 
 ---
 

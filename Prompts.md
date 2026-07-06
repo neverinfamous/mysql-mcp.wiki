@@ -1,6 +1,6 @@
 # Prompts
 
-![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
 <br>
@@ -127,5 +127,5 @@ Each guide includes prerequisites, installation steps, configuration commands, a
 
 ## Expand Your Knowledge (See Also)
 
-- [[Tools]] - Complete list of all 200+ tools
+- [[Tools]] - Complete list of all 241 tools
 - [[Resources]] - Database observability resources

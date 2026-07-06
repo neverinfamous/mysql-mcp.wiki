@@ -1,7 +1,7 @@
 
 # MySQL Shell Configuration
 
-![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 
@@ -18,7 +18,7 @@
 - **Dump and load massive instances seamlessly.**
 - **Run Python and JavaScript scripts natively.**
 
-Unlock the full potential of your database with our Enterprise-grade MySQL Shell integration. Execute efficient migrations and zero-downtime operations directly from the AI agent. Empower your AI agents with native capabilities to execute complex data operations seamlessly, command your infrastructure securely, enjoy seamless schema management, and access all 200+ Specialized Tools. Maximize efficiency with token savings while maintaining a zero-trust architecture.
+Unlock the full potential of your database with our Enterprise-grade MySQL Shell integration. Execute efficient migrations and zero-downtime operations directly from the AI agent. Empower your AI agents with native capabilities to execute complex data operations seamlessly, command your infrastructure securely, enjoy seamless schema management, and access all 241 Specialized Tools. Maximize efficiency with token savings while maintaining a zero-trust architecture.
 ---
 ## Accelerate Deployment (Prerequisites)
 
