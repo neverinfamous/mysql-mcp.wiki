@@ -6,13 +6,6 @@
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-## 🚀 Value Proposition
-Experience visibility and control with Enterprise-grade observability resources. Instantly surface mission-critical telemetry via fast routing and dynamic URI patterns, ensuring your AI agents operate on the real-time data. Outperform traditional monitoring by feeding your agents continuous, structured metrics on database performance, replication health, and telemetry—all with zero operational overhead.
-
----
-
-## Gain Total Visibility: Available Resources (23)
-
 ### Core Resources: Essential Intelligence
 
 | Resource | Description |

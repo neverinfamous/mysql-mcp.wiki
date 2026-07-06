@@ -6,20 +6,6 @@
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-## 🚀 Value Proposition
-Secure your infrastructure. Protect your enterprise data with native OAuth 2.1 support, ensuring every AI transaction is authenticated, authorized, and compliant with modern security standards. Effortlessly integrate with existing Identity Providers like Keycloak, Auth0, or Okta, and rely on strict token validation to confidently deploy AI agents against production databases.
-
----
-
-## Secure Simple Bearer Token
-
-Lightweight authentication for development or single-tenant deployments. No external identity provider needed.
-
-```bash
-npx -y @neverinfamous/mysql-mcp --transport http --port 3001 --allowed-io-roots "/tmp" --auth-token my-secret --mysql mysql://...
-
-# Or via environment variable
-export MCP_AUTH_TOKEN=my-secret
 export MYSQLMCP_PORT=3001
 npx -y @neverinfamous/mysql-mcp --transport http --allowed-io-roots "/tmp" --mysql mysql://...
 ```

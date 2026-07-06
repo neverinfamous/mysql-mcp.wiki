@@ -6,14 +6,6 @@
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-## 🚀 Value Proposition
-Create strong API boundaries with our Enterprise-grade validation engine. By wielding Zod 3 for type-safety and natively supporting the Standard Schema specification, we guarantee flawless interoperability across all modern AI frameworks. Our Dual-Schema Pattern ensures strict `.safeParse()` execution, delivering "strict schema validation" and powering autonomous, self-healing agent workflows with confidence.
-
-## 🛡️ Enforce Zod Best Practices
-
-When building extensions or custom tools, adhere strictly to these Zod patterns:
-- **Strict Validation**: Always use `.strict()` on root objects to prevent unrecognized properties from silently passing.
-- **Type Discrimination**: Prefer discriminated unions (`z.discriminatedUnion`) over simple unions (`z.union`) for predictable error reporting.
 - **Safe Parsing**: Always use `schema.safeParse()` instead of `.parse()` at I/O boundaries to avoid throwing exceptions and to gracefully handle invalid inputs.
 
 ## Enforce Reliability: Enterprise Validation Rules

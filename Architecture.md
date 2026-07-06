@@ -12,7 +12,7 @@ Unleash your AI agents with **mysql-mcp's** **Adaptive Instruction Architecture*
 
 For the complete architectural layout, logic flows, and module tree, please see the [`code-map.md`](https://github.com/neverinfamous/mysql-mcp/blob/main/test-server/code-map.md) file in the main repository.
 
-The `mysql-mcp` project uses the Adaptive Instruction Architecture. We compile modular markdown files into a single build-time artifact. We transmit a slim pointer string to the client. We expose dynamic help via `mysql://help` resources.
+Our Adaptive Instruction Architecture statically compiles modular markdown into an ultra-lean build-time artifact. By transmitting a pristine pointer string to the client, we obliterate token bloat while unlocking dynamic, context-aware help via `mysql://help` resources.
 
 ## ⚡ Unlock Core Capabilities
 - **241 Specialized Tools** distributed across **28 Tool Groups** to handle everything from CRUD to Spatial analysis.
@@ -33,4 +33,4 @@ The `mysql-mcp` project uses the Adaptive Instruction Architecture. We compile m
 - `test(http)`: streamable and http transport tests added.
 
 ## 📏 Enforce Builder Standards
-- **Dual-Schema Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a `z.preprocess()` wrapper for handler parsing to support aliases and coercion without breaking standard JSON Schema generation. By invoking Zod 3's Standard Schema spec and strict `.safeParse()` execution, we enforce "strict schema validation".
+- **Dual-Schema Pattern**: Tools use a plain `z.object()` Base schema for MCP parameter visibility, and a `z.preprocess()` wrapper for handler parsing to support aliases and coercion without breaking standard JSON Schema generation. By invoking Zod 4's Standard Schema spec and strict `.safeParse()` execution at the MCP boundary, we gracefully trap validation errors and return them as an `ErrorResponse` (without throwing), enforcing "strict schema validation".

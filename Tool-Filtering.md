@@ -25,20 +25,6 @@ The easiest way to filter is using **whitelist mode** — simply specify the gro
       "command": "node",
       "args": [
         "C:/path/to/mysql-mcp/dist/cli.js",
-        "--transport", "stdio",
-        "--mysql", "mysql://user:password@localhost:3306/database",
-        "--tool-filter", "starter"
-      ]
-    }
-  }
-}
-"--tool-filter", "starter,+fulltext"
-```
-
-**Starter + Performance Analysis (__54__ tools):**
-```json
-"--tool-filter", "starter,+performance"
-```
 
 **Starter + Spatial/GIS (__55__ tools):**
 ```json
