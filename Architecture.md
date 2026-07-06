@@ -1,11 +1,11 @@
 # Architecture
 
-[![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)](#)
-[![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)](#)
-[![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)](#)
+![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
 <br>
-[![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)](#)
-[![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)](#)
+![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
+![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
 Unleash your AI agents with **mysql-mcp's** **Adaptive Instruction Architecture**. Built for mission-critical enterprise environments. It guarantees unprecedented efficiency, ironclad security, and limitless scalability. Slash token consumption with V8 sandboxing. Toggle dynamic transports seamlessly. Lock down data with OAuth 2.1.

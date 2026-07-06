@@ -1,11 +1,11 @@
 # Performance Tuning Guide
 
-[![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)](#)
-[![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)](#)
-[![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)](#)
+![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
 <br>
-[![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)](#)
-[![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)](#)
+![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
+![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 Supercharge your AI workloads with unparalleled speed and efficiency. **mysql-mcp** is an Enterprise-grade MySQL MCP Server engineered for massive scale and shattering performance bottlenecks. 
 

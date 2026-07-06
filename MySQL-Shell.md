@@ -1,11 +1,11 @@
 # MySQL Shell Configuration
 
-[![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)](#)
-[![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)](#)
-[![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)](#)
+![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
 <br>
-[![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)](#)
-[![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)](#)
+![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
+![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 Unlock the full potential of your database with our Enterprise-grade MySQL Shell integration. Execute blazing-fast migrations and zero-downtime operations directly from the AI agent. Empower your AI agents with native capabilities to execute complex data operations seamlessly, command your infrastructure securely, enjoy seamless schema management, and access all 241 specialized tools. Maximize efficiency with immense token savings while maintaining a zero-trust architecture.
 

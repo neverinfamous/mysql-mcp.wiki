@@ -1,11 +1,11 @@
 # Configuration
 
-[![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)](#)
-[![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)](#)
-[![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)](#)
+![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
 <br>
-[![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)](#)
-[![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)](#)
+![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
+![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
 Seamlessly deploy **mysql-mcp** across any infrastructure with ultimate flexibility. Run locally via `stdio`. Scale out with streamable HTTP transports. Our zero-friction configuration adapts to your needs. Lock down connections with OAuth 2.1 and TLS. Manage high-performance connection pools effortlessly. Fine-tune parameters for blistering speed and safety.
@@ -119,21 +119,22 @@ docker run -p 3001:3001 docker.io/writenotenow/mysql-mcp:latest \
 | Option                    | Environment Variable    | Description                                         |
 | ------------------------- | ----------------------- | --------------------------------------------------- |
 | `--config`, `-c`          | —                       | Configuration file path (.yaml or .json)            |
-| `--dump-config`           | —                       | Print the resolved configuration and exit           |
+| `--dump-config`           | —                       | Dump current configuration to stdout and exit       |
+
 | `--transport`, `-t`       | —                       | Transport type: stdio, http, sse (default: stdio)   |
 | `--port`, `-p`            | `MYSQLMCP_PORT`         | HTTP port for http/sse transports                   |
 | `--server-host`           | `MCP_HOST`              | Host to bind HTTP transport to (default: localhost) |
-| `--mysql`, `-m`           | `MYSQL_URL`             | MySQL connection string                             |
+| `--mysql`, `-m`           | —                       | MySQL connection string                             |
 | `--mysql-host`            | `MYSQL_HOST`            | MySQL host                                          |
 | `--mysql-port`            | `MYSQL_PORT`            | MySQL port                                          |
 | `--mysql-user`            | `MYSQL_USER`            | MySQL username                                      |
 | `--mysql-password`        | `MYSQL_PASSWORD`        | MySQL password                                      |
 | `--mysql-database`        | `MYSQL_DATABASE`        | MySQL database name                                 |
-| `--pool-size`             | `MYSQL_POOL_SIZE`       | Connection pool size                                |
-| `--pool-timeout`          | `MYSQL_POOL_TIMEOUT`    | Connection acquire timeout (ms)                     |
-| `--pool-queue-limit`      | `MYSQL_POOL_QUEUE_LIMIT`| Queue limit for waiting requests                    |
+| `--pool-size`             | `MYSQL_POOL_SIZE`       | Connection pool size (default: 10)                  |
+| `--pool-timeout`          | —                       | Connection acquire timeout in ms (default: 10000)   |
+| `--pool-queue-limit`      | —                       | Queue limit for waiting requests (default: 0)       |
 | `--tool-filter`, `-f`     | `TOOL_FILTER`           | Tool filter string                                  |
-| `--name`                  | `MCP_SERVER_NAME`       | Server name                                         |
+| `--name`                  | —                       | Server name                                         |
 | `--auth-token`            | `MCP_AUTH_TOKEN`        | Simple bearer token for HTTP authentication         |
 | `--stateless`             | —                       | Enable stateless HTTP mode (no sessions, no SSE)    |
 | `--trust-proxy`           | `TRUST_PROXY`           | Trust X-Forwarded-For for client IP                 |
@@ -142,20 +143,35 @@ docker run -p 3001:3001 docker.io/writenotenow/mysql-mcp:latest \
 | `--log-level`             | `LOG_LEVEL`             | Log level: debug, info, warn, error                 |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | JSON array or comma list of allowed paths for HTTP/SSE and shell tools |
 | `--audit-log`             | —                       | Path to the audit log file                          |
-| `--audit-backup`          | —                       | Enable audit backups                                |
+| `--audit-backup`          | —                       | Enable pre-mutation snapshots                       |
 | `--audit-reads`           | —                       | Include read-scope tool calls in the audit log      |
 | `--audit-redact`          | —                       | Redact sensitive arguments in the audit log         |
 | `--audit-log-max-size`    | —                       | Max file size before rotation (bytes)               |
 | `--audit-backup-data`     | —                       | Include sample data in pre-mutation snapshots       |
 | `--audit-backup-max-size` | —                       | Max table size in bytes for data capture            |
-
 | `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth 2.1 authentication                     |
 | `--oauth-issuer`          | `OAUTH_ISSUER`          | Authorization server URL                            |
 | `--oauth-audience`        | `OAUTH_AUDIENCE`        | Expected token audience                             |
 | `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | JWKS URI (auto-discovered)                          |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | Clock tolerance in seconds                          |
-| `--version`, `-v`         | —                       | Print version and exit                              |
-| `--help`, `-h`            | —                       | Print help information                              |
+| —                         | `MYSQL_ROUTER_URL`      | MySQL Router URL                                    |
+| —                         | `MYSQL_ROUTER_USER`     | MySQL Router user                                   |
+| —                         | `MYSQL_ROUTER_PASSWORD` | MySQL Router password                               |
+| —                         | `MYSQL_ROUTER_INSECURE` | Bypass Router TLS verification                      |
+| —                         | `PROXYSQL_HOST`         | ProxySQL host                                       |
+| —                         | `PROXYSQL_PORT`         | ProxySQL port                                       |
+| —                         | `PROXYSQL_USER`         | ProxySQL user                                       |
+| —                         | `PROXYSQL_PASSWORD`     | ProxySQL password                                   |
+| —                         | `MYSQLSH_PATH`          | Path to MySQL Shell executable                      |
+| —                         | `MYSQL_XPORT`           | MySQL X Protocol port (default 33060)               |
+| —                         | `CODEMODE_ISOLATION`    | Code mode isolation level                           |
+| —                         | `METADATA_CACHE_TTL_MS` | Cache TTL for schema metadata                       |
+| —                         | `CODE_MODE_MAX_RESULT_SIZE` | Max Code Mode result payload in bytes             |
+| —                         | `REDIS_URL`             | Redis connection URL (used for rate limiting)       |
+| —                         | `MCP_REQUEST_TIMEOUT`   | Global request timeout in ms (default 30000)        |
+| —                         | `MCP_HEADERS_TIMEOUT`   | Global headers timeout in ms (default 5000)         |
+| `--max-body-size`         | `MAX_BODY_SIZE`         | Maximum HTTP request body size in bytes             |
+| —                         | `CODE_MODE_TIMEOUT_MS`  | Code Mode execution hard timeout in ms              |
 
 ---
 
@@ -229,6 +245,8 @@ For security, use environment variables instead of connection strings:
 | `MYSQLSH_PATH`       | -           | Path to mysqlsh executable                                     |
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 | `ALLOWED_IO_ROOTS`   | _none_         | JSON array or comma list of allowed paths for HTTP/SSE and shell tools |
+| `MAX_BODY_SIZE`      | -           | Maximum HTTP request body size in bytes                        |
+| `CODE_MODE_TIMEOUT_MS`| `30000`    | Code Mode execution hard timeout in ms                         |
 
 
 #### OAuth
