@@ -1,9 +1,11 @@
 # MySQL Shell Configuration
 
-[![npm version](https://img.shields.io/npm/v/@neverinfamous/mysql-mcp.svg)](https://npmjs.org/package/@neverinfamous/mysql-mcp) [![License](https://img.shields.io/npm/l/@neverinfamous/mysql-mcp.svg)](https://github.com/neverinfamous/mysql-mcp/blob/main/LICENSE) [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/)  
-[![Model Context Protocol](https://img.shields.io/badge/MCP-Protocol-purple.svg)](https://modelcontextprotocol.io/) [![Docker Support](https://img.shields.io/badge/Docker-Ready-blue.svg)](https://www.docker.com/)
-
-
+[![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)](#)
+[![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)](#)
+[![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)](#)
+<br>
+[![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)](#)
+[![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)](#)
 ## 🚀 Value Proposition
 Unlock the full potential of your database with our Enterprise-grade MySQL Shell integration. Execute blazing-fast migrations and zero-downtime operations directly from the AI agent. Empower your AI agents with native capabilities to execute complex data operations seamlessly, command your infrastructure securely, enjoy seamless schema management, and access all 241 specialized tools. Maximize efficiency with immense token savings while maintaining a zero-trust architecture.
 
@@ -96,9 +98,10 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 {
   "mcpServers": {
     "mysql-mcp": {
-      "command": "node",
+      "command": "npx",
       "args": [
-        "C:/path/to/mysql-mcp/dist/cli.js",
+        "-y",
+        "@neverinfamous/mysql-mcp",
         "--transport", "stdio",
         "--mysql", "mysql://user:password@localhost:3306/database",
         "--allowed-io-roots", "C:/temp,/tmp"

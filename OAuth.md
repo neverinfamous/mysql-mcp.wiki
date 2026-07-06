@@ -1,9 +1,11 @@
 # OAuth 2.1 Authentication
 
-[![npm version](https://img.shields.io/npm/v/@neverinfamous/mysql-mcp.svg)](https://npmjs.org/package/@neverinfamous/mysql-mcp) [![License](https://img.shields.io/npm/l/@neverinfamous/mysql-mcp.svg)](https://github.com/neverinfamous/mysql-mcp/blob/main/LICENSE) [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/)  
-[![Model Context Protocol](https://img.shields.io/badge/MCP-Protocol-purple.svg)](https://modelcontextprotocol.io/) [![Docker Support](https://img.shields.io/badge/Docker-Ready-blue.svg)](https://www.docker.com/)
-
-
+[![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)](#)
+[![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)](#)
+[![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)](#)
+<br>
+[![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)](#)
+[![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)](#)
 ## 🚀 Value Proposition
 Unleash impenetrable security with our zero-trust architecture. Protect your enterprise data with native OAuth 2.1 support, ensuring every AI transaction is authenticated, authorized, and compliant with modern security standards. Effortlessly integrate with existing Identity Providers like Keycloak, Auth0, or Okta, and rely on strict token validation to confidently deploy AI agents against production databases.
 
@@ -14,12 +16,12 @@ Unleash impenetrable security with our zero-trust architecture. Protect your ent
 Lightweight authentication for development or single-tenant deployments. No external identity provider needed.
 
 ```bash
-npx @neverinfamous/mysql-mcp --transport http --port 3001 --allowed-io-roots "C:/tmp" --auth-token my-secret --mysql mysql://...
+npx -y @neverinfamous/mysql-mcp --transport http --port 3001 --allowed-io-roots "C:/tmp" --auth-token my-secret --mysql mysql://...
 
 # Or via environment variable
 export MCP_AUTH_TOKEN=my-secret
 export MYSQLMCP_PORT=3001
-npx @neverinfamous/mysql-mcp --transport http --allowed-io-roots "C:/tmp" --mysql mysql://...
+npx -y @neverinfamous/mysql-mcp --transport http --allowed-io-roots "C:/tmp" --mysql mysql://...
 ```
 
 Clients must include `Authorization: Bearer <token>` on all requests. `/health` and `/` are exempt. Unauthenticated requests receive `401` with `WWW-Authenticate: Bearer` headers per RFC 6750.
@@ -33,7 +35,7 @@ Clients must include `Authorization: Bearer <token>` on all requests. `/health` 
 Enable OAuth with CLI arguments:
 
 ```bash
-npx @neverinfamous/mysql-mcp --mysql mysql://root:pass@localhost/db \
+npx -y @neverinfamous/mysql-mcp --mysql mysql://root:pass@localhost/db \
           --transport http \
           --allowed-io-roots "C:/tmp" \
           --oauth-enabled \
@@ -56,7 +58,7 @@ export MYSQL_USER=root
 export MYSQL_PASSWORD=pass
 export MYSQL_DATABASE=db
 
-npx @neverinfamous/mysql-mcp --transport http --allowed-io-roots "C:/tmp"
+npx -y @neverinfamous/mysql-mcp --transport http --allowed-io-roots "C:/tmp"
 ```
 
 ---
