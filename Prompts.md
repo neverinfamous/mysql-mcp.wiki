@@ -9,7 +9,7 @@
 ## 🚀 Value Proposition
 Accelerate your productivity with 19 built-in, AI-powered Prompts. Eliminate guesswork and orchestrate complex, Enterprise-grade database operations with zero hesitation. 
 
-Our intelligent prompts orchestrate actions across 241 specialized tools. Get step-by-step guidance instantly. Perform secure schema design in seconds. Leverage **mysql-mcp**'s intelligence. Optimize your time and ensure flawless execution.
+Our intelligent prompts orchestrate actions across 241 specialized tools. Get step-by-step guidance instantly. Perform secure schema design in seconds. Leverage **mysql-mcp**'s intelligence. Optimize your time and ensure flawless, zero-hallucination execution.
 
 > **Token Optimization**: Advanced prompts (like `mysql_performance_analysis`) inherently leverage Code Mode (`mysql_execute_code`) to minimize token overhead while performing deep analysis.
 
