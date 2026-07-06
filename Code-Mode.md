@@ -19,22 +19,22 @@
 - **Scale operations with robust connection pooling.**
 - **Leverage OAuth 2.1 for enterprise security.**
 
-**Code Mode** (`mysql_execute_code`) is an AI-Native Hyper-Execution Engine that obliterates token bloat. By seamlessly multiplexing our 241 specialized database capabilities through a single isolated JavaScript sandbox—secured by Zod 4's `.safeParse()` architecture—Code Mode significantly reduces multi-step execution latency and slashes token consumption by up to 90%.
+Code Mode multiplexes 241 capabilities through a single isolated JavaScript sandbox. Zod 4 secures this sandbox. This reduces multi-step latency. It slashes token consumption by up to 90%.
 
-Instead of spending thousands of tokens on back-and-forth tool calls, AI agents use a single execution to reason faster. Code executes in a native **isolated-vm sandbox** — a fully isolated V8 engine instance. The sandbox safely invokes host functions through synchronous reference callbacks. This provides:
-- **Complete Isolation** — V8 isolates prevent prototype pollution and enforce fleet-standard restrictions
-- **Synchronous Callbacks** — host-side validation prevents the sandbox from invoking unauthorized API methods
-- **Frozen prototypes** — all built-in prototypes frozen inside the vm context to prevent dynamic constructor chain escapes
-- **29 blocked patterns** — static regex rules blocking `require()`, `process`, `eval()`, `Reflect.*`, `Symbol.*`, `new Proxy()`, and filesystem/network access
-- **Hyper-Optimized Boundaries** — result serialization aborted mid-flight when exceeding configurable payload limit (default 100KB, max 50MB) to guarantee token waste reduction
-- **Execution Rate limiting** — 60 V8 Code Mode executions per minute per IP address (configured via `CODEMODE_RATE_LIMIT_MAX`), distributed via Redis (if `REDIS_URL` is set) with graceful in-memory fallback
-- **Readonly enforcement** — when `readonly: true`, write methods return structured errors instead of executing
-- **Hard timeouts** — synchronous engine-level termination if execution exceeds the configured limit (configured via `CODEMODE_TIMEOUT_MS`, default 30000ms)
-- **Full API access** — all other 27 tool groups are available via `mysql.*` (e.g., `mysql.core.readQuery()`, `mysql.json.extract()`)
+AI agents use single executions to reason faster, saving thousands of tokens. Code executes in a native **isolated-vm sandbox**. This provides a fully isolated V8 instance. The sandbox safely invokes host functions using synchronous callbacks. This provides:
+- **Complete Isolation** — V8 isolates prevent prototype pollution and enforce restrictions.
+- **Synchronous Callbacks** — Host-side validation stops unauthorized API invocations.
+- **Frozen Prototypes** — The system freezes built-in prototypes to prevent dynamic escapes.
+- **Blocked Patterns** — Regex rules block unsafe operations like filesystem access.
+- **Hyper-Optimized Boundaries** — The system aborts large serializations to save tokens.
+- **Rate Limiting** — Redis distributes execution rate limits across IPs.
+- **Readonly Enforcement** — Write methods return structured errors under readonly mode.
+- **Hard Timeouts** — The engine synchronously terminates executions exceeding limits.
+- **Full API Access** — Agents access 27 tool groups via `mysql.*`. (e.g., `mysql.core.readQuery()`, `mysql.json.extract()`)
 
-**Note:** Code Mode requires standard ES2020 JavaScript. Imports and CommonJS `require()` are not available within the sandbox.
+**Note:** Code Mode requires ES2020 JavaScript. Imports and CommonJS `require()` are unavailable.
 ---
-## ⏱️ Know When to Unleash Code Mode
+## ⏱️ Unleash Code Mode
 
 Prefer Code Mode when a task requires:
 - **3+ sequential tool calls** — batch them into one execution
@@ -43,7 +43,7 @@ Prefer Code Mode when a task requires:
 - **Complex orchestrations** — loops, error handling, and multi-step workflows
 ---
 
-## ⚡ Run Quick Example: Obliterate Latency
+## ⚡ Obliterate Latency
 
 ```javascript
 // Get all tables and their row counts in one call
@@ -60,7 +60,7 @@ return results;
 
 ---
 
-## 📚 Browse Full API Reference
+## 📚 Browse API Reference
 
 The `mysql` object exposes all other **27 tool groups** via the API:
 
@@ -96,7 +96,7 @@ The `mysql` object exposes all other **27 tool groups** via the API:
 
 ### Method Naming Convention
 
-Tool names map to methods by stripping the prefix and converting to camelCase. There are a few key exceptions:
+Tool names strip prefixes and convert to camelCase. Key exceptions exist:
 - Core tools map to `mysql.core`
 - Shell tools map to `mysql.shell`
 - `mysql_audit_*` tools map to the `mysql.security` group
@@ -132,7 +132,7 @@ mysql.json.help();
 
 ### TypeScript Type Injection
 
-To provide rich IntelliSense and validation within Code Mode, `mysql-mcp` automatically injects TypeScript type definitions into the sandbox context. This allows you to write type-safe code that is validated before execution. The types are dynamically generated based on the active tool filter, ensuring that only the tools you have access to are available in the sandbox.
+The server automatically injects TypeScript definitions into the sandbox. This enables rich IntelliSense and validation. You can write type-safe code validated before execution. The system dynamically generates types based on active tool filters. This ensures you only access permitted tools.
 
 ### Runtime Schema Introspection
 
@@ -149,18 +149,17 @@ Code Mode replaces multiple sequential tool calls with one execution:
 >
 > _"When using mysql-mcp, prefer `mysql_execute_code` (Code Mode) for multi-step database operations to minimize token usage."_
 >
-> For maximum savings, use `--tool-filter codemode` to run with Code Mode as your only tool. See the section below for configuration.
+> For maximum savings, use `--tool-filter codemode` to run Code Mode exclusively. See configuration details below.
 >
-> **AntiGravity Users:**
-> Server instructions are automatically sent to MCP clients during initialization. However, AntiGravity does not currently support MCP server instructions. For optimal Code Mode usage in AntiGravity, point the agent to the [[Tools]] wiki page.
+> MCP clients automatically receive server instructions during initialization. However, AntiGravity lacks MCP instruction support. Point AntiGravity agents to the [[Tools]] wiki page for optimal Code Mode usage.
 ---
-## 🎁 Enjoy Automatic Inclusion in All Shortcuts
+## 🎁 Use Built-in Shortcuts
 
-Code Mode (`codemode` group) is **automatically included in all tool filtering presets**. You never need to add it manually — it's available in `starter`, `essential`, `dev-power`, and every other shortcut.
+The system automatically includes Code Mode in all tool filtering presets. You never need to add it manually. It remains available in every shortcut.
 ---
 ## ⚡ Deploy Code Mode Only
 
-If you control your own setup, you can run with **only Code Mode enabled** — a single tool that provides access to 241 tools' worth of capability through the `mysql.*` API:
+You can run with only Code Mode enabled. This single tool provides access to 241 capabilities via the `mysql.*` API:
 ```json
 {
   "mcpServers": {
@@ -184,7 +183,7 @@ If you control your own setup, you can run with **only Code Mode enabled** — a
   }
 }
 ```
-This exposes just `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK — composing queries, chaining operations across all 28 tool groups, and returning exactly the data it needs — in one execution. This mirrors the [Code Mode pattern](https://blog.cloudflare.com/code-mode-mcp/) pioneered by Cloudflare for their entire API: fixed token cost regardless of how many capabilities exist.
+This exposes only `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK. It composes queries and chains operations across all 28 groups. It returns exactly the required data in one execution. This mirrors Cloudflare's Code Mode pattern. It fixes token costs regardless of capability counts.
 ---
 ## 🔗 Explore Related Topics
 

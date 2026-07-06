@@ -1,4 +1,4 @@
-# 📡 Deep Data Telemetry: Autonomous Resources
+# 📡 Deep Data: Autonomous Resources
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-Deep data telemetry feeds autonomous resources, providing a read-only view of your database's live state. Enable autonomous workflows with deep telemetry, metadata extraction, and continuous anomaly detection without consuming tool execution tokens.
+Deep data telemetry feeds autonomous resources, providing a live database view. Enable autonomous workflows with telemetry, metadata extraction, and anomaly detection without tool tokens.
 
 ### Core Resources: Essential Intelligence
 
@@ -51,7 +51,7 @@ Deep data telemetry feeds autonomous resources, providing a read-only view of yo
 
 ## Monitor Instantly: Using Resources
 
-Resources are accessed by MCP clients automatically. In Claude Desktop or Cursor, you can reference them directly:
+MCP clients access resources automatically. In Claude Desktop or Cursor, reference them directly:
 
 ```
 Show me the database health status
@@ -69,9 +69,9 @@ Show me any locking issues
 
 ---
 
-## Event-Driven AI Orchestration: Instantly awaken autonomous agents...
+## Event-Driven Orchestration: Awaken Agents...
 
-The server supports the native MCP `resources/subscribe` feature, allowing clients to receive real-time notifications (`notifications/resources/updated`) when underlying data changes.
+The server supports the MCP `resources/subscribe` feature. Clients receive real-time notifications when data changes.
 
 ### Subscribable URIs
 
@@ -82,11 +82,11 @@ The server supports the native MCP `resources/subscribe` feature, allowing clien
 | `mysql://table/{name}` | DDL changes affecting a specific table |
 | `mysql://health` | Periodic health status updates |
 
-*Note: Changes are detected through tool executions (e.g., executing a `CREATE TABLE` query via `mysql_execute_code`). External changes not routed through the MCP server will not trigger notifications immediately.*
+*Note: Tool executions detect changes. External changes bypassing the MCP server delay notifications.*
 
 ---
 
-## Explore Deep Metrics: Resource Details
+## Explore Metrics: Resource Details
 
 ### mysql://capabilities
 
@@ -181,12 +181,12 @@ Document Store collections:
 ### mysql://insights
 
 Business insights and operational knowledge:
-- Persistent insights appended via `mysql_append_insight`
+- Persistent insights you append via `mysql_append_insight`
 - Contextual memory for multi-session tasks
 
 ---
 
-## Expand Your Knowledge (See Also)
+## Learn More (See Also)
 
 - [[Tools]] - Complete list of all 241 tools
 - [[Tool-Filtering]] - Reduce tool count for IDE limits

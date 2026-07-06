@@ -1,5 +1,5 @@
 
-# MySQL Router Configuration
+# MySQL Router
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 
@@ -18,7 +18,7 @@
 - **Monitor metadata cache status in real-time.**
 - **Scale Read/Write workloads seamlessly.**
 ---
-## Accelerate Deployment (Prerequisites)
+## Prerequisites
 
 - **MySQL Router 8.0.17+** with REST API enabled
 - Router REST API credentials (username/password)
@@ -27,9 +27,9 @@
 
 > **Important:**
 
- Router REST API typically uses `metadata_cache` authentication, meaning it authenticates against the InnoDB Cluster. If the cluster is down, authentication will fail with 401 errors.
+ Router REST API typically authenticates against the InnoDB Cluster. Authentication fails with 401 errors if the cluster is down.
 ---
-## Command Your Cluster: Available Tools (9)
+## Available Tools (9)
 
 | Tool | Description | Parameters |
 |------|-------------|------------|
@@ -46,11 +46,11 @@
 ⚠️ = Requires InnoDB Cluster configuration
 💡 = **All Router tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 ---
-## Secure Your Access: Setting Up Authentication
+## Authentication
 
 ### Option A: InnoDB Cluster (Recommended)
 
-When Router is bootstrapped against an InnoDB Cluster, it uses `metadata_cache` authentication by default. This authenticates REST API users against the cluster's metadata database.
+Bootstrapping Router against an InnoDB Cluster uses `metadata_cache` authentication. This authenticates API users against the metadata database.
 
 **1. Create REST API user in the cluster:**
 ```sql
@@ -102,7 +102,7 @@ mysqlrouter_passwd set /path/to/mysqlrouter.pwd router_admin
 ```
 
 ---
-## Configure Your Environment
+## Environment Configuration
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -114,7 +114,7 @@ mysqlrouter_passwd set /path/to/mysqlrouter.pwd router_admin
 
 > ⚠️ **Never commit Router credentials to version control.** Use environment variables or secure secrets management.
 ---
-## Integrate with MCP Configuration
+## Integration
 ```json
 {
   "mcpServers": {
@@ -140,7 +140,7 @@ mysqlrouter_passwd set /path/to/mysqlrouter.pwd router_admin
 ```
 
 ---
-## Isolate Workloads: Router-Only Configuration
+## Isolate Workloads
 
 If you only want Router tools (e.g., for a dedicated monitoring agent):
 ```json
@@ -155,7 +155,7 @@ If you only want Router tools (e.g., for a dedicated monitoring agent):
 ```
 This exposes only the 9 Router management tools.
 ---
-## Rapid Incident Resolution
+## Troubleshooting
 
 ### "fetch failed" Error
 
@@ -169,7 +169,7 @@ This exposes only the 9 Router management tools.
 
 ### 401 Unauthorized Error
 
-**Cause:** Authentication failed. For `metadata_cache` backend, this usually means the InnoDB Cluster is not running.
+**Cause:** Authentication failed. This usually means the InnoDB Cluster is not running.
 
 **Solutions:**
 1. Start the InnoDB Cluster: `docker compose -f innodb-cluster.yml up -d`
@@ -189,21 +189,21 @@ mysqlsh --uri cluster_admin:password@localhost:3307 --js \
 
 ### 404 Not Found for `mysql_router_pool_status`
 
-**Cause:** The connection pool name doesn't exist or connection pooling is not enabled.
+**Cause:** The connection pool name doesn't exist or connection pooling is disabled.
 
-**Solution:** This is expected if Router doesn't have connection pooling configured. The tool itself is working correctly.
+**Solution:** This is expected if Router lacks connection pooling configuration. The tool works correctly.
 ---
-## Track Innovations (Version History)
+## Version History
 
 ### v3.2.2 Updates
-- **Enterprise Security**: Implemented OAuth 2.1 validator middleware for secure REST API integrations.
-- **Token Optimization**: Added `summary`, `limit`, and `compact` flags across tools for reduced token usage.
+- **Enterprise Security**: Implemented OAuth 2.1 validator middleware for secure API integrations.
+- **Token Optimization**: Added optional flags across tools for reduced token usage.
 
 ### v3.0.2 Changes
-- **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions. These error payloads are secured by Zod 4's `.safeParse()` I/O boundaries to ensure predictable AI agent parsing.
+- **Graceful error handling** — All errors extend `MySQLMcpError` and return an enriched `ErrorResponse`. We secure error payloads with Zod boundaries for predictable parsing.
 - **`mysql_router_pool_status`** — Fixed description to accurately reflect actual API response fields (`idleServerConnections`, `stashedServerConnections`).
 ---
-## Expand Your Knowledge (See Also)
+## See Also
 
 - [[Tools]] - Complete tool list
 - [[Tool-Filtering]] - Custom tool filtering

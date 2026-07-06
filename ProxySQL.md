@@ -1,4 +1,4 @@
-# Dominate ProxySQL: Fleet-Scale Routing & Query Analytics
+# Control ProxySQL: Fleet-Scale Routing & Analytics
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -9,13 +9,13 @@
 
 ## 🚀 Value Proposition
 
-- **Empower your AI with real-time ProxySQL telemetry. Dynamically route traffic, instantly detect backend degradation, and autonomously orchestrate connection pools—all without human intervention.**
+- **Empower AI with real-time ProxySQL telemetry. Route traffic, detect backend degradation, and orchestrate connection pools.**
 
-*Command your routing layer with precision.* The ProxySQL tools provide your AI agents with real-time insight into query routing, connection pools, and backend server health, enabling autonomous load balancing and performance tuning.
+*Command your routing layer with precision.* ProxySQL tools give AI agents real-time routing and health insights. This enables autonomous load balancing and performance tuning.
 
 ---
 
-## Accelerate Deployment (Prerequisites)
+## Start Fast (Prerequisites)
 
 - **ProxySQL 2.x+** with admin interface enabled
 - Admin interface credentials (default: admin/admin on port 6032)
@@ -23,29 +23,29 @@
 
 ---
 
-## Command Your Proxy: Available Tools (11)
+## Command Proxy: Available Tools (11)
 
-| Tool                        | Description                                     |
-| --------------------------- | ----------------------------------------------- |
-| `proxysql_status`           | Get ProxySQL version, uptime, and runtime stats |
-| `proxysql_servers`          | List configured backend MySQL servers           |
-| `proxysql_query_rules`      | List query routing rules                        |
-| `proxysql_query_digest`     | Get query digest statistics (top queries)       |
-| `proxysql_connection_pool`  | Get connection pool statistics per server       |
-| `proxysql_users`            | List configured MySQL users                     |
-| `proxysql_global_variables` | Get global variables (mysql-* and admin-*)      |
-| `proxysql_runtime_status`   | Get runtime configuration status                |
-| `proxysql_memory_stats`     | Get memory usage metrics                        |
-| `proxysql_commands`         | Execute LOAD/SAVE admin commands                |
-| `proxysql_process_list`     | Get active sessions like SHOW PROCESSLIST       |
+| Tool                        | Description                                                                                        |
+| --------------------------- | -------------------------------------------------------------------------------------------------- |
+| `proxysql_status`           | Get ProxySQL version, uptime, and runtime stats. **v3.0.2:** `summary` mode                          |
+| `proxysql_servers`          | List configured backend MySQL servers                                                              |
+| `proxysql_query_rules`      | List query routing rules                                                                           |
+| `proxysql_query_digest`     | Get query digest statistics (top queries)                                                          |
+| `proxysql_connection_pool`  | Get connection pool statistics per server                                                          |
+| `proxysql_users`            | List configured MySQL users                                                                        |
+| `proxysql_global_variables` | Get global variables. **v3.0.2:** `limit`, `like` params; credential redaction                       |
+| `proxysql_runtime_status`   | Get runtime configuration status. **v3.0.2:** `summary` mode; credential redaction                   |
+| `proxysql_memory_stats`     | Get memory usage metrics. **v3.0.2:** Added count field                                            |
+| `proxysql_commands`         | Execute LOAD/SAVE admin commands                                                                   |
+| `proxysql_process_list`     | Get active sessions                                                                                |
 
 ---
 
-## Secure Your Access: Setting Up Admin Access
+## Secure Access: Setting Up Admin Access
 
 ### Default Admin Interface
 
-ProxySQL's admin interface is enabled by default on port 6032. Connect using:
+ProxySQL enables the admin interface by default on port 6032. Connect using:
 
 ```bash
 mysql -h127.0.0.1 -P6032 -uadmin -padmin
@@ -53,7 +53,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ---
 
-## Configure Your Environment
+## Configure Environment
 
 | Variable            | Default     | Description                                      |
 | ------------------- | ----------- | ------------------------------------------------ |
@@ -66,7 +66,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ---
 
-## Integrate with MCP Configuration
+## Integrate MCP Configuration
 
 ```json
 {
@@ -109,7 +109,7 @@ If you only want ProxySQL tools:
 }
 ```
 
-This exposes only the 11 ProxySQL management tools.
+This exposes only the 11 ProxySQL tools.
 
 ---
 
@@ -117,14 +117,14 @@ This exposes only the 11 ProxySQL management tools.
 
 ### v3.0.2 Changes
 
-- **`proxysql_status`** — New `summary` mode returns only key metrics (uptime, queries, connections, buffer sizes) instead of all ~77 status variables. Reduces payload from ~4KB to ~500B.
-- **`proxysql_global_variables`** — New `limit` parameter (default: 10, was 200) and `like` filter for LIKE pattern matching. Variables containing `password` or `credentials` are automatically redacted. Response includes `totalVarsAvailable` count.
+- **`proxysql_status`** — New `summary` mode returns only key metrics. It reduces payload from ~4KB to ~500B.
+- **`proxysql_global_variables`** — Added `limit` and `like` filter. We automatically redact variables containing passwords. Response includes `totalVarsAvailable` count.
 - **`proxysql_runtime_status`** — New `summary` mode. Credential redaction for admin variables. Full admin variable listing (removed 20-row truncation).
 - **`proxysql_memory_stats`** — Added `count` field to response.
 
 ---
 
-## Expand Your Knowledge (See Also)
+## Learn More (See Also)
 
 - [[Tools]] - Complete tool list
 - [[Tool-Filtering]] - Custom tool filtering

@@ -1,4 +1,4 @@
-# Instant Deployment: Zero-Friction Enterprise Rollout
+# Enterprise Rollout
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -13,13 +13,13 @@
 - **Build from source.**
 - **Validate setups with health checks.**
 
-## Mission-Critical Prerequisites
+## Prerequisites
 
-- **Node.js 24+** - Required to run both the high-performance MCP server and the MCP Inspector without compatibility issues.
-- **MySQL 5.7+ or 8.0+** - Enterprise server to connect to (MySQL 9.x is supported with limitations regarding MySQL Shell driver version mismatches)
+- **Node.js 24+** - Required to run the MCP server and Inspector without compatibility issues.
+- **MySQL 5.7+ or 8.0+** - Enterprise server connection (MySQL 9.x has limited support).
 - **pnpm** - Package manager
 
-## Choose Your Installation Method
+## Choose Installation Method
 
 ### Method 1: NPM / PNPM (Recommended)
 
@@ -61,15 +61,15 @@ docker run -i --rm \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
-  neverinfamous/mysql-mcp:latest \
+  writenotenow/mysql-mcp:latest \
   --transport stdio
 ```
 
-> **Note:** The `neverinfamous` Docker namespace is the official organization publishing the container image for `@neverinfamous/mysql-mcp`.
+> **Note:** The Docker image uses the `writenotenow` namespace, whereas the GitHub repo and NPM package use `neverinfamous`.
 
 For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/neverinfamous/mysql-mcp).
 
-## Verify Your Installation
+## Verify Installation
 
 Test the server responds to MCP initialization:
 
@@ -83,7 +83,7 @@ echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":
 echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | node dist/cli.js --transport stdio --mysql mysql://user:pass@localhost/db
 ```
 
-## Next Steps for Enterprise Deployment
+## Next Steps
 
 - [[Configuration]] - Configure MCP clients and environment variables
 - [[Tools]] - Complete tool list

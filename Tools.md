@@ -14,11 +14,11 @@
 - **Query performance schema.**
 - **Mitigate hallucinations via deterministic boundaries.**
 
-Complete list of all **241 tools** across 28 specialized groups designed to handle everything from standard CRUD to Vector Search and Schema Introspection.
+We designed all **241 tools** across 28 groups to handle standard CRUD to Vector Search.
 
-> **Hero Feature: Code Mode** - Execute JavaScript in a secure sandbox with direct access to all MySQL tools for 70-90% token savings and ultra-fast data processing.
+> **Hero Feature: Code Mode** - Execute JavaScript in a secure sandbox with direct MySQL tool access. This saves 70-90% in tokens and speeds up data processing.
 >
-> **Core Features:** Features include **OAuth 2.1** for security, **Code Mode** for execution speed, and **Connection Pooling** for performance. Every tool returns structured `{success: false, error, code, category, suggestion, recoverable}` payloads for Error Responses.
+> **Core Features:** We include **OAuth 2.1** for security, **Code Mode**, and **Connection Pooling**. Every tool returns structured `{success: false, error, code, category, suggestion, recoverable}` payloads for errors.
 
 ---
 
@@ -445,7 +445,7 @@ Complete list of all **241 tools** across 28 specialized groups designed to hand
 
 ## Introspection (6 tools)
 
-> Pre-flight analysis, relationship mapping, and constraint validation tools to ensure schema modifications are safe.
+> We provide pre-flight analysis, relationship mapping, and constraint validation tools to ensure safe schema modifications.
 
 | Tool                        | Description                                                                |
 | --------------------------- | -------------------------------------------------------------------------- |
@@ -460,7 +460,7 @@ Complete list of all **241 tools** across 28 specialized groups designed to hand
 
 ## Migration (6 tools)
 
-> Integrated schema versioning and deployment tracker built directly into the MCP server.
+> We built an integrated schema versioning and deployment tracker directly into the MCP server.
 
 | Tool                       | Description                                               |
 | -------------------------- | --------------------------------------------------------- |
@@ -475,7 +475,7 @@ Complete list of all **241 tools** across 28 specialized groups designed to hand
 
 ## Code Mode (1 tool)
 
-> Execute JavaScript in a worker-thread sandbox (separate V8 isolate) with access to all MySQL tools via `mysql.*` API. See [[Code-Mode]] for full API documentation.
+> Execute JavaScript in a worker-thread sandbox with access to all MySQL tools. Read [[Code-Mode]] for API documentation.
 
 | Tool                 | Description                                                          |
 | -------------------- | -------------------------------------------------------------------- |
@@ -490,4 +490,4 @@ Complete list of all **241 tools** across 28 specialized groups designed to hand
 
 ---
 
-_Automatically generated documentation_
+_We generate this documentation automatically._

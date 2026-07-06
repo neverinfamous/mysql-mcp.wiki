@@ -1,5 +1,5 @@
 
-# Zero-Downtime Data Gravity: MySQL Shell Configuration
+# MySQL Shell
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 
@@ -18,45 +18,45 @@
 - **Dump and load massive instances seamlessly.**
 - **Run Python and JavaScript scripts natively.**
 
-- **Token Savings:** Maximize efficiency and minimize costs with token-optimized AI agent integrations.
-- **Zero-Downtime Operations:** Execute efficient, complex data migrations and operations directly from the AI agent.
+- **Token Savings:** Maximize efficiency with token-optimized AI agent integrations.
+- **Zero-Downtime Operations:** Execute complex data migrations directly from the agent.
 - **Native Capabilities:** Command your infrastructure securely and enjoy seamless schema management.
-- **Full Access:** Leverage all 241 Specialized Tools while maintaining secure data pipelines.
+- **Full Access:** Leverage all 241 tools while maintaining secure data pipelines.
 ---
-## Accelerate Deployment (Prerequisites)
+## Prerequisites
 
 - MySQL Shell binary accessible (in PATH or via environment variable)
-- **Version Compatibility**: MySQL Shell version should match or be newer than your MySQL Server version
+- **Version Compatibility**: MySQL Shell version should match your MySQL Server version
 > ⚠️
- **Version Mismatch**: MySQL Shell 8.0.x has limited compatibility with MySQL Server 9.x. For best results, ensure your MySQL Shell version matches your server version.
+ **Version Mismatch**: MySQL Shell 8.0.x has limited compatibility with MySQL Server 9.x. Ensure your Shell version matches your server version.
 ---
-## Command Your Shell: Available Tools (10)
+## Available Tools (10)
 
 | Tool | Description | Parameters |
 |------|-------------|------------|
 | `mysqlsh_version` | Get MySQL Shell version and installation status | `summary`, `limit`, `compact` |
 | `mysqlsh_check_upgrade` | Check server upgrade compatibility | `targetVersion`, `summary`, `limit`, `compact` |
 | `mysqlsh_export_table` | Export table to file (CSV, TSV) | `schema`, `table`, `file`, `summary`, `limit`, `compact` |
-| `mysqlsh_import_table` | Parallel table import from file. `updateServerSettings` auto-enables `local_infile` | `file`, `schema`, `table`, `updateServerSettings`, `summary`, `limit`, `compact` |
+| `mysqlsh_import_table` | Parallel table import from file. | `file`, `schema`, `table`, `updateServerSettings`, `summary`, `limit`, `compact` |
 | `mysqlsh_import_json` | Import JSON documents to collection or table | `file`, `schema`, `collection`, `summary`, `limit`, `compact` |
 | `mysqlsh_dump_instance` | Dump entire MySQL instance | `outputDir`, `ddlOnly`, `summary`, `limit`, `compact` |
 | `mysqlsh_dump_schemas` | Dump selected schemas. `ddlOnly` dumps only DDL | `schemas`, `outputDir`, `ddlOnly`, `summary`, `limit`, `compact` |
 | `mysqlsh_dump_tables` | Dump specific tables. `all` controls trigger inclusion | `schema`, `tables`, `outputDir`, `all`, `summary`, `limit`, `compact` |
-| `mysqlsh_load_dump` | Load MySQL Shell dump. `updateServerSettings` auto-enables `local_infile` | `dumpDir`, `updateServerSettings`, `summary`, `limit`, `compact` |
+| `mysqlsh_load_dump` | Load MySQL Shell dump. | `dumpDir`, `updateServerSettings`, `summary`, `limit`, `compact` |
 | `mysqlsh_run_script` | Execute JS/Python/SQL script via MySQL Shell | `code`, `language`, `summary`, `limit`, `compact` |
 
 💡 **All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 ---
-## Command Unrestricted Access: Pre-flight Requirements
+## Pre-flight Requirements
 
 | Tool | Requirements |
 |------|--------------|
 | `mysqlsh_import_json` | Requires X Protocol (port 33060) for collection imports. NDJSON format only |
-| `mysqlsh_load_dump` | Requires `local_infile=ON` in MySQL Server config. Use `updateServerSettings` to auto-enable it for a zero-friction developer experience. |
+| `mysqlsh_load_dump` | Requires `local_infile=ON` in MySQL Server config. Use `updateServerSettings` to auto-enable it. |
 | `mysqlsh_check_upgrade` | User needs RELOAD, PROCESS, SELECT privileges |
 | `mysqlsh_dump_*` / `mysqlsh_load_dump` | Shell version should match server version |
 ---
-## Optimize Your Setup: Setting Up MySQL Shell
+## Optimizing Setup
 
 ### 1. Verify Installation
 ```bash
@@ -78,7 +78,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 ```
 
 ---
-## Configure Your Environment
+## Environment Configuration
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -87,9 +87,9 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 | `MYSQLSH_TIMEOUT` | `300000` | Command timeout in milliseconds (5 min) |
 | `MYSQL_X_PORT` | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 
-> ⚠️ **MySQL Shell commands execute as subprocesses.** Ensure proper file system permissions for dump/load operations, and configure `--allowed-io-roots` to permit sandbox access to your target directories.
+> ⚠️ **MySQL Shell commands execute as subprocesses.** Ensure proper file permissions, and configure `--allowed-io-roots` to permit sandbox access.
 ---
-## Integrate with MCP Configuration
+## Integration
 ```json
 {
   "mcpServers": {
@@ -111,9 +111,9 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 ```
 
 ---
-## Isolate Workloads: Shell-Only Configuration
+## Isolate Workloads
 
-If you only want MySQL Shell tools (e.g., for a dedicated backup/migration agent):
+If you only want MySQL Shell tools (e.g., for a dedicated migration agent):
 ```json
 {
   "args": [
@@ -124,27 +124,27 @@ If you only want MySQL Shell tools (e.g., for a dedicated backup/migration agent
 ```
 This exposes only the 10 MySQL Shell management tools.
 ---
-## Expand Your Knowledge (See Also)
+## See Also
 
 - [[Tools]] - Complete tool list
 - [[Tool-Filtering]] - Custom tool filtering
 - [[Configuration]] - MCP client configuration
 
-## Safe Parsing and Zero-Hallucination Guardrails
+## Safe Parsing
 
-By enforcing impenetrable I/O boundaries via Zod 4's `.safeParse()` architecture, `mysqlsh_*` tools utilize `safeParse()` strictly for **input validation**. This guarantees graceful failures and prevents LLM parameter hallucinations from causing misconfigurations during dump or load operations.
+The `mysqlsh_*` tools utilize `safeParse()` strictly for input validation. This guarantees graceful failures and prevents LLM parameter hallucinations from causing misconfigurations.
 
-## Track Innovations (Version History)
+## Version History
 
 ### v3.2.2 Updates
-- **Enterprise Security**: Implemented OAuth 2.1 validator middleware to secure powerful Shell operations.
+- **Enterprise Security**: Implemented OAuth 2.1 validator middleware to secure Shell operations.
 
-- **Token Optimization**: Added `summary`, `limit`, and `compact` flags across tools for reduced token usage.
+- **Token Optimization**: Added optional flags across tools for reduced token usage.
 
 ### v3.0.2 Changes
-- **Graceful error handling** — All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions. These error payloads are secured by Zod 4's `.safeParse()` I/O boundaries to ensure predictable AI agent parsing.
-- **`mysqlsh_check_upgrade`** — Now returns structured results (`errorCount`, `warningCount`, `noticeCount`, `checksPerformed`, `serverVersion`, `targetVersion`) instead of `{ success: true }`.
-- **`mysqlsh_run_script`** — SQL scripts with comments now execute correctly (uses `--file` instead of `-e`).
-- **`mysqlsh_export_table`** — JSON format removed; only CSV and TSV are supported by MySQL Shell's `util.exportTable()`.
-- **`mysqlsh_import_json`** — Requires NDJSON format (one JSON object per line), not JSON arrays.
-- **`mysqlsh_import_table`** — Target tables must have a PRIMARY KEY when importing to InnoDB Cluster environments.
+- **Graceful error handling** — All errors extend `MySQLMcpError` and return an enriched `ErrorResponse`. We secure error payloads with Zod boundaries for predictable parsing.
+- **`mysqlsh_check_upgrade`** — Now returns structured results instead of `{ success: true }`.
+- **`mysqlsh_run_script`** — SQL scripts with comments now execute correctly.
+- **`mysqlsh_export_table`** — JSON format removed; only CSV and TSV remain supported.
+- **`mysqlsh_import_json`** — Requires NDJSON format, not JSON arrays.
+- **`mysqlsh_import_table`** — Target tables must have a PRIMARY KEY when importing to InnoDB Cluster.

@@ -1,4 +1,4 @@
-# Scale for Enterprise Workloads
+# 🚀 Scale Enterprise Workloads
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -8,19 +8,19 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 🚀 Value Proposition
 
-Unleash infinite scale. Our Enterprise Capacity Planning framework guarantees rock-solid resilience during multi-agent orchestration. Dynamically adapt to extreme connection throughput, enforce optimized vector indexing, and optimize your token budget with precision Code Mode scaling.
+Our Capacity Planning framework guarantees resilience during multi-agent orchestration. You can dynamically adapt to extreme throughput. Enforce optimized vector indexing. Optimize token budgets using precision Code Mode scaling.
 
-Mastering scaling characteristics unlocks peak performance. This is paramount for massive datasets and high-concurrency AI orchestrations. This guide covers connection pool sizing and vector storage. We also cover schema caching and maintenance operations. Maximize your token budget and effortlessly monitor your InnoDB buffer pool to guarantee flawless execution.
+Mastering scaling characteristics unlocks peak performance. This secures massive datasets and high-concurrency AI orchestrations. This guide covers connection pool sizing and vector storage. It also details schema caching and maintenance. Maximize your token budget. Monitor your InnoDB buffer pool to guarantee flawless execution.
 
-## 1. 🏊 Hyper-Scale Connection Pooling for Limitless Concurrency
+## 1. 🏊 Scale Connection Pooling
 
-- **Connection lifecycle:** Idle connections are kept alive by `mysql2`. There is no idle timeout in the pool — connections persist until the server process exits or MySQL closes them via `wait_timeout`.
+- **Connection lifecycle:** `mysql2` keeps idle connections alive. There is no idle timeout in the pool. Connections persist until the server process exits or MySQL closes them via `wait_timeout`.
 
 > **Rule of Thumb:** Set `--pool-size` to 2× the expected concurrent AI tool calls. For a single-agent setup, the default of 10 provides ample headroom.
 
-## 2. 🗄️ Optimize Vector Storage: Enterprise AI Embeddings
+## 2. 🗄️ Optimize Vector Storage
 
-mysql-mcp's vector tools use MySQL 9.0+ native `VECTOR` columns with server-side distance computation via `DISTANCE()`. Vectors are stored in InnoDB, not in memory.
+mysql-mcp's vector tools use MySQL 9.0+ native `VECTOR` columns. They compute distances server-side via `DISTANCE()`. InnoDB stores vectors on disk, not in memory.
 
 ### Storage Overhead
 
@@ -34,17 +34,17 @@ MySQL VECTOR columns store embeddings as compact binary arrays (4 bytes per floa
 
 ### Performance Considerations
 
-- **VECTOR INDEX** (MySQL 9.1+): Use `mysql_vector_create_index` for approximate nearest-neighbor (ANN) search on large datasets. Without it, `mysql_vector_search` performs a full table scan computing distances for every row.
-- **Distance metrics:** COSINE (default), EUCLIDEAN, and DOT are computed server-side by MySQL — no V8 memory pressure.
-- **Pre-filter with `WHERE`:** Use the `filter` parameter on search tools to narrow the candidate set before distance computation, especially on unindexed tables.
+- **VECTOR INDEX** (MySQL 9.1+): Use `mysql_vector_create_index` for approximate nearest-neighbor searches on large datasets. Otherwise, `mysql_vector_search` performs full table scans. This computes distances for every row.
+- **Distance metrics:** MySQL computes COSINE (default), EUCLIDEAN, and DOT server-side. This eliminates V8 memory pressure.
+- **Pre-filter with `WHERE`:** Use the `filter` parameter on search tools. This narrows candidates before computing distance. It helps especially on unindexed tables.
 
-## 3. 🧠 Zero-Latency Schema Caching for Real-Time Agent Context
+## 3. 🧠 Cache Schemas Real-Time
 
-mysql-mcp caches schema metadata (table structures, columns, indexes, foreign keys) in memory to reduce redundant `INFORMATION_SCHEMA` queries.
+The server caches schema metadata in memory. This reduces redundant `INFORMATION_SCHEMA` queries.
 
 - **Default TTL:** `30000` ms (30 seconds), controlled via `METADATA_CACHE_TTL_MS`.
-- **Footprint:** A database with 200 tables and 2,000 columns will consume approximately 5–15 MB of memory for the cached metadata.
-- **Invalidation:** The cache is automatically invalidated when DDL tools (`mysql_create_table`, `mysql_schema_apply_migration`, etc.) execute. You can also manually clear it with the `mysql_admin_clear_cache` tool.
+- **Footprint:** A database with 200 tables and 2,000 columns consumes 5–15 MB of memory.
+- **Invalidation:** DDL tools automatically invalidate the cache upon execution. You can manually clear it using `mysql_admin_clear_cache`.
 
 ### Recommended TTLs
 
@@ -58,17 +58,17 @@ mysql-mcp caches schema metadata (table structures, columns, indexes, foreign ke
 export METADATA_CACHE_TTL_MS=300000
 ```
 
-## 4. 🛠️ Perform Routine Maintenance: Autonomous Database Healing
+## 4. 🛠️ Automate Database Healing
 
-As AI agents rapidly insert, update, and delete data, InnoDB tables can accumulate fragmentation and stale optimizer statistics.
+AI agents rapidly modify data. This causes InnoDB tables to accumulate fragmentation. It also creates stale optimizer statistics.
 
 ### `OPTIMIZE TABLE`
 
-InnoDB does not automatically reclaim disk space from deleted rows. `OPTIMIZE TABLE` rebuilds the table and its indexes, defragmenting the data file.
+InnoDB does not automatically reclaim disk space from deleted rows. `OPTIMIZE TABLE` rebuilds tables and indexes. This defragments the data file.
 
 - **When to use:** After large bulk deletes, archival operations, or significant churn.
 - **How:** Use the `mysql_admin_optimize_table` tool, or execute `mysql.admin.optimizeTable()` via Code Mode.
-- **Note:** `OPTIMIZE TABLE` locks the table (online DDL in MySQL 8.0+, but still I/O-intensive). Schedule during low-traffic windows.
+- **Note:** `OPTIMIZE TABLE` locks the table. It remains I/O-intensive. Schedule this during low-traffic windows.
 
 ### `ANALYZE TABLE`
 
@@ -78,26 +78,26 @@ InnoDB does not automatically reclaim disk space from deleted rows. `OPTIMIZE TA
 
 ### Partitioned Tables
 
-If a table exceeds 50 GB or has distinct time-series segments, consider range partitioning. Use the `mysql_partition_*` tools to manage partitions. Benefits:
+Consider range partitioning for tables exceeding 50 GB or time-series segments. Use `mysql_partition_*` tools to manage them. Benefits:
 - Partition pruning reduces scan scope for time-bounded queries.
 - `ALTER TABLE ... DROP PARTITION` is instant compared to `DELETE FROM ... WHERE date < X`.
 
-## 5. 🗜️ Maximize InnoDB Buffer Pool: Unleash Peak Memory Performance
+## 5. 🗜️ Maximize Buffer Pool
 
-The InnoDB buffer pool is MySQL's primary memory cache for data and indexes. Its size directly impacts query performance.
+The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impacts query performance.
 
 - **Monitoring:** Use `mysql_buffer_pool_stats` to inspect hit rates, dirty page ratios, and free buffer counts.
 - **Sizing rule of thumb:** Set `innodb_buffer_pool_size` to 70–80% of available RAM on a dedicated MySQL server.
-- **Hit rate target:** A buffer pool hit rate below 99% usually indicates the pool is too small for the working set. Check via `mysql_show_status` → `Innodb_buffer_pool_read_requests` vs `Innodb_buffer_pool_reads`.
+- **Hit rate target:** A hit rate below 99% indicates a pool too small for the working set. Check via `mysql_show_status` → `Innodb_buffer_pool_read_requests` vs `Innodb_buffer_pool_reads`.
 
-## 6. 📉 Optimize Token Budgets: Reduce AI Costs
+## 6. 📉 Optimize Token Budgets
 
-Passing raw database results to an LLM context window is the most common scaling bottleneck in MCP servers.
+Passing raw results to an LLM context window causes scaling bottlenecks in MCP servers.
 
-- **Code Mode is your primary shield:** Use `mysql_execute_code` for data aggregation. Do not fetch 10,000 rows to find an anomaly. Instruct the agent to write a script. Process the rows inside the V8 sandbox. We enforce strict `isolated-vm` restrictions, a configurable payload cap (default 100KB, up to 50MB), and rate limiting. Return only the summary.
+- **Code Mode is your primary shield:** Use `mysql_execute_code` for data aggregation. Do not fetch 10,000 rows to find anomalies. Instruct your agent to write a script. Process rows inside the V8 sandbox. We enforce strict `isolated-vm` restrictions, payload caps, and rate limits. Return only summaries.
 - **Default limit:** mysql-mcp enforces a default `LIMIT 50` on `mysql_read_query`.
-- **Cursor pagination:** For scanning large tables, use the `cursor` parameter (returned as `nextCursor`) rather than `OFFSET`. `OFFSET 100000` requires MySQL to scan and discard 100,000 rows. Cursor pagination uses keyset ordering (`WHERE id > X`) which is O(1) in indexed columns.
-- **Token-saving flags:** Many tools support `compact: true`, `summary: true`, and `limit: N` to reduce YAML encoding structural overhead. Tools that truncate results return `limited: true` and `totalAvailable` so the agent knows results were capped.
+- **Cursor pagination:** Use the `cursor` parameter for scanning large tables instead of `OFFSET`. `OFFSET 100000` forces MySQL to scan and discard 100,000 rows. Cursor pagination uses keyset ordering. This executes in O(1) time on indexed columns.
+- **Token-saving flags:** Many tools support `compact`, `summary`, and `limit` flags. These reduce YAML encoding overhead. Truncating tools return `limited` and `totalAvailable` flags. This informs agents about capped results.
 
 ---
 

@@ -1,4 +1,4 @@
-# Token Economy & TTFT: Instant Agent Personas
+# Token Economy: Instant Agent Personas
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -14,13 +14,13 @@
 - **Manage IDE tool limits.**
 - **Curate agent capabilities per session.**
 
-Master Your Token Economy: Dynamically inject context-aware agent personas... Optimize Time-To-First-Token (TTFT) and prevent AI hallucinations by selectively mounting only the necessary tools required for the task. Use our 16 curated shortcuts to balance capability with token economy.
+Master Your Token Economy: Dynamically inject context-aware agent personas. Optimize TTFT and prevent hallucinations by selectively mounting necessary tools. Use our curated shortcuts to balance capabilities.
 
 ---
 
 ## Launch Instantly: Recommended Configuration
 
-The easiest way to filter is using **whitelist mode** — simply specify the group you want, and everything else is automatically disabled.
+Filter easily using **whitelist mode** — specify the desired group to disable everything else automatically.
 
 **Recommended Default (~43 tools):**
 
@@ -69,7 +69,7 @@ The easiest way to filter is using **whitelist mode** — simply specify the gro
 
 ## Master Control: How Filtering Works
 
-> **Note:** Whitelist Mode (`+` / none) and Exclusion Mode (`-`) are mutually exclusive. You cannot mix `-` with `+` in the same configuration.
+> **Note:** Whitelist and Exclusion modes are mutually exclusive. You cannot mix `-` with `+` together.
 
 1. **Whitelist Mode (Recommended):** Simpler and safer. Start with `+group` or just `group`.
    - `starter` → Enables ONLY starter tools (43).
@@ -92,7 +92,7 @@ The easiest way to filter is using **whitelist mode** — simply specify the gro
 
 ### Custom Tool Selection
 
-You can list individual tool names (without `+` prefix) to create a fully custom whitelist — only the tools you specify will be enabled:
+List individual tool names (without `+` prefix) to create a fully custom whitelist. This enables only your specified tools:
 
 ```bash
 # Enable exactly 3 tools (whitelist mode)
@@ -105,13 +105,13 @@ You can list individual tool names (without `+` prefix) to create a fully custom
 --tool-filter "starter,+mysql_spatial_distance,+mysql_json_diff"
 ```
 
-This is useful for scripted or automated clients that need a minimal, precise set of capabilities. *Note: Filtering by a specific group (e.g., `proxysql`) does not auto-inject `codemode`. It must be explicitly included if needed.*
+This helps automated clients needing minimal capabilities. *Note: Filtering by a group does not auto-inject `codemode`. Include it explicitly if needed.*
 
 ---
 
-## Explore the Arsenal: 16 Curated Shortcuts
+## Explore Arsenal: 16 Curated Shortcuts
 
-Use one of these meta-groups to instantly load a tailored suite of tools for your agent's current mission. `codemode` is included in all shortcuts.
+Use these meta-groups to instantly load tailored tools for missions. All shortcuts include `codemode`.
 
 | Shortcut | Included Groups |
 |----------|-----------------|
@@ -134,7 +134,7 @@ Use one of these meta-groups to instantly load a tailored suite of tools for you
 
 ---
 
-## Explore the Arsenal: All Tool Groups (28)
+## Explore Arsenal: All Tool Groups (28)
 
 If you need fine-grained control, use individual groups:
 
@@ -171,7 +171,7 @@ If you need fine-grained control, use individual groups:
 
 ---
 
-## Expand Your Knowledge (See Also)
+## Learn More (See Also)
 
 - [[Tools]] - Complete list of all 241 tools
 - [[Code-Mode]] - Code Mode API documentation

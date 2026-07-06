@@ -1,4 +1,4 @@
-# Bulletproof Authorization: Lock down your AI operations
+# Bulletproof Authorization
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -16,7 +16,7 @@
 
 ---
 
-## Accelerate OAuth 2.1 Quick Start
+## Quick Start
 
 Enable OAuth with CLI arguments:
 
@@ -27,7 +27,7 @@ npx -y @neverinfamous/mysql-mcp --mysql mysql://root:pass@localhost/db \
           --allowed-io-roots "/tmp" \
           --oauth-enabled \
           --oauth-issuer http://localhost:8080/realms/mysql-mcp \
-          --oauth-audience mysql-mcp
+          --oauth-audience mysql-mcp-client
 ```
 
 Or with environment variables:
@@ -36,7 +36,7 @@ Or with environment variables:
 # OAuth
 export OAUTH_ENABLED=true
 export OAUTH_ISSUER=http://localhost:8080/realms/mysql-mcp
-export OAUTH_AUDIENCE=mysql-mcp
+export OAUTH_AUDIENCE=mysql-mcp-client
 
 # Database
 export MYSQL_HOST=localhost
@@ -50,7 +50,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --allowed
 
 ---
 
-## Optimize Configuration Options
+## Configuration Options
 
 | Option | Environment | Description |
 |--------|-------------|-------------|
@@ -60,7 +60,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --allowed
 | `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | JWKS URI (auto-discovered if not set) |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | Clock tolerance in seconds (default: 60) |
 
-### MCP Client Configuration
+### Client Configuration
 
 | Scope | Operations | Allowed Tool Groups |
 |-------|------------|---------------------|
@@ -79,11 +79,11 @@ Fine-grained access with pattern scopes:
 
 ---
 
-## Integrate Your Keycloak Setup
+## Integrate Keycloak
 
 ### Prerequisites
 
-Download Keycloak from [keycloak.org](https://www.keycloak.org/downloads) and extract to a folder (e.g., `keycloak-26.4.7`).
+Download Keycloak from [keycloak.org](https://www.keycloak.org/downloads) and extract it.
 
 ### 1. Start Keycloak
 
@@ -109,8 +109,7 @@ Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8080`
 ../kcadm.sh create realms -s realm=mysql-mcp -s enabled=true
 
 # Create client with client_credentials grant
-# Note: The default audience is mysql-mcp-client, but we are explicitly overriding it here by naming the client mysql-mcp.
-../kcadm.sh create clients -r mysql-mcp -s clientId=mysql-mcp -s enabled=true -s clientAuthenticatorType=client-secret -s secret=test-secret -s serviceAccountsEnabled=true
+../kcadm.sh create clients -r mysql-mcp -s clientId=mysql-mcp-client -s enabled=true -s clientAuthenticatorType=client-secret -s secret=test-secret -s serviceAccountsEnabled=true
 
 # Create scopes
 ../kcadm.sh create client-scopes -r mysql-mcp -s name=read -s protocol=openid-connect
@@ -124,7 +123,7 @@ Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8080`
 
 ```bash
 curl -X POST http://localhost:8080/realms/mysql-mcp/protocol/openid-connect/token \
-  -d "client_id=mysql-mcp" \
+  -d "client_id=mysql-mcp-client" \
   -d "client_secret=test-secret" \
   -d "grant_type=client_credentials"
 ```
@@ -145,7 +144,7 @@ mysql-mcp implements:
 
 ---
 
-## Expand Your Knowledge (See Also)
+## See Also
 
 - [[Configuration]] - General server configuration
 - [[Tool-Filtering]] - Control which tools are exposed

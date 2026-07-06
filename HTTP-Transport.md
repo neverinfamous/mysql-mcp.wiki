@@ -1,5 +1,5 @@
 
-# Future-Proof Connectivity: Enterprise HTTP Transport
+# Enterprise HTTP Transport
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 
@@ -19,7 +19,7 @@
 - **Leverage OAuth 2.1 for ironclad enterprise security.**
 - **Scale operations seamlessly across distributed autonomous agents.**
 
-Future-proof your AI infrastructure by bridging the gap between modern and legacy AI clients with robust dual-protocol transport. This page explains how to run `mysql-mcp` as an HTTP server supporting **two MCP transport protocols simultaneously** — Streamable HTTP for modern clients and legacy SSE for backward compatibility.
+Bridge modern and legacy AI clients with dual-protocol transport to future-proof your infrastructure. This page explains running `mysql-mcp` as an HTTP server supporting Streamable HTTP and legacy SSE.
 ---
 ## Decide When to Use HTTP Mode
 
@@ -37,11 +37,11 @@ Future-proof your AI infrastructure by bridging the gap between modern and legac
 > **💡 Tip:**
  Most users should use stdio mode. HTTP mode is for advanced deployments.
 ---
-## Accelerate Your Deployment (Quick Start)
+## Quick Start
 
 > **Important:**
 
- HTTP transport mode requires `--allowed-io-roots` to be set to explicitly authorize filesystem access boundaries. The server will fail to start without it.
+ You must set `--allowed-io-roots` in HTTP transport mode to authorize filesystem boundaries. The server fails to start without it.
 
 ### Local Installation
 ```bash
@@ -72,12 +72,12 @@ npx -y @writenotenow/mysql-mcp --transport http --server-host 0.0.0.0 --port 300
 ```
 
 ---
-## Understand Transport Protocols
+## Transport Protocols
 
-The HTTP transport supports two MCP protocol versions simultaneously, allowing both modern and legacy clients to connect to the same server.
+The HTTP transport supports two protocol versions, letting modern and legacy clients connect simultaneously.
 
-- **`/mcp` (Streamable HTTP):** The modern, highly-efficient protocol using a single endpoint for all JSON-RPC communication and server events.
-- **`/sse` (Legacy SSE):** The backward-compatible protocol establishing a long-lived Server-Sent Events connection and responding with a unique `/messages?sessionId=<id>` endpoint for JSON-RPC payloads.
+- **`/mcp` (Streamable HTTP):** The modern protocol using a single endpoint for all communication.
+- **`/sse` (Legacy SSE):** The backward-compatible protocol establishing a long-lived Server-Sent Events connection.
 
 ### Streamable HTTP (Recommended)
 
@@ -89,12 +89,12 @@ Modern protocol (MCP 2025-03-26) — single endpoint, session-based:
 | `GET`    | `/mcp`   | SSE stream for server notifications              |
 | `DELETE` | `/mcp`   | Session termination                              |
 
-In **stateless mode** (`--stateless`): `GET /mcp` returns 405, `DELETE /mcp` returns 204, `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport with no session persistence, relying exclusively on synchronous HTTP request-response cycles.
+In **stateless mode** (`--stateless`): `GET /mcp` returns 405. `DELETE /mcp` returns 204. `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport relying solely on synchronous request-response cycles.
 
 > [!WARNING]
-> **Stateless Limitations:** Running with `--stateless` disables resource subscriptions and progress notifications because it entirely disables Server-Sent Events (SSE). Do not use this mode if your AI relies on long-running task updates.
+> **Stateless Limitations:** `--stateless` disables resource subscriptions and progress notifications by entirely disabling Server-Sent Events. Do not use this mode if your AI relies on long-running task updates.
 
-Sessions are managed via the `Mcp-Session-Id` header. The server returns a session ID in the response to `initialize`, and clients must include it in subsequent requests.
+The `Mcp-Session-Id` header manages sessions. The server returns a session ID during `initialize`. Clients must include it in subsequent requests.
 
 **Example — Initialize a session:**
 ```bash
@@ -114,7 +114,7 @@ curl -X POST http://localhost:3001/mcp \
 
 > **Important:**
 
- Streamable HTTP requests must include `Accept: application/json, text/event-stream` — the server may respond with either format.
+ Streamable HTTP requests must include `Accept: application/json, text/event-stream`.
 
 ### Legacy SSE (Backward Compatibility)
 
@@ -152,7 +152,7 @@ All HTTP responses include the following headers (6 base, 7 with HSTS):
 ### Server Timeouts (Slowloris Protection)
 
 > [!WARNING]
-> **Load Balancer Trap:** If deploying behind an ALB or reverse proxy, your proxy's idle timeout MUST be strictly **less** than the server's 65,000 ms `keepAliveTimeout` (e.g., set ALB to 60s). Otherwise, the proxy may prematurely close active connections, resulting in random 502 Bad Gateway errors.
+> **Load Balancer Trap:** Set your proxy's idle timeout lower than the server's 65,000 ms `keepAliveTimeout`. Otherwise, the proxy might close active connections and cause 502 Bad Gateway errors.
 
 The HTTP server applies three timeout layers to prevent slow-connection DoS attacks:
 
@@ -163,35 +163,35 @@ The HTTP server applies three timeout layers to prevent slow-connection DoS atta
 | `headersTimeout`   | 66,000 ms  | Maximum time to receive complete headers      |
 
 ### Session Timeouts
-The HTTP transport enforces strict session lifecycle management to prevent memory leaks from disconnected clients:
-- **Idle TTL:** 30 minutes. If a session receives no requests, it is terminated.
+The HTTP transport enforces strict session lifecycle management to prevent memory leaks:
+- **Idle TTL:** 30 minutes. The server terminates idle sessions.
 - **Absolute TTL:** 24 hours. Hard limit for any session duration.
-- **Reaper Interval:** 1 minute. A background sweep cleans up orphaned sessions. Sessions with in-flight requests are protected from early termination.
+- **Reaper Interval:** 1 minute. A background sweep cleans up orphaned sessions. In-flight requests protect sessions from early termination.
 
 ### CORS
 
-CORS is currently hardcoded to allow all origins (`*`) to facilitate easy connections from web-based clients and inspectors. Restricting origins via CLI flags is not yet supported.
+We hardcode CORS to allow all origins (`*`) for easy web-based client connections. We do not yet support restricting origins via CLI flags.
 
 ### Trust Proxy
 
-When running behind a reverse proxy (nginx, ALB, Cloudflare, etc.), enable `trustProxy` to read the client IP from `X-Forwarded-For` instead of the socket address. This ensures rate limiting and logging use the real client IP.
+Enable `trustProxy` behind reverse proxies to read the client IP from `X-Forwarded-For`. This ensures rate limiting and logging use the real client IP.
 
 ### Rate Limiting
 
-Per-IP request throttling is enabled by default to prevent abuse. The Transport Rate limiter (100 HTTP requests/min default) uses a sliding window approach with deterministic cleanup. Rate limiting is distributed across deployments via Redis if `REDIS_URL` is provided, with a graceful in-memory fallback. (Note: This is distinct from the 60 V8 Code Mode executions/min Execution Rate limit).
-- **`/health` bypass** — Health check requests are served before rate limiting is checked, ensuring monitoring probes always succeed regardless of per-IP quotas
-- **`Retry-After` header** — Rate-limited responses (`429 Too Many Requests`) include a `Retry-After` header indicating seconds until the window resets
-- **Environment override** — Set `MCP_RATE_LIMIT_MAX` to customize the per-IP request limit (default: 100 requests/minute)
+Default per-IP request throttling prevents abuse. The Transport Rate limiter uses a sliding window approach with deterministic cleanup. Redis distributes rate limiting across deployments if you provide `REDIS_URL`, with an in-memory fallback. (Note: This differs from the Code Mode rate limit).
+- **`/health` bypass** — The server handles health checks before rate limiting, ensuring monitoring probes always succeed.
+- **`Retry-After` header** — Rate-limited responses include a `Retry-After` header showing seconds until the window resets.
+- **Environment override** — Set `MCP_RATE_LIMIT_MAX` to customize the per-IP request limit.
 
 ### Body Size Enforcement
 
-Request body size is enforced with two layers:
+Two layers enforce request body size:
 1. **Content-Length header check** — fast rejection for well-behaved clients
-2. **Streaming byte tracking** — catches missing/spoofed headers and chunked encoding
+2. **Streaming byte tracking** — catches missing headers and chunked encoding
 
 Default maximum body size: **1 MB** (1,048,576 bytes).
 ---
-## Optimize Configuration Options
+## Configuration Options
 
 ### Environment Variables
 
@@ -244,9 +244,9 @@ MYSQL_DATABASE=production
 | — | `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
 | — | `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms |
 
-> **Note:** The `--stateless` configuration is exclusively a CLI flag and does not have an environment variable equivalent.
+> **Note:** The `--stateless` configuration lacks an environment variable equivalent.
 ---
-## Secure Your Access: Using with OAuth 2.1
+## Secure with OAuth 2.1
 
 HTTP mode supports OAuth 2.1 authentication for enterprise deployments:
 ```bash
@@ -261,7 +261,7 @@ npx -y @writenotenow/mysql-mcp \
 ```
 See the [[OAuth]] page for complete setup instructions.
 ---
-## Connect Your MCP Clients
+## Connect Clients
 
 ### Using MCP Inspector
 
@@ -279,7 +279,7 @@ curl http://localhost:3001/health
 ```
 
 ---
-## Launch Your Docker Deployment
+## Deploy with Docker
 
 ### Basic Deployment
 ```bash
@@ -332,7 +332,7 @@ volumes:
 ```
 
 ---
-## Scale with Cloud Deployment
+## Scale in Cloud
 
 ### AWS ECS / Fargate
 
@@ -368,7 +368,7 @@ az container create \
 ```
 
 ---
-## Resolve Issues Fast (Troubleshooting)
+## Troubleshooting
 
 ### Connection Refused
 
@@ -388,16 +388,16 @@ az container create \
 ```
 Accept: application/json, text/event-stream
 ```
-The `StreamableHTTPServerTransport` requires clients to accept both JSON and SSE response formats.
+The server requires clients to accept JSON and SSE formats.
 
 ### Session Not Found
 
-**Problem:** Requests return `400 Bad Request` or `404 Not Found` with session-related errors
+**Problem:** Requests return `400 Bad Request` or `404 Not Found` with session errors
 
 **Solutions:**
-- Ensure you're sending the `Mcp-Session-Id` header from the `initialize` response
-- SSE sessions cannot be used on `/mcp` and vice versa (cross-protocol guard)
-- Sessions expire when the client disconnects
+- Send the `Mcp-Session-Id` header from the `initialize` response
+- Cross-protocol guard prevents mixing SSE sessions and `/mcp`
+- Sessions expire when clients disconnect
 
 ### OAuth Authentication Failures
 
@@ -409,7 +409,7 @@ The `StreamableHTTPServerTransport` requires clients to accept both JSON and SSE
 - Ensure JWKS URI is accessible from the server
 - See [[OAuth]] troubleshooting section
 ---
-## Expand Your Knowledge (See Also)
+## See Also
 - [[Configuration]] - General configuration options
 - [[OAuth]] - OAuth 2.1 authentication setup
 - [[MCP-Inspector]] - Testing with MCP Inspector

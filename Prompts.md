@@ -1,4 +1,4 @@
-# Intelligent Prompts: Accelerate AI Workflows
+# Smart Prompts: Speed Up Workflows
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -14,7 +14,7 @@
 - **Provide context with lazy-loaded resources.**
 - **Accelerate diagnostics and troubleshooting without writing SQL.**
 
-## ⚡ Instant AI Workflows: Available Prompts (19 total)
+## ⚡ Instant Workflows: Available Prompts (19)
 
 ### Core Prompts: Essential Automation
 
@@ -33,7 +33,7 @@
 | `mysql_quick_query` | Shortcut for running queries |
 | `mysql_quick_schema` | Shortcut for exploring database schema |
 
-### Health & Operations: Proactive Diagnostics
+### Health & Ops: Proactive Diagnostics
 
 | Prompt | Description |
 |--------|-------------|
@@ -74,7 +74,7 @@ Help me setup replication
 
 ---
 
-## Deep Dive: Prompt Capabilities
+## Deep Dive: Prompt Features
 
 ### mysql_database_health_check
 
@@ -125,7 +125,7 @@ Each guide includes prerequisites, installation steps, configuration commands, a
 
 ---
 
-## Expand Your Knowledge (See Also)
+## Learn More (See Also)
 
 - [[Tools]] - Complete list of all 241 tools
 - [[Resources]] - Database observability resources

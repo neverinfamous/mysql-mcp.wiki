@@ -1,5 +1,5 @@
 
-# Visual Debugging Paradigm: The MCP Inspector
+# MCP Inspector
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 
@@ -20,9 +20,9 @@
 
 > **Note:**
 
- Node.js 24+ is required to satisfy both the mysql-mcp server and MCP Inspector requirements simultaneously.
+ You must use Node.js 24+ to satisfy server and Inspector requirements.
 ---
-## Accelerate Your Testing (Quick Start)
+## Quick Start
 ```bash
 # Build mysql-mcp first
 cd /path/to/mysql-mcp
@@ -46,18 +46,18 @@ npx @modelcontextprotocol/inspector http://localhost:3001/sse
 
 ---
 
-## Explore Platform Capabilities
+## Platform Capabilities
 
 | Tab | Capability |
 |-----|------------|
 | **Tools** | Browse all 241 tools, view schemas, test with custom inputs |
 | **Resources** | View all 23 observability resource endpoints and their current content |
-| **Prompts** | Test all 23 prompts with custom arguments |
+| **Prompts** | Test all 19 prompts with custom arguments |
 | **Notifications** | View server logs and notifications in real-time |
 
 ---
 
-## Optimize With Tool Filtering
+## Tool Filtering
 
 Test with specific tool subsets:
 ```bash
@@ -75,15 +75,15 @@ npx @modelcontextprotocol/inspector node dist/cli.js \
 ```
 
 ---
-## Export Your Configuration
+## Export Configuration
 
 The Inspector UI provides buttons to export your server configuration:
 - **Server Entry** — Copy a single server config for your `mcp.json`
 - **Servers File** — Copy a complete `mcpServers` configuration
 
-This makes it easy to configure Cursor, Claude Desktop, or other MCP clients.
+This makes configuring clients like Cursor or Claude Desktop easy.
 ---
-## Launch via Docker Usage
+## Docker Usage
 
 ```bash
 # Start Inspector in Docker
@@ -91,10 +91,12 @@ docker run --rm --network host ghcr.io/modelcontextprotocol/inspector:latest
 # Then configure it to connect to your mysql-mcp instance
 ```
 
-> **Tip:** When testing Streamable HTTP transport endpoints manually (e.g., via `curl`), you should connect to the Server-Sent Events (SSE) endpoint at `/sse` rather than `/mcp` with `Mcp-Session-Id`. The MCP Inspector automatically manages this session negotiation for you.
+> **Note:** The Docker image uses the `writenotenow` namespace, whereas the GitHub repo and NPM package use `neverinfamous`.
+
+> **Tip:** When manually testing HTTP transport endpoints, connect to the `/sse` endpoint instead of `/mcp`. The Inspector manages session negotiation for you.
 
 ---
-## Expand Your Knowledge
+## See Also
 
 - [[Tools]] - Complete tool list
 - [[Code-Mode]] - Code Mode documentation

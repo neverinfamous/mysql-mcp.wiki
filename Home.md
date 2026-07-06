@@ -12,13 +12,17 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, 241 Specialized Tools, and Co
 
 ---
 
-## 🤔 Discover mysql-mcp
+## 🚀 Value Proposition
 
-Powered by the Model Context Protocol, **mysql-mcp** delivers bulletproof deterministic error handling (powered by Zod 4's `.safeParse()` architecture) and seamless orchestration across **241 Specialized Tools**, empowering your AI to command mission-critical databases with absolute autonomy and precision. Monitor with **23 Observability Resources**. Navigate via **16 Shortcuts**. Automate with **23 AI-powered prompts**.
+Empower your AI agents. Manage databases securely. Scale without limits. Save tokens.
 
-## 🔥 Unleash Enterprise AI Superpowers
+## ⚡ Supercharge Database Operations
 
-The Definitive Enterprise MySQL MCP Server: Engineered for uncompromising AI autonomy, ironclad zero-trust security, and limitless hyper-scale execution. mysql-mcp transforms legacy database operations into high-velocity AI workflows. Eliminate token bloat, execute multi-step operations via V8 isolation, and lock down your infrastructure with true OAuth 2.1 authentication.
+The Model Context Protocol powers **mysql-mcp**. It delivers deterministic error handling using Zod 4's `.safeParse()`. It orchestrates 241 specialized tools seamlessly. This empowers your AI to command databases autonomously. Monitor using 23 observability resources. Navigate via 16 shortcuts. Automate using 19 AI prompts.
+
+## 🔥 Unleash AI Superpowers
+
+This is the definitive MySQL MCP server. We engineered it for AI autonomy, security, and scalability. It transforms legacy operations into high-velocity AI workflows. Eliminate token bloat. Execute multi-step operations via V8 isolation. Lock down your infrastructure using OAuth 2.1 authentication.
 
 ## 🚀 Access Quick Links
 
@@ -30,7 +34,7 @@ The Definitive Enterprise MySQL MCP Server: Engineered for uncompromising AI aut
 | [[Tools]] | Complete list of all 241 tools                  |
 | [[Code-Mode]]      | Sandboxed code execution (`mysql_execute_code`) (Up to 90% token savings) |
 | [[Resources]]      | Database observability (23 resources)           |
-| [[Prompts]]        | AI-powered workflows (23 prompts)               |
+| [[Prompts]]        | AI-powered workflows (19 prompts)               |
 | [[Audit-Trail]]    | JSONL forensic logging & token metrics          |
 
 ## 📦 Deploy Instantly
@@ -41,16 +45,16 @@ The Definitive Enterprise MySQL MCP Server: Engineered for uncompromising AI aut
 ## 🔥 Leverage Core Features
 
 - **241 MySQL Tools** across 28 categories (including Code Mode)
-- **Deterministic Error Handling** — all errors extend `MySQLMcpError` (9 categories) returning enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions.
-- **Adaptive Instruction Architecture** — dynamic loading of help content based on active tool groups to ensure clients stay within token limits
-- **Resource Subscriptions** — native MCP subscriptions (`resources/subscribe`) for real-time schema and status update notifications
-- **Progress Tracking** — real-time progress notifications (`notifications/progress`) for long-running administrative operations (e.g., table checks, exports, Code Mode (`mysql_execute_code`))
+- **Deterministic Error Handling** — Errors extend `MySQLMcpError` and return enriched `ErrorResponse` payloads. We prevent raw MCP exceptions.
+- **Adaptive Instruction Architecture** — The system dynamically loads help content based on active tool groups. This keeps clients within token limits.
+- **Resource Subscriptions** — Native MCP subscriptions deliver real-time schema and status update notifications.
+- **Progress Tracking** — The system emits real-time progress notifications for long-running administrative operations.
 - **Audit Trail & Token Logging** — JSONL forensic logging with pre-mutation snapshots
 - **23 Observability Resources** for database observability
 - **16 Shortcuts** for rapid tool filtering
-- **23 AI-Powered Prompts** for guided workflows
-- **Native Sandbox Isolation** — Code Mode (`mysql_execute_code`) executes in a native isolated-vm V8 instance with synchronous callbacks, enforced heap limits, Code Mode payload limits, and hard timeouts
-- **Token-Optimized Payloads** — Tools with large responses offer optional `summary`, `limit`, and `compact` flags to reduce token usage
+- **19 AI-Powered Prompts** for guided workflows
+- **Native Sandbox Isolation** — Code Mode executes within a native isolated-vm V8 instance. It features synchronous callbacks, enforced heap limits, and hard timeouts.
+- **Token-Optimized Payloads** — Tools with large responses offer `summary`, `limit`, and `compact` flags. These drastically reduce token usage.
 - **Tool Filtering Shortcuts** (starter, dev-power, dba-monitor, etc.)
 - **Connection Pooling** via mysql2
 - **OAuth 2.1** enterprise authentication support
@@ -61,7 +65,7 @@ The Definitive Enterprise MySQL MCP Server: Engineered for uncompromising AI aut
 
 The `mysql-mcp` project is organized into modular directories under `src/`:
 
-- `src/adapters/` — Database driver adapters and the 241 tool implementations (utilizing the Dual-Schema Validation Pattern)
+- `src/adapters/` — Database driver adapters and 241 tool implementations using dual-schema validation.
 - `src/audit/` — JSONL forensic logging and token tracking
 - `src/auth/` — OAuth 2.1 authentication flow
 - `src/cli/` — CLI argument parsing and help output
@@ -123,14 +127,14 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 | [[Capacity-Planning]]  | Database sizing, caching, maintenance, token budgets     |
 | [[Performance-Tuning]] | Connection pools, query analysis, Code Mode efficiency   |
 
-## 🚀 Track Innovations (Version History)
+## 🚀 Track Innovations
 
 ### v3.2.2 Updates
 - **Enterprise Security**: Implemented OAuth 2.1 validator middleware for secure integrations.
 
 ### v3.0.2 Changes
-- **Native Standard Schema**: Tools leverage Zod 4's native Standard Schema implementation to seamlessly support sophisticated aliases and advanced type coercion without breaking standard JSON Schema generation, accelerating robust agent integrations.
-- **Graceful error handling**: All errors extend `MySQLMcpError` (9 categories) and return an enriched `ErrorResponse` via `formatHandlerError()`. Never raw MCP exceptions. These error payloads are secured by Zod 4's `.safeParse()` I/O boundaries to ensure predictable AI agent parsing.
+- **Native Standard Schema**: Tools leverage Zod 4's Standard Schema implementation. This supports sophisticated aliases and type coercion. It preserves standard JSON Schema generation. It accelerates agent integrations.
+- **Graceful error handling**: All errors extend `MySQLMcpError` and return enriched `ErrorResponse` payloads. We never expose raw MCP exceptions. Zod 4's `.safeParse()` I/O boundaries secure these payloads. This ensures predictable AI agent parsing.
 
 ## 🔗 Visit External Links
 

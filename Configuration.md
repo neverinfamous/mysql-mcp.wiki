@@ -14,15 +14,15 @@
 - **Execute complex logic via Code Mode.**
 - **Leverage OAuth 2.1 for enterprise security.**
 
-This page covers production-grade MCP client configurations and zero-trust environment variables, as well as database connection scenarios.
+This page covers MCP client configurations, zero-trust environment variables, and database connection scenarios.
 
 ---
 
-## 🛡️ Zero-Trust Security Execution Environment
+## 🛡️ Secure Your Environment
 
-The server environment supports external configuration files. Reference `.env.example`, `mcp-config-example.json`, and `docker-compose.yml` in the repository root for fully working templates.
+The server environment supports external configuration files. Review the repository root for working templates like `.env.example`.
 
-## 🔌 Frictionless AI Agent Integration: Deploy Anywhere, Connect Instantly
+## 🔌 Connect AI Agents Instantly
 
 ### Cursor IDE
 
@@ -95,12 +95,13 @@ The server environment supports external configuration files. Reference `.env.ex
 ```
 
 > **Note:** Use `host.docker.internal` to connect to MySQL running on your host machine from Docker.
+> **Note:** Docker images use the `writenotenow` namespace. The GitHub repo and NPM package use `neverinfamous`.
 
 ---
 
-## 🌐 Scale with HTTP Transport
+## 🌐 Scale HTTP Transport
 
-For remote deployments, you can run `mysql-mcp` as an HTTP server instead of using stdio:
+Run `mysql-mcp` as an HTTP server for remote deployments instead of using stdio:
 
 ```bash
 # Local installation
@@ -126,7 +127,7 @@ docker run -p 3001:3001 \
 - Enabling OAuth 2.1 authentication
 - Running as a standalone network service
 
-> **💡 Tip:** Most users should use stdio mode for local development. See [[HTTP-Transport]] for complete HTTP deployment guide.
+> **💡 Tip:** Most users should use stdio mode for local development. See [[HTTP-Transport]] for HTTP deployment details.
 > **Note:** The CLI and ecosystem environments both default to port `3001` for frictionless out-of-the-box scaling.
 
 ---
@@ -191,7 +192,7 @@ docker run -p 3001:3001 \
 
 ---
 
-## 🔐 Secure with Environment Variables
+## 🔐 Secure Environment Variables
 
 For security, use environment variables instead of connection strings:
 
@@ -285,7 +286,7 @@ For security, use environment variables instead of connection strings:
 | `CODEMODE_TIMEOUT_MS`       | `30000`  | Code mode execution timeout (ms)                                          |
 
 
-> **Tip:** Lower `METADATA_CACHE_TTL_MS` for development (e.g., `5000`), or increase for production with stable schemas (e.g., `300000` = 5 min).
+> **Tip:** Lower `METADATA_CACHE_TTL_MS` for development. Increase it for production databases with stable schemas.
 
 ### Token-Optimized Payloads
 
@@ -297,11 +298,11 @@ Many tools support optional parameters to reduce response size and token usage:
 | `limit: N` | Cap the number of returned rows/items | sysschema, stats, spatial, security, monitoring (`show_status`, `show_variables`), cluster, docstore |
 | `compact: true` | Omit verbose fields from results | Applicable to tools that return large metadata objects |
 
-> **Tip:** When tools support `limit`, they also return a `limited: true` flag and `totalAvailable` count so you know if results were truncated.
+> **Tip:** Tools supporting `limit` return `limited` and `totalAvailable` flags. This informs you about truncated results.
 
 ---
 
-## 📡 Connect Any Database Instantly
+## 📡 Connect Databases Instantly
 
 ### 🖥️ Local MySQL (Installed on Your Machine)
 
@@ -393,7 +394,7 @@ MySQL benefits from connection pooling. Configure via environment variables:
 
 ---
 
-## 🔗 Integrate the Ecosystem
+## 🔗 Integrate Ecosystem Tools
 
 For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
 
@@ -419,7 +420,7 @@ For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
 }
 ```
 
-> **Important:** Router REST API requires the InnoDB Cluster to be running for authentication (uses `metadata_cache` backend). See [[MySQL-Router]] for troubleshooting.
+> **Important:** Router REST API authentication requires a running InnoDB Cluster. See [[MySQL-Router]] for troubleshooting steps.
 
 ---
 

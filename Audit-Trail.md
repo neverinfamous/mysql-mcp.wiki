@@ -1,4 +1,4 @@
-# Enterprise Security & Audit Trail
+# 🛡️ Secure Your Audit Trail
 
 ![Tools](https://img.shields.io/badge/Tools-241-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
@@ -13,7 +13,7 @@
 - **Enforce SOC2, HIPAA, and GDPR compliance with built-in redaction.**
 - **Safely simulate disaster recovery with dry-run capabilities.**
 
-*Transform your database into a zero-trust environment with immutable AI forensics. Monitor, diff, and rollback agent mutations in real-time before they impact production. Ensure total database compliance and security tracking without sacrificing performance. `mysql-mcp`'s Audit Trail tools empower your AI to seamlessly list, restore, and diff schema snapshots over time.*
+*Transform your database into a zero-trust environment using immutable AI forensics. You can monitor, diff, and rollback agent mutations in real-time. This prevents production impact. Ensure total compliance and security tracking without sacrificing performance. Audit Trail tools empower your AI. You can list, restore, and diff schema snapshots over time.*
 | Tool                         | Scope   | Parameters                                           | Description                                   |
 | ---------------------------- | ------- | ---------------------------------------------------- | --------------------------------------------- |
 | `mysql_audit_search`         | Read    | `limit`, `offset`, `filters`                         | Search and filter system audit logs           |
@@ -23,7 +23,7 @@
 
 ## ⚙️ Configuration
 
-To activate the Audit Trail on your server, you must pass the appropriate flags when starting `mysql-mcp`:
+Activate the Audit Trail by passing appropriate flags when starting `mysql-mcp`:
 
 - `--audit-log <path>`: Enables the audit log and specifies the file path (e.g., `--audit-log /var/log/mcp-audit.jsonl`).
 - `--audit-backup`: Enables pre-mutation snapshots for DDL changes.
@@ -33,7 +33,7 @@ To activate the Audit Trail on your server, you must pass the appropriate flags 
 - `--audit-backup-data`: Includes sample data in pre-mutation snapshots.
 - `--audit-backup-max-size`: Maximum table size in bytes for data capture.
 
-For a complete list of audit configuration options (including max file sizes and redaction rules), please refer to the [Configuration](Configuration) guide.
+See the [Configuration](Configuration) guide for all audit options, including sizes and redaction rules.
 
 - **[Resources](Resources)** — `mysql://audit-log` resource details
 - **[Code Mode](Code-Mode)** — Admin scope requirements and native isolated-vm sandbox

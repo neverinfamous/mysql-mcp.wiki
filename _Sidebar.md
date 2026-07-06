@@ -6,9 +6,13 @@
 
 **[🏠 Home](Home)**
 
+## 🚀 Value Proposition
+
+Empower your AI agents. Manage databases securely. Scale without limits. Save tokens.
+
 ---
 
-### 🚀 Getting Started
+### 🚀 Launch Your Setup
 
 - [Installation](Installation)
 - [Configuration](Configuration)
@@ -19,7 +23,7 @@
 
 ---
 
-### 🔌 Ecosystem
+### 🔌 Connect Ecosystem Tools
 
 - [MySQL Router](MySQL-Router)
 - [ProxySQL](ProxySQL)
@@ -27,14 +31,14 @@
 
 ---
 
-### 🤖 AI Integration
+### 🤖 Automate With AI
 
 - [Resources (23)](Resources)
-- [Prompts (23)](Prompts)
+- [Prompts (19)](Prompts)
 
 ---
 
-### 🔐 Enterprise Hardening
+### 🔐 Fortify Your Setup
 
 - [OAuth 2.1](OAuth)
 - [Zero-Hallucination Boundaries](Schema)
@@ -43,14 +47,14 @@
 
 ---
 
-### 📊 Mission-Critical Operations
+### 📊 Scale Your Operations
 
 - [Capacity Planning](Capacity-Planning)
 - [Performance Tuning](Performance-Tuning)
 
 ---
 
-### 🔗 External Links
+### 🔗 Explore External Links
 
 - [🔍 AI Wiki Search](https://search.adamic.tech)
 - [GitHub Repository](https://github.com/neverinfamous/mysql-mcp)
