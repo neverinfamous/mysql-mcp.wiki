@@ -1,14 +1,18 @@
 # Enterprise Performance Tuning
 
-![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-## 💎 Value Proposition
+## 💎 Enterprise-Grade Value Proposition
 
-MySQL MCP is a production-ready integration engineered for AI agents. It minimizes LLM token consumption by up to 90% via sandboxed Code Mode. It scales reliably through built-in connection pooling. It secures database access using strict OAuth 2.1 validation.
+- **Maximize AI Context Windows**: Transform complex database workflows via Code Mode, unlocking up to 90% token efficiency.
+- **Accelerate Agent Deployments**: Build autonomous AI integrations instantly with zero-trust telemetry and strict boundaries.
+- **Unleash Autonomous Operations**: Equip intelligent agents with granular, schema-enforced database capabilities.
+- **Scale Without Bottlenecks**: Sustain high-throughput agent swarms with robust, enterprise-grade connection pooling.
+- **Secure Every Transaction**: Fortify your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
 
 ## 🌊 Connection Pooling
 
@@ -31,16 +35,16 @@ The `mysql2` connection pool configuration directly impacts concurrent tool exec
 
 ## Strategize Tool Filtering
 
-Exposing all 200+ tools to an LLM increases the system prompt payload. This costs more tokens and slows response time.
+Exposing all tools to an LLM increases the system prompt payload. This costs more tokens and slows response time.
 
 ### Understand the Impact of Filters
 
 The `--tool-filter` CLI flag selectively mounts only needed tools.
 
-- **No filter (all 200+ tools):** High latency, high token cost. Exceeds IDE limits.
-- **`starter` (43 tools):** Recommended default. Core CRUD, JSON, text, and Code Mode.
-- **`dba-monitor` (43 tools):** For operations/DBA agents. Performance, monitoring, sys schema, optimization.
-- **`codemode` (1 tool):** Streamlined profile. One tool with full database API access.
+- **No filter:** High latency, high token cost. Exceeds IDE limits.
+- **`starter`:** Recommended default. Core CRUD, JSON, text, and Code Mode.
+- **`dba-monitor`:** For operations/DBA agents. Performance, monitoring, sys schema, optimization.
+- **`codemode`:** Streamlined profile. One tool with full database API access.
 
 ```bash
 # Mount only the tools your agent needs

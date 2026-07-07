@@ -1,22 +1,22 @@
 # Token Optimization: Context-Aware Tooling
 
-![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-## 💎 Value Proposition
+## 💎 Enterprise-Grade Value Proposition
 
-- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
-- **Build AI integrations instantly**.
-- **Empower agents with secure database access**.
-- **Scale operations with robust connection pooling**.
-- **Leverage OAuth 2.1** for enterprise security.
+- **Maximize AI Context Windows**: Transform complex database workflows via Code Mode, unlocking up to 90% token efficiency.
+- **Accelerate Agent Deployments**: Build autonomous AI integrations instantly with zero-trust telemetry and strict boundaries.
+- **Unleash Autonomous Operations**: Equip intelligent agents with granular, schema-enforced database capabilities.
+- **Scale Without Bottlenecks**: Sustain high-throughput agent swarms with robust, enterprise-grade connection pooling.
+- **Secure Every Transaction**: Fortify your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
 
 ---
 
-## Launch Instantly: Use Recommended Configuration
+## Streamlined Provisioning: Recommended Configurations
 
 Filter easily using **whitelist mode** — specify the desired group to disable everything else automatically.
 
@@ -65,7 +65,7 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
 
 ---
 
-## Control the Master Filter
+## Granular Access Control via Master Filter
 
 > **Note:** Whitelist and Exclusion modes are mutually exclusive. You cannot mix `-` with `+` together.
 
@@ -74,7 +74,7 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
    - `starter,+spatial` → Enables starter AND spatial tools.
 
 2. **Legacy/Exclusion Mode:** Start with `-group`.
-   - `-schema` → Enables ALL 200+ tools, then removes schema tools.
+   - `-schema` → Enables ALL tools, then removes schema tools.
    - **Warning:** This will exceed tool limits in most IDEs.
 
 **Syntax Reference:**
@@ -93,7 +93,7 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
 List individual tool names (without `+` prefix) to create a fully custom whitelist. This enables only your specified tools:
 
 ```bash
-# Enable exactly 3 tools (whitelist mode)
+# Enable specific tools (whitelist mode)
 --tool-filter "mysql_read_query,mysql_write_query,mysql_list_tables"
 
 # Mix tools from different groups
@@ -113,22 +113,22 @@ Use these meta-groups to instantly load tailored tools for missions. All shortcu
 
 | Shortcut | Included Groups |
 |----------|-----------------|
-| `starter` | `core`, `json`, `transactions`, `text` |
-| `essential` | `core`, `transactions` |
-| `dev-power` | `core`, `schema`, `performance`, `fulltext`, `transactions` |
-| `dev-analytics` | `core`, `stats`, `performance` |
-| `ai-data-nosql` | `core`, `json`, `docstore` |
-| `ai-search` | `core`, `text`, `fulltext`, `vector` |
-| `ai-spatial` | `core`, `spatial`, `transactions` |
-| `ai-vector` | `core`, `vector`, `fulltext` |
-| `dba-monitor` | `core`, `monitoring`, `performance`, `sysschema`, `optimization` |
-| `dba-manage` | `core`, `admin`, `backup`, `replication`, `partitioning`, `events` |
-| `dba-secure` | `core`, `security`, `roles`, `transactions` |
-| `dba-schema` | `core`, `schema`, `introspection`, `migration` |
-| `base-relational`| `core`, `transactions`, `text`, `schema` |
-| `base-analytics` | `core`, `stats`, `events` |
-| `base-nosql` | `core`, `docstore`, `spatial`, `vector` |
-| `ecosystem` | `router`, `proxysql`, `shell`, `cluster` |
+| `starter` | `core`, `json`, `transactions`, `text`, `codemode` |
+| `essential` | `core`, `transactions`, `codemode` |
+| `dev-power` | `core`, `schema`, `performance`, `fulltext`, `transactions`, `codemode` |
+| `dev-analytics` | `core`, `stats`, `performance`, `codemode` |
+| `ai-data-nosql` | `core`, `json`, `docstore`, `codemode` |
+| `ai-search` | `core`, `text`, `fulltext`, `vector`, `codemode` |
+| `ai-spatial` | `core`, `spatial`, `transactions`, `codemode` |
+| `ai-vector` | `core`, `vector`, `fulltext`, `codemode` |
+| `dba-monitor` | `core`, `monitoring`, `performance`, `sysschema`, `optimization`, `codemode` |
+| `dba-manage` | `core`, `admin`, `backup`, `replication`, `partitioning`, `events`, `codemode` |
+| `dba-secure` | `core`, `security`, `roles`, `transactions`, `codemode` |
+| `dba-schema` | `core`, `schema`, `introspection`, `migration`, `codemode` |
+| `base-relational` | `core`, `transactions`, `text`, `schema`, `codemode` |
+| `base-analytics` | `core`, `stats`, `events`, `codemode` |
+| `base-nosql` | `core`, `docstore`, `spatial`, `vector`, `codemode` |
+| `ecosystem` | `router`, `proxysql`, `shell`, `cluster`, `codemode` |
 
 ---
 
@@ -171,6 +171,6 @@ If you need fine-grained control, use individual groups:
 
 ## Explore Related Topics
 
-- [Tools](Tools) - Complete list of all 200+ tools
+- [Tools](Tools) - Complete list of all tools
 - [Code-Mode](Code-Mode) - Code Mode API documentation
 - [Configuration](Configuration) - MCP client configuration

@@ -1,19 +1,19 @@
 # ProxySQL Management: Fleet-Scale Routing & Analytics
 
-![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-## 💎 Value Proposition
+## 💎 Enterprise-Grade Value Proposition
 
-- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
-- **Build AI integrations instantly**.
-- **Empower agents with secure database access**.
-- **Scale operations with robust connection pooling**.
-- **Leverage OAuth 2.1** for enterprise security.
+- **Maximize AI Context Windows**: Transform complex database workflows via Code Mode, unlocking up to 90% token efficiency.
+- **Accelerate Agent Deployments**: Build autonomous AI integrations instantly with zero-trust telemetry and strict boundaries.
+- **Unleash Autonomous Operations**: Equip intelligent agents with granular, schema-enforced database capabilities.
+- **Scale Without Bottlenecks**: Sustain high-throughput agent swarms with robust, enterprise-grade connection pooling.
+- **Secure Every Transaction**: Fortify your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
 
 ---
 
@@ -29,15 +29,15 @@
 
 | Tool                        | Description                                                                                        |
 | --------------------------- | -------------------------------------------------------------------------------------------------- |
-| `proxysql_status`           | Get ProxySQL version, uptime, and runtime stats. **v3.0.2:** `summary` mode                          |
+| `proxysql_status`           | Get ProxySQL version, uptime, and runtime stats. `summary` mode                                      |
 | `proxysql_servers`          | List configured backend MySQL servers                                                              |
 | `proxysql_query_rules`      | List query routing rules                                                                           |
 | `proxysql_query_digest`     | Get query digest statistics (top queries)                                                          |
 | `proxysql_connection_pool`  | Get connection pool statistics per server                                                          |
 | `proxysql_users`            | List configured MySQL users                                                                        |
-| `proxysql_global_variables` | Get global variables (mysql-* and admin-*). **v3.0.2:** `limit`, `like` params; credential redaction |
-| `proxysql_runtime_status`   | Get runtime configuration status. **v3.0.2:** `summary` mode; credential redaction                   |
-| `proxysql_memory_stats`     | Get memory usage metrics. **v3.0.2:** Added count field                                            |
+| `proxysql_global_variables` | Get global variables (mysql-* and admin-*). `limit`, `like` params; credential redaction             |
+| `proxysql_runtime_status`   | Get runtime configuration status. `summary` mode; credential redaction                               |
+| `proxysql_memory_stats`     | Get memory usage metrics. Added count field                                                        |
 | `proxysql_commands`         | Execute LOAD/SAVE admin commands                                                                   |
 | `proxysql_process_list`     | Get active sessions                                                                                |
 
@@ -111,7 +111,7 @@ If you only want ProxySQL tools:
 }
 ```
 
-This exposes only the 11 ProxySQL tools.
+This exposes only the ProxySQL tools.
 
 ---
 

@@ -1,6 +1,6 @@
 # MySQL Router
 
-![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 
@@ -10,13 +10,13 @@
 
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-## 💎 Value Proposition
+## 💎 Enterprise-Grade Value Proposition
 
-- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
-- **Build AI integrations instantly**.
-- **Empower agents with secure database access**.
-- **Scale operations with robust connection pooling**.
-- **Leverage OAuth 2.1** for enterprise security.
+- **Maximize AI Context Windows**: Transform complex database workflows via Code Mode, unlocking up to 90% token efficiency.
+- **Accelerate Agent Deployments**: Build autonomous AI integrations instantly with zero-trust telemetry and strict boundaries.
+- **Unleash Autonomous Operations**: Equip intelligent agents with granular, schema-enforced database capabilities.
+- **Scale Without Bottlenecks**: Sustain high-throughput agent swarms with robust, enterprise-grade connection pooling.
+- **Secure Every Transaction**: Fortify your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
 
 ---
 ## Check Prerequisites
@@ -44,7 +44,7 @@
 | `mysql_router_metadata_status` | InnoDB Cluster metadata cache status ⚠️ | `metadataName`, `summary`, `limit`, `compact` |
 | `mysql_router_pool_status` | Connection pool statistics | `poolName`, `summary`, `limit`, `compact` |
 
-⚠️ = Requires InnoDB Cluster (Note: `mysql_router_pool_status` requires router connection pool configuration, not an InnoDB Cluster) configuration
+⚠️ = Requires InnoDB Cluster (Note: `mysql_router_pool_status` requires router connection pool configuration, not an InnoDB Cluster)
 💡 = **All Router tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 ---
 ## Configure Authentication
@@ -158,7 +158,7 @@ If you only want Router tools (e.g., for a dedicated monitoring agent):
   ]
 }
 ```
-This exposes only the 9 Router management tools.
+This exposes only the Router management tools.
 ---
 ## Troubleshoot Issues
 

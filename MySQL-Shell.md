@@ -1,6 +1,6 @@
 # MySQL Shell
 
-![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 
@@ -10,13 +10,13 @@
 
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-## 💎 Value Proposition
+## 💎 Enterprise-Grade Value Proposition
 
-- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
-- **Build AI integrations instantly**.
-- **Empower agents with secure database access**.
-- **Scale operations with robust connection pooling**.
-- **Leverage OAuth 2.1** for enterprise security.
+- **Maximize AI Context Windows**: Transform complex database workflows via Code Mode, unlocking up to 90% token efficiency.
+- **Accelerate Agent Deployments**: Build autonomous AI integrations instantly with zero-trust telemetry and strict boundaries.
+- **Unleash Autonomous Operations**: Equip intelligent agents with granular, schema-enforced database capabilities.
+- **Scale Without Bottlenecks**: Sustain high-throughput agent swarms with robust, enterprise-grade connection pooling.
+- **Secure Every Transaction**: Fortify your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
 
 ---
 ## Check Prerequisites
@@ -24,7 +24,7 @@
 - MySQL Shell binary accessible (in PATH or via environment variable)
 - **Version Compatibility**: MySQL Shell version should match your MySQL Server version
 > ⚠️
- **Version Mismatch**: MySQL Shell 8.0.x has limited compatibility with MySQL Server 9.x. Ensure your Shell version matches your server version.
+ **Version Mismatch**: Ensure your Shell version matches your server version.
 ---
 ## Browse Available Tools
 
@@ -119,7 +119,7 @@ If you only want MySQL Shell tools (e.g., for a dedicated migration agent):
   ]
 }
 ```
-This exposes only the 10 MySQL Shell management tools.
+This exposes only the MySQL Shell management tools.
 ---
 ## Explore Related Topics
 
@@ -129,7 +129,7 @@ This exposes only the 10 MySQL Shell management tools.
 
 ## Ensure Safe Parsing
 
-The `mysqlsh_*` tools use Zod 4's `safeParse()` for robust input validation. This enforces strict Standard Schema boundaries. It improves error handling for unexpected parameters. Semantic validation still depends on the database engine.
+The `mysqlsh_*` tools use Zod's `safeParse()` for robust input validation. This enforces strict Standard Schema boundaries. It improves error handling for unexpected parameters. Semantic validation still depends on the database engine.
 
 ## Review Version History
 
@@ -139,7 +139,7 @@ The `mysqlsh_*` tools use Zod 4's `safeParse()` for robust input validation. Thi
 - **Token Optimization**: Added optional flags across tools for reduced token usage.
 
 ### v3.0.2 Changes
-- **Graceful error handling** — All errors extend `MySQLMcpError` and return an enriched `ErrorResponse`. We secure error payloads with Zod 4 boundaries. This ensures Standard Schema compliance for predictable parsing.
+- **Graceful error handling** — All errors extend `MySQLMcpError` and return an enriched `ErrorResponse`. We secure error payloads with Zod boundaries. This ensures Standard Schema compliance for predictable parsing.
 - **`mysqlsh_check_upgrade`** — Now returns structured results instead of `{ success: true }`.
 - **`mysqlsh_run_script`** — SQL scripts with comments now execute correctly.
 - **`mysqlsh_export_table`** — JSON format removed; only CSV and TSV remain supported.

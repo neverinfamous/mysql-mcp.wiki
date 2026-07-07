@@ -1,7 +1,7 @@
 
 # Code Mode (acts as an additional tool group)
 
-![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 
@@ -11,19 +11,19 @@
 
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-## 💎 Value Proposition
+## 💎 Enterprise-Grade Value Proposition
 
-- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
-- **Build AI integrations instantly**.
-- **Empower agents with secure database access**.
-- **Scale operations with robust connection pooling**.
-- **Leverage OAuth 2.1** for enterprise security.
+- **Maximize AI Context Windows**: Transform complex database workflows via Code Mode, unlocking up to 90% token efficiency.
+- **Accelerate Agent Deployments**: Build autonomous AI integrations instantly with zero-trust telemetry and strict boundaries.
+- **Unleash Autonomous Operations**: Equip intelligent agents with granular, schema-enforced database capabilities.
+- **Scale Without Bottlenecks**: Sustain high-throughput agent swarms with robust, enterprise-grade connection pooling.
+- **Secure Every Transaction**: Fortify your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
 
 ---
 ## Empower AI Agents
 
 Prefer Code Mode when a task requires:
-- **3+ sequential tool calls** — batch them into one execution
+- **Multiple sequential tool calls** — batch them into one execution
 - **Conditional branching** — make decisions based on query results
 - **Data transformation** — process and aggregate across multiple tables
 - **Complex orchestrations** — loops, error handling, and multi-step workflows
@@ -48,37 +48,13 @@ return results;
 
 ## Browse API Reference
 
-The `mysql` object exposes all other tool groups via the API:
+The `mysql` object exposes all other tool groups via the API. (Use `mysql.help()` in Code Mode to list all available tools and categories):
 
 | Group | Methods | Example |
 |-------|---------|---------|
 | `mysql.core`         | `readQuery`, `writeQuery`, `listTables`, `describeTable`, `createTable`, `createIndex`   | `mysql.core.readQuery("SELECT 1")`        |
 | `mysql.transactions` | `begin`, `commit`, `rollback`, `savepoint`, `execute`                                    | `mysql.transactions.begin()`              |
 | `mysql.json`         | `extract`, `set`, `insert`, `remove`, `contains`, `keys`, `merge`, `diff`, `stats`       | `mysql.json.extract({...})`               |
-| `mysql.text`         | `regexpMatch`, `likeSearch`, `soundex`, `substring`, `concat`, `collationConvert`        | `mysql.text.likeSearch({...})`            |
-| `mysql.fulltext`     | `fulltextSearch`, `fulltextCreate`, `fulltextBoolean`, `fulltextExpand`                  | `mysql.fulltext.fulltextSearch({...})`    |
-| `mysql.performance`  | `explain`, `explainAnalyze`, `slowQueries`, `bufferPoolStats`, `tableStats`              | `mysql.performance.explain({...})`        |
-| `mysql.optimization` | `indexRecommendation`, `queryRewrite`, `forceIndex`, `optimizerTrace`                    | `mysql.optimization.indexRecommendation({...})`       |
-| `mysql.admin`        | `optimizeTable`, `analyzeTable`, `checkTable`, `repairTable`, `flushTables`, `killQuery`, `clearCache` | `mysql.admin.analyzeTable({...})`         |
-| `mysql.monitoring`   | `showProcesslist`, `showStatus`, `showVariables`, `innodbStatus`, `poolStats`            | `mysql.monitoring.showStatus({...})`      |
-| `mysql.backup`       | `createDump`, `exportTable`, `importData`, `restoreDump`                                 | `mysql.backup.exportTable({...})`         |
-| `mysql.replication`  | `masterStatus`, `slaveStatus`, `binlogEvents`, `gtidStatus`, `replicationLag`            | `mysql.replication.gtidStatus()`          |
-| `mysql.partitioning` | `partitionInfo`, `addPartition`, `dropPartition`, `reorganizePartition`                  | `mysql.partitioning.partitionInfo({...})` |
-| `mysql.schema`       | `listSchemas`, `createView`, `listFunctions`, `listTriggers`                             | `mysql.schema.listSchemas()`              |
-| `mysql.events`       | `eventCreate`, `eventAlter`, `eventDrop`, `eventList`, `schedulerStatus`                 | `mysql.events.list()`                     |
-| `mysql.sysschema`    | `sysSchemaStats`, `sysStatementSummary`, `sysIoSummary`                                  | `mysql.sysschema.sysSchemaStats({...})`   |
-| `mysql.stats`        | `descriptive`, `percentiles`, `correlation`, `regression`, `timeSeries`, `histogram`     | `mysql.stats.descriptive({...})`          |
-| `mysql.spatial`      | `distance`, `distanceSphere`, `point`, `polygon`, `buffer`                               | `mysql.spatial.point({...})`              |
-| `mysql.security`     | `sslStatus`, `userPrivileges`, `audit`, `auditSearch`, `auditListBackups`, `auditRestoreBackup`, `auditDiffBackup`, `sensitiveTables` | `mysql.security.sslStatus()`              |
-| `mysql.cluster`      | `clusterStatus`, `grStatus`, `grMembers`, `clusterTopology`                              | `mysql.cluster.clusterStatus()`           |
-| `mysql.roles`        | `roleCreate`, `roleGrant`, `roleAssign`, `roleList`                                      | `mysql.roles.roleList()`                  |
-| `mysql.docstore`     | `docCreateCollection`, `docFind`, `docAdd`, `docModify`                                  | `mysql.docstore.docFind({...})`           |
-| `mysql.router`       | `routerStatus`, `routerRoutes`, `routerRouteHealth`                                      | `mysql.router.routerStatus()`             |
-| `mysql.proxysql`     | `status`, `servers`, `queryRules`, `queryDigest`                                         | `mysql.proxysql.status()`                 |
-| `mysql.shell`        | `version`, `checkUpgrade`, `dumpInstance`, `runScript`                                   | `mysql.shell.version()`                   |
-| `mysql.introspection`| `dependencyGraph`, `topologicalSort`, `cascadeSimulator`, `schemaSnapshot`               | `mysql.introspection.schemaSnapshot()`    |
-| `mysql.migration`    | `migrationInit`, `migrationRecord`, `migrationApply`, `migrationRollback`                | `mysql.migration.migrationApply({...})`   |
-| `mysql.vector`       | `vectorStore`, `vectorBatchStore`, `vectorDelete`, `vectorSearch`, `vectorHybridSearch`, `vectorCreateIndex` | `mysql.vector.vectorSearch({...})`        |
 
 ### Follow Naming Conventions
 
@@ -137,7 +113,7 @@ Code Mode replaces multiple sequential tool calls with one execution:
 >
 > For maximum savings, use `--tool-filter codemode` to run Code Mode exclusively. See configuration details below.
 >
-> MCP clients automatically receive server instructions during initialization. However, AntiGravity lacks MCP instruction support. Point AntiGravity agents to the [Tools](Tools) wiki page for optimal Code Mode usage.
+> MCP clients automatically receive server instructions during initialization. However, if your client lacks native MCP instruction support, point your agents to the [Tools](Tools) wiki page for optimal Code Mode usage.
 ---
 ## Use Built-in Shortcuts
 

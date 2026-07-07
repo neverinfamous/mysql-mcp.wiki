@@ -4,7 +4,7 @@
 [![Model Context Protocol](https://img.shields.io/badge/MCP-Protocol-purple.svg)](https://modelcontextprotocol.io/) [![Docker Support](https://img.shields.io/badge/Docker-Ready-blue.svg)](https://www.docker.com/)
 
 
-_Enterprise-grade MySQL MCP Server with OAuth 2.1, 200+ Specialized Tools, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
+_Enterprise-grade MySQL MCP Server with OAuth 2.1, Extensive Specialized Tool Library, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
 
 [![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp) [![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/mysql-mcp)](https://hub.docker.com/r/writenotenow/mysql-mcp) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 <br>
@@ -12,17 +12,17 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, 200+ Specialized Tools, and C
 
 ---
 
-## 💎 Value Proposition
+## 💎 Enterprise-Grade Value Proposition
 
-- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
-- **Build AI integrations instantly**.
-- **Empower agents with secure database access**.
-- **Scale operations with robust connection pooling**.
-- **Leverage OAuth 2.1** for enterprise security.
+- **Maximize AI Context Windows**: Transform complex database workflows via Code Mode, unlocking up to 90% token efficiency.
+- **Accelerate Agent Deployments**: Build autonomous AI integrations instantly with zero-trust telemetry and strict boundaries.
+- **Unleash Autonomous Operations**: Equip intelligent agents with granular, schema-enforced database capabilities.
+- **Scale Without Bottlenecks**: Sustain high-throughput agent swarms with robust, enterprise-grade connection pooling.
+- **Secure Every Transaction**: Fortify your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
 
 ## Optimize Database Operations
 
-The Model Context Protocol powers **mysql-mcp**. It delivers deterministic error handling using Zod 4's Standard Schema implementation. It orchestrates 200+ specialized tools seamlessly. This empowers your AI to command databases autonomously. Monitor using observability resources. Navigate via 16 shortcuts. Automate using AI prompts.
+The Model Context Protocol powers **mysql-mcp**. It delivers deterministic error handling using Zod 4's Standard Schema implementation. It orchestrates a comprehensive suite of tools seamlessly. This empowers your AI to command databases autonomously. Monitor using observability resources. Navigate via adaptable tool-filtering shortcuts. Automate using AI prompts.
 
 ## Enhance AI Autonomy
 
@@ -35,7 +35,7 @@ Engineered for AI autonomy, security, and scalability, this server modernizes da
 | [[Installation]]   | Prerequisites and setup guide                   |
 | [[Configuration]]  | Environment variables, MCP client configs       |
 | [[Tool-Filtering]] | Reduce tool count for IDE limits                |
-| [[Tools]]             | Complete list of all 200+ tools                  |
+| [[Tools]]             | Complete list of all available tools                  |
 | [[Code-Mode]]      | Sandboxed code execution (`mysql_execute_code`) (Up to 90% token savings) |
 | [[Resources]]      | Database observability resources                |
 | [[Prompts]]        | AI-powered workflows               |
@@ -48,7 +48,7 @@ Engineered for AI autonomy, security, and scalability, this server modernizes da
 
 ## Leverage Core Features
 
-- **200+ MySQL Tools** across categories (including Code Mode)
+- **Extensive Specialized Tool Library** across categories (including Code Mode)
 - **Deterministic Error Handling** — Errors extend `MySQLMcpError` and return enriched `ErrorResponse` payloads. We prevent raw MCP exceptions.
 - **Adaptive Instruction Architecture** — The system dynamically loads help content based on active tools. This preserves tokens.
 - **Resource Subscriptions** — Native MCP subscriptions deliver real-time schema and status update notifications.
@@ -69,7 +69,7 @@ Engineered for AI autonomy, security, and scalability, this server modernizes da
 
 The `mysql-mcp` project is organized into modular directories under `src/`:
 
-- `src/adapters/` — Database driver adapters and 200+ tool implementations using dual-schema validation.
+- `src/adapters/` — Database driver adapters and comprehensive suite of tool implementations using dual-schema validation.
 - `src/audit/` — JSONL forensic logging and token tracking
 - `src/auth/` — OAuth 2.1 authentication flow
 - `src/cli/` — CLI argument parsing and help output
@@ -133,10 +133,10 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 
 ## Track Innovations
 
-### v3.2.2 Updates
+### Latest Security Updates
 - **Enterprise Security**: Implemented OAuth 2.1 validator middleware for secure integrations.
 
-### v3.0.2 Changes
+### Core Architecture Enhancements
 - **Native Standard Schema**: Tools leverage Zod 4's Standard Schema implementation. This supports sophisticated aliases and type coercion. It preserves standard JSON Schema generation. It accelerates agent integrations.
 - **Graceful error handling**: All errors extend `MySQLMcpError` and return enriched `ErrorResponse` payloads. We never expose raw MCP exceptions. Zod 4's `.safeParse()` I/O boundaries secure these payloads. This ensures predictable AI agent parsing.
 
