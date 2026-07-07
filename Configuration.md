@@ -4,15 +4,9 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
+![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-## 💎 Enterprise-Grade Value Proposition
-
-- **Optimize AI Context Windows**: Consolidate complex database workflows using Code Mode to significantly improve token efficiency.
-- **Streamline Agent Deployments**: Integrate AI safely using zero-trust telemetry and strict execution boundaries.
-- **Enable Autonomous Operations**: Provide intelligent agents with granular, schema-enforced database capabilities.
-- **Scale Reliably**: Support high-throughput agent concurrency with robust connection pooling.
-- **Secure Transactions**: Protect your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
+mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, and strict execution boundaries. [Read the full value proposition](Home).
 
 ---
 
@@ -122,7 +116,7 @@ docker run -p 3001:3001 \
 
 - Deploying to cloud platforms (AWS, GCP, Azure)
 - Multiple AI clients connecting to one database
-- Enabling OAuth 2.1 authentication
+- Enabling OAuth authentication
 - Running as a standalone network service
 
 > **💡 Tip:** Most users should use stdio mode for local development. See [HTTP Transport](HTTP-Transport) for HTTP deployment details.
@@ -165,9 +159,9 @@ docker run -p 3001:3001 \
 | `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | Max file size before rotation (bytes)               |
 | `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | Include sample data in pre-mutation snapshots       |
 | `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | Max table size in bytes for data capture            |
-| `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth 2.1 authentication                     |
-| `--oauth-issuer`          | `OAUTH_ISSUER`          | OAuth 2.1 issuer URL |
-| `--oauth-audience`        | `OAUTH_AUDIENCE`        | OAuth 2.1 audience (default: mysql-mcp-client)                         |
+| `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth authentication                     |
+| `--oauth-issuer`          | `OAUTH_ISSUER`          | OAuth issuer URL |
+| `--oauth-audience`        | `OAUTH_AUDIENCE`        | OAuth audience (default: mysql-mcp-client)                         |
 | `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | JWKS URI (auto-discovered)                          |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | Clock tolerance in seconds                          |
 | —                         | `MYSQL_ROUTER_URL`      | MySQL Router URL                                    |
@@ -184,6 +178,8 @@ docker run -p 3001:3001 \
 | —                         | `METADATA_CACHE_TTL_MS` | Cache TTL for schema metadata                       |
 | —                         | `CODE_MODE_MAX_RESULT_SIZE` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 | —                         | `REDIS_URL`             | Redis connection URL (used for rate limiting)       |
+| —                         | `MCP_RATE_LIMIT_MAX`    | HTTP request limit per IP per minute (default 100)   |
+| —                         | `CODEMODE_RATE_LIMIT_MAX`| Code Mode execution limit per client per minute (default 60) |
 | —                         | `MCP_REQUEST_TIMEOUT`   | Global request timeout in ms (default 120000)        |
 | —                         | `MCP_HEADERS_TIMEOUT`   | Global headers timeout in ms (default 66000)         |
 | —                         | `MCP_KEEPALIVE_TIMEOUT` | Keep-alive timeout in ms (default 65000)             |
@@ -281,7 +277,7 @@ For security, use environment variables instead of connection strings:
 #### OAuth
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.1 authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
+| `OAUTH_ENABLED`      | `false`     | Enable OAuth authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `OAUTH_ISSUER`       | `-` | OAuth issuer URL                   |
 | `OAUTH_AUDIENCE`     | `mysql-mcp-client` | OAuth audience                                                 |
 | `OAUTH_JWKS_URI`     | -           | JWKS URI (auto-discovered)                                     |
@@ -366,10 +362,13 @@ docker inspect mysql-container | grep IPAddress
 
 ```json
 {
-  "args": [
-    "--mysql",
-    "mysql://admin:password@your-db.us-east-1.rds.amazonaws.com:3306/production"
-  ]
+  "env": {
+    "MYSQL_HOST": "your-db.us-east-1.rds.amazonaws.com",
+    "MYSQL_PORT": "3306",
+    "MYSQL_USER": "admin",
+    "MYSQL_PASSWORD": "password",
+    "MYSQL_DATABASE": "production"
+  }
 }
 ```
 
@@ -440,7 +439,7 @@ For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
 ## Explore Related Topics
 
 - [HTTP Transport](HTTP-Transport) - HTTP transport deployment
-- [OAuth](OAuth) - OAuth 2.1 authentication setup
+- [OAuth](OAuth) - OAuth authentication setup
 - [Tool Filtering](Tool-Filtering) - Reduce tool count for IDE limits
 - [MySQL Router](MySQL-Router) - Configure Router tool access
 - [ProxySQL](ProxySQL) - Configure ProxySQL tool access

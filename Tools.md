@@ -6,13 +6,7 @@
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-## 💎 Enterprise-Grade Value Proposition
-
-- **Optimize AI Context Windows**: Consolidate complex database workflows using Code Mode to significantly improve token efficiency.
-- **Streamline Agent Deployments**: Integrate AI safely using zero-trust telemetry and strict execution boundaries.
-- **Enable Autonomous Operations**: Provide intelligent agents with granular, schema-enforced database capabilities.
-- **Scale Reliably**: Support high-throughput agent concurrency with robust connection pooling.
-- **Secure Transactions**: Protect your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
+mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, and strict execution boundaries. [Read the full value proposition](Home).
 
 ---
 
@@ -31,7 +25,7 @@
 | `mysql_enable_versioning`  | Enable OCC on a table                                                                  |
 | `mysql_disable_versioning` | Disable OCC on a table                                                                 |
 | `mysql_check_version`      | Get current _version of a row                                                          |
-| `mysql_conditional_update` | Update row conditionally based on version. aliases for data and conditions |
+| `mysql_conditional_update` | Update row conditionally based on version. |
 
 ---
 
@@ -48,6 +42,8 @@
 | `mysql_list_stored_procedures` | List stored procedures       |
 | `mysql_list_functions`         | List stored functions        |
 | `mysql_list_triggers`          | List triggers                |
+| `mysql_create_trigger`         | CREATE TRIGGER               |
+| `mysql_drop_trigger`           | DROP TRIGGER                 |
 | `mysql_list_constraints`       | List foreign keys and checks |
 
 ---
@@ -201,7 +197,7 @@
 
 | Tool                         | Description                                        |
 | ---------------------------- | -------------------------------------------------- |
-| `mysql_index_recommendation` | Suggest missing indexes. `queries`, `includeRedundant`, `includeUnindexed` params. allow database-wide index audit |
+| `mysql_index_recommendation` | Suggest missing indexes. `queries`, `includeRedundant`, `includeUnindexed` params. Allows database-wide index audit. |
 | `mysql_query_rewrite`        | Query optimization hints                           |
 | `mysql_force_index`          | Generate FORCE INDEX hints                         |
 | `mysql_optimizer_trace`      | View optimizer decisions. `summary` mode |
@@ -219,8 +215,8 @@
 | `mysql_flush_tables`   | FLUSH TABLES                                                                  |
 | `mysql_kill_query`     | KILL connection/query                                                         |
 | `mysql_append_insight` | Append insight to log. Feeds the `mysql://insights` resource                  |
-| `mysql_server_config`  | Manage server configs. action required, audit default limit fixed |
-| `mysql_audit_search`   | Search and filter system audit logs. requires at least one filter |
+| `mysql_server_config`  | Manage server configs. |
+| `mysql_audit_search`   | Search and filter system audit logs. Requires at least one filter. |
 
 ---
 
@@ -231,7 +227,7 @@
 | `mysql_security_audit`             | Audit user privileges and settings                 |
 | `mysql_security_firewall_status`   | Firewall status (Enterprise/MariaDB)               |
 | `mysql_security_firewall_rules`    | List firewall rules                                |
-| `mysql_security_mask_data`         | Mask PII data patterns. alias validation at MCP boundary |
+| `mysql_security_mask_data`         | Mask PII data patterns. Alias validation at MCP boundary. |
 | `mysql_security_password_validate` | Check password strength policy                     |
 | `mysql_security_ssl_status`        | SSL/TLS connection status                          |
 | `mysql_security_user_privileges`   | List privileges for user. `summary` mode |
@@ -325,7 +321,7 @@
 | `mysql_gr_flow_control`       | Tuning flow control                                              |
 | `mysql_cluster_status`        | InnoDB Cluster overall status. `summary` mode          |
 | `mysql_cluster_instances`     | List instance details |
-| `mysql_cluster_topology`      | View cluster topology map. offline instance visibility |
+| `mysql_cluster_topology`      | View cluster topology map. Includes offline instance visibility. |
 | `mysql_cluster_router_status` | Connected Routers. `summary` mode                      |
 | `mysql_cluster_switchover`    | Validates switchover readiness                                   |
 
@@ -391,7 +387,7 @@
 | `proxysql_users`            | List configured MySQL users                                                                        |
 | `proxysql_global_variables` | Get global variables (mysql-* and admin-*). `limit`, `like` params |
 | `proxysql_runtime_status`   | Get runtime configuration status. `summary` mode                   |
-| `proxysql_memory_stats`     | Get memory usage metrics. Added count field                                            |
+| `proxysql_memory_stats`     | Get memory usage metrics.                                            |
 | `proxysql_commands`         | Execute LOAD/SAVE admin commands                                                                   |
 | `proxysql_process_list`     | Get active sessions                                                                                |
 
@@ -438,7 +434,7 @@
 
 ## Browse Introspection
 
-> We provide pre-flight analysis, relationship mapping, and constraint validation tools to ensure safe schema modifications.
+> Pre-flight analysis, relationship mapping, and constraint validation tools are provided to ensure safe schema modifications.
 
 | Tool                        | Description                                                                |
 | --------------------------- | -------------------------------------------------------------------------- |
@@ -453,7 +449,7 @@
 
 ## Browse Migration
 
-> We built an integrated schema versioning and deployment tracker directly into the MCP server.
+> An integrated schema versioning and deployment tracker is built directly into the MCP server.
 
 | Tool                       | Description                                               |
 | -------------------------- | --------------------------------------------------------- |
@@ -483,4 +479,4 @@
 
 ---
 
-_We generate this documentation automatically._
+_This documentation is generated automatically._

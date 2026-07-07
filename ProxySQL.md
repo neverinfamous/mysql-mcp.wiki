@@ -7,13 +7,7 @@
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-## 💎 Enterprise-Grade Value Proposition
-
-- **Optimize AI Context Windows**: Consolidate complex database workflows using Code Mode to significantly improve token efficiency.
-- **Streamline Agent Deployments**: Integrate AI safely using zero-trust telemetry and strict execution boundaries.
-- **Enable Autonomous Operations**: Provide intelligent agents with granular, schema-enforced database capabilities.
-- **Scale Reliably**: Support high-throughput agent concurrency with robust connection pooling.
-- **Secure Transactions**: Protect your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
+mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, and strict execution boundaries. [Read the full value proposition](Home).
 
 ---
 
@@ -37,7 +31,7 @@
 | `proxysql_users`            | List configured MySQL users                                                                        |
 | `proxysql_global_variables` | Get global variables (mysql-* and admin-*). `limit`, `like` params             |
 | `proxysql_runtime_status`   | Get runtime configuration status. `summary` mode                               |
-| `proxysql_memory_stats`     | Get memory usage metrics. Added count field                                                        |
+| `proxysql_memory_stats`     | Get memory usage metrics.                                                        |
 | `proxysql_commands`         | Execute LOAD/SAVE admin commands                                                                   |
 | `proxysql_process_list`     | Get active sessions                                                                                |
 
@@ -117,6 +111,6 @@ This exposes only the ProxySQL tools.
 
 ## Explore Related Topics
 
-- [[Tools]] - Complete tool list
-- [[Tool-Filtering]] - Custom tool filtering
-- [[Configuration]] - General configuration
+- [Tools](Tools) - Complete tool list
+- [Tool Filtering](Tool-Filtering) - Custom tool filtering
+- [Configuration](Configuration) - General configuration

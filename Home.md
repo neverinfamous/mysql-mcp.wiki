@@ -4,7 +4,7 @@
 [![Model Context Protocol](https://img.shields.io/badge/MCP-Protocol-purple.svg)](https://modelcontextprotocol.io/) [![Docker Support](https://img.shields.io/badge/Docker-Ready-blue.svg)](https://www.docker.com/)
 
 
-_Enterprise-grade MySQL MCP Server with OAuth 2.1, Extensive Specialized Tool Library, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
+_Enterprise-grade MySQL MCP Server with OAuth, Extensive Specialized Tool Library, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
 
 [![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp) [![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/mysql-mcp)](https://hub.docker.com/r/writenotenow/mysql-mcp) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 <br>
@@ -18,7 +18,7 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, Extensive Specialized Tool Li
 - **Streamline Agent Deployments**: Integrate AI safely using zero-trust telemetry and strict execution boundaries.
 - **Enable Autonomous Operations**: Provide intelligent agents with granular, schema-enforced database capabilities.
 - **Scale Reliably**: Support high-throughput agent concurrency with robust connection pooling.
-- **Secure Transactions**: Protect your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
+- **Secure Transactions**: Protect your infrastructure with native OAuth authentication and sandboxed execution.
 
 ## Optimize Database Operations
 
@@ -26,7 +26,7 @@ The Model Context Protocol powers **mysql-mcp**. It delivers deterministic error
 
 ## Enhance AI Autonomy
 
-Engineered for AI autonomy, security, and scalability, this server modernizes database operations and empowers AI agents with enterprise-grade capabilities. Minimize token overhead. Execute multi-step operations via V8 isolation. Lock down your infrastructure using OAuth 2.1 authentication.
+Engineered for AI autonomy, security, and scalability, this server modernizes database operations and empowers AI agents with enterprise-grade capabilities. Minimize token overhead. Execute multi-step operations via V8 isolation. Lock down your infrastructure using OAuth authentication.
 
 ## Access Quick Links
 
@@ -61,7 +61,7 @@ Engineered for AI autonomy, security, and scalability, this server modernizes da
 - **Token-Optimized Payloads** — Tools with large responses offer `summary`, `limit`, and `compact` flags. These drastically reduce token usage.
 - **Tool Filtering Shortcuts** (starter, dev-power, dba-monitor, etc.)
 - **Connection Pooling** via mysql2
-- **OAuth 2.1** enterprise authentication support
+- **OAuth** enterprise authentication support
 - **Advanced Encryption** (TLS/SSL, masking, compliance tools)
 - **Docker Deployment** with multi-arch images
 
@@ -71,7 +71,7 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 
 - `src/adapters/` — Database driver adapters and comprehensive suite of tool implementations using dual-schema validation.
 - `src/audit/` — JSONL forensic logging and token tracking
-- `src/auth/` — OAuth 2.1 authentication flow
+- `src/auth/` — OAuth authentication flow
 - `src/cli/` — CLI argument parsing and help output
 - `src/codemode/` — Isolated-vm sandbox execution and TS type injection
 - `src/constants/` — Static strings, error codes, and configuration defaults
@@ -122,7 +122,7 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 
 | Topic              | Description                          |
 | ------------------ | ------------------------------------ |
-| [OAuth](OAuth) | OAuth 2.1 enterprise authentication  |
+| [OAuth](OAuth) | OAuth enterprise authentication  |
 | [HTTP Transport](HTTP-Transport) | Dual HTTP transport deployment guide |
 | [MySQL Router](MySQL-Router) | Configure MySQL Router tool access   |
 | [ProxySQL](ProxySQL) | Configure ProxySQL admin access      |
@@ -135,7 +135,7 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 ## Track Innovations
 
 ### Latest Security Updates
-- **Enterprise Security**: Implemented OAuth 2.1 validator middleware for secure integrations.
+- **Enterprise Security**: Implemented OAuth validator middleware for secure integrations.
 
 ### Core Architecture Enhancements
 - **Native Standard Schema**: Tools leverage Zod's Standard Schema implementation. This supports sophisticated aliases and type coercion. It preserves standard JSON Schema generation. It accelerates agent integrations.

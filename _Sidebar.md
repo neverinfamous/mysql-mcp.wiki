@@ -1,10 +1,4 @@
-## 💎 Value Proposition
 
-- **Execute complex logic via Code Mode**, reducing token usage by 70-90%.
-- **Build AI integrations instantly**.
-- **Empower agents with secure database access**.
-- **Scale operations with robust connection pooling**.
-- **Leverage OAuth 2.1** for enterprise security.
 
 # 🚀 Enterprise-Grade MySQL MCP
 
@@ -29,7 +23,7 @@
 - [ProxySQL](ProxySQL)
 - [MySQL Shell](MySQL-Shell)
 - [Strict Schema Boundaries](Schema)
-- [OAuth 2.1](OAuth)
+- [OAuth](OAuth)
 - [Audit Trail](Audit-Trail)
 - [MCP Inspector](MCP-Inspector)
 

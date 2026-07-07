@@ -7,17 +7,11 @@
 
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
+![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-## 💎 Enterprise-Grade Value Proposition
-
-- **Optimize AI Context Windows**: Consolidate complex database workflows using Code Mode to significantly improve token efficiency.
-- **Streamline Agent Deployments**: Integrate AI safely using zero-trust telemetry and strict execution boundaries.
-- **Enable Autonomous Operations**: Provide intelligent agents with granular, schema-enforced database capabilities.
-- **Scale Reliably**: Support high-throughput agent concurrency with robust connection pooling.
-- **Secure Transactions**: Protect your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
+mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, and strict execution boundaries. [Read the full value proposition](Home).
 
 
 ---
@@ -26,7 +20,7 @@
 **Use HTTP mode when:**
 - Deploying the server to a remote location (cloud, Docker container)
 - Multiple AI clients need to connect to the same database
-- You need OAuth 2.1 authentication for enterprise security
+- You need OAuth authentication for enterprise security
 - Running the server as a standalone network service
 - Serverless/stateless deployments (`--stateless`)
 
@@ -213,7 +207,7 @@ MYSQL_DATABASE=production
 
 ### CLI Arguments
 
-> **Note:** This table only highlights HTTP-relevant arguments. See [Configuration](Configuration) for the complete list of CLI arguments.
+> **Note:** This table highlights HTTP-relevant arguments and general server configurations. See [Configuration](Configuration) for the complete list of CLI arguments.
 
 | Argument | Environment Variable | Default | Description |
 |----------|----------------------|---------|-------------|
@@ -226,9 +220,9 @@ MYSQL_DATABASE=production
 | `--enable-hsts` | `MCP_ENABLE_HSTS` | `false` | Enable HTTP Strict Transport Security |
 | `--metrics-export` | `MCP_METRICS_EXPORT` | `false` | Enable prometheus metrics endpoint `/metrics` |
 | `--allowed-io-roots` | `ALLOWED_IO_ROOTS` | — | Explicitly authorize filesystem boundaries |
-| `--oauth-enabled`, `-o` | `OAUTH_ENABLED` | `false` | Enable OAuth 2.1 authentication |
-| `--oauth-issuer` | `OAUTH_ISSUER` | — | OAuth 2.1 issuer URL |
-| `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth 2.1 audience |
+| `--oauth-enabled`, `-o` | `OAUTH_ENABLED` | `false` | Enable OAuth authentication |
+| `--oauth-issuer` | `OAUTH_ISSUER` | — | OAuth issuer URL |
+| `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth audience |
 | `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | — | JWKS URI (auto-discovered) |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | 60 | Clock tolerance in seconds |
 | `--audit-log` | `AUDIT_LOG` | — | Enable JSONL forensic logging and tokens |
@@ -248,9 +242,9 @@ MYSQL_DATABASE=production
 
 > **Note:** The `--stateless` configuration lacks an environment variable equivalent.
 ---
-## Secure with OAuth 2.1
+## Secure with OAuth
 
-HTTP mode supports OAuth 2.1 authentication for enterprise deployments:
+HTTP mode supports OAuth authentication for enterprise deployments:
 ```bash
 npx -y @neverinfamous/mysql-mcp \
   --transport http \
@@ -277,7 +271,7 @@ npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
 ### Health Check
 ```bash
 curl http://localhost:3001/health
-# {"status":"healthy","timestamp":"2026-03-05T..."}
+# {"status":"healthy","timestamp":"<ISO-8601-Timestamp>"}
 ```
 
 ---
@@ -413,6 +407,6 @@ The server requires clients to accept JSON and SSE formats.
 ---
 ## Explore Related Topics
 - [Configuration](Configuration) - General configuration options
-- [OAuth](OAuth) - OAuth 2.1 authentication setup
+- [OAuth](OAuth) - OAuth authentication setup
 - [MCP Inspector](MCP-Inspector) - Testing with MCP Inspector
 - [MCP Protocol Specification](https://modelcontextprotocol.io/docs/specification) - Official MCP docs
