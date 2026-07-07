@@ -13,11 +13,11 @@
 
 ## 💎 Enterprise-Grade Value Proposition
 
-- **Maximize AI Context Windows**: Transform complex database workflows via Code Mode, unlocking up to 90% token efficiency.
-- **Accelerate Agent Deployments**: Build autonomous AI integrations instantly with zero-trust telemetry and strict boundaries.
-- **Unleash Autonomous Operations**: Equip intelligent agents with granular, schema-enforced database capabilities.
-- **Scale Without Bottlenecks**: Sustain high-throughput agent swarms with robust, enterprise-grade connection pooling.
-- **Secure Every Transaction**: Fortify your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
+- **Optimize AI Context Windows**: Consolidate complex database workflows using Code Mode to significantly improve token efficiency.
+- **Streamline Agent Deployments**: Integrate AI safely using zero-trust telemetry and strict execution boundaries.
+- **Enable Autonomous Operations**: Provide intelligent agents with granular, schema-enforced database capabilities.
+- **Scale Reliably**: Support high-throughput agent concurrency with robust connection pooling.
+- **Secure Transactions**: Protect your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
 
 
 ---
@@ -101,7 +101,7 @@ The `Mcp-Session-Id` header manages sessions. The server returns a session ID du
 curl -X POST http://localhost:3001/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"my-client","version":"1.0.0"}}}'
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"my-client","version":"1.0.0"}}}'
 ```
 **Example — List tools (with session):**
 ```bash
@@ -137,7 +137,7 @@ curl -X POST "http://localhost:3001/messages?sessionId=<id>" \
 
 ### Review Security Headers
 
-All HTTP responses include the following headers (6 base, 7 with HSTS):
+All HTTP responses include the following headers:
 
 | Header                      | Value                                        |
 |-----------------------------|----------------------------------------------|
@@ -213,7 +213,7 @@ MYSQL_DATABASE=production
 
 ### CLI Arguments
 
-> **Note:** This table only highlights HTTP-relevant arguments. See [[Configuration]] for the complete list of CLI arguments.
+> **Note:** This table only highlights HTTP-relevant arguments. See [Configuration](Configuration) for the complete list of CLI arguments.
 
 | Argument | Environment Variable | Default | Description |
 |----------|----------------------|---------|-------------|
@@ -261,7 +261,7 @@ npx -y @neverinfamous/mysql-mcp \
   --oauth-issuer http://localhost:8080/realms/mysql-mcp \
   --oauth-audience mysql-mcp-client
 ```
-See the [[OAuth]] page for complete setup instructions.
+See the [OAuth](OAuth) page for complete setup instructions.
 ---
 ## Connect Your Clients
 
@@ -409,10 +409,10 @@ The server requires clients to accept JSON and SSE formats.
 - Verify OAuth issuer URL is correct
 - Check token audience matches `--oauth-audience`
 - Ensure JWKS URI is accessible from the server
-- See [[OAuth]] troubleshooting section
+- See [OAuth](OAuth) troubleshooting section
 ---
 ## Explore Related Topics
-- [[Configuration]] - General configuration options
-- [[OAuth]] - OAuth 2.1 authentication setup
-- [[MCP-Inspector]] - Testing with MCP Inspector
+- [Configuration](Configuration) - General configuration options
+- [OAuth](OAuth) - OAuth 2.1 authentication setup
+- [MCP Inspector](MCP-Inspector) - Testing with MCP Inspector
 - [MCP Protocol Specification](https://modelcontextprotocol.io/docs/specification) - Official MCP docs

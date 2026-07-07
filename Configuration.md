@@ -8,11 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 💎 Enterprise-Grade Value Proposition
 
-- **Maximize AI Context Windows**: Transform complex database workflows via Code Mode, unlocking up to 90% token efficiency.
-- **Accelerate Agent Deployments**: Build autonomous AI integrations instantly with zero-trust telemetry and strict boundaries.
-- **Unleash Autonomous Operations**: Equip intelligent agents with granular, schema-enforced database capabilities.
-- **Scale Without Bottlenecks**: Sustain high-throughput agent swarms with robust, enterprise-grade connection pooling.
-- **Secure Every Transaction**: Fortify your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
+- **Optimize AI Context Windows**: Consolidate complex database workflows using Code Mode to significantly improve token efficiency.
+- **Streamline Agent Deployments**: Integrate AI safely using zero-trust telemetry and strict execution boundaries.
+- **Enable Autonomous Operations**: Provide intelligent agents with granular, schema-enforced database capabilities.
+- **Scale Reliably**: Support high-throughput agent concurrency with robust connection pooling.
+- **Secure Transactions**: Protect your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
 
 ---
 
@@ -125,7 +125,7 @@ docker run -p 3001:3001 \
 - Enabling OAuth 2.1 authentication
 - Running as a standalone network service
 
-> **💡 Tip:** Most users should use stdio mode for local development. See [[HTTP-Transport]] for HTTP deployment details.
+> **💡 Tip:** Most users should use stdio mode for local development. See [HTTP Transport](HTTP-Transport) for HTTP deployment details.
 > **Note:** The CLI and ecosystem environments both default to port `3001` for frictionless out-of-the-box scaling.
 
 ---
@@ -261,6 +261,21 @@ For security, use environment variables instead of connection strings:
 | `MYSQLSH_PATH`       | -           | Path to mysqlsh executable                                     |
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 | `ALLOWED_IO_ROOTS`   | _none_         | Explicitly authorize filesystem boundaries |
+| `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
+| `MCP_REQUEST_TIMEOUT`| `120000`    | Global request timeout in ms                                   |
+| `MCP_HEADERS_TIMEOUT`| `66000`     | Global headers timeout in ms                                   |
+| `MCP_KEEPALIVE_TIMEOUT`| `65000`   | Keep-alive timeout in ms                                       |
+
+#### Audit Trail
+| Variable             | Default     | Description                                                    |
+| -------------------- | ----------- | -------------------------------------------------------------- |
+| `AUDIT_LOG`          | -           | Path to the audit log file                                     |
+| `AUDIT_BACKUP`       | `false`     | Enable pre-mutation snapshots for DDL changes                  |
+| `AUDIT_READS`        | `false`     | Include read-scope tool calls in the audit log                 |
+| `AUDIT_REDACT`       | `false`     | Redact sensitive arguments in the audit log                    |
+| `AUDIT_LOG_MAX_SIZE` | -           | Max file size before rotation (bytes)                          |
+| `AUDIT_BACKUP_DATA`  | `false`     | Include sample data in pre-mutation snapshots                  |
+| `AUDIT_BACKUP_MAX_SIZE` | -        | Max table size in bytes for data capture                       |
 
 
 #### OAuth
@@ -418,15 +433,15 @@ For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
 }
 ```
 
-> **Important:** Router REST API authentication requires a running InnoDB Cluster. See [[MySQL-Router]] for troubleshooting steps.
+> **Important:** Router REST API authentication requires a running InnoDB Cluster. See [MySQL Router](MySQL-Router) for troubleshooting steps.
 
 ---
 
 ## Explore Related Topics
 
-- [[HTTP-Transport]] - HTTP transport deployment
-- [[OAuth]] - OAuth 2.1 authentication setup
-- [[Tool-Filtering]] - Reduce tool count for IDE limits
-- [[MySQL-Router]] - Configure Router tool access
-- [[ProxySQL]] - Configure ProxySQL tool access
-- [[MySQL-Shell]] - Configure MySQL Shell integration
+- [HTTP Transport](HTTP-Transport) - HTTP transport deployment
+- [OAuth](OAuth) - OAuth 2.1 authentication setup
+- [Tool Filtering](Tool-Filtering) - Reduce tool count for IDE limits
+- [MySQL Router](MySQL-Router) - Configure Router tool access
+- [ProxySQL](ProxySQL) - Configure ProxySQL tool access
+- [MySQL Shell](MySQL-Shell) - Configure MySQL Shell integration

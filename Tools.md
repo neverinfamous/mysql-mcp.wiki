@@ -8,11 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 💎 Enterprise-Grade Value Proposition
 
-- **Maximize AI Context Windows**: Transform complex database workflows via Code Mode, unlocking up to 90% token efficiency.
-- **Accelerate Agent Deployments**: Build autonomous AI integrations instantly with zero-trust telemetry and strict boundaries.
-- **Unleash Autonomous Operations**: Equip intelligent agents with granular, schema-enforced database capabilities.
-- **Scale Without Bottlenecks**: Sustain high-throughput agent swarms with robust, enterprise-grade connection pooling.
-- **Secure Every Transaction**: Fortify your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
+- **Optimize AI Context Windows**: Consolidate complex database workflows using Code Mode to significantly improve token efficiency.
+- **Streamline Agent Deployments**: Integrate AI safely using zero-trust telemetry and strict execution boundaries.
+- **Enable Autonomous Operations**: Provide intelligent agents with granular, schema-enforced database capabilities.
+- **Scale Reliably**: Support high-throughput agent concurrency with robust connection pooling.
+- **Secure Transactions**: Protect your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
 
 ---
 
@@ -92,7 +92,7 @@
 
 ## Browse Document Store
 
-> Treat MySQL like a NoSQL document database (MySQL 5.7+).
+> Treat MySQL like a NoSQL document database (requires Document Store support).
 
 | Tool                          | Description                           |
 | ----------------------------- | ------------------------------------- |
@@ -104,7 +104,7 @@
 | `mysql_doc_modify`            | Modify documents matching criteria    |
 | `mysql_doc_remove`            | Remove documents matching criteria    |
 | `mysql_doc_create_index`      | Create index on JSON path             |
-| `mysql_doc_collection_info`   | Get collection stats. alias handling for collectionName |
+| `mysql_doc_collection_info`   | Get collection stats. |
 
 ---
 
@@ -127,9 +127,9 @@
 | ------------------------ | ----------------------------------------------------------------- |
 | `mysql_fulltext_create`  | Create FULLTEXT index                                             |
 | `mysql_fulltext_drop`    | Drop FULLTEXT index                                               |
-| `mysql_fulltext_search`  | MATCH...AGAINST natural language. `maxLength` parameter |
-| `mysql_fulltext_boolean` | Boolean mode search. `maxLength` parameter              |
-| `mysql_fulltext_expand`  | WITH QUERY EXPANSION. `maxLength` parameter             |
+| `mysql_fulltext_search`  | MATCH...AGAINST natural language |
+| `mysql_fulltext_boolean` | Boolean mode search              |
+| `mysql_fulltext_expand`  | WITH QUERY EXPANSION             |
 
 ---
 
@@ -324,7 +324,7 @@
 | `mysql_gr_transactions`       | Check distributed transactions                                   |
 | `mysql_gr_flow_control`       | Tuning flow control                                              |
 | `mysql_cluster_status`        | InnoDB Cluster overall status. `summary` mode          |
-| `mysql_cluster_instances`     | List instance details. offline node reporting          |
+| `mysql_cluster_instances`     | List instance details |
 | `mysql_cluster_topology`      | View cluster topology map. offline instance visibility |
 | `mysql_cluster_router_status` | Connected Routers. `summary` mode                      |
 | `mysql_cluster_switchover`    | Validates switchover readiness                                   |
@@ -389,8 +389,8 @@
 | `proxysql_query_digest`     | Get query digest statistics (top queries)                                                          |
 | `proxysql_connection_pool`  | Get connection pool statistics per server                                                          |
 | `proxysql_users`            | List configured MySQL users                                                                        |
-| `proxysql_global_variables` | Get global variables (mysql-* and admin-*). `limit`, `like` params; credential redaction |
-| `proxysql_runtime_status`   | Get runtime configuration status. `summary` mode; credential redaction                   |
+| `proxysql_global_variables` | Get global variables (mysql-* and admin-*). `limit`, `like` params |
+| `proxysql_runtime_status`   | Get runtime configuration status. `summary` mode                   |
 | `proxysql_memory_stats`     | Get memory usage metrics. Added count field                                            |
 | `proxysql_commands`         | Execute LOAD/SAVE admin commands                                                                   |
 | `proxysql_process_list`     | Get active sessions                                                                                |

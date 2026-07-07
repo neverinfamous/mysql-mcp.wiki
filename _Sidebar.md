@@ -27,7 +27,9 @@
 
 - [MySQL Router](MySQL-Router)
 - [ProxySQL](ProxySQL)
+- [MySQL Shell](MySQL-Shell)
 - [Strict Schema Boundaries](Schema)
+- [OAuth 2.1](OAuth)
 - [Audit Trail](Audit-Trail)
 - [MCP Inspector](MCP-Inspector)
 

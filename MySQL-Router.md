@@ -9,11 +9,11 @@
 
 ## 💎 Enterprise-Grade Value Proposition
 
-- **Maximize AI Context Windows**: Transform complex database workflows via Code Mode, unlocking up to 90% token efficiency.
-- **Accelerate Agent Deployments**: Build autonomous AI integrations instantly with zero-trust telemetry and strict boundaries.
-- **Unleash Autonomous Operations**: Equip intelligent agents with granular, schema-enforced database capabilities.
-- **Scale Without Bottlenecks**: Sustain high-throughput agent swarms with robust, enterprise-grade connection pooling.
-- **Secure Every Transaction**: Fortify your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
+- **Optimize AI Context Windows**: Consolidate complex database workflows using Code Mode to significantly improve token efficiency.
+- **Streamline Agent Deployments**: Integrate AI safely using zero-trust telemetry and strict execution boundaries.
+- **Enable Autonomous Operations**: Provide intelligent agents with granular, schema-enforced database capabilities.
+- **Scale Reliably**: Support high-throughput agent concurrency with robust connection pooling.
+- **Secure Transactions**: Protect your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
 
 ---
 ## Check Prerequisites
@@ -41,7 +41,7 @@
 | `mysql_router_metadata_status` | InnoDB Cluster metadata cache status ⚠️ | `metadataName`, `summary`, `limit`, `compact` |
 | `mysql_router_pool_status` | Connection pool statistics | `poolName`, `summary`, `limit`, `compact` |
 
-⚠️ = Requires InnoDB Cluster (Note: `mysql_router_pool_status` requires router connection pool configuration, not an InnoDB Cluster)
+⚠️ = Requires InnoDB Cluster. Note: `mysql_router_pool_status` instead requires router connection pool configuration; it does not require an InnoDB Cluster.
 💡 = **All Router tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 ---
 ## Configure Authentication
@@ -101,7 +101,7 @@ mysqlrouter_passwd set /path/to/mysqlrouter.pwd router_admin
 
 ### Secure with OAuth 2.1
 
-Secure MySQL Router operations using OAuth 2.1 validation. See the [[OAuth]] page for setup instructions.
+Secure MySQL Router operations using OAuth 2.1 validation. See the [OAuth](OAuth) page for setup instructions.
 
 ---
 ## Configure Your Environment
@@ -197,6 +197,6 @@ mysqlsh --uri cluster_admin:password@localhost:3307 --js \
 ---
 ## Explore Related Topics
 
-* [[Tools]] - Complete tool list
-* [[Tool-Filtering]] - Custom tool filtering
-* [[Configuration]] - General configuration
+* [Tools](Tools) - Complete tool list
+* [Tool Filtering](Tool-Filtering) - Custom tool filtering
+* [Configuration](Configuration) - General configuration

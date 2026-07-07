@@ -8,11 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ## 💎 Enterprise-Grade Value Proposition
 
-- **Maximize AI Context Windows**: Transform complex database workflows via Code Mode, unlocking up to 90% token efficiency.
-- **Accelerate Agent Deployments**: Build autonomous AI integrations instantly with zero-trust telemetry and strict boundaries.
-- **Unleash Autonomous Operations**: Equip intelligent agents with granular, schema-enforced database capabilities.
-- **Scale Without Bottlenecks**: Sustain high-throughput agent swarms with robust, enterprise-grade connection pooling.
-- **Secure Every Transaction**: Fortify your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
+- **Optimize AI Context Windows**: Consolidate complex database workflows using Code Mode to significantly improve token efficiency.
+- **Streamline Agent Deployments**: Integrate AI safely using zero-trust telemetry and strict execution boundaries.
+- **Enable Autonomous Operations**: Provide intelligent agents with granular, schema-enforced database capabilities.
+- **Scale Reliably**: Support high-throughput agent concurrency with robust connection pooling.
+- **Secure Transactions**: Protect your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
 
 ---
 
@@ -88,8 +88,8 @@ echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":
 
 ## Explore Related Topics
 
-* [[Configuration]] - Configure MCP clients and environment variables
-* [[Tools]] - Complete tool list
-* [[Tool-Filtering]] - Reduce tool count for IDE limits
-* [[OAuth]] - Configure OAuth 2.1 authentication
-* [[Performance-Tuning]] - Tune connection pooling and metadata caching
+* [Configuration](Configuration) - Configure MCP clients and environment variables
+* [Tools](Tools) - Complete tool list
+* [Tool Filtering](Tool-Filtering) - Reduce tool count for IDE limits
+* [OAuth](OAuth) - Configure OAuth 2.1 authentication
+* [Performance Tuning](Performance-Tuning) - Tune connection pooling and metadata caching
