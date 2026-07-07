@@ -1,13 +1,10 @@
 # MySQL Router
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
-
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
-
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
-
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 ## 💎 Enterprise-Grade Value Proposition
@@ -198,18 +195,8 @@ mysqlsh --uri cluster_admin:password@localhost:3307 --js \
 
 **Solution:** This is expected if Router lacks connection pooling configuration. The tool works correctly.
 ---
-## Review Version History
-
-### v3.2.2 Updates
-- **Enterprise Security**: Implemented OAuth 2.1 validator middleware for secure API integrations.
-- **Token Optimization**: Added optional flags across tools for reduced token usage.
-
-### v3.0.2 Changes
-- **Graceful error handling** — All errors extend `MySQLMcpError` and return an enriched `ErrorResponse`. We secure error payloads with Zod 4 boundaries. This ensures Standard Schema compliance for predictable parsing.
-- **`mysql_router_pool_status`** — Fixed description to reflect API response fields (`idleServerConnections`, `stashedServerConnections`).
----
 ## Explore Related Topics
 
-- [[Tools]] - Complete tool list
-- [[Tool-Filtering]] - Custom tool filtering
-- [[Configuration]] - General configuration
+* [[Tools]] - Complete tool list
+* [[Tool-Filtering]] - Custom tool filtering
+* [[Configuration]] - General configuration

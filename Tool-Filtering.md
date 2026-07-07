@@ -151,7 +151,7 @@ If you need fine-grained control, use individual groups:
 | `optimization` | Index hints, recommendations |
 | `admin` | OPTIMIZE, ANALYZE, CHECK, insights |
 | `security` | Audit, SSL, encryption, masking |
-| `roles` | MySQL 8.0 role management |
+| `roles` | MySQL role management |
 | `monitoring` | PROCESSLIST, status variables |
 | `sysschema` | MySQL sys schema diagnostics |
 | `backup` | Export, import, mysqldump, audit backups |

@@ -1,4 +1,4 @@
-# Deploy Your Enterprise Server
+# Installation
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -13,6 +13,8 @@
 - **Unleash Autonomous Operations**: Equip intelligent agents with granular, schema-enforced database capabilities.
 - **Scale Without Bottlenecks**: Sustain high-throughput agent swarms with robust, enterprise-grade connection pooling.
 - **Secure Every Transaction**: Fortify your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
+
+---
 
 ## Check Prerequisites
 
@@ -84,10 +86,10 @@ echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":
 echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | node dist/cli.js --transport stdio --mysql mysql://user:pass@localhost/db
 ```
 
-## Take Next Steps
+## Explore Related Topics
 
-- [[Configuration]] - Configure MCP clients and environment variables
-- [[Tools]] - Complete tool list
-- [[Tool-Filtering]] - Reduce tool count for IDE limits
-- [[OAuth]] - Configure OAuth 2.1 authentication
-- [[Performance-Tuning]] - Tune connection pooling and metadata caching
+* [[Configuration]] - Configure MCP clients and environment variables
+* [[Tools]] - Complete tool list
+* [[Tool-Filtering]] - Reduce tool count for IDE limits
+* [[OAuth]] - Configure OAuth 2.1 authentication
+* [[Performance-Tuning]] - Tune connection pooling and metadata caching

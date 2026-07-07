@@ -26,7 +26,7 @@
 
 ## Review Architectural Pillars
 - **Strict Execution Boundaries**: Secure parameters and query aliases at the MCP layer before interacting with the database.
-- **Anti-Hallucination Guardrails**: Eliminate LLM fabrication via Zod 4 Standard Schema interfaces.
+- **Anti-Hallucination Guardrails**: Eliminate LLM fabrication via Zod Standard Schema interfaces.
 - **Optimized Payload Delivery**: Require explicit filters for high-cardinality operations to guarantee token efficiency.
 
 ## Enforce Robust Security

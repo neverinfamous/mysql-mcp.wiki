@@ -184,7 +184,7 @@
 | Tool                            | Description                                                           |
 | ------------------------------- | --------------------------------------------------------------------- |
 | `mysql_explain`                 | EXPLAIN query execution plan. JSON/TREE/TRADITIONAL formats |
-| `mysql_explain_analyze`         | EXPLAIN ANALYZE (MySQL 8.0)                                           |
+| `mysql_explain_analyze`         | EXPLAIN ANALYZE                                           |
 | `mysql_slow_queries`            | Query slow query log                                                  |
 | `mysql_query_stats`             | Performance schema stats                                              |
 | `mysql_index_usage`             | Index usage statistics                                                |
@@ -242,7 +242,7 @@
 
 ## Browse Roles
 
-> MySQL 8.0+ Role Management
+> MySQL Role Management
 
 | Tool                | Description                |
 | ------------------- | -------------------------- |
@@ -359,7 +359,7 @@
 
 ## Browse MySQL Router
 
-> **Note:** Requires MySQL Router 8.0.17+ with REST API enabled. For InnoDB Cluster deployments, the cluster must be running for REST API authentication. See [MySQL-Router](MySQL-Router).
+> **Note:** Requires MySQL Router with REST API enabled. For InnoDB Cluster deployments, the cluster must be running for REST API authentication. See [MySQL-Router](MySQL-Router).
 
 | Tool                               | Description                             |
 | ---------------------------------- | --------------------------------------- |
@@ -399,7 +399,7 @@
 
 ## Browse MySQL Shell
 
-> **Note:** Requires MySQL Shell 8.0+ installed. See [MySQL-Shell](MySQL-Shell).
+> **Note:** Requires MySQL Shell installed. See [MySQL-Shell](MySQL-Shell).
 
 | Tool                    | Description                                                                         |
 | ----------------------- | ----------------------------------------------------------------------------------- |
@@ -418,7 +418,7 @@
 
 ## Browse Vector
 
-> Vector embeddings, KNN search, and hybrid search (MySQL 9.0+)
+> Vector embeddings, KNN search, and hybrid search
 
 | Tool                           | Description                                                                 |
 | ------------------------------ | --------------------------------------------------------------------------- |
@@ -430,7 +430,7 @@
 | `mysql_vector_range_search`    | Find all vectors within a distance threshold                                |
 | `mysql_vector_hybrid_search`   | Combine vector distance with FULLTEXT relevance using Reciprocal Rank Fusion. `metric`, `rrfK`, `select`, `filter` parameters |
 | `mysql_vector_info`            | View table vector columns and dimensions                                    |
-| `mysql_vector_create_index`    | Create HNSW vector index (MySQL 9.1+)                                       |
+| `mysql_vector_create_index`    | Create HNSW vector index                                       |
 | `mysql_vector_optimize`        | Optimize vector index statistics                                            |
 | `mysql_vector_stats`           | Get vector dimension, count, and distance statistics                        |
 

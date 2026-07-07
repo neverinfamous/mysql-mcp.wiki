@@ -1,13 +1,10 @@
 # MySQL Shell
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
-
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
-
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
-
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 ## 💎 Enterprise-Grade Value Proposition
@@ -123,25 +120,10 @@ This exposes only the MySQL Shell management tools.
 ---
 ## Explore Related Topics
 
-- [[Tools]] - Complete tool list
-- [[Tool-Filtering]] - Custom tool filtering
-- [[Configuration]] - MCP client configuration
+* [[Tools]] - Complete tool list
+* [[Tool-Filtering]] - Custom tool filtering
+* [[Configuration]] - MCP client configuration
 
 ## Ensure Safe Parsing
 
 The `mysqlsh_*` tools use Zod's `safeParse()` for robust input validation. This enforces strict Standard Schema boundaries. It improves error handling for unexpected parameters. Semantic validation still depends on the database engine.
-
-## Review Version History
-
-### v3.2.2 Updates
-- **Enterprise Security**: Implemented OAuth 2.1 validator middleware to secure Shell operations.
-
-- **Token Optimization**: Added optional flags across tools for reduced token usage.
-
-### v3.0.2 Changes
-- **Graceful error handling** — All errors extend `MySQLMcpError` and return an enriched `ErrorResponse`. We secure error payloads with Zod boundaries. This ensures Standard Schema compliance for predictable parsing.
-- **`mysqlsh_check_upgrade`** — Now returns structured results instead of `{ success: true }`.
-- **`mysqlsh_run_script`** — SQL scripts with comments now execute correctly.
-- **`mysqlsh_export_table`** — JSON format removed; only CSV and TSV remain supported.
-- **`mysqlsh_import_json`** — Requires NDJSON format, not JSON arrays.
-- **`mysqlsh_import_table`** — Target tables must have a PRIMARY KEY when importing to InnoDB Cluster.

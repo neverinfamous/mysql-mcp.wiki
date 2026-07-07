@@ -22,7 +22,7 @@
 
 ## 2. 🗄️ Optimize Vector Storage
 
-mysql-mcp's vector tools use MySQL 9.0+ native `VECTOR` columns. They compute distances server-side via `DISTANCE()`. InnoDB stores vectors on disk, not in memory.
+mysql-mcp's vector tools use MySQL's native `VECTOR` columns. They compute distances server-side via `DISTANCE()`. InnoDB stores vectors on disk, not in memory.
 
 ### Storage Overhead
 
@@ -36,7 +36,7 @@ MySQL VECTOR columns store embeddings as compact binary arrays (4 bytes per floa
 
 ### Performance Considerations
 
-- **VECTOR INDEX** (MySQL 9.1+): Use `mysql_vector_create_index` for approximate nearest-neighbor searches on large datasets. Otherwise, `mysql_vector_search` performs full table scans. This computes distances for every row.
+- **VECTOR INDEX**: Use `mysql_vector_create_index` for approximate nearest-neighbor searches on large datasets. Otherwise, `mysql_vector_search` performs full table scans. This computes distances for every row.
 - **Distance metrics:** MySQL computes COSINE (default), EUCLIDEAN, and DOT server-side. This eliminates V8 memory pressure.
 - **Pre-filter with `WHERE`:** Use the `filter` parameter on search tools. This narrows candidates before computing distance. It helps especially on unindexed tables.
 
@@ -76,7 +76,7 @@ InnoDB does not automatically reclaim disk space from deleted rows. `OPTIMIZE TA
 
 - **When to use:** After bulk loads that change data distribution significantly. Stale statistics cause the query optimizer to choose suboptimal indexes.
 - **How:** Use the `mysql_admin_analyze_table` tool, or execute `mysql.admin.analyzeTable()` via Code Mode.
-- **Note:** For MySQL 8.0+, consider using histogram statistics (`ANALYZE TABLE ... UPDATE HISTOGRAM ON ...`) for columns with skewed distributions.
+- **Note:** For MySQL, consider using histogram statistics (`ANALYZE TABLE ... UPDATE HISTOGRAM ON ...`) for columns with skewed distributions.
 
 ### Partitioned Tables
 

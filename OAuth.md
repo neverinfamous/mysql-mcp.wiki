@@ -148,6 +148,6 @@ mysql-mcp implements:
 
 ## Explore Related Topics
 
-- [[Configuration]] - General server configuration
-- [[Tool-Filtering]] - Control which tools are exposed
-- [[Tools]] - Complete tool documentation
+* [[Configuration]] - General server configuration
+* [[Tool-Filtering]] - Control which tools are exposed
+* [[Tools]] - Complete tool documentation

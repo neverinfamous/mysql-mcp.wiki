@@ -22,7 +22,7 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, Extensive Specialized Tool Li
 
 ## Optimize Database Operations
 
-The Model Context Protocol powers **mysql-mcp**. It delivers deterministic error handling using Zod 4's Standard Schema implementation. It orchestrates a comprehensive suite of tools seamlessly. This empowers your AI to command databases autonomously. Monitor using observability resources. Navigate via adaptable tool-filtering shortcuts. Automate using AI prompts.
+The Model Context Protocol powers **mysql-mcp**. It delivers deterministic error handling using Zod's Standard Schema implementation. It orchestrates a comprehensive suite of tools seamlessly. This empowers your AI to command databases autonomously. Monitor using observability resources. Navigate via adaptable tool-filtering shortcuts. Automate using AI prompts.
 
 ## Enhance AI Autonomy
 
@@ -114,7 +114,7 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 | **Vector**         | Vector embeddings, KNN search, hybrid search        |
 | **Security**       | Audit, SSL, encryption, masking                     |
 | **Cluster**        | Group Replication, InnoDB Cluster                   |
-| **Roles**          | MySQL 8.0 role management                           |
+| **Roles**          | MySQL role management                           |
 | **Document Store** | JSON document collections                           |
 | **Code Mode** (`mysql_execute_code`) | Sandboxed code execution (isolated-vm V8 isolate)   |
 
@@ -137,8 +137,8 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 - **Enterprise Security**: Implemented OAuth 2.1 validator middleware for secure integrations.
 
 ### Core Architecture Enhancements
-- **Native Standard Schema**: Tools leverage Zod 4's Standard Schema implementation. This supports sophisticated aliases and type coercion. It preserves standard JSON Schema generation. It accelerates agent integrations.
-- **Graceful error handling**: All errors extend `MySQLMcpError` and return enriched `ErrorResponse` payloads. We never expose raw MCP exceptions. Zod 4's `.safeParse()` I/O boundaries secure these payloads. This ensures predictable AI agent parsing.
+- **Native Standard Schema**: Tools leverage Zod's Standard Schema implementation. This supports sophisticated aliases and type coercion. It preserves standard JSON Schema generation. It accelerates agent integrations.
+- **Graceful error handling**: All errors extend `MySQLMcpError` and return enriched `ErrorResponse` payloads. We never expose raw MCP exceptions. Zod's `.safeParse()` I/O boundaries secure these payloads. This ensures predictable AI agent parsing.
 
 ## Visit External Links
 

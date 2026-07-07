@@ -15,6 +15,8 @@
 - **Scale Without Bottlenecks**: Sustain high-throughput agent swarms with robust, enterprise-grade connection pooling.
 - **Secure Every Transaction**: Fortify your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
 
+---
+
 ## ⚡ Instant Workflows: Available Prompts
 
 ### Core Prompts: Essential Automation
@@ -127,7 +129,7 @@ Each guide includes prerequisites, installation steps, configuration commands, a
 
 ---
 
-## Learn More (See Also)
+## Explore Related Topics
 
-- [[Tools]] - Complete list of all tools
-- [[Resources]] - Database observability resources
+* [[Tools]] - Complete list of all tools
+* [[Resources]] - Database observability resources

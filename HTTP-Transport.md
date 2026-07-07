@@ -81,7 +81,7 @@ The HTTP transport supports two protocol versions, letting modern and legacy cli
 
 ### Streamable HTTP (Recommended)
 
-Modern protocol (MCP 2025-03-26) — single endpoint, session-based:
+Modern protocol — single endpoint, session-based:
 
 | Method   | Endpoint | Purpose                                          |
 |----------|----------|--------------------------------------------------|
@@ -118,7 +118,7 @@ curl -X POST http://localhost:3001/mcp \
 
 ### Legacy SSE (Backward Compatibility)
 
-Legacy protocol (MCP 2024-11-05) — for older MCP clients:
+Legacy protocol — for older MCP clients:
 
 | Method | Endpoint                   | Purpose                                                       |
 |--------|----------------------------|---------------------------------------------------------------|

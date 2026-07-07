@@ -19,7 +19,7 @@
 
 ## Check Prerequisites
 
-- **ProxySQL 2.x+** with admin interface enabled
+- **ProxySQL** with admin interface enabled
 - Admin interface credentials (default: admin/admin on port 6032)
 - Network access to ProxySQL admin port
 

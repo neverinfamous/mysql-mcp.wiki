@@ -1,13 +1,10 @@
 # MCP Inspector
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
-
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
-
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
-
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 ## 💎 Enterprise-Grade Value Proposition
@@ -95,8 +92,8 @@ docker run --rm --network host ghcr.io/modelcontextprotocol/inspector:latest
 ---
 ## Explore Related Topics
 
-- [[Tools]] - Complete tool list
-- [[Code-Mode]] - Code Mode documentation
+* [[Tools]] - Complete tool list
+* [[Code-Mode]] - Code Mode documentation
 
 ### External Resources
 

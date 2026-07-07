@@ -1,4 +1,4 @@
-# Enterprise Performance Tuning
+# Performance Tuning
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -13,6 +13,8 @@
 - **Unleash Autonomous Operations**: Equip intelligent agents with granular, schema-enforced database capabilities.
 - **Scale Without Bottlenecks**: Sustain high-throughput agent swarms with robust, enterprise-grade connection pooling.
 - **Secure Every Transaction**: Fortify your infrastructure with native OAuth 2.1 authentication and sandboxed execution.
+
+---
 
 ## 🌊 Connection Pooling
 
@@ -123,4 +125,9 @@ Run `pnpm run bench` locally for full results on your hardware.
 
 ---
 
-*See also: [Capacity-Planning](Capacity-Planning) · [Tool-Filtering](Tool-Filtering) · [Code-Mode](Code-Mode) · [Configuration](Configuration)*
+## Explore Related Topics
+
+* [[Capacity-Planning]]
+* [[Tool-Filtering]]
+* [[Code-Mode]]
+* [[Configuration]]
