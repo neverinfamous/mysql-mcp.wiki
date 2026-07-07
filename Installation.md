@@ -62,6 +62,10 @@ docker run -i --rm \
   --transport stdio
 ```
 
+### Install via Docker Compose
+
+Run `docker-compose up -d` from the repository root to instantly spin up the `mysql-mcp` server alongside a pre-configured observability stack containing Prometheus and Grafana dashboards.
+
 > **Note:** The Docker image uses the `writenotenow` namespace, whereas the GitHub repo and NPM package use `neverinfamous`.
 
 For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/writenotenow/mysql-mcp).

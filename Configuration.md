@@ -386,6 +386,22 @@ docker inspect mysql-container | grep IPAddress
 
 ---
 
+## Configure Observability & Telemetry
+
+Enable native Prometheus metrics export via the `/metrics` endpoint using the `--metrics-export` CLI flag or the `MCP_METRICS_EXPORT=true` environment variable.
+
+```json
+{
+  "env": {
+    "MCP_METRICS_EXPORT": "true"
+  }
+}
+```
+
+When deploying via the repository's `docker-compose.yml`, Prometheus and Grafana are pre-configured to scrape this endpoint and display metrics instantly.
+
+---
+
 ## Optimize Connection Pooling
 
 MySQL benefits from connection pooling. Configure via environment variables:

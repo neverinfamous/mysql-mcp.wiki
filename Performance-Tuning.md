@@ -101,6 +101,10 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 
 > **Note:** Tune these server-level settings in your MySQL configuration file or via `SET GLOBAL`.
 
+## Monitor Telemetry Real-Time
+
+Connection pool metrics, system latency, and active sessions can be monitored in real-time via the Prometheus `/metrics` endpoint and visualized in the Grafana dashboard.
+
 ## Verify Performance Characteristics
 
 Our benchmarks confirm microsecond-level overhead on critical paths:

@@ -86,6 +86,8 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 - **Sizing rule of thumb:** Set `innodb_buffer_pool_size` to 70–80% of available RAM on a dedicated MySQL server.
 - **Hit rate target:** A hit rate below 99% indicates a pool too small for the working set. Check via `mysql_show_status` → `Innodb_buffer_pool_read_requests` vs `Innodb_buffer_pool_reads`.
 
+> **Note:** Administrators should use the pre-configured Grafana dashboard for ongoing capacity planning (visualizing buffer pool stats) to reduce the need for constant manual polling.
+
 ## 6. 📉 Optimize Token Budgets
 
 Passing raw results to an LLM context window causes scaling bottlenecks in MCP servers.

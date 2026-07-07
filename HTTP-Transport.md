@@ -82,6 +82,7 @@ Modern protocol — single endpoint, session-based:
 | `POST`   | `/mcp`   | JSON-RPC requests (initialize, tools/list, etc.) |
 | `GET`    | `/mcp`   | SSE stream for server notifications              |
 | `DELETE` | `/mcp`   | Session termination                              |
+| `GET`    | `/metrics` | Prometheus metrics export (when enabled)       |
 
 In **stateless mode** (`--stateless`): `GET /mcp` returns 405. `DELETE /mcp` returns 204. `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport. It relies solely on synchronous request-response cycles.
 
@@ -294,6 +295,9 @@ docker run -d \
   --allowed-io-roots /data
 ```
 ### Docker Compose
+
+The root repository includes a comprehensive `docker-compose.yml` that deploys the `mysql-mcp` HTTP transport alongside a pre-configured observability stack containing `prometheus` and `grafana` services.
+
 ```yaml
 # Note: Always include a healthcheck when deploying HTTP transport
 services:

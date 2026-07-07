@@ -55,6 +55,7 @@ Engineered for AI autonomy, security, and scalability, this server modernizes da
 - **Progress Tracking** — The system emits real-time progress notifications for long-running administrative operations.
 - **Audit Trail & Token Logging** — JSONL forensic logging with pre-mutation snapshots
 - **Observability Resources** for database observability
+- **Prometheus Metrics Export (`/metrics`)** and Pre-configured Grafana Dashboard
 - **Shortcuts** for rapid tool filtering
 - **AI-Powered Prompts** for guided workflows
 - **Native Sandbox Isolation** — Code Mode executes within a native isolated-vm V8 instance. It features synchronous callbacks, enforced heap limits, and hard timeouts.

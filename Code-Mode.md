@@ -110,6 +110,8 @@ Code Mode replaces multiple sequential tool calls with one execution:
 > For maximum savings, use `--tool-filter codemode` to run Code Mode exclusively. See configuration details below.
 >
 > MCP clients automatically receive server instructions during initialization. However, if your client lacks native MCP instruction support, point your agents to the [Tools](Tools) wiki page for optimal Code Mode usage.
+
+> **Telemetry Note:** Token usage, Code Mode execution times, and sandbox telemetry are continuously exported via the Prometheus `/metrics` endpoint.
 ---
 ## Use Built-in Shortcuts
 

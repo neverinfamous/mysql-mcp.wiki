@@ -115,7 +115,7 @@ Use these meta-groups to instantly load tailored tools for missions. All shortcu
 | `ai-search` | `core`, `text`, `fulltext`, `vector`, `codemode` |
 | `ai-spatial` | `core`, `spatial`, `transactions`, `codemode` |
 | `ai-vector` | `core`, `vector`, `fulltext`, `codemode` |
-| `dba-monitor` | `core`, `monitoring`, `performance`, `sysschema`, `optimization`, `codemode` |
+| `dba-monitor`* | `core`, `monitoring`, `performance`, `sysschema`, `optimization`, `codemode` |
 | `dba-manage` | `core`, `admin`, `backup`, `replication`, `partitioning`, `events`, `codemode` |
 | `dba-secure` | `core`, `security`, `roles`, `transactions`, `codemode` |
 | `dba-schema` | `core`, `schema`, `introspection`, `migration`, `codemode` |
@@ -123,6 +123,8 @@ Use these meta-groups to instantly load tailored tools for missions. All shortcu
 | `base-analytics` | `core`, `stats`, `events`, `codemode` |
 | `base-nosql` | `core`, `docstore`, `spatial`, `vector`, `codemode` |
 | `ecosystem` | `router`, `proxysql`, `shell`, `cluster`, `codemode` |
+
+> **\* Note on `dba-monitor`:** While these tools are designed for active agentic troubleshooting, baseline continuous monitoring should be offloaded to Prometheus/Grafana.
 
 ---
 

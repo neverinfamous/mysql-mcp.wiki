@@ -16,6 +16,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 ## Scale Infrastructure Seamlessly
 - **Code Mode (`mysql_execute_code`)**: Advanced sandbox for multi-step data manipulation natively inside the DB without round trips. This delivers cost savings and reduces error points. It includes configurable payload caps and rate limiting.
 - **Supported Transports**: Switch between `stdio`, `http` (Streamable HTTP `/mcp`), and `sse` (Legacy `/sse`).
+- **Observability & Telemetry**: Native Prometheus `/metrics` export on HTTP transport for pre-configured Grafana dashboards.
 - **Authentication**: We support Simple Bearer Tokens or full OAuth (RFC 9728/8414) via Keycloak.
 
 ## Review Architectural Pillars
