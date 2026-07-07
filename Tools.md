@@ -1,8 +1,8 @@
 # Comprehensive MySQL Toolset: Extensive Database Capabilities for AI
 
 ![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
-![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-20-purple?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
@@ -16,7 +16,7 @@
 
 ---
 
-## Browse Core Database (12 tools)
+## Browse Core Database
 
 | Tool                       | Description                                                                            |
 | -------------------------- | -------------------------------------------------------------------------------------- |
@@ -35,7 +35,7 @@
 
 ---
 
-## Manage Schemas (10 tools)
+## Manage Schemas
 
 | Tool                           | Description                  |
 | ------------------------------ | ---------------------------- |
@@ -52,7 +52,7 @@
 
 ---
 
-## Browse Transactions (7 tools)
+## Browse Transactions
 
 | Tool                            | Description                            |
 | ------------------------------- | -------------------------------------- |
@@ -66,7 +66,7 @@
 
 ---
 
-## Browse JSON Operations (17 tools)
+## Browse JSON Operations
 
 | Tool                       | Description                            |
 | -------------------------- | -------------------------------------- |
@@ -90,7 +90,7 @@
 
 ---
 
-## Browse Document Store (9 tools)
+## Browse Document Store
 
 > Treat MySQL like a NoSQL document database (MySQL 5.7+).
 
@@ -108,7 +108,7 @@
 
 ---
 
-## Browse Text Processing (6 tools)
+## Browse Text Processing
 
 | Tool                      | Description               |
 | ------------------------- | ------------------------- |
@@ -121,7 +121,7 @@
 
 ---
 
-## Browse FULLTEXT Search (5 tools)
+## Browse FULLTEXT Search
 
 | Tool                     | Description                                                       |
 | ------------------------ | ----------------------------------------------------------------- |
@@ -133,7 +133,7 @@
 
 ---
 
-## Browse Spatial / GIS (12 tools)
+## Browse Spatial / GIS
 
 | Tool                            | Description                        |
 | ------------------------------- | ---------------------------------- |
@@ -152,7 +152,7 @@
 
 ---
 
-## Browse Statistics (20 tools)
+## Browse Statistics
 
 | Tool                        | Description                           |
 | --------------------------- | ------------------------------------- |
@@ -179,7 +179,7 @@
 
 ---
 
-## Browse Performance (11 tools)
+## Browse Performance
 
 | Tool                            | Description                                                           |
 | ------------------------------- | --------------------------------------------------------------------- |
@@ -197,7 +197,7 @@
 
 ---
 
-## Browse Optimization (4 tools)
+## Browse Optimization
 
 | Tool                         | Description                                        |
 | ---------------------------- | -------------------------------------------------- |
@@ -208,7 +208,7 @@
 
 ---
 
-## Browse Admin (9 tools)
+## Browse Admin
 
 | Tool                   | Description                                                                   |
 | ---------------------- | ----------------------------------------------------------------------------- |
@@ -224,7 +224,7 @@
 
 ---
 
-## Browse Security (9 tools)
+## Browse Security
 
 | Tool                               | Description                                        |
 | ---------------------------------- | -------------------------------------------------- |
@@ -240,7 +240,7 @@
 
 ---
 
-## Browse Roles (8 tools)
+## Browse Roles
 
 > MySQL 8.0+ Role Management
 
@@ -257,7 +257,7 @@
 
 ---
 
-## Browse Monitoring (7 tools)
+## Browse Monitoring
 
 | Tool                       | Description                                         |
 | -------------------------- | --------------------------------------------------- |
@@ -271,7 +271,7 @@
 
 ---
 
-## Browse sys Schema (8 tools)
+## Browse sys Schema
 
 | Tool                          | Description                 |
 | ----------------------------- | --------------------------- |
@@ -286,7 +286,7 @@
 
 ---
 
-## Browse Backup (7 tools)
+## Browse Backup
 
 | Tool                         | Description                                                         |
 | ---------------------------- | ------------------------------------------------------------------- |
@@ -300,7 +300,7 @@
 
 ---
 
-## Browse Replication (5 tools)
+## Browse Replication
 
 | Tool                    | Description               |
 | ----------------------- | ------------------------- |
@@ -312,7 +312,7 @@
 
 ---
 
-## Browse Cluster (10 tools)
+## Browse Cluster
 
 > Group Replication / InnoDB Cluster
 
@@ -331,7 +331,7 @@
 
 ---
 
-## Browse Partitioning (4 tools)
+## Browse Partitioning
 
 | Tool                         | Description           |
 | ---------------------------- | --------------------- |
@@ -342,7 +342,7 @@
 
 ---
 
-## Browse Events (6 tools)
+## Browse Events
 
 > MySQL Event Scheduler
 
@@ -357,7 +357,7 @@
 
 ---
 
-## Browse MySQL Router (9 tools)
+## Browse MySQL Router
 
 > **Note:** Requires MySQL Router 8.0.17+ with REST API enabled. For InnoDB Cluster deployments, the cluster must be running for REST API authentication. See [MySQL-Router](MySQL-Router).
 
@@ -377,7 +377,7 @@
 
 ---
 
-## Browse ProxySQL (11 tools)
+## Browse ProxySQL
 
 > **Note:** Requires access to ProxySQL admin interface. See [ProxySQL](ProxySQL).
 
@@ -397,7 +397,7 @@
 
 ---
 
-## Browse MySQL Shell (10 tools)
+## Browse MySQL Shell
 
 > **Note:** Requires MySQL Shell 8.0+ installed. See [MySQL-Shell](MySQL-Shell).
 
@@ -416,7 +416,7 @@
 
 ---
 
-## Browse Vector (11 tools)
+## Browse Vector
 
 > Vector embeddings, KNN search, and hybrid search (MySQL 9.0+)
 
@@ -436,7 +436,7 @@
 
 ---
 
-## Browse Introspection (6 tools)
+## Browse Introspection
 
 > We provide pre-flight analysis, relationship mapping, and constraint validation tools to ensure safe schema modifications.
 
@@ -451,7 +451,7 @@
 
 ---
 
-## Browse Migration (6 tools)
+## Browse Migration
 
 > We built an integrated schema versioning and deployment tracker directly into the MCP server.
 
@@ -466,7 +466,7 @@
 
 ---
 
-## Review Code Mode (1 tool)
+## Review Code Mode
 
 > Execute JavaScript in a worker-thread sandbox with access to all MySQL tools. Read [Code-Mode](Code-Mode) for API documentation.
 

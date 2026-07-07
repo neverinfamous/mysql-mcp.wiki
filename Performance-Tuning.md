@@ -1,8 +1,8 @@
 # Enterprise Performance Tuning
 
 ![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
-![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-20-purple?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
@@ -47,7 +47,7 @@ The `--tool-filter` CLI flag selectively mounts only needed tools.
 npx -y @neverinfamous/mysql-mcp --tool-filter starter
 ```
 
-*See [[Tool-Filtering]] for the complete list of 28 groups and 16 shortcuts.*
+*See [[Tool-Filtering]] for the complete list of groups and shortcuts.*
 
 ## Maximize Efficiency
 

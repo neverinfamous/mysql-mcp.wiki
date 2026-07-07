@@ -1,8 +1,8 @@
 # Token Optimization: Context-Aware Tooling
 
 ![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
-![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-20-purple?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
@@ -20,7 +20,7 @@
 
 Filter easily using **whitelist mode** — specify the desired group to disable everything else automatically.
 
-**Recommended Default (~43 tools):**
+**Recommended Default:**
 
 ```json
 {
@@ -42,7 +42,7 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
 }
 ```
 
-**Starter + Spatial/GIS (**55** tools):**
+**Starter + Spatial/GIS:**
 ```json
 {
   "mcpServers": {
@@ -107,7 +107,7 @@ This helps automated clients needing minimal capabilities. *Note: Filtering by g
 
 ---
 
-## Browse 16 Curated Tool Groups
+## Browse Curated Tool Groups
 
 Use these meta-groups to instantly load tailored tools for missions. All shortcuts include `codemode`.
 
@@ -132,40 +132,40 @@ Use these meta-groups to instantly load tailored tools for missions. All shortcu
 
 ---
 
-## Browse 28 Tool Groups
+## Browse Tool Groups
 
 If you need fine-grained control, use individual groups:
 
-| Group | Tools | Description |
-|-------|-------|-------------|
-| `core` | 12 | Read/write queries, tables, indexes |
-| `schema` | 11 | Views, procedures, triggers, constraints |
-| `transactions` | 7 | BEGIN, COMMIT, ROLLBACK, savepoints |
-| `json` | 17 | JSON functions + merge, diff, stats |
-| `docstore` | 9 | JSON document collections |
-| `text` | 6 | REGEXP, LIKE, SOUNDEX |
-| `fulltext` | 5 | Natural language search |
-| `spatial` | 12 | Geometry operations, distance, GeoJSON |
-| `stats` | 20 | Statistical analysis, window functions, sampling |
-| `performance` | 11 | EXPLAIN, query analysis, anomaly detection |
-| `optimization` | 4 | Index hints, recommendations |
-| `admin` | 9 | OPTIMIZE, ANALYZE, CHECK, insights |
-| `security` | 9 | Audit, SSL, encryption, masking |
-| `roles` | 8 | MySQL 8.0 role management |
-| `monitoring` | 7 | PROCESSLIST, status variables |
-| `sysschema` | 8 | MySQL sys schema diagnostics |
-| `backup` | 7 | Export, import, mysqldump, audit backups |
-| `replication` | 5 | Master/slave, binlog |
-| `cluster` | 10 | Group Replication, InnoDB Cluster |
-| `partitioning` | 4 | Partition management |
-| `events` | 6 | Event Scheduler management |
-| `router` | 9 | MySQL Router REST API |
-| `proxysql` | 11 | Proxy management |
-| `shell` | 10 | MySQL Shell utilities |
-| `vector` | 11 | Vector embeddings, KNN search, hybrid search |
-| `introspection` | 6 | Dependency graphs, cascade simulation, snapshots |
-| `migration` | 6 | Schema versioning, apply, rollback, history |
-| `codemode` | 1 | Sandboxed code execution |
+| Group | Description |
+|-------|-------------|
+| `core` | Read/write queries, tables, indexes |
+| `schema` | Views, procedures, triggers, constraints |
+| `transactions` | BEGIN, COMMIT, ROLLBACK, savepoints |
+| `json` | JSON functions + merge, diff, stats |
+| `docstore` | JSON document collections |
+| `text` | REGEXP, LIKE, SOUNDEX |
+| `fulltext` | Natural language search |
+| `spatial` | Geometry operations, distance, GeoJSON |
+| `stats` | Statistical analysis, window functions, sampling |
+| `performance` | EXPLAIN, query analysis, anomaly detection |
+| `optimization` | Index hints, recommendations |
+| `admin` | OPTIMIZE, ANALYZE, CHECK, insights |
+| `security` | Audit, SSL, encryption, masking |
+| `roles` | MySQL 8.0 role management |
+| `monitoring` | PROCESSLIST, status variables |
+| `sysschema` | MySQL sys schema diagnostics |
+| `backup` | Export, import, mysqldump, audit backups |
+| `replication` | Master/slave, binlog |
+| `cluster` | Group Replication, InnoDB Cluster |
+| `partitioning` | Partition management |
+| `events` | Event Scheduler management |
+| `router` | MySQL Router REST API |
+| `proxysql` | Proxy management |
+| `shell` | MySQL Shell utilities |
+| `vector` | Vector embeddings, KNN search, hybrid search |
+| `introspection` | Dependency graphs, cascade simulation, snapshots |
+| `migration` | Schema versioning, apply, rollback, history |
+| `codemode` | Sandboxed code execution |
 
 ---
 

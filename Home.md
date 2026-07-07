@@ -37,7 +37,7 @@ Engineered for AI autonomy, security, and scalability, this server modernizes da
 | [[Tool-Filtering]] | Reduce tool count for IDE limits                |
 | [[Tools]]             | Complete list of all 200+ tools                  |
 | [[Code-Mode]]      | Sandboxed code execution (`mysql_execute_code`) (Up to 90% token savings) |
-| [[Resources]]      | Database observability (23 resources)           |
+| [[Resources]]      | Database observability resources                |
 | [[Prompts]]        | AI-powered workflows               |
 | [[Audit-Trail]]    | JSONL forensic logging & token metrics          |
 
@@ -48,14 +48,14 @@ Engineered for AI autonomy, security, and scalability, this server modernizes da
 
 ## Leverage Core Features
 
-- **200+ MySQL Tools** across 28 categories (including Code Mode)
+- **200+ MySQL Tools** across categories (including Code Mode)
 - **Deterministic Error Handling** — Errors extend `MySQLMcpError` and return enriched `ErrorResponse` payloads. We prevent raw MCP exceptions.
 - **Adaptive Instruction Architecture** — The system dynamically loads help content based on active tools. This preserves tokens.
 - **Resource Subscriptions** — Native MCP subscriptions deliver real-time schema and status update notifications.
 - **Progress Tracking** — The system emits real-time progress notifications for long-running administrative operations.
 - **Audit Trail & Token Logging** — JSONL forensic logging with pre-mutation snapshots
-- **23 Observability Resources** for database observability
-- **16 Shortcuts** for rapid tool filtering
+- **Observability Resources** for database observability
+- **Shortcuts** for rapid tool filtering
 - **AI-Powered Prompts** for guided workflows
 - **Native Sandbox Isolation** — Code Mode executes within a native isolated-vm V8 instance. It features synchronous callbacks, enforced heap limits, and hard timeouts.
 - **Token-Optimized Payloads** — Tools with large responses offer `summary`, `limit`, and `compact` flags. These drastically reduce token usage.

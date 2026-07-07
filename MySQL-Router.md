@@ -1,11 +1,10 @@
-
 # MySQL Router
 
 ![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 
-![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 
-![Prompts](https://img.shields.io/badge/Prompts-20-purple?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 
@@ -31,7 +30,7 @@
 
  Router REST API typically authenticates against the InnoDB Cluster. Authentication fails with 401 errors if the cluster is down.
 ---
-## Browse Available Tools (9)
+## Browse Available Tools
 
 | Tool | Description | Parameters |
 |------|-------------|------------|

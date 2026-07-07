@@ -1,8 +1,8 @@
 # Architecture
 
 ![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
-![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-20-purple?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
@@ -15,8 +15,8 @@
 - **Leverage OAuth 2.1** for enterprise security.
 
 ## Unlock Core Capabilities
-- **200+ Specialized Tools** distributed across **28 Tool Groups** to handle everything from CRUD to Spatial analysis.
-- **16 Shortcuts** (Tool Filtering) to easily configure context-friendly setups.
+- **200+ Specialized Tools** distributed across **Tool Groups** to handle everything from CRUD to Spatial analysis.
+- **Shortcuts** (Tool Filtering) to easily configure context-friendly setups.
 - **Observability Resources** and **AI-Powered Prompts** to empower proactive agent workflows.
 
 ## Scale Infrastructure Seamlessly

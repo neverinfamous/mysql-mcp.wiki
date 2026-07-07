@@ -1,11 +1,11 @@
 
-# Code Mode (acts as the 28th tool group)
+# Code Mode (acts as an additional tool group)
 
 ![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 
-![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 
-![Prompts](https://img.shields.io/badge/Prompts-20-purple?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 
@@ -48,7 +48,7 @@ return results;
 
 ## Browse API Reference
 
-The `mysql` object exposes all **27** other tool groups via the API:
+The `mysql` object exposes all other tool groups via the API:
 
 | Group | Methods | Example |
 |-------|---------|---------|
@@ -170,7 +170,7 @@ You can run with only Code Mode enabled. This single tool provides access to 200
   }
 }
 ```
-This exposes only `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK. It composes queries and chains operations across all 27 groups. It returns exactly the required data in one execution. This mirrors Cloudflare's Code Mode pattern. It fixes token costs regardless of capability counts.
+This exposes only `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK. It composes queries and chains operations across all groups. It returns exactly the required data in one execution. This mirrors Cloudflare's Code Mode pattern. It fixes token costs regardless of capability counts.
 ---
 ## Explore Related Topics
 

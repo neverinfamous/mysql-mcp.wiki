@@ -1,11 +1,10 @@
-
 # MCP Inspector
 
 ![Tools](https://img.shields.io/badge/Tools-200%2B-blue?style=for-the-badge)
 
-![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 
-![Prompts](https://img.shields.io/badge/Prompts-20-purple?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 
@@ -49,7 +48,7 @@ npx @modelcontextprotocol/inspector http://localhost:3001/sse
 | Tab | Capability |
 |-----|------------|
 | **Tools** | Browse all 200+ tools, view schemas, test with custom inputs |
-| **Resources** | View all 23 observability resource endpoints and their current content |
+| **Resources** | View all observability resource endpoints and their current content |
 | **Prompts** | Test all prompts with custom arguments |
 | **Notifications** | View server logs and notifications in real-time |
 
@@ -59,13 +58,13 @@ npx @modelcontextprotocol/inspector http://localhost:3001/sse
 
 Test with specific tool subsets:
 ```bash
-# Test with starter tools only (43 tools)
+# Test with starter tools only
 npx @modelcontextprotocol/inspector node dist/cli.js \
   --transport stdio \
   --mysql mysql://user:pass@localhost:3306/db \
   --tool-filter "starter"
 
-# Test with DBA Monitoring tools (43 tools)
+# Test with DBA Monitoring tools
 npx @modelcontextprotocol/inspector node dist/cli.js \
   --transport stdio \
   --mysql mysql://user:pass@localhost:3306/db \
