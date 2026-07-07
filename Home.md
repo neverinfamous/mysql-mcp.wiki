@@ -22,7 +22,7 @@ _Enterprise-grade MySQL MCP Server with OAuth 2.1, 200+ Specialized Tools, and C
 
 ## Optimize Database Operations
 
-The Model Context Protocol powers **mysql-mcp**. It delivers deterministic error handling using Zod 4's Standard Schema implementation. It orchestrates 200+ specialized tools seamlessly. This empowers your AI to command databases autonomously. Monitor using 23 observability resources. Navigate via 16 shortcuts. Automate using 19 AI prompts.
+The Model Context Protocol powers **mysql-mcp**. It delivers deterministic error handling using Zod 4's Standard Schema implementation. It orchestrates 200+ specialized tools seamlessly. This empowers your AI to command databases autonomously. Monitor using observability resources. Navigate via 16 shortcuts. Automate using AI prompts.
 
 ## Enhance AI Autonomy
 
@@ -38,7 +38,7 @@ Engineered for AI autonomy, security, and scalability, this server modernizes da
 | [[Tools]]             | Complete list of all 200+ tools                  |
 | [[Code-Mode]]      | Sandboxed code execution (`mysql_execute_code`) (Up to 90% token savings) |
 | [[Resources]]      | Database observability (23 resources)           |
-| [[Prompts]]        | AI-powered workflows (19 prompts)               |
+| [[Prompts]]        | AI-powered workflows               |
 | [[Audit-Trail]]    | JSONL forensic logging & token metrics          |
 
 ## Deploy Instantly
@@ -56,7 +56,7 @@ Engineered for AI autonomy, security, and scalability, this server modernizes da
 - **Audit Trail & Token Logging** — JSONL forensic logging with pre-mutation snapshots
 - **23 Observability Resources** for database observability
 - **16 Shortcuts** for rapid tool filtering
-- **19 AI-Powered Prompts** for guided workflows
+- **AI-Powered Prompts** for guided workflows
 - **Native Sandbox Isolation** — Code Mode executes within a native isolated-vm V8 instance. It features synchronous callbacks, enforced heap limits, and hard timeouts.
 - **Token-Optimized Payloads** — Tools with large responses offer `summary`, `limit`, and `compact` flags. These drastically reduce token usage.
 - **Tool Filtering Shortcuts** (starter, dev-power, dba-monitor, etc.)

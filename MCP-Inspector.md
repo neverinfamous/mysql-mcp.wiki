@@ -5,7 +5,7 @@
 
 ![Resources](https://img.shields.io/badge/Resources-23-green?style=for-the-badge)
 
-![Prompts](https://img.shields.io/badge/Prompts-19-purple?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-20-purple?style=for-the-badge)
 <br>
 ![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
 
@@ -50,7 +50,7 @@ npx @modelcontextprotocol/inspector http://localhost:3001/sse
 |-----|------------|
 | **Tools** | Browse all 200+ tools, view schemas, test with custom inputs |
 | **Resources** | View all 23 observability resource endpoints and their current content |
-| **Prompts** | Test all 19 prompts with custom arguments |
+| **Prompts** | Test all prompts with custom arguments |
 | **Notifications** | View server logs and notifications in real-time |
 
 ---
