@@ -94,6 +94,23 @@ The server automatically injects TypeScript definitions. This enables rich Intel
 
 ### Introspect Runtime Schemas
 
+Agents can dynamically introspect the database schema during Code Mode execution. Use this to discover tables, columns, and relationships before constructing complex queries:
+
+```javascript
+// Discover schema dynamically
+const schema = await mysql.core.listTables();
+const tableDetails = await mysql.core.describeTable(schema.tables[0].name);
+
+// Alternatively, query INFORMATION_SCHEMA directly
+const keys = await mysql.core.readQuery(`
+  SELECT COLUMN_NAME, REFERENCED_TABLE_NAME 
+  FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE 
+  WHERE TABLE_NAME = '${schema.tables[0].name}'
+`);
+```
+
+### Maximize Token Efficiency
+
 Code Mode replaces multiple sequential tool calls with one execution:
 
 | Approach | Tool Calls | Typical Tokens |
