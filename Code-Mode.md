@@ -9,11 +9,7 @@
 
 ## 💎 Enterprise-Grade Value Proposition
 
-- **Optimize AI Context Windows**: Consolidate complex database workflows using Code Mode to significantly improve token efficiency.
-- **Streamline Agent Deployments**: Integrate AI safely using zero-trust telemetry and strict execution boundaries.
-- **Enable Autonomous Operations**: Provide intelligent agents with granular, schema-enforced database capabilities.
-- **Scale Reliably**: Support high-throughput agent concurrency with robust connection pooling.
-- **Secure Transactions**: Protect your infrastructure with native OAuth authentication and sandboxed execution.
+Code Mode (`mysql_execute_code`) provides a secure, isolated JavaScript sandbox designed to minimize token usage and execute multi-step database workflows in a single agent step.
 
 ---
 ## Empower AI Agents
@@ -161,7 +157,7 @@ You can run with only Code Mode enabled. This single tool provides access to an 
   }
 }
 ```
-This exposes only `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK. It composes queries and chains operations across all groups. It returns exactly the required data in one execution. This mirrors standard serverless edge execution patterns. It fixes token costs regardless of capability counts.
+This exposes only `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK, composing queries and chaining operations across all tool groups. By returning exactly the required data in one execution, this mirrors standard serverless edge execution patterns and fixes token costs regardless of capability counts.
 ---
 ## Explore Related Topics
 

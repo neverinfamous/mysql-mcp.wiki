@@ -1,12 +1,6 @@
 # Token Optimization: Context-Aware Tooling
 
-![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
-![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
-<br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
-![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, and strict execution boundaries. [Read the full value proposition](Home).
+> Optimize your token budget by curating tool sets specific to the agent's current mission.
 
 ---
 
@@ -103,26 +97,12 @@ This helps automated clients needing minimal capabilities. *Note: Filtering by g
 
 ## Curated Tool Presets
 
-Use these meta-groups to instantly load tailored tools for missions. All shortcuts include `codemode`.
+Use meta-groups to instantly load tailored tools for missions. Direct your agent to run the `mysql_tool_index` prompt or use `--help` for the full, current list of shortcuts.
 
-| Shortcut | Included Groups |
-|----------|-----------------|
-| `starter` | `core`, `json`, `transactions`, `text`, `codemode` |
-| `essential` | `core`, `transactions`, `codemode` |
-| `dev-power` | `core`, `schema`, `performance`, `fulltext`, `transactions`, `codemode` |
-| `dev-analytics` | `core`, `stats`, `performance`, `codemode` |
-| `ai-data-nosql` | `core`, `json`, `docstore`, `codemode` |
-| `ai-search` | `core`, `text`, `fulltext`, `vector`, `codemode` |
-| `ai-spatial` | `core`, `spatial`, `transactions`, `codemode` |
-| `ai-vector` | `core`, `vector`, `fulltext`, `codemode` |
-| `dba-monitor`* | `core`, `monitoring`, `performance`, `sysschema`, `optimization`, `codemode` |
-| `dba-manage` | `core`, `admin`, `backup`, `replication`, `partitioning`, `events`, `codemode` |
-| `dba-secure` | `core`, `security`, `roles`, `transactions`, `codemode` |
-| `dba-schema` | `core`, `schema`, `introspection`, `migration`, `codemode` |
-| `base-relational` | `core`, `transactions`, `text`, `schema`, `codemode` |
-| `base-analytics` | `core`, `stats`, `events`, `codemode` |
-| `base-nosql` | `core`, `docstore`, `spatial`, `vector`, `codemode` |
-| `ecosystem` | `router`, `proxysql`, `shell`, `cluster`, `codemode` |
+**Prominent Examples:**
+- **`starter`**: The recommended default (Core CRUD, JSON, text, and Code Mode).
+- **`dba-monitor`**: Tailored for operations (Performance, monitoring, sysschema, optimization, and Code Mode).
+- **`ai-search`**: Tailored for search agents (Text, fulltext, vector, and Code Mode).
 
 > **\* Note on `dba-monitor`:** While these tools are designed for active agentic troubleshooting, baseline continuous monitoring should be offloaded to Prometheus/Grafana.
 
@@ -130,38 +110,12 @@ Use these meta-groups to instantly load tailored tools for missions. All shortcu
 
 ## Available Tool Groups
 
-If you need fine-grained control, use individual groups:
+If you need fine-grained control, use individual groups. Run `--help` or the `mysql_tool_index` prompt for the complete current mapping.
 
-| Group | Description |
-|-------|-------------|
-| `core` | Read/write queries, tables, indexes |
-| `schema` | Views, procedures, triggers, constraints |
-| `transactions` | BEGIN, COMMIT, ROLLBACK, savepoints |
-| `json` | JSON functions + merge, diff, stats |
-| `docstore` | JSON document collections |
-| `text` | REGEXP, LIKE, SOUNDEX |
-| `fulltext` | Natural language search |
-| `spatial` | Geometry operations, distance, GeoJSON |
-| `stats` | Statistical analysis, window functions, sampling |
-| `performance` | EXPLAIN, query analysis, anomaly detection |
-| `optimization` | Index hints, recommendations |
-| `admin` | OPTIMIZE, ANALYZE, CHECK, insights |
-| `security` | Audit, SSL, encryption, masking |
-| `roles` | MySQL role management |
-| `monitoring` | PROCESSLIST, status variables |
-| `sysschema` | MySQL sys schema diagnostics |
-| `backup` | Export, import, mysqldump, audit backups |
-| `replication` | Master/slave, binlog |
-| `cluster` | Group Replication, InnoDB Cluster |
-| `partitioning` | Partition management |
-| `events` | Event Scheduler management |
-| `router` | MySQL Router REST API |
-| `proxysql` | Proxy management |
-| `shell` | MySQL Shell utilities |
-| `vector` | Vector embeddings, KNN search, hybrid search |
-| `introspection` | Dependency graphs, cascade simulation, snapshots |
-| `migration` | Schema versioning, apply, rollback, history |
-| `codemode` | Sandboxed code execution |
+**Prominent Categories:**
+- **Query & Data (`core`, `json`, `text`)**: Foundational read/write capabilities and formatting.
+- **Admin & Ops (`admin`, `performance`, `sysschema`)**: Advanced diagnostics and optimization.
+- **Ecosystem (`proxysql`, `router`, `cluster`)**: Fleet management and routing capabilities.
 
 ---
 

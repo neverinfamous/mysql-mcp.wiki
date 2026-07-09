@@ -6,7 +6,7 @@
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, and strict execution boundaries. [Read the full value proposition](Home).
+mysql-mcp equips your AI agents with a comprehensive, schema-enforced suite of database capabilities across 15+ specialized categories. [Read the full value proposition](Home).
 
 ---
 
@@ -464,11 +464,11 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ## Code Mode Sandbox
 
-> Execute JavaScript in a worker-thread sandbox with access to all MySQL tools. Read [Code-Mode](Code-Mode) for API documentation.
+> Execute JavaScript in a native isolated-vm V8 instance with access to all MySQL tools. Read [Code-Mode](Code-Mode) for API documentation.
 
 | Tool                 | Description                                                          |
 | -------------------- | -------------------------------------------------------------------- |
-| `mysql_execute_code` | Execute code with access to all `mysql.*` APIs. 70-90% token savings |
+| `mysql_execute_code` | Execute code with access to all `mysql.*` APIs. Up to 90% token savings |
 
 ---
 

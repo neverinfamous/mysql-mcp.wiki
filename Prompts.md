@@ -1,62 +1,18 @@
 # Workflow Automation: Available Prompts
 
-![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
-![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
-<br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
-![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-
-mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, and strict execution boundaries. [Read the full value proposition](Home).
+> Accelerate your workflows with context-injected, ready-to-use prompts for common database scenarios.
 
 ---
 
 ## ⚡ Instant Workflows: Available Prompts
 
-### Core Prompts: Essential Automation
+The server provides numerous built-in prompts to instantly bootstrap complex tasks. Direct your agent to run the `mysql_tool_index` prompt or use the CLI `--help` for the complete current list.
 
-| Prompt | Description |
-|--------|-------------|
-| `mysql_query_builder` | Construct SQL queries with security best practices |
-| `mysql_schema_design` | Design table schemas with indexes and relationships |
-| `mysql_performance_analysis` | Analyze slow queries with optimization recommendations |
-| `mysql_migration` | Generate migration scripts with rollback options |
+### Prominent Categories
 
-### Lazy Hydration Prompts: Instant Access
-
-| Prompt | Description |
-|--------|-------------|
-| `mysql_tool_index` | Show all available tools organized by category |
-| `mysql_quick_query` | Shortcut for running queries |
-| `mysql_quick_schema` | Shortcut for exploring database schema |
-
-### Health & Ops: Proactive Diagnostics
-
-| Prompt | Description |
-|--------|-------------|
-| `mysql_database_health_check` | Comprehensive database health assessment |
-| `mysql_backup_strategy` | Enterprise backup planning with RTO/RPO |
-| `mysql_index_tuning` | Index analysis and optimization workflow |
-| `mysql_sys_schema_guide` | sys schema usage and diagnostics |
-
-### Setup Guides: Expert Configurations
-
-| Prompt | Description |
-|--------|-------------|
-| `mysql_setup_router` | MySQL Router configuration guide |
-| `mysql_setup_proxysql` | ProxySQL configuration guide |
-| `mysql_setup_replication` | Replication setup guide |
-| `mysql_setup_shell` | MySQL Shell usage guide |
-| `mysql_setup_events` | Event Scheduler setup guide |
-| `mysql_setup_spatial` | Spatial/GIS data setup guide |
-| `mysql_setup_cluster` | InnoDB Cluster/Group Replication guide |
-| `mysql_setup_docstore` | Document Store / X DevAPI guide |
-
-### Developer & Contributor
-
-| Prompt | Description |
-|--------|-------------|
-| `mysql_mcp_heal` | Guide for modifying the codebase to prevent and heal LLM hallucinations |
+- **Core Workflows**: Essential automation (e.g., `mysql_query_builder`, `mysql_schema_design`).
+- **Health & Ops**: Proactive diagnostics (e.g., `mysql_database_health_check`, `mysql_sysschema_guide`).
+- **Setup Guides**: Expert configurations (e.g., `mysql_setup_replication`, `mysql_setup_proxysql`).
 
 ---
 
@@ -104,9 +60,9 @@ Index optimization workflow:
 - Detect duplicate indexes
 - EXPLAIN analysis for optimization
 
-### mysql_sys_schema_guide
+### mysql_sysschema_guide
 
-Diagnostics using the MySQL sys schema:
+Diagnostics using the MySQL sysschema:
 - Analyze I/O usage
 - Find most expensive statements
 - Check for full table scans

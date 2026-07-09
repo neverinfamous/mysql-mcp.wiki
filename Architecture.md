@@ -6,7 +6,7 @@
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, and strict execution boundaries. [Read the full value proposition](Home).
+mysql-mcp provides a robust, modular foundation designed for scalability, zero-trust telemetry, and secure AI agent orchestration. [Read the full value proposition](Home).
 
 ## Unlock Core Capabilities
 - **Specialized Tool Library** distributed across **Tool Groups** to handle CRUD and spatial analysis.
@@ -14,7 +14,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 - **Observability Resources** and **AI-Powered Prompts** to support agent workflows.
 
 ## Scale Infrastructure Seamlessly
-- **Code Mode (`mysql_execute_code`)**: Advanced sandbox for multi-step data manipulation executing securely within an isolated V8 sandbox inside the MCP server without round trips. This delivers cost savings and reduces error points. It includes configurable payload caps and rate limiting.
+- **Code Mode (`mysql_execute_code`)**: Advanced sandbox for multi-step data manipulation executing securely within a native isolated-vm V8 instance inside the MCP server without round trips. This delivers cost savings and reduces error points. It includes configurable payload caps and rate limiting.
 - **Supported Transports**: Switch between `stdio`, `http` (Streamable HTTP `/mcp`), and `sse` (Legacy `/sse`).
 - **Observability & Telemetry**: Native Prometheus `/metrics` export on HTTP transport for pre-configured Grafana dashboards.
 - **Authentication**: We support Simple Bearer Tokens or full OAuth (RFC 9728/8414) via OIDC-compliant Enterprise Identity Providers.

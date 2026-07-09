@@ -75,7 +75,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 | `MYSQLSH_TIMEOUT` | `300000` | Command timeout in milliseconds (5 min) |
 | `MYSQL_X_PORT` | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 
-> ⚠️ **Warning:** If your shell operations are expected to exceed the default HTTP request timeout, increase `MCP_REQUEST_TIMEOUT` to prevent dropped connections.
+> ⚠️ **Warning:** If your shell operations are expected to exceed the default HTTP request timeout, increase `MCP_REQUEST_TIMEOUT` to prevent dropped connections. When running heavy HTTP migrations, explicitly align `MCP_REQUEST_TIMEOUT` with `MYSQLSH_TIMEOUT`.
 >
 > ⚠️ **MySQL Shell commands execute as subprocesses.** Ensure proper file permissions. Configure `--allowed-io-roots` to permit sandbox access.
 ---

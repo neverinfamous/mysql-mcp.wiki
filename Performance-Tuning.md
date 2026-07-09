@@ -1,12 +1,6 @@
 # Performance Tuning
 
-![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
-![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
-<br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
-![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, and strict execution boundaries. [Read the full value proposition](Home).
+> Maximize agent throughput with Code Mode token savings, connection pool tuning, and sysschema diagnostics.
 
 ---
 
@@ -19,7 +13,7 @@ The `mysql2` connection pool configuration directly impacts concurrent tool exec
 | Parameter | Default | CLI | Environment Variable | Effect |
 | --- | --- | --- | --- | --- |
 | `connectionLimit` | 10 | `--pool-size` | `MYSQL_POOL_SIZE` | Max simultaneous connections |
-| `acquireTimeout` | 30000 ms | `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | How long to wait for a free connection |
+| `acquireTimeout` | configurable connection timeout | `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | How long to wait for a free connection |
 | `queueLimit` | 0 (∞) | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | Max requests waiting in queue |
 
 ### Guidance
@@ -37,10 +31,7 @@ Exposing all tools to an LLM increases the system prompt payload. This costs mor
 
 The `--tool-filter` CLI flag selectively mounts only needed tools.
 
-- **No filter:** High latency, high token cost. Exceeds IDE limits.
-- **`starter`:** Recommended default. Core CRUD, JSON, text, and Code Mode.
-- **`dba-monitor`:** For operations/DBA agents. Performance, monitoring, sys schema, optimization.
-- **`codemode`:** Streamlined profile. One tool with full database API access.
+Avoid mounting all tools, as it incurs high latency and token costs. Use presets like `starter` or `dba-monitor` to streamline the agent's context.
 
 ```bash
 # Mount only the tools your agent needs
@@ -81,7 +72,7 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 | `mysql_optimizer_trace` | Trace optimizer decisions for a specific query |
 | `mysql_index_recommendation` | Suggest missing indexes based on query patterns. Supports database-wide audits |
 | `mysql_buffer_pool_stats` | Monitor InnoDB buffer pool hit rates and memory usage |
-| `mysql_sys_*` | Expose MySQL `sys` schema diagnostics (redundant indexes, unused indexes, statement analysis) |
+| `mysql_sys_*` | Expose MySQL `sysschema` diagnostics (redundant indexes, unused indexes, statement analysis) |
 
 ### Follow the Workflow
 

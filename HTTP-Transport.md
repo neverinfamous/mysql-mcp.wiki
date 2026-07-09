@@ -161,11 +161,11 @@ The HTTP server applies three timeout layers to prevent slow-connection DoS atta
 The HTTP transport enforces strict session lifecycle management to prevent memory leaks:
 - **Idle TTL:** Configurable via environment variables with sensible defaults. The server terminates idle sessions.
 - **Absolute TTL:** Configurable via environment variables with sensible defaults. Hard limit for any session duration.
-- **Reaper Interval:** 1 minute. A background sweep cleans up orphaned sessions. In-flight requests protect sessions from early termination.
+- **Reaper Interval:** Configurable via environment variables with sensible defaults. A background sweep cleans up orphaned sessions. In-flight requests protect sessions from early termination.
 
 ### Configure CORS
 
-We hardcode CORS to allow all origins (`*`) for easy web-based client connections. We do not yet support restricting origins via CLI flags.
+We hardcode CORS to allow all origins (`*`). This permissiveness defaults to internal routing for seamless orchestrator integration. In production, CORS should be secured at the reverse proxy. We do not yet support restricting origins via CLI flags.
 
 ### Enable Trust Proxy
 
@@ -237,6 +237,8 @@ MYSQL_DATABASE=production
 | `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | `30000` | Connection pool timeout in ms |
 | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | `0` | Connection pool queue limit |
 | — | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
+| — | `CODEMODE_RATE_LIMIT_MAX` | `60` | Custom Code Mode execution rate limit |
+| — | `MCP_MAX_BODY_SIZE` | — | Maximum request body size in bytes |
 | — | `MCP_REQUEST_TIMEOUT` | `120000` | Global request timeout in ms |
 | — | `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
 | — | `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms |

@@ -1,12 +1,6 @@
 # 📡 Database Telemetry: Autonomous Resources
 
-![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
-![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
-<br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
-![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, and strict execution boundaries. [Read the full value proposition](Home).
+> Subscribe to real-time database telemetry and autonomously monitor health, performance, and schema changes.
 
 ## Real-Time Autonomous Telemetry
 
@@ -32,130 +26,23 @@ Show me any locking issues
 
 The server supports the MCP `resources/subscribe` feature. Clients receive real-time notifications when data changes.
 
-### Review Subscribable URIs
-
-| URI Pattern | Event Trigger |
-|-------------|---------------|
-| `mysql://schema` | Any DDL change (CREATE, ALTER, DROP) across the database |
-| `mysql://tables` | Any DDL change affecting table structures |
-| `mysql://table/{name}` | DDL changes affecting a specific table |
-| `mysql://health` | Periodic health status updates |
+**Prominent Subscribable URIs:**
+- `mysql://schema`: Any DDL change across the database.
+- `mysql://health`: Periodic health status updates.
 
 *Note: Tool executions detect changes. External changes bypassing the MCP server delay notifications.*
-
-*Note: Other resources listed below are query-only and do not trigger real-time subscription events.*
+*Note: Run the `mysql_tool_index` prompt or the CLI `--help` command for the full list of supported resources.*
 
 ---
 
 ## Resource Metrics Reference
 
-### mysql://schema
+The server exposes detailed telemetry through standard MCP resources. Use the `mysql_tool_index` prompt or check `--help` for the full, current list.
 
-Comprehensive database schema metadata:
-- Database default character sets and collations
-- Active strict modes and SQL modes
-
-### mysql://tables
-
-Table overview metrics:
-- Total table count and data size footprint
-- Average row lengths and row counts
-- Estimated index sizes
-### mysql://capabilities
-
-Shows server information and MCP server capabilities:
-- MySQL version and supported features
-- JSON support, FULLTEXT, partitioning availability
-- All tool groups and meta-groups with tool counts
-
-### mysql://health
-
-Comprehensive health dashboard:
-- Connection pool utilization and thread activity
-- Buffer pool hit ratio and memory usage
-- Slow query count
-- Query mix (SELECT/INSERT/UPDATE/DELETE counts)
-
-### mysql://performance
-
-Query performance insights:
-- Total queries and slow query count
-- Temporary tables to disk ratio
-- Full table scan percentage
-- Top queries by execution time (if performance_schema enabled)
-- Handler statistics (index reads vs table scans)
-
-### mysql://indexes
-
-Index analysis:
-- All indexes with cardinality and type
-- Unused indexes (never scanned)
-- Potential duplicate/redundant indexes
-
-### mysql://replication
-
-Replication monitoring:
-- Server role (source, replica, standalone)
-- Binary log position
-- Replica I/O and SQL thread status
-- Seconds behind source (replication lag)
-- GTID configuration
-
-### mysql://innodb
-
-InnoDB engine metrics:
-- Buffer pool size and hit ratio
-- Page statistics (total, free, dirty)
-- Row operations (reads, inserts, updates, deletes)
-- I/O statistics
-
-### mysql://cluster
-
-Group Replication & InnoDB Cluster status:
-- Member state (ONLINE, RECOVERING)
-- Primary/Secondary check
-- Cluster topology
-
-### mysql://sysschema
-
-High-level performance summary from sys schema:
-- Top I/O users
-- Worst performing statements
-- Host summary
-
-### mysql://locks
-
-Lock contention analysis:
-- Currently blocked transactions
-- Blocking transaction ID and query
-- Wait duration
-
-### mysql://events
-
-Event Scheduler status and scheduled events:
-- Scheduler ON/OFF status
-- List of scheduled events and their definitions
-- Last execution times and statuses
-
-### mysql://spatial
-
-Spatial columns and indexes:
-- Table columns with spatial data types
-- SRID configurations
-- Spatial indexes presence
-
-### mysql://docstore
-
-Document Store collections:
-- JSON collection list
-- Collection metadata and sizes
-- Document count estimates
-
-### mysql://insights
-
-Business insights and operational knowledge:
-- Persistent insights you append via `mysql_append_insight`
-- Contextual memory for multi-session tasks
+**Prominent Categories:**
+- **Database & Schema**: Overview of structures and tables (e.g., `mysql://schema`, `mysql://tables`).
+- **Performance & Health**: Active diagnostics and query insights (e.g., `mysql://health`, `mysql://performance`, `mysql://sysschema`).
+- **Replication & Topology**: Cluster and slave telemetry (e.g., `mysql://replication`, `mysql://cluster`).
 
 ---
 

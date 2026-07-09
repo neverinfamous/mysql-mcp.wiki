@@ -13,7 +13,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 ## Get Started Quickly
 ```bash
 # Launch Inspector with mysql-mcp
-npx @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
+npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
   --mysql mysql://user:password@localhost:3306/database
 ```
@@ -25,7 +25,7 @@ Open **http://localhost:5173** in your browser.
 npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 
 # In a separate terminal, launch the Inspector pointing to the SSE endpoint:
-npx @modelcontextprotocol/inspector http://localhost:3001/sse
+npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
 ```
 
 > **Note:** When testing the HTTP transport, the `/metrics` endpoint also becomes available on the server for Prometheus scraping.
@@ -48,13 +48,13 @@ npx @modelcontextprotocol/inspector http://localhost:3001/sse
 Test with specific tool subsets:
 ```bash
 # Test with starter tools only
-npx @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
+npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
   --mysql mysql://user:pass@localhost:3306/db \
   --tool-filter "starter"
 
 # Test with DBA Monitoring tools
-npx @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
+npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
   --mysql mysql://user:pass@localhost:3306/db \
   --tool-filter "dba-monitor"
@@ -73,7 +73,7 @@ This makes configuring clients like Cursor or Claude Desktop easy.
 
 ```bash
 # Start Inspector in Docker
-docker run --rm --network host ghcr.io/modelcontextprotocol/inspector:latest
+docker run --rm -p 5173:5173 ghcr.io/modelcontextprotocol/inspector:latest
 # Then configure it to connect to your mysql-mcp instance
 ```
 
@@ -93,7 +93,7 @@ If you are developing the server locally, you can run the inspector directly aga
 ```bash
 cd /path/to/mysql-mcp
 pnpm run build
-npx @modelcontextprotocol/inspector node dist/cli.js \
+npx -y @modelcontextprotocol/inspector node dist/cli.js \
   --transport stdio \
   --mysql mysql://user:password@localhost:3306/database
 ```

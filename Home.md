@@ -22,11 +22,11 @@ _Enterprise-grade MySQL MCP Server with OAuth, Extensive Specialized Tool Librar
 
 ## Optimize Database Operations
 
-The Model Context Protocol powers **mysql-mcp**. It delivers deterministic error handling using Zod's Standard Schema implementation. It orchestrates a comprehensive suite of tools seamlessly. This empowers your AI to command databases autonomously. Monitor using observability resources. Navigate via adaptable tool-filtering shortcuts. Automate using AI prompts.
+The Model Context Protocol powers **mysql-mcp**, delivering deterministic error handling using Zod's Standard Schema implementation. It seamlessly orchestrates a comprehensive suite of tools, empowering your AI to command databases autonomously. Monitor using observability resources, navigate via adaptable tool-filtering shortcuts, and automate using AI prompts.
 
 ## Enhance AI Autonomy
 
-Engineered for AI autonomy, security, and scalability, this server modernizes database operations and empowers AI agents with enterprise-grade capabilities. Minimize token overhead. Execute multi-step operations via V8 isolation. Lock down your infrastructure using OAuth authentication.
+Engineered for AI autonomy, security, and scalability, this server modernizes database operations and empowers AI agents with enterprise-grade capabilities. Minimize token overhead, execute multi-step operations via V8 isolation, and lock down your infrastructure using OAuth authentication.
 
 ## Access Quick Links
 

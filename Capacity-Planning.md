@@ -1,12 +1,6 @@
 # Scale Enterprise Workloads
 
-![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
-![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
-<br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
-![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, and strict execution boundaries. [Read the full value proposition](Home).
+> Plan your MCP deployment for enterprise scale with connection pooling, token optimization, and intelligent schema caching.
 
 ## 1. Scale Connection Pooling
 
@@ -22,11 +16,11 @@ mysql-mcp's vector tools use MySQL's native `VECTOR` columns. They compute dista
 
 MySQL VECTOR columns store embeddings as compact binary arrays (4 bytes per float32 dimension):
 
-| Embedding Model                        | Dimensions | Storage/Row | 100K Rows | 1M Rows |
-| -------------------------------------- | ---------- | ----------- | --------- | ------- |
-| OpenAI `text-embedding-3-small`        | 1536       | ~6 KB       | ~600 MB   | ~6 GB   |
-| OpenAI `text-embedding-3-large`        | 3072       | ~12 KB      | ~1.2 GB   | ~12 GB  |
-| Sentence Transformers `all-MiniLM-L6`  | 384        | ~1.5 KB     | ~150 MB   | ~1.5 GB |
+| Embedding Profile        | Dimensions | Storage/Row | 100K Rows | 1M Rows |
+| ------------------------ | ---------- | ----------- | --------- | ------- |
+| Small Model / Base       | 384        | ~1.5 KB     | ~150 MB   | ~1.5 GB |
+| Medium Model / Standard  | 1536       | ~6 KB       | ~600 MB   | ~6 GB   |
+| Large Model / High-Res   | 3072       | ~12 KB      | ~1.2 GB   | ~12 GB  |
 
 ### Performance Considerations
 
@@ -93,9 +87,9 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 Passing raw results to an LLM context window causes scaling bottlenecks in MCP servers.
 
 - **Code Mode is your primary defense against context bloat:** Use `mysql_execute_code` for data aggregation. Fetching 10,000 rows to find anomalies wastes tokens. Instead, instruct your agent to write a script and process rows inside the V8 sandbox. We enforce strict `isolated-vm` restrictions, payload caps, and rate limits. Return only summaries.
-- **Default limit:** mysql-mcp enforces a default `LIMIT 50` on `mysql_read_query`.
+- **Default limit:** mysql-mcp enforces a configurable default row limit on `mysql_read_query`.
 - **Cursor pagination:** Use the `cursor` parameter for scanning large tables instead of `OFFSET`. `OFFSET 100000` forces MySQL to scan and discard 100,000 rows. Cursor pagination uses keyset ordering. This executes in O(1) time on indexed columns.
-- **Token-saving flags:** Many tools support `compact`, `summary`, and `limit` flags. These reduce YAML encoding overhead. Truncating tools return `limited` and `totalAvailable` flags. This informs agents about capped results.
+- **Token-saving flags:** Many tools support `compact`, `summary`, and `limit` flags. These provide a significant reduction in token overhead. Truncating tools return `limited` and `totalAvailable` flags. This informs agents about capped results.
 
 ---
 
