@@ -131,7 +131,7 @@ docker run -p 3001:3001 \
 | `--config`, `-c`          | —                       | Configuration file path (.yaml or .json)            |
 | `--dump-config`           | —                       | Dump current configuration to stdout and exit       |
 
-| `--transport`, `-t`       | —                       | Transport type: stdio, http, sse (default: stdio)   |
+| `--transport`, `-t`       | —                       | Transport type: stdio, http (unified modern HTTP/SSE), sse (legacy standalone SSE) |
 | `--port`, `-p`            | `MYSQLMCP_PORT`         | HTTP port for http/sse transports                   |
 | `--server-host`           | `MCP_HOST`              | Host to bind HTTP transport to (default: localhost) |
 | `--mysql`, `-m`           | —                       | MySQL connection string                             |
@@ -278,7 +278,7 @@ For security, use environment variables instead of connection strings:
 #### OAuth
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `OAUTH_ENABLED`      | `false`     | Enable OAuth authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
+| `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.1 authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `OAUTH_ISSUER`       | `-` | OAuth issuer URL                   |
 | `OAUTH_AUDIENCE`     | `mysql-mcp-client` | OAuth audience                                                 |
 | `OAUTH_JWKS_URI`     | -           | JWKS URI (auto-discovered)                                     |
@@ -304,8 +304,8 @@ Many tools support optional parameters to reduce response size and token usage:
 
 | Flag | Effect | Tool Groups |
 | --- | --- | --- |
-| `summary: true` | Return parsed metrics or key decisions instead of raw output | monitoring (`innodb_status`), optimization (`optimizer_trace`) |
-| `limit: N` | Cap the number of returned rows/items | sysschema, stats, spatial, security, monitoring (`show_status`, `show_variables`), cluster, docstore |
+| `summary: boolean` | Condense large responses | monitoring (`innodb_status`), optimization (`optimizer_trace`) |
+| `limit` | Cap the number of returned rows/items (max 1000) | sysschema, stats, spatial, security, monitoring (`show_status`, `show_variables`), cluster, docstore |
 | `compact: true` | Omit verbose fields from results | Applicable to tools that return large metadata objects |
 
 > **Tip:** Tools supporting `limit` return `limited` and `totalAvailable` flags. This informs you about truncated results.

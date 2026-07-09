@@ -22,6 +22,7 @@
 - [MySQL Router](MySQL-Router)
 - [ProxySQL](ProxySQL)
 - [MySQL Shell](MySQL-Shell)
+- [Test Ecosystem](Test-Ecosystem)
 - [Strict Schema Boundaries](Schema)
 - [OAuth](OAuth)
 - [Audit Trail](Audit-Trail)
