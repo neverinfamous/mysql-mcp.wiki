@@ -57,7 +57,7 @@ The `mysql` object exposes all other tool groups via the API. (Use `mysql.help()
 Tool names strip prefixes and convert to camelCase. Key exceptions exist:
 - Core tools map to `mysql.core`
 - Shell tools map to `mysql.shell`
-- `mysql_audit_*` tools map to the `mysql.security` group
+- `mysql_audit_*` tools map to logical API groups (e.g., `mysql.backup`, `mysql.admin`), not just `mysql.security`
 
 | Tool Name | API Call |
 |-----------|----------|
@@ -132,7 +132,7 @@ Code Mode replaces multiple sequential tool calls with one execution:
 ---
 ## Use Built-in Shortcuts
 
-The system automatically includes Code Mode in all tool filtering presets. You never need to add it manually. It remains available in every shortcut.
+The system automatically includes Code Mode in all curated shortcuts (meta-groups). When filtering by individual tool groups, it must be added explicitly.
 ---
 ## Deploy Code Mode Only
 

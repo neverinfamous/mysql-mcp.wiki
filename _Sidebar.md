@@ -1,12 +1,12 @@
 
 
-# 🚀 Enterprise-Grade MySQL MCP
+# Enterprise-Grade MySQL MCP
 
 **[🏠 Home](Home)**
 
 ---
 
-### 🚀 Launch Your Setup
+### Launch Your Setup
 
 - [Installation](Installation)
 - [Configuration](Configuration)
@@ -17,7 +17,7 @@
 
 ---
 
-### 🔌 Connect Ecosystem Tools
+### Connect Ecosystem Tools
 
 - [MySQL Router](MySQL-Router)
 - [ProxySQL](ProxySQL)
@@ -29,14 +29,14 @@
 
 ---
 
-### 📊 Scale Your Operations
+### Scale Your Operations
 
 - [Capacity Planning](Capacity-Planning)
 - [Performance Tuning](Performance-Tuning)
 
 ---
 
-### 🔗 Explore External Links
+### Explore External Links
 
 - [🔍 AI Wiki Search](https://search.adamic.tech)
 - [GitHub Repository](https://github.com/neverinfamous/mysql-mcp)

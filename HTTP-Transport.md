@@ -147,20 +147,20 @@ All HTTP responses include the following headers:
 ### Configure Server Timeouts (Slowloris Protection)
 
 > [!WARNING]
-> **Load Balancer Trap:** Set your proxy's idle timeout lower than the server's `keepAliveTimeout` (65,000 ms). Otherwise, the proxy might close active connections. This causes 502 Bad Gateway errors.
+> **Load Balancer Trap:** Set your proxy's idle timeout lower than the server's `keepAliveTimeout` (configurable via environment variables with sensible defaults). Otherwise, the proxy might close active connections. This causes 502 Bad Gateway errors.
 
 The HTTP server applies three timeout layers to prevent slow-connection DoS attacks:
 
 | Timeout            | Value      | Purpose                                         |
 |--------------------|------------|-------------------------------------------------|
-| `requestTimeout`   | 120,000 ms | Maximum time for the entire request lifecycle |
-| `keepAliveTimeout` | 65,000 ms  | Idle time before closing keep-alive connections |
-| `headersTimeout`   | 66,000 ms  | Maximum time to receive complete headers      |
+| `requestTimeout`   | configurable via environment variables with sensible defaults | Maximum time for the entire request lifecycle |
+| `keepAliveTimeout` | configurable via environment variables with sensible defaults | Idle time before closing keep-alive connections |
+| `headersTimeout`   | configurable via environment variables with sensible defaults | Maximum time to receive complete headers      |
 
 ### Manage Session Timeouts
 The HTTP transport enforces strict session lifecycle management to prevent memory leaks:
-- **Idle TTL:** 30 minutes. The server terminates idle sessions.
-- **Absolute TTL:** 24 hours. Hard limit for any session duration.
+- **Idle TTL:** Configurable via environment variables with sensible defaults. The server terminates idle sessions.
+- **Absolute TTL:** Configurable via environment variables with sensible defaults. Hard limit for any session duration.
 - **Reaper Interval:** 1 minute. A background sweep cleans up orphaned sessions. In-flight requests protect sessions from early termination.
 
 ### Configure CORS
@@ -184,7 +184,7 @@ Two layers enforce request body size:
 1. **Content-Length header check** — fast rejection for well-behaved clients
 2. **Streaming byte tracking** — catches missing headers and chunked encoding
 
-Default maximum body size: **1 MB** (1,048,576 bytes).
+Default maximum body size: Configurable via environment variables with sensible defaults.
 ---
 ## Configure Your Server
 

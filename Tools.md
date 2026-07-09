@@ -4,13 +4,13 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
+![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, and strict execution boundaries. [Read the full value proposition](Home).
 
 ---
 
-## Browse Core Database
+## Core Database Operations
 
 | Tool                       | Description                                                                            |
 | -------------------------- | -------------------------------------------------------------------------------------- |
@@ -29,7 +29,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Manage Schemas
+## Schema Management
 
 | Tool                           | Description                  |
 | ------------------------------ | ---------------------------- |
@@ -48,7 +48,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Transactions
+## Transaction Control
 
 | Tool                            | Description                            |
 | ------------------------------- | -------------------------------------- |
@@ -62,7 +62,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse JSON Operations
+## JSON & Document Processing
 
 | Tool                       | Description                            |
 | -------------------------- | -------------------------------------- |
@@ -86,7 +86,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Document Store
+## Document Store
 
 > Treat MySQL like a NoSQL document database (requires Document Store support).
 
@@ -104,7 +104,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Text Processing
+## Text Processing
 
 | Tool                      | Description               |
 | ------------------------- | ------------------------- |
@@ -117,7 +117,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse FULLTEXT Search
+## FULLTEXT Search
 
 | Tool                     | Description                                                       |
 | ------------------------ | ----------------------------------------------------------------- |
@@ -129,7 +129,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Spatial / GIS
+## Spatial / GIS
 
 | Tool                            | Description                        |
 | ------------------------------- | ---------------------------------- |
@@ -148,7 +148,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Statistics
+## Statistics
 
 | Tool                        | Description                           |
 | --------------------------- | ------------------------------------- |
@@ -175,7 +175,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Performance
+## Performance Monitoring
 
 | Tool                            | Description                                                           |
 | ------------------------------- | --------------------------------------------------------------------- |
@@ -193,7 +193,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Optimization
+## Optimization
 
 | Tool                         | Description                                        |
 | ---------------------------- | -------------------------------------------------- |
@@ -204,7 +204,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Admin
+## Database Administration
 
 | Tool                   | Description                                                                   |
 | ---------------------- | ----------------------------------------------------------------------------- |
@@ -220,7 +220,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Security
+## Security
 
 | Tool                               | Description                                        |
 | ---------------------------------- | -------------------------------------------------- |
@@ -236,7 +236,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Roles
+## Role Management
 
 > MySQL Role Management
 
@@ -253,7 +253,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Monitoring
+## Monitoring
 
 | Tool                       | Description                                         |
 | -------------------------- | --------------------------------------------------- |
@@ -267,7 +267,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse sys Schema
+## System Schema Diagnostics
 
 | Tool                          | Description                 |
 | ----------------------------- | --------------------------- |
@@ -282,11 +282,11 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Backup
+## Backup & Restore
 
 | Tool                         | Description                                                         |
 | ---------------------------- | ------------------------------------------------------------------- |
-| `mysql_export_table`         | Export table to SQL/CSV. `limit` parameter (default: 5) |
+| `mysql_export_table`         | Export table to SQL/CSV. Configurable row limit parameter. |
 | `mysql_import_data`          | LOAD DATA INFILE                                                    |
 | `mysql_create_dump`          | mysqldump command generation                                        |
 | `mysql_restore_dump`         | Restore from dump                                                   |
@@ -296,7 +296,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Replication
+## Replication
 
 | Tool                    | Description               |
 | ----------------------- | ------------------------- |
@@ -308,7 +308,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Cluster
+## InnoDB Cluster & Group Replication
 
 > Group Replication / InnoDB Cluster
 
@@ -327,7 +327,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Partitioning
+## Partition Management
 
 | Tool                         | Description           |
 | ---------------------------- | --------------------- |
@@ -338,7 +338,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Events
+## Event Scheduler
 
 > MySQL Event Scheduler
 
@@ -353,7 +353,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse MySQL Router
+## MySQL Router Integration
 
 > **Note:** Requires MySQL Router with REST API enabled. For InnoDB Cluster deployments, the cluster must be running for REST API authentication. See [MySQL-Router](MySQL-Router).
 
@@ -373,7 +373,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse ProxySQL
+## ProxySQL Integration
 
 > **Note:** Requires access to ProxySQL admin interface. See [ProxySQL](ProxySQL).
 
@@ -393,7 +393,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse MySQL Shell
+## MySQL Shell Integration
 
 > **Note:** Requires MySQL Shell installed. See [MySQL-Shell](MySQL-Shell).
 
@@ -412,7 +412,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Vector
+## Vector Search & Embeddings
 
 > Vector embeddings, KNN search, and hybrid search
 
@@ -432,7 +432,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Introspection
+## Schema Introspection
 
 > Pre-flight analysis, relationship mapping, and constraint validation tools are provided to ensure safe schema modifications.
 
@@ -447,7 +447,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Browse Migration
+## Schema Migration
 
 > An integrated schema versioning and deployment tracker is built directly into the MCP server.
 
@@ -462,7 +462,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## Review Code Mode
+## Code Mode Sandbox
 
 > Execute JavaScript in a worker-thread sandbox with access to all MySQL tools. Read [Code-Mode](Code-Mode) for API documentation.
 

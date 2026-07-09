@@ -10,7 +10,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ## ⚙️ Configuration
 
-Activate the Audit Trail by passing appropriate flags when starting `mysql-mcp`:
+Deploy comprehensive forensic visibility by enabling the Audit Trail. Activate it by passing the following flags during server initialization:
 
 - `--audit-log <path>`: Enables the audit log and specifies the file path (e.g., `--audit-log /var/log/mcp-audit.jsonl`).
 - `--audit-backup`: Enables pre-mutation snapshots for DDL changes.

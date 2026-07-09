@@ -10,7 +10,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ---
 
-## 🌊 Connection Pooling
+## Connection Pooling
 
 The `mysql2` connection pool configuration directly impacts concurrent tool execution.
 
@@ -62,7 +62,7 @@ Code Mode (`mysql_execute_code`) provides significant token savings over individ
 ### Decide When to Use Code Mode
 
 - **Multi-step data pipelines:** Query tables and process results in JavaScript.
-- **Token efficiency:** 70–90% token savings. The script returns only the final answer.
+- **Token efficiency:** Up to 90% token savings. The script returns only the final answer.
 - **Performance:** Eliminates network latency of multi-step reasoning loops. The script runs in a V8 isolate.
 - **High Efficiency:** Batching complex data pipelines reduces token usage and overhead.
 
@@ -111,11 +111,11 @@ Our benchmarks confirm microsecond-level overhead on critical paths:
 
 | Area | Key Metric | Notes |
 | --- | --- | --- |
-| Tool dispatch | ~5M+ ops/sec (Map.get lookup) | O(1) hash-based tool resolution |
-| Schema validation | ~200K–500K ops/sec | Depends on schema complexity |
-| Token estimation | ~1M+ ops/sec | Content-type-aware |
-| Code Mode sandbox init | ~2000 ops/sec | isolated-vm cold start |
-| Logger | ~5M+ ops/sec | Zero work when below `minLevel` |
+| Tool dispatch | High-throughput O(1) hash resolution | O(1) hash-based tool resolution |
+| Schema validation | Sub-millisecond validation | Depends on schema complexity |
+| Token estimation | Sub-millisecond validation | Content-type-aware |
+| Code Mode sandbox init | Optimized cold start | isolated-vm cold start |
+| Logger | High-throughput | Zero work when below `minLevel` |
 
 Run `pnpm run bench` locally for full results on your hardware.
 

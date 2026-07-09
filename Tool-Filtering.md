@@ -101,7 +101,7 @@ This helps automated clients needing minimal capabilities. *Note: Filtering by g
 
 ---
 
-## Browse Curated Tool Groups
+## Curated Tool Presets
 
 Use these meta-groups to instantly load tailored tools for missions. All shortcuts include `codemode`.
 
@@ -128,7 +128,7 @@ Use these meta-groups to instantly load tailored tools for missions. All shortcu
 
 ---
 
-## Browse Tool Groups
+## Available Tool Groups
 
 If you need fine-grained control, use individual groups:
 

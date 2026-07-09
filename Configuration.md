@@ -175,6 +175,7 @@ docker run -p 3001:3001 \
 | —                         | `MYSQLSH_PATH`          | Path to MySQL Shell executable                      |
 | —                         | `MYSQL_XPORT`           | MySQL X Protocol port (default 33060)               |
 | —                         | `CODEMODE_ISOLATION`    | Code mode isolation level                           |
+| —                         | `CODEMODE_TIMEOUT_MS`   | Code mode execution timeout in ms                   |
 | —                         | `METADATA_CACHE_TTL_MS` | Cache TTL for schema metadata                       |
 | —                         | `CODE_MODE_MAX_RESULT_SIZE` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 | —                         | `REDIS_URL`             | Redis connection URL (used for rate limiting)       |

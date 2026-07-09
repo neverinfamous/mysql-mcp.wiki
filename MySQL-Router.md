@@ -12,7 +12,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 ---
 ## Check Prerequisites
 
-- **MySQL Router 8.0.17+** with REST API enabled
+- **A recent version of MySQL Router with REST API enabled.**
 - Router REST API credentials (username/password)
 - Network access to Router REST API endpoint (default: HTTPS on port 8443)
 - **For InnoDB Cluster mode:** The cluster must be running for REST API authentication

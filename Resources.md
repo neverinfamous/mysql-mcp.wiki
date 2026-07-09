@@ -28,7 +28,7 @@ Show me any locking issues
 
 ---
 
-## Event-Driven Architecture via Subscriptions
+## Event-Driven Subscriptions
 
 The server supports the MCP `resources/subscribe` feature. Clients receive real-time notifications when data changes.
 
@@ -43,9 +43,11 @@ The server supports the MCP `resources/subscribe` feature. Clients receive real-
 
 *Note: Tool executions detect changes. External changes bypassing the MCP server delay notifications.*
 
+*Note: Other resources listed below are query-only and do not trigger real-time subscription events.*
+
 ---
 
-## Explore Resource Metrics
+## Resource Metrics Reference
 
 ### mysql://schema
 

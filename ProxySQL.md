@@ -4,7 +4,7 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth 2.1](https://img.shields.io/badge/OAuth-2.1-red?style=for-the-badge)
+![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, and strict execution boundaries. [Read the full value proposition](Home).
@@ -23,18 +23,19 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 | Tool                        | Description                                                                                        |
 | --------------------------- | -------------------------------------------------------------------------------------------------- |
-| `proxysql_status`           | Get ProxySQL version, uptime, and runtime stats. `summary` mode                                      |
-| `proxysql_servers`          | List configured backend MySQL servers                                                              |
-| `proxysql_query_rules`      | List query routing rules                                                                           |
-| `proxysql_query_digest`     | Get query digest statistics (top queries)                                                          |
-| `proxysql_connection_pool`  | Get connection pool statistics per server                                                          |
-| `proxysql_users`            | List configured MySQL users                                                                        |
-| `proxysql_global_variables` | Get global variables (mysql-* and admin-*). `limit`, `like` params             |
-| `proxysql_runtime_status`   | Get runtime configuration status. `summary` mode                               |
-| `proxysql_memory_stats`     | Get memory usage metrics.                                                        |
-| `proxysql_commands`         | Execute LOAD/SAVE admin commands                                                                   |
-| `proxysql_process_list`     | Get active sessions                                                                                |
+| `proxysql_status`           | Get ProxySQL version, uptime, and runtime stats.                                                   |
+| `proxysql_servers`          | List configured backend MySQL servers.                                                             |
+| `proxysql_query_rules`      | List query routing rules.                                                                          |
+| `proxysql_query_digest`     | Get query digest statistics (top queries).                                                         |
+| `proxysql_connection_pool`  | Get connection pool statistics per server.                                                         |
+| `proxysql_users`            | List configured MySQL users.                                                                       |
+| `proxysql_global_variables` | Get global variables (mysql-* and admin-*). Supports `like` parameter.                             |
+| `proxysql_runtime_status`   | Get runtime configuration status.                                                                  |
+| `proxysql_memory_stats`     | Get memory usage metrics.                                                                          |
+| `proxysql_commands`         | Execute LOAD/SAVE admin commands.                                                                  |
+| `proxysql_process_list`     | Get active sessions.                                                                               |
 
+💡 **All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 ---
 
 ## Secure Admin Access

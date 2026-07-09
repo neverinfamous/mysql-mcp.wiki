@@ -14,10 +14,10 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 - **Observability Resources** and **AI-Powered Prompts** to support agent workflows.
 
 ## Scale Infrastructure Seamlessly
-- **Code Mode (`mysql_execute_code`)**: Advanced sandbox for multi-step data manipulation natively inside the DB without round trips. This delivers cost savings and reduces error points. It includes configurable payload caps and rate limiting.
+- **Code Mode (`mysql_execute_code`)**: Advanced sandbox for multi-step data manipulation executing securely within an isolated V8 sandbox inside the MCP server without round trips. This delivers cost savings and reduces error points. It includes configurable payload caps and rate limiting.
 - **Supported Transports**: Switch between `stdio`, `http` (Streamable HTTP `/mcp`), and `sse` (Legacy `/sse`).
 - **Observability & Telemetry**: Native Prometheus `/metrics` export on HTTP transport for pre-configured Grafana dashboards.
-- **Authentication**: We support Simple Bearer Tokens or full OAuth (RFC 9728/8414) via Keycloak.
+- **Authentication**: We support Simple Bearer Tokens or full OAuth (RFC 9728/8414) via OIDC-compliant Enterprise Identity Providers.
 
 ## Review Architectural Pillars
 - **Strict Execution Boundaries**: Secure parameters and query aliases at the MCP layer before interacting with the database.

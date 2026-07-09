@@ -12,8 +12,8 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 ## Check Prerequisites
 
-- **Node.js 24+** - Required to run the MCP server and Inspector smoothly.
-- **MySQL 5.7+ or 8.0+** - Connect to enterprise servers. MySQL 9.0+ enables native vector embeddings.
+- **Current Node.js LTS version** - Required to run the MCP server and Inspector smoothly.
+- **MySQL 5.7 or newer (MySQL 9.0+ required for native vector embeddings)** - Connect to enterprise servers.
 - **pnpm** - Package manager
 
 ## Choose Your Installation Method
@@ -76,12 +76,12 @@ Test the server responds to MCP initialization:
 
 **Global Installation (`mysql-mcp`):**
 ```bash
-echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | mysql-mcp --transport stdio --mysql mysql://user:pass@localhost/db
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"latest","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | mysql-mcp --transport stdio --mysql mysql://user:pass@localhost/db
 ```
 
 **Local Installation (`node dist/cli.js`):**
 ```bash
-echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | node dist/cli.js --transport stdio --mysql mysql://user:pass@localhost/db
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"latest","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | node dist/cli.js --transport stdio --mysql mysql://user:pass@localhost/db
 ```
 
 ## Explore Related Topics
