@@ -23,6 +23,12 @@ The `mysql2` connection pool configuration directly impacts concurrent tool exec
 - **Short-lived queries:** If your workload is mostly reads, a pool of 10–15 handles high throughput because connections are returned quickly.
 - **Long-running analytics:** Increase the pool for complex aggregations holding connections. Consider using Code Mode. It batches work into a single connection.
 
+## Distributed Rate Limiting
+
+Configuring `REDIS_URL` synchronizes rate limits across both the HTTP Transport layer and Code Mode, governed by `MCP_RATE_LIMIT_MAX`. Crucially, the system features a graceful fallback to in-memory rate limiting if the Redis instance becomes unavailable.
+
+This distributed rate limiting is an essential safeguard for database resources, ensuring equitable access and uncompromised stability in high-concurrency, multi-agent enterprise environments.
+
 ## Strategize Tool Filtering
 
 Exposing all tools to an LLM increases the system prompt payload. This costs more tokens and slows response time.

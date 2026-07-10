@@ -33,7 +33,7 @@
 ### Scale Your Operations
 
 - [Capacity Planning](Capacity-Planning)
-- [Performance Tuning](Performance-Tuning)
+- [Performance Tuning & Rate Limiting](Performance-Tuning)
 
 ---
 

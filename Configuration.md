@@ -241,7 +241,7 @@ For security, use environment variables instead of connection strings:
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to (Alias: `HOST`)                 |
 | `MYSQLMCP_PORT`      | `3001`      | HTTP port for http/sse transports (Alias: `PORT`)              |
 | `MCP_AUTH_TOKEN`     | -           | Simple bearer token for HTTP authentication                    |
-| `MCP_RATE_LIMIT_MAX` | `100`       | Max HTTP requests per minute per IP address                    |
+| `MCP_RATE_LIMIT_MAX` | `100`       | Max HTTP requests per minute per IP address (requires REDIS_URL for distributed tracking, falls back to in-memory) |
 | `CODEMODE_RATE_LIMIT_MAX` | `60`       | Code Mode executions per minute per IP address (requires REDIS_URL for distributed tracking, falls back to in-memory) |
 | `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |

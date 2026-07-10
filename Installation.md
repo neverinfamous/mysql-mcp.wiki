@@ -6,7 +6,8 @@
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, and strict execution boundaries. [Read the full value proposition](Home).
+![Rate Limiting](https://img.shields.io/badge/Rate-Limiting-yellow?style=for-the-badge)
+mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, Distributed Rate Limiting, and strict execution boundaries. [Read the full value proposition](Home).
 
 ---
 
@@ -14,6 +15,7 @@ mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, a
 
 - **Current Node.js LTS version** - Required to run the MCP server and Inspector smoothly.
 - **MySQL 5.7 or newer (MySQL 9.0+ required for native vector embeddings)** - Connect to enterprise servers.
+- **Redis (Optional)** - Required for distributed rate limiting.
 - **pnpm** - Package manager
 
 ## Choose Your Installation Method
@@ -58,6 +60,8 @@ docker run -i --rm \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
+  -e REDIS_URL=redis://host.docker.internal:6379 \
+  -e MCP_RATE_LIMIT_MAX=100 \
   writenotenow/mysql-mcp:latest \
   --transport stdio
 ```

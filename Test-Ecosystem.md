@@ -41,11 +41,11 @@ This test ecosystem includes only the necessary components to validate the `mysq
 │         │                 │                 │                                │
 │         └────────────┬────┴─────────────────┘                                │
 │                      ▼                                                       │
-│            ┌──────────────────┐           ┌──────────────┐                   │
-│            │   MySQL Router   │           │   ProxySQL   │                   │
-│            │ RW: 6446 RO:6447 │           │ Admin: 6032  │                   │
-│            │ REST API: 8443   │           │ Data:  6033  │                   │
-│            └──────────────────┴───────────┴──────────────┘                   │
+│            ┌──────────────────┐           ┌──────────────┐  ┌──────────────┐ │
+│            │   MySQL Router   │           │   ProxySQL   │  │    Redis     │ │
+│            │ RW: 6446 RO:6447 │           │ Admin: 6032  │  │  Port: 6379  │ │
+│            │ REST API: 8443   │           │ Data:  6033  │  │              │ │
+│            └──────────────────┴───────────┴──────────────┘  └──────────────┘ │
 │                                                                              │
 │            ┌──────────────────┐           ┌──────────────┐                   │
 │            │    Prometheus    │           │   Grafana    │                   │
@@ -100,6 +100,7 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 | Dozzle (Logs) | `http://localhost:8080` |
 | Adminer (DB UI) | `http://localhost:8081` (Server: `mysql-node1`, User: `root`, Pass: `root`) |
 | ProxySQL Admin | `localhost:6032` |
+| Redis | `localhost:6379` |
 
 ---
 

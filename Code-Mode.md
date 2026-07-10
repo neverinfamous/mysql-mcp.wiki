@@ -9,7 +9,7 @@
 
 ## 💎 Enterprise-Grade Value Proposition
 
-Code Mode (`mysql_execute_code`) provides a secure, isolated JavaScript sandbox designed to minimize token usage and execute multi-step database workflows in a single agent step.
+Code Mode (`mysql_execute_code`) provides a secure, isolated JavaScript sandbox designed to minimize token usage and execute multi-step database workflows in a single agent step. Code Mode executions are safeguarded by distributed Redis-backed rate limiting (`CODEMODE_RATE_LIMIT_MAX`) with automatic in-memory failover, protecting infrastructure from runaway agent loops.
 
 ---
 ## Empower AI Agents
