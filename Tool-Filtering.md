@@ -24,7 +24,10 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
         "mysql://user:<YOUR_PASSWORD>@localhost:3306/database",
         "--tool-filter",
         "starter"
-      ]
+      ],
+      "env": {
+        "REDIS_URL": "redis://localhost:6379"
+      }
     }
   }
 }
@@ -45,7 +48,10 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
         "mysql://user:<YOUR_PASSWORD>@localhost:3306/database",
         "--tool-filter",
         "starter,+spatial"
-      ]
+      ],
+      "env": {
+        "REDIS_URL": "redis://localhost:6379"
+      }
     }
   }
 }

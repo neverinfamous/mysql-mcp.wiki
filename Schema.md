@@ -16,6 +16,7 @@ These schemas are strictly enforced at the MCP boundary for secure integrations:
 4. **Standard Schema Interoperability**: Tools use Zod's Standard Schema implementation. This supports aliases and type coercion while preserving JSON Schema compatibility.
 5. **Static Schemas**: All schemas must be defined statically as constants at the module level.
 6. **Environment Validation**: Enforce the validation of `process.env` at startup using Zod.
+7. **Distributed Rate Limiting**: HTTP requests and Code Mode executions are strictly rate limited, with automatic Redis synchronization and in-memory fallbacks.
 
 ## Seamless, Type-Safe Integrations
 

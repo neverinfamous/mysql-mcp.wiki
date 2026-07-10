@@ -68,7 +68,8 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
         "PROXYSQL_HOST": "localhost",
         "PROXYSQL_PORT": "6032",
         "PROXYSQL_USER": "admin",
-        "PROXYSQL_PASSWORD": "<YOUR_ADMIN_PASSWORD>"
+        "PROXYSQL_PASSWORD": "<YOUR_ADMIN_PASSWORD>",
+        "REDIS_URL": "redis://localhost:6379"
       }
     }
   }

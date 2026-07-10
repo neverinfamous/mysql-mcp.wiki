@@ -50,6 +50,9 @@ docker run -p 3001:3001 \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
+  -e REDIS_URL=redis://host.docker.internal:6379 \
+  -e MCP_RATE_LIMIT_MAX=100 \
+  -e CODEMODE_RATE_LIMIT_MAX=60 \
   writenotenow/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
@@ -176,7 +179,7 @@ Enable `trustProxy` behind reverse proxies. This reads the client IP from `X-For
 Default per-IP request throttling prevents abuse. The Transport Rate limiter uses a sliding window with deterministic cleanup. Redis distributes rate limiting across deployments via `REDIS_URL`. An in-memory fallback exists for all rate limits.
 - **`/health` bypass** — The server processes health checks before rate limiting. This ensures monitoring probes always succeed.
 - **`Retry-After` header** — Rate-limited responses include a `Retry-After` header. It shows seconds until the window resets.
-- **Environment override** — Set `MCP_RATE_LIMIT_MAX` (default: 100) to customize the HTTP request limit. Set `MCP_RATE_LIMIT_MAX` (default: 60) to customize the Code Mode execution limit.
+- **Environment override** — Set `MCP_RATE_LIMIT_MAX` (default: 100) to customize the HTTP request limit. Set `CODEMODE_RATE_LIMIT_MAX` (default: 60) to customize the Code Mode execution limit.
 
 ### Enforce Body Size Limits
 
@@ -197,7 +200,9 @@ MCP_TRANSPORT=http
 MYSQLMCP_PORT=3001
 MCP_HOST=0.0.0.0
 TRUST_PROXY=false
+REDIS_URL=redis://localhost:6379
 MCP_RATE_LIMIT_MAX=100
+CODEMODE_RATE_LIMIT_MAX=60
 # Database
 MYSQL_HOST=localhost
 MYSQL_PORT=3306
@@ -237,7 +242,8 @@ MYSQL_DATABASE=production
 | `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | `30000` | Connection pool timeout in ms |
 | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | `0` | Connection pool queue limit |
 | — | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
-| — | `MCP_RATE_LIMIT_MAX` | `60` | Custom Code Mode execution rate limit |
+| — | `REDIS_URL` | — | Redis connection URL (used for rate limiting) |
+| — | `CODEMODE_RATE_LIMIT_MAX` | `60` | Custom Code Mode execution rate limit |
 | — | `MCP_MAX_BODY_SIZE` | — | Maximum request body size in bytes |
 | — | `MCP_REQUEST_TIMEOUT` | `120000` | Global request timeout in ms |
 | — | `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
@@ -320,6 +326,9 @@ services:
       - mysql://user:password@mysql:3306/database
     environment:
       - MYSQL_POOL_SIZE=20
+      - REDIS_URL=redis://redis:6379
+      - MCP_RATE_LIMIT_MAX=100
+      - CODEMODE_RATE_LIMIT_MAX=60
     depends_on:
       - mysql
   mysql:

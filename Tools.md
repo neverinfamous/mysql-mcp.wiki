@@ -6,7 +6,8 @@
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-mysql-mcp equips your AI agents with a comprehensive, schema-enforced suite of database capabilities across 15+ specialized categories. [Read the full value proposition](Home).
+![Rate Limiting](https://img.shields.io/badge/Rate-Limiting-yellow?style=for-the-badge)
+mysql-mcp equips your AI agents with a comprehensive, schema-enforced suite of database capabilities across 15+ specialized categories. **Note:** Rate limits apply to HTTP transport requests and Code Mode execution. [Read the full value proposition](Home).
 
 ---
 

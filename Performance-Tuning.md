@@ -25,7 +25,7 @@ The `mysql2` connection pool configuration directly impacts concurrent tool exec
 
 ## Distributed Rate Limiting
 
-Configuring `REDIS_URL` synchronizes rate limits across both the HTTP Transport layer and Code Mode, governed by `MCP_RATE_LIMIT_MAX`. Crucially, the system features a graceful fallback to in-memory rate limiting if the Redis instance becomes unavailable.
+Configuring `REDIS_URL` synchronizes rate limits across both the HTTP Transport layer (governed by `MCP_RATE_LIMIT_MAX`) and Code Mode (governed by `CODEMODE_RATE_LIMIT_MAX`). Crucially, the system features a graceful fallback to in-memory rate limiting if the Redis instance becomes unavailable.
 
 This distributed rate limiting is an essential safeguard for database resources, ensuring equitable access and uncompromised stability in high-concurrency, multi-agent enterprise environments.
 
