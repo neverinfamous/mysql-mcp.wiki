@@ -164,3 +164,4 @@ This exposes only `mysql_execute_code`. The agent writes JavaScript against the 
 - [Tool-Filtering](Tool-Filtering) — Presets and custom tool filtering
 - [Tools](Tools) — Complete tool list
 - [Configuration](Configuration) — MCP client configuration
+

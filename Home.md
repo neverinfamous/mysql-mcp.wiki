@@ -153,3 +153,4 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 ---
 
 _Status: Production/Stable_
+

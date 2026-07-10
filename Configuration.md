@@ -180,7 +180,7 @@ docker run -p 3001:3001 \
 | —                         | `CODE_MODE_MAX_RESULT_SIZE` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 | —                         | `REDIS_URL`             | Redis connection URL (used for rate limiting)       |
 | —                         | `MCP_RATE_LIMIT_MAX`    | HTTP request limit per IP per minute (default 100)   |
-| —                         | `CODEMODE_RATE_LIMIT_MAX`| Code Mode execution limit per IP address per minute (default 60) |
+| —                         | `MCP_RATE_LIMIT_MAX`| Code Mode execution limit per IP address per minute (default 60) |
 | —                         | `MCP_REQUEST_TIMEOUT`   | Global request timeout in ms (default 120000)        |
 | —                         | `MCP_HEADERS_TIMEOUT`   | Global headers timeout in ms (default 66000)         |
 | —                         | `MCP_KEEPALIVE_TIMEOUT` | Keep-alive timeout in ms (default 65000)             |
@@ -242,7 +242,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQLMCP_PORT`      | `3001`      | HTTP port for http/sse transports (Alias: `PORT`)              |
 | `MCP_AUTH_TOKEN`     | -           | Simple bearer token for HTTP authentication                    |
 | `MCP_RATE_LIMIT_MAX` | `100`       | Max HTTP requests per minute per IP address (requires REDIS_URL for distributed tracking, falls back to in-memory) |
-| `CODEMODE_RATE_LIMIT_MAX` | `60`       | Code Mode executions per minute per IP address (requires REDIS_URL for distributed tracking, falls back to in-memory) |
+| `MCP_RATE_LIMIT_MAX` | `60`       | Code Mode executions per minute per IP address (requires REDIS_URL for distributed tracking, falls back to in-memory) |
 | `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
 | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |
@@ -461,3 +461,4 @@ For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
 - [MySQL Router](MySQL-Router) - Configure Router tool access
 - [ProxySQL](ProxySQL) - Configure ProxySQL tool access
 - [MySQL Shell](MySQL-Shell) - Configure MySQL Shell integration
+

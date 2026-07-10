@@ -95,3 +95,4 @@ echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":
 * [Tool Filtering](Tool-Filtering) - Reduce tool count for IDE limits
 * [OAuth](OAuth) - Configure OAuth authentication
 * [Performance Tuning](Performance-Tuning) - Tune connection pooling and metadata caching
+

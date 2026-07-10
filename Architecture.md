@@ -25,3 +25,4 @@ mysql-mcp provides a robust, modular foundation designed for scalability, zero-t
 
 ## Enforce Robust Security
 - **Dual-Schema Validation Pattern**: Tools use a Base schema for visibility. They use a Derived schema for parsing. This supports aliases without breaking JSON Schema. Integrates Standard Schema interfaces via Zod's safe parsing patterns to enforce tool boundaries. This rejects invalid or hallucinated payloads at the MCP boundary, ensuring predictable AI agent execution.
+

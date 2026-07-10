@@ -176,7 +176,7 @@ Enable `trustProxy` behind reverse proxies. This reads the client IP from `X-For
 Default per-IP request throttling prevents abuse. The Transport Rate limiter uses a sliding window with deterministic cleanup. Redis distributes rate limiting across deployments via `REDIS_URL`. An in-memory fallback exists for all rate limits.
 - **`/health` bypass** — The server processes health checks before rate limiting. This ensures monitoring probes always succeed.
 - **`Retry-After` header** — Rate-limited responses include a `Retry-After` header. It shows seconds until the window resets.
-- **Environment override** — Set `MCP_RATE_LIMIT_MAX` (default: 100) to customize the HTTP request limit. Set `CODEMODE_RATE_LIMIT_MAX` (default: 60) to customize the Code Mode execution limit.
+- **Environment override** — Set `MCP_RATE_LIMIT_MAX` (default: 100) to customize the HTTP request limit. Set `MCP_RATE_LIMIT_MAX` (default: 60) to customize the Code Mode execution limit.
 
 ### Enforce Body Size Limits
 
@@ -237,7 +237,7 @@ MYSQL_DATABASE=production
 | `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | `30000` | Connection pool timeout in ms |
 | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | `0` | Connection pool queue limit |
 | — | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
-| — | `CODEMODE_RATE_LIMIT_MAX` | `60` | Custom Code Mode execution rate limit |
+| — | `MCP_RATE_LIMIT_MAX` | `60` | Custom Code Mode execution rate limit |
 | — | `MCP_MAX_BODY_SIZE` | — | Maximum request body size in bytes |
 | — | `MCP_REQUEST_TIMEOUT` | `120000` | Global request timeout in ms |
 | — | `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
@@ -416,3 +416,4 @@ The server requires clients to accept JSON and SSE formats.
 - [OAuth](OAuth) - OAuth authentication setup
 - [MCP Inspector](MCP-Inspector) - Testing with MCP Inspector
 - [MCP Protocol Specification](https://modelcontextprotocol.io/docs/specification) - Official MCP docs
+
