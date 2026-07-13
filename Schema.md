@@ -1,5 +1,6 @@
 # Strict Boundary Validation: Schema Definitions
 
+> **Value Proposition**
 > Understand the strict execution boundaries and structural validation guaranteeing reliable, deterministic database workflows.
 
 ## Robust Schema Validation

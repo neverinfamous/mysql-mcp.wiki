@@ -1,5 +1,6 @@
 # 📡 Database Telemetry: Autonomous Resources
 
+> **Value Proposition**
 > Subscribe to real-time database telemetry and autonomously monitor health, performance, and schema changes.
 
 ## Real-Time Autonomous Telemetry

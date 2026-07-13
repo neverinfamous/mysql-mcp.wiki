@@ -1,5 +1,6 @@
 # Performance Tuning
 
+> **Value Proposition**
 > Maximize agent throughput with Code Mode token savings, connection pool tuning, and sysschema diagnostics.
 
 ---

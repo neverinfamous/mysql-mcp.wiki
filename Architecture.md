@@ -6,7 +6,8 @@
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-mysql-mcp provides a robust, modular foundation designed for scalability, zero-trust telemetry, and secure AI agent orchestration. [Read the full value proposition](Home).
+> **Value Proposition**
+> Build upon a robust, modular foundation designed for scalability, zero-trust telemetry, and secure AI agent orchestration. [Read the full value proposition](Home).
 
 ## Unlock Core Capabilities
 - **Specialized Tool Library** distributed across **Tool Groups** to handle CRUD and spatial analysis.

@@ -6,7 +6,8 @@
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-mysql-mcp offers flexible deployment options, connection pooling, and token-optimized payloads for diverse AI agent environments. [Read the full value proposition](Home).
+> **Value Proposition**
+> mysql-mcp offers flexible deployment options, connection pooling, and token-optimized payloads for diverse AI agent environments. [Read the full value proposition](Home).
 
 ---
 

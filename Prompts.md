@@ -1,5 +1,6 @@
 # Workflow Automation: Available Prompts
 
+> **Value Proposition**
 > Accelerate your workflows with context-injected, ready-to-use prompts for common database scenarios.
 
 ---

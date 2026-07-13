@@ -7,7 +7,8 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, and strict execution boundaries. [Read the full value proposition](Home).
+> **Value Proposition**
+> Supercharge your data migrations and batch operations. mysql-mcp safely unlocks the power of MySQL Shell within an AI-driven workflow, protected by OAuth authorization and strict execution boundaries. [Read the full value proposition](Home).
 
 ---
 ## Check Prerequisites

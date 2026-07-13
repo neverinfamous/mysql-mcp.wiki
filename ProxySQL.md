@@ -1,5 +1,6 @@
 # ProxySQL Management: Fleet-Scale Routing & Analytics
 
+> **Value Proposition**
 > Centralize proxy management and dynamically route traffic with native ProxySQL tools.
 
 ---

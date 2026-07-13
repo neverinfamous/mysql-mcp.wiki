@@ -1,5 +1,6 @@
 # Token Optimization: Context-Aware Tooling
 
+> **Value Proposition**
 > Optimize your token budget by curating tool sets specific to the agent's current mission.
 
 ---

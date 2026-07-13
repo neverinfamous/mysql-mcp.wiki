@@ -6,7 +6,8 @@
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, and strict execution boundaries. [Read the full value proposition](Home).
+> **Value Proposition**
+> Ensure compliance and maintain deep visibility. mysql-mcp delivers enterprise-grade database operations with comprehensive audit trails, ensuring every action is recorded and secure within strict execution boundaries. [Read the full value proposition](Home).
 
 ## ⚙️ Configuration
 

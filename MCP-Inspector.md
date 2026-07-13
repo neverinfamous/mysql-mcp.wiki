@@ -7,7 +7,8 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-mysql-mcp delivers enterprise-grade database operations with OAuth, Code Mode, and strict execution boundaries. [Read the full value proposition](Home).
+> **Value Proposition**
+> Accelerate your workflow development and testing. mysql-mcp integrates seamlessly with the MCP Inspector, enabling you to securely validate enterprise-grade capabilities like OAuth and Code Mode within strict execution boundaries. [Read the full value proposition](Home).
 
 ---
 ## Get Started Quickly
