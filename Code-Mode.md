@@ -6,9 +6,8 @@
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-
 > **Value Proposition**
-> Unlock significant token efficiency. By condensing multi-step operations into a single execution context, Code Mode delivers substantial reductions in token usage and network latency. [Read the full value proposition](Home).
+> **Unlock enterprise-grade token efficiency and performance.** By condensing multi-step operations into a single execution context, Code Mode delivers substantial reductions in token usage and eliminates network latency bottlenecks. [Read the full value proposition](Home).
 
 ---
 ## Accelerate Agent Workflows

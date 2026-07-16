@@ -32,3 +32,10 @@ These schemas are strictly enforced at the MCP boundary for secure integrations:
 See the repository source for Zod schemas (`src/adapters/mysql/schemas/`). It is recommended to use the Standard Schema interface (`schema['~standard'].validate(input)`) to handle validation errors gracefully without exceptions.
 
 For runtime schema introspection, see the [Code Mode](Code-Mode) documentation. It lets you discover API parameters programmatically using the `.schema()` introspection method.
+
+---
+
+## 🌐 Explore Related Topics
+
+- [Code Mode](Code-Mode) - Code Mode API documentation
+- [Configuration](Configuration) - MCP client configuration

@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> mysql-mcp delivers highly adaptable deployment architectures, robust connection pooling, and token-optimized payloads to seamlessly support diverse AI agent ecosystems. [Read the full value proposition](Home).
+> **Deploy enterprise-grade architectures with confidence.** mysql-mcp delivers highly adaptable deployment architectures, robust connection pooling, and token-optimized payloads to seamlessly support and scale diverse AI agent ecosystems. [Read the full value proposition](Home).
 
 ---
 
@@ -234,7 +234,7 @@ For security, use environment variables instead of connection strings:
 #### Tool Filtering
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `TOOL_FILTER`            | -                | Filter tools by group or exact name                        |
+| `TOOL_FILTER`        | -           | Filter tools by group or exact name                            |
 
 #### Server
 | Variable             | Default     | Description                                                    |

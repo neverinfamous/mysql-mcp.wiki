@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate-Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> Equip your AI agents with a comprehensive, schema-enforced suite of database tools. From core CRUD operations to complex administrative tasks, our toolset is secured by distributed rate limiting to safely scale your automated workflows. [Read the full value proposition](Home).
+> Equip your enterprise AI agents with a comprehensive, schema-enforced suite of advanced database tools. From core CRUD operations to complex administrative tasks, our extensive toolset is secured by distributed rate limiting and strict isolation boundaries to safely scale your autonomous workflows. [Read the full value proposition](Home).
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` parameters where applicable.
 
@@ -29,7 +29,7 @@
 | `mysql_enable_versioning`  | Enable OCC on a table                      |
 | `mysql_disable_versioning` | Disable OCC on a table                     |
 | `mysql_check_version`      | Get current _version of a row              |
-| `mysql_conditional_update` | Update row conditionally based on version. |
+| `mysql_conditional_update` | Update row conditionally based on version  |
 
 ---
 
@@ -104,7 +104,7 @@
 | `mysql_doc_modify`            | Modify documents matching criteria    |
 | `mysql_doc_remove`            | Remove documents matching criteria    |
 | `mysql_doc_create_index`      | Create index on JSON path             |
-| `mysql_doc_collection_info`   | Get collection stats.                 |
+| `mysql_doc_collection_info`   | Get collection stats                  |
 
 ---
 
@@ -219,7 +219,7 @@
 | `mysql_flush_tables`   | FLUSH TABLES                                                       |
 | `mysql_kill_query`     | KILL connection/query                                              |
 | `mysql_append_insight` | Append insight to log. Feeds the `mysql://insights` resource       |
-| `mysql_server_config`  | Manage server configs.                                             |
+| `mysql_server_config`  | Manage server configs                                              |
 | `mysql_audit_search`   | Search and filter system audit logs. Requires at least one filter. |
 
 ---
@@ -360,17 +360,17 @@
 ## MySQL Router Integration
 
 > [!NOTE]
-> Requires MySQL Router with REST API enabled. For InnoDB Cluster deployments, the cluster must be running for REST API authentication. See [MySQL-Router](MySQL-Router).
+> Requires MySQL Router with REST API enabled. For InnoDB Cluster deployments, the cluster must be running for REST API authentication. See [MySQL Router](MySQL-Router).
 
 | Tool                               | Description                             |
 | ---------------------------------- | --------------------------------------- |
-| `mysql_router_status`              | Get Router process status and version.  |
-| `mysql_router_routes`              | List all configured routes.             |
-| `mysql_router_route_status`        | Get status of a specific route.         |
-| `mysql_router_route_health`        | Check health/liveness of a route.       |
-| `mysql_router_route_connections`   | List active connections on route.       |
-| `mysql_router_route_destinations`  | List backend MySQL server destinations. |
-| `mysql_router_route_blocked_hosts` | List blocked IP addresses for a route.  |
+| `mysql_router_status`              | Get Router process status and version   |
+| `mysql_router_routes`              | List all configured routes              |
+| `mysql_router_route_status`        | Get status of a specific route          |
+| `mysql_router_route_health`        | Check health/liveness of a route        |
+| `mysql_router_route_connections`   | List active connections on route        |
+| `mysql_router_route_destinations`  | List backend MySQL server destinations  |
+| `mysql_router_route_blocked_hosts` | List blocked IP addresses for a route   |
 | `mysql_router_metadata_status`     | InnoDB Cluster metadata cache status ⚠️ |
 | `mysql_router_pool_status`         | Connection pool statistics ⚠️           |
 ⚠️ = Requires InnoDB Cluster
@@ -392,7 +392,7 @@
 | `proxysql_users`            | List configured MySQL users                              |
 | `proxysql_global_variables` | Get global variables (mysql-* and admin-*). `like` param |
 | `proxysql_runtime_status`   | Get runtime configuration status                         |
-| `proxysql_memory_stats`     | Get memory usage metrics.                                |
+| `proxysql_memory_stats`     | Get memory usage metrics                                 |
 | `proxysql_commands`         | Execute LOAD/SAVE admin commands                         |
 | `proxysql_process_list`     | Get active sessions                                      |
 
@@ -401,20 +401,20 @@
 ## MySQL Shell Integration
 
 > [!NOTE]
-> Requires MySQL Shell installed. See [MySQL-Shell](MySQL-Shell).
+> Requires MySQL Shell installed. See [MySQL Shell](MySQL-Shell).
 
 | Tool                    | Description                                                                |
 | ----------------------- | -------------------------------------------------------------------------- |
-| `mysqlsh_version`       | Get MySQL Shell version and installation status.                           |
-| `mysqlsh_check_upgrade` | Check server upgrade compatibility.                                        |
-| `mysqlsh_export_table`  | Export table to file (CSV, TSV).                                           |
+| `mysqlsh_version`       | Get MySQL Shell version and installation status                            |
+| `mysqlsh_check_upgrade` | Check server upgrade compatibility                                         |
+| `mysqlsh_export_table`  | Export table to file (CSV, TSV)                                            |
 | `mysqlsh_import_table`  | Parallel table import. `updateServerSettings` auto-enables `local_infile`. |
-| `mysqlsh_import_json`   | Import JSON documents to collection or table.                              |
-| `mysqlsh_dump_instance` | Dump entire MySQL instance.                                                |
+| `mysqlsh_import_json`   | Import JSON documents to collection or table                               |
+| `mysqlsh_dump_instance` | Dump entire MySQL instance                                                 |
 | `mysqlsh_dump_schemas`  | Dump selected schemas. `ddlOnly` dumps only DDL.                           |
 | `mysqlsh_dump_tables`   | Dump specific tables. `all` controls trigger inclusion.                    |
 | `mysqlsh_load_dump`     | Load MySQL Shell dump. `updateServerSettings` auto-enables `local_infile`. |
-| `mysqlsh_run_script`    | Execute JS/Python/SQL script via MySQL Shell.                              |
+| `mysqlsh_run_script`    | Execute JS/Python/SQL script via MySQL Shell                               |
 
 ---
 
@@ -470,7 +470,7 @@
 
 ## Code Mode Sandbox
 
-> Execute JavaScript in a native isolated-vm V8 instance with access to all MySQL tools. Read [Code-Mode](Code-Mode) for API documentation.
+> Execute JavaScript in a native isolated-vm V8 instance with access to all MySQL tools. Read [Code Mode](Code-Mode) for API documentation.
 
 | Tool                 | Description                                                                       |
 | -------------------- | --------------------------------------------------------------------------------- |
@@ -480,8 +480,9 @@
 
 ## Explore Related Topics
 
-- [Tool-Filtering](Tool-Filtering) - Reduce tool count for IDE limits
+- [Tool Filtering](Tool-Filtering) - Reduce tool count for IDE limits
 - [Configuration](Configuration) - MCP client configuration
+- [Database Resources](Resources) - Monitor and query resources
 
 ---
 

@@ -12,7 +12,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Empower your architecture. Enable scalable, secure remote deployments. The HTTP transport provides OAuth authentication and connection pooling to support multi-agent concurrency. [Read the full value proposition](Home).
+> Empower your enterprise architecture with scalable, secure remote deployments. The HTTP transport provides robust OAuth authentication and high-throughput connection pooling, purposefully designed to support multi-agent concurrency and mission-critical workloads. [Read the full value proposition](Home).
 
 
 ---

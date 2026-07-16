@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Streamline automation workflows. mysql-mcp provides context-aware, ready-to-use prompts that standardize and execute complex database operations, allowing your agents to operate with high precision. [Read the full value proposition](Home).
+> **Streamline enterprise automation workflows.** mysql-mcp provides context-aware, ready-to-use prompts that standardize and execute complex database operations, empowering your agents to operate with high precision and reliability. [Read the full value proposition](Home).
 
 ---
 
@@ -78,7 +78,7 @@ Diagnostics using the MySQL sysschema:
 
 ### Setup Prompts
 
-The setup prompts provide step-by-step guides for advanced MySQL features:
+The setup prompts provide step-by-step guides for advanced MySQL features. Examples include, but are not limited to:
 - **Router (`mysql_setup_router`)**: Configure MySQL Router REST API endpoints and integrate with InnoDB Cluster.
 - **ProxySQL (`mysql_setup_proxysql`)**: Deploy query routing rules, digest stats, and connection pooling.
 - **Replication (`mysql_setup_replication`)**: Initialize source/replica architectures, measure lag, and handle failover.

@@ -1,11 +1,18 @@
 # Token Optimization: Context-Aware Tooling
 
+![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
+<br>
+![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
+![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+
 > **Value Proposition**
-> Optimize AI agent efficiency and focus by curating precise, context-aware tool sets. Tailoring capabilities to specific database missions reduces token overhead and streamlines autonomous operations, empowering your AI with enterprise-grade reliability.
+> Optimize AI agent efficiency and focus by curating precise, context-aware tool sets. Tailoring capabilities to specific database missions reduces token overhead and streamlines autonomous operations, empowering your AI with enterprise-grade reliability. [Read the full value proposition](Home).
 
 ---
 
-## Streamlined Provisioning: Recommended Configurations
+## ⚡ Streamlined Provisioning: Recommended Configurations
 
 Filter easily using **whitelist mode** — specify the desired group to disable everything else automatically.
 
@@ -68,7 +75,7 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
 
 ---
 
-## Granular Access Control via Master Filter
+## 🔒 Granular Access Control via Master Filter
 
 > [!NOTE]
 > Whitelist presets and Exclusion modes (`-`) cannot be mixed.
@@ -93,7 +100,7 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
 | `-` | Tool | `-mysql_drop_table` | Disable one specific tool |
 | `+` | Tool | `+mysql_explain` | Enable one specific tool |
 
-### Select Custom Tools
+### 🛠️ Select Custom Tools
 
 List individual tool names (without `+` prefix) to create a fully custom whitelist. This enables only your specified tools:
 
@@ -112,7 +119,7 @@ This helps automated clients needing minimal capabilities. *Note: Filtering by g
 
 ---
 
-## Curated Tool Presets
+## 📦 Curated Tool Presets
 
 Use meta-groups to instantly load tailored tools for missions. Direct your agent to run the `mysql_tool_index` prompt or use `--help` for the full, current list of shortcuts.
 
@@ -126,7 +133,7 @@ Use meta-groups to instantly load tailored tools for missions. Direct your agent
 
 ---
 
-## Available Tool Groups
+## 🗂️ Available Tool Groups
 
 If you need fine-grained control, use individual groups. Run `--help` or the `mysql_tool_index` prompt for the complete current mapping.
 
@@ -137,8 +144,8 @@ If you need fine-grained control, use individual groups. Run `--help` or the `my
 
 ---
 
-## Explore Related Topics
+## 🌐 Explore Related Topics
 
 - [Tools](Tools) - Complete list of all tools
-- [Code-Mode](Code-Mode) - Code Mode API documentation
+- [Code Mode](Code-Mode) - Code Mode API documentation
 - [Configuration](Configuration) - MCP client configuration

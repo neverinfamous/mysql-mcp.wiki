@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> Maintain compliance and deep visibility. mysql-mcp delivers enterprise-grade database operations with comprehensive audit trails, ensuring every action is recorded and secure within strict execution boundaries. [Read the full value proposition](Home).
+> Enforce rigorous compliance and deep forensic visibility. mysql-mcp delivers enterprise-grade database operations reinforced by comprehensive audit trails, ensuring every action is immutably recorded within strict zero-trust execution boundaries. [Read the full value proposition](Home).
 
 ## ⚙️ Configuration
 

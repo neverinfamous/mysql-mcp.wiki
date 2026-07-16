@@ -2,6 +2,8 @@
 
 # Enterprise-Grade MySQL MCP
 
+*Your gateway to secure, scalable AI-database integrations.*
+
 **[🏠 Home](Home)**
 
 ---

@@ -9,7 +9,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Maintain visibility over your automated operations. mysql-mcp provides observability and telemetry—integrating with Prometheus, Grafana, and Datadog—to support transparent and auditable AI-driven database management. [Read the full value proposition](Home).
+> Command total visibility over your automated operations. mysql-mcp delivers enterprise-grade observability and telemetry—seamlessly integrating with Prometheus, Grafana, and Datadog—to guarantee transparent, high-performance, and fully auditable AI-driven database management. [Read the full value proposition](Home).
 
 The mysql-mcp server integrates with multiple observability platforms to provide comprehensive monitoring of your database and the MCP server itself.
 

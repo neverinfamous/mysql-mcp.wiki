@@ -1,9 +1,16 @@
 # Test Ecosystem Setup Guide
 
+![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
+<br>
+![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
+![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+
 This guide explains how to spin up, manage, and troubleshoot the lightweight MySQL test ecosystem (InnoDB Cluster, MySQL Router, ProxySQL) designed specifically for testing the `mysql-mcp` project.
 
 > **Value Proposition**
-> Validate your AI agents against real-world scenarios with a comprehensive test ecosystem. Rapidly deploy a complete, metrics-integrated InnoDB Cluster, MySQL Router, and ProxySQL topology to rigorously validate reliability before going to production.
+> Validate your AI agents against real-world scenarios with a comprehensive test ecosystem. Rapidly deploy a complete, metrics-integrated InnoDB Cluster, MySQL Router, and ProxySQL topology to rigorously validate reliability before going to production. [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Note on Datadog:** This environment includes native Prometheus and Grafana for metrics observability. If you require full Datadog tracing/APM, you will need to manually inject a Datadog Agent container; it is omitted here to keep the test infrastructure lightweight.
@@ -67,13 +74,13 @@ This test ecosystem includes only the necessary components to validate the `mysq
 
 ## 3. 🚑 Disaster Recovery & Operations
 
-### Data Reset (Re-seed E2E Test DB)
+### 🔄 Data Reset (Re-seed E2E Test DB)
 If you need to re-seed the `testdb` for the E2E tests without tearing down the entire cluster:
 ```powershell
 node scripts/reset-database.mjs
 ```
 
-### Manual Cluster Recovery
+### 🛠️ Manual Cluster Recovery
 If containers are restarted and the cluster fails to auto-recover via `SET PERSIST`:
 ```powershell
 node scripts/reboot-cluster.mjs
@@ -84,7 +91,7 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 
 ## 4. 🔌 Connection Details
 
-### MySQL (via InnoDB Cluster)
+### 🐬 MySQL (via InnoDB Cluster)
 | Property | Value |
 |---|---|
 | Primary (R/W) | `localhost:3307` |
@@ -92,7 +99,7 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 | User | `root` |
 | Password | `root` |
 
-### MySQL Router
+### 🚦 MySQL Router
 | Property | Value |
 |---|---|
 | REST API URL | `https://localhost:8443` |
@@ -101,7 +108,7 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 | RW Routing Port | `6446` (→ PRIMARY) |
 | RO Routing Port | `6447` (→ SECONDARY) |
 
-### Observability & Tools
+### 📊 Observability & Tools
 | Property | URL |
 |---|---|
 | Prometheus | `http://localhost:9090` |
@@ -118,10 +125,10 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 
 This environment runs on **native `docker-ce` inside WSL2 Ubuntu** (no Docker Desktop). WSL2 has a known failure mode where the distro instance is terminated when no Windows-side WSL client sessions are holding it open, which kills Docker and all containers.
 
-### Keepalive Mechanism
+### 🛡️ Keepalive Mechanism
 A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It executes `scripts/wsl-keepalive.vbs`, which launches `wsl.exe -d <Distro-Name> --exec sleep infinity` with a hidden window. This holds the distro alive indefinitely.
 
-### Diagnosing Crashes
+### 🩺 Diagnosing Crashes
 If containers are cycling (green → red → green repeatedly):
 
 1. **Check if WSL is rebooting:** `wsl bash -c "journalctl --list-boots"` — multiple short-lived boots = WSL termination issue.
@@ -130,10 +137,18 @@ If containers are cycling (green → red → green repeatedly):
 4. **Check Docker daemon:** `wsl bash -c "systemctl status docker"` — must be `active (running)`.
 5. **Check iptables backend:** Modern kernel versions require `iptables-nft`. If Docker fails to start, check `/etc/docker/daemon.json` and `update-alternatives --display iptables`.
 
-### Key Config Files
+### 📄 Key Config Files
 | File | Purpose |
 |---|---|
 | `C:\Users\chris\.wslconfig` | WSL2 VM config: memory, swap, `vmIdleTimeout=-1` |
 | `/etc/docker/daemon.json` | Docker storage driver, log rotation |
 | `/etc/systemd/system/wsl-keepalive.service` | Backup in-distro keepalive (defense-in-depth) |
 | `scripts/wsl-keepalive.vbs` | Hidden launcher for the Windows Scheduled Task |
+
+---
+
+## 🌐 Explore Related Topics
+
+- [MySQL Router](MySQL-Router) - Connect and query through MySQL Router
+- [ProxySQL](ProxySQL) - ProxySQL integration
+- [MySQL Shell](MySQL-Shell) - Run MySQL Shell scripts
