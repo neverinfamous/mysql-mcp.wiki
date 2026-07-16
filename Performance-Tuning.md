@@ -33,7 +33,7 @@ The `mysql2` connection pool configuration directly impacts concurrent tool exec
 
 ## Distributed Rate Limiting
 
-Configuring `REDIS_URL` synchronizes rate limits across both the HTTP Transport layer (governed by `MCP_RATE_LIMIT_MAX`) and Code Mode (governed by `CODEMODE_RATE_LIMIT_MAX`). Crucially, the system features a graceful fallback to in-memory rate limiting if the Redis instance becomes unavailable.
+Configuring `REDIS_URL` synchronizes rate limits across both the SSE Transport layer (governed by `MCP_RATE_LIMIT_MAX`) and Code Mode (governed by `CODEMODE_RATE_LIMIT_MAX`). Crucially, the system features a graceful fallback to in-memory rate limiting if the Redis instance becomes unavailable.
 
 This distributed rate limiting is an essential safeguard for database resources, ensuring equitable access and uncompromised stability in high-concurrency, multi-agent enterprise environments.
 
@@ -56,7 +56,7 @@ npx -y @neverinfamous/mysql-mcp --tool-filter starter
 
 ## Maximize Efficiency
 
-Code Mode (`mysql_execute_code`) dramatically optimizes agent operations, delivering significant token savings over individual tool calls while accelerating complex data pipelines.
+Code Mode (`mysql_execute_code`) optimizes agent operations, delivering token savings over individual tool calls while accelerating complex data pipelines.
 
 ### Decide When to Use Individual Tools
 
@@ -67,7 +67,7 @@ Code Mode (`mysql_execute_code`) dramatically optimizes agent operations, delive
 ### Decide When to Use Code Mode
 
 - **Multi-step data pipelines:** Query tables and process results in JavaScript.
-- **Token efficiency:** Up to 90% token savings. The script returns only the final answer.
+- **Token efficiency:** The script returns only the final answer, saving tokens.
 - **Performance:** Eliminates network latency of multi-step reasoning loops. The script runs in a V8 isolate.
 - **High Efficiency:** Batching complex data pipelines reduces token usage and overhead.
 
@@ -108,7 +108,7 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 
 ## Monitor Telemetry Real-Time
 
-Connection pool metrics, system latency, and active sessions can be monitored in real-time via the Prometheus `/metrics` endpoint and visualized in the Grafana dashboard. 
+System latency and active sessions can be monitored in real-time via the Prometheus `/metrics` endpoint and visualized in the Grafana dashboard.
 > [!IMPORTANT]
 > The `/metrics` endpoint requires the SSE transport (`--transport sse`).
 

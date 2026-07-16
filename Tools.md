@@ -14,7 +14,7 @@
 
 ---
 
-## Core Database Operations
+## Core Database Operations (CLI Group: `--tool-filter core`)
 
 | Tool                       | Description                                |
 | -------------------------- | ------------------------------------------ |
@@ -33,7 +33,7 @@
 
 ---
 
-## Schema Management
+## Schema Management (CLI Group: `--tool-filter schema`)
 
 | Tool                           | Description                  |
 | ------------------------------ | ---------------------------- |
@@ -52,7 +52,7 @@
 
 ---
 
-## Transaction Control
+## Transaction Control (CLI Group: `--tool-filter transactions`)
 
 | Tool                            | Description                            |
 | ------------------------------- | -------------------------------------- |
@@ -66,7 +66,7 @@
 
 ---
 
-## JSON & Document Processing
+## JSON & Document Processing (CLI Group: `--tool-filter json`)
 
 | Tool                       | Description                            |
 | -------------------------- | -------------------------------------- |
@@ -90,7 +90,7 @@
 
 ---
 
-## Document Store
+## Document Store (CLI Group: `--tool-filter docstore`)
 
 > Treat MySQL like a NoSQL document database (requires Document Store support).
 
@@ -108,7 +108,7 @@
 
 ---
 
-## Text Processing
+## Text Processing (CLI Group: `--tool-filter text`)
 
 | Tool                      | Description               |
 | ------------------------- | ------------------------- |
@@ -121,7 +121,7 @@
 
 ---
 
-## FULLTEXT Search
+## FULLTEXT Search (CLI Group: `--tool-filter fulltext`)
 
 | Tool                     | Description                      |
 | ------------------------ | -------------------------------- |
@@ -133,7 +133,7 @@
 
 ---
 
-## Spatial / GIS
+## Spatial / GIS (CLI Group: `--tool-filter spatial`)
 
 | Tool                            | Description                        |
 | ------------------------------- | ---------------------------------- |
@@ -152,7 +152,7 @@
 
 ---
 
-## Statistics
+## Statistics (CLI Group: `--tool-filter stats`)
 
 | Tool                        | Description                           |
 | --------------------------- | ------------------------------------- |
@@ -179,7 +179,7 @@
 
 ---
 
-## Performance Monitoring
+## Performance Monitoring (CLI Group: `--tool-filter performance`)
 
 | Tool                            | Description                                                 |
 | ------------------------------- | ----------------------------------------------------------- |
@@ -197,7 +197,7 @@
 
 ---
 
-## Optimization
+## Optimization (CLI Group: `--tool-filter optimization`)
 
 | Tool                         | Description                                                                                                          |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------- |
@@ -208,7 +208,7 @@
 
 ---
 
-## Database Administration
+## Database Administration (CLI Group: `--tool-filter admin`)
 
 | Tool                   | Description                                                        |
 | ---------------------- | ------------------------------------------------------------------ |
@@ -224,7 +224,7 @@
 
 ---
 
-## Security
+## Security (CLI Group: `--tool-filter security`)
 
 | Tool                               | Description                                               |
 | ---------------------------------- | --------------------------------------------------------- |
@@ -240,7 +240,7 @@
 
 ---
 
-## Role Management
+## Role Management (CLI Group: `--tool-filter roles`)
 
 > MySQL Role Management
 
@@ -257,7 +257,7 @@
 
 ---
 
-## Monitoring
+## Monitoring (CLI Group: `--tool-filter monitoring`)
 
 | Tool                       | Description                |
 | -------------------------- | -------------------------- |
@@ -271,7 +271,7 @@
 
 ---
 
-## System Schema Diagnostics
+## System Schema Diagnostics (CLI Group: `--tool-filter sysschema`)
 
 | Tool                          | Description                                                         |
 | ----------------------------- | ------------------------------------------------------------------- |
@@ -286,7 +286,7 @@
 
 ---
 
-## Backup & Restore
+## Backup & Restore (CLI Group: `--tool-filter backup`)
 
 | Tool                         | Description                  |
 | ---------------------------- | ---------------------------- |
@@ -300,7 +300,7 @@
 
 ---
 
-## Replication
+## Replication (CLI Group: `--tool-filter replication`)
 
 | Tool                    | Description               |
 | ----------------------- | ------------------------- |
@@ -311,7 +311,7 @@
 
 ---
 
-## InnoDB Cluster & Group Replication
+## InnoDB Cluster & Group Replication (CLI Group: `--tool-filter cluster`)
 
 > [!NOTE]
 > Group Replication / InnoDB Cluster
@@ -331,7 +331,7 @@
 
 ---
 
-## Partition Management
+## Partition Management (CLI Group: `--tool-filter partitioning`)
 
 | Tool                         | Description           |
 | ---------------------------- | --------------------- |
@@ -342,7 +342,7 @@
 
 ---
 
-## Event Scheduler
+## Event Scheduler (CLI Group: `--tool-filter events`)
 
 > MySQL Event Scheduler
 
@@ -357,7 +357,7 @@
 
 ---
 
-## MySQL Router Integration
+## MySQL Router Integration (CLI Group: `--tool-filter router`)
 
 > [!NOTE]
 > Requires MySQL Router with REST API enabled. For InnoDB Cluster deployments, the cluster must be running for REST API authentication. See [MySQL Router](MySQL-Router).
@@ -377,7 +377,7 @@
 
 ---
 
-## ProxySQL Integration
+## ProxySQL Integration (CLI Group: `--tool-filter proxysql`)
 
 > [!NOTE]
 > Requires access to ProxySQL admin interface. See [ProxySQL](ProxySQL).
@@ -398,7 +398,7 @@
 
 ---
 
-## MySQL Shell Integration
+## MySQL Shell Integration (CLI Group: `--tool-filter shell`)
 
 > [!NOTE]
 > Requires MySQL Shell installed. See [MySQL Shell](MySQL-Shell).
@@ -418,7 +418,7 @@
 
 ---
 
-## Vector Search & Embeddings
+## Vector Search & Embeddings (CLI Group: `--tool-filter vector`)
 
 > Vector embeddings, KNN search, and hybrid search
 
@@ -438,7 +438,7 @@
 
 ---
 
-## Schema Introspection
+## Schema Introspection (CLI Group: `--tool-filter introspection`)
 
 > Pre-flight analysis, relationship mapping, and constraint validation tools are provided to ensure safe schema modifications.
 
@@ -453,7 +453,7 @@
 
 ---
 
-## Schema Migration
+## Schema Migration (CLI Group: `--tool-filter migration`)
 
 > An integrated schema versioning and deployment tracker is built directly into the MCP server.
 
@@ -468,7 +468,7 @@
 
 ---
 
-## Code Mode Sandbox
+## Code Mode Sandbox (CLI Group: `--tool-filter codemode`)
 
 > Execute JavaScript in a native isolated-vm V8 instance with access to all MySQL tools. Read [Code Mode](Code-Mode) for API documentation.
 

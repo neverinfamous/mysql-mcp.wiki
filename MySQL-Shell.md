@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Accelerate enterprise data migrations.** mysql-mcp seamlessly integrates MySQL Shell within an AI-driven workflow, unlocking robust parallel imports, instance dumps, and script execution at scale. [Read the full value proposition](Home).
+> **Accelerate enterprise data migrations.** mysql-mcp integrates MySQL Shell within an AI-driven workflow, enabling parallel imports, instance dumps, and script execution. [Read the full value proposition](Home).
 
 ---
 ## Check Prerequisites
@@ -127,4 +127,4 @@ This exposes only the MySQL Shell management tools.
 
 ## Ensure Safe Parsing
 
-The `mysqlsh_*` tools use Zod for robust input validation, which natively implements the Standard Schema specification. Using `.safeParse()` improves error handling for unexpected parameters. Semantic validation still depends on the database engine.
+The `mysqlsh_*` tools use Zod for robust input validation, which supports the Standard Schema specification. Using `.safeParse()` improves error handling for unexpected parameters. Semantic validation still depends on the database engine.

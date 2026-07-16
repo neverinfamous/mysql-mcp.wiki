@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Enable reliable AI workflows through schema validation. Using standardized schemas improves security and data integrity. [Read the full value proposition](Home).
+> Enable reliable AI workflows through standardized schema validation, improving overall security and data integrity. [Read the full value proposition](Home).
 
 ## 🛡️ Robust Schema Validation
 

@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Deploy enterprise-grade architectures with confidence.** mysql-mcp delivers highly adaptable deployment architectures, robust connection pooling, and token-optimized payloads to seamlessly support and scale diverse AI agent ecosystems. [Read the full value proposition](Home).
+> **Deploy architectures with confidence.** mysql-mcp delivers highly adaptable deployment architectures, connection pooling, and token-optimized payloads to support and scale diverse AI agent ecosystems. [Read the full value proposition](Home).
 
 ---
 
@@ -310,7 +310,7 @@ Many tools support optional parameters to reduce response size and token usage:
 | Flag | Effect | Tool Groups |
 | --- | --- | --- |
 | `summary: boolean` | Condense large responses | monitoring (`innodb_status`), optimization (`optimizer_trace`) |
-| `limit` | Cap the number of returned rows/items (up to a configured maximum) | sysschema, stats, spatial, security, monitoring (`show_status`, `show_variables`), cluster, docstore |
+| `limit` | Cap the number of returned rows/items (up to a configured maximum) | such as stats, spatial, and monitoring tools |
 | `compact: true` | Omit verbose fields from results | Applicable to tools that return large metadata objects |
 
 > **Tip:** Tools supporting `limit` return `limited` and `totalAvailable` flags. This informs you about truncated results.

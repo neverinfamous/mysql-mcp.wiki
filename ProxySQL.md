@@ -40,6 +40,8 @@ ProxySQL enables the admin interface by default on port 6032. Connect using:
 
 ```bash
 mysql -h127.0.0.1 -P6032 -uadmin -padmin
+
+> **Tip:** We use `127.0.0.1` intentionally in the bash example to force a TCP connection, differentiating it from the `localhost` environment variable default.
 ```
 
 ---

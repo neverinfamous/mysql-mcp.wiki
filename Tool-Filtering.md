@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Optimize AI agent efficiency by curating tool sets. Tailoring capabilities reduces token overhead. [Read the full value proposition](Home).
+> Optimize AI agent efficiency by curating tool sets, ensuring that tailored capabilities significantly reduce token overhead. [Read the full value proposition](Home).
 
 ---
 

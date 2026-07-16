@@ -1,7 +1,7 @@
 # Scale Enterprise Workloads
 
 > **Value Proposition**
-> Achieve enterprise scale with high-throughput connection pooling, token-optimized payloads, and intelligent schema caching—meticulously engineered for seamless, multi-agent concurrency. [Read the full value proposition](Home).
+> Achieve scale with connection pooling, token-optimized payloads, and intelligent schema caching for multi-agent concurrency. [Read the full value proposition](Home).
 
 ## 1. 🛜 Optimize High-Throughput Connection Pooling
 

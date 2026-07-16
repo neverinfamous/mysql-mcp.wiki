@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Unlock enterprise-grade token efficiency and performance.** By condensing multi-step operations into a single execution context, Code Mode delivers substantial reductions in token usage and significantly reduces network latency bottlenecks. [Read the full value proposition](Home).
+> **Unlock token efficiency and performance.** By condensing multi-step operations into a single execution context, Code Mode delivers substantial reductions in token usage and significantly reduces network latency bottlenecks. [Read the full value proposition](Home).
 
 ---
 ## Accelerate Agent Workflows
@@ -47,7 +47,7 @@ The `mysql` object exposes all other tool groups via the API. (Use `mysql.help()
 Tool names strip prefixes and convert to camelCase. Key exceptions exist:
 - Core tools map to `mysql.core`
 - Shell tools map to `mysql.shell`
-- `mysql_audit_*` tools map to logical API groups (e.g., `mysql.backup`, `mysql.admin`), not just `mysql.security`
+
 
 | Tool Name | API Call |
 |-----------|----------|

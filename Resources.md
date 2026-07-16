@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Provide your AI agents with database telemetry. Detect performance issues and respond to schema changes. [Read the full value proposition](Home).
+> Provide your AI agents with database telemetry to proactively detect performance issues and respond to schema changes. [Read the full value proposition](Home).
 
 ## ⏱️ Real-Time Autonomous Telemetry
 

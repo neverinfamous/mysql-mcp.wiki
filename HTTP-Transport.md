@@ -18,6 +18,9 @@
 ---
 ## Architecting Your Deployment: Stdio vs. HTTP Transport
 
+> [!NOTE]
+> `--transport http` and `--transport sse` are functionally identical in mysql-mcp. The `sse` alias is maintained for backwards compatibility with earlier MCP specifications.
+
 **Use HTTP mode when:**
 - Deploying the server to a remote location (cloud, Docker container)
 - Multiple AI clients need to connect to the same database
@@ -362,7 +365,7 @@ gcloud run deploy mysql-mcp \
   --image gcr.io/PROJECT_ID/mysql-mcp \
   --port 3001 \
   --set-env-vars MYSQL_HOST=...,MYSQL_USER=...,MYSQL_PASSWORD=... \
-  --command "--transport,http,--port,3001,--allowed-io-roots,/data"
+  --command "--transport,http,--port,3001,--allowed-io-roots,/data,--stateless"
 ```
 ### Azure Container Instances
 ```bash
@@ -375,7 +378,7 @@ az container create \
     MYSQL_HOST=... \
     MYSQL_USER=... \
     MYSQL_PASSWORD=... \
-  --command-line "--transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data"
+  --command-line "--transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --stateless"
 ```
 
 ---

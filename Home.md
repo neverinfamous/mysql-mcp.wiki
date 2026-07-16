@@ -21,11 +21,11 @@ _Enterprise-grade MySQL MCP Server with OAuth, Extensive Specialized Tool Librar
 
 ## Optimize Database Operations
 
-The Model Context Protocol powers **mysql-mcp**, delivering deterministic error handling using Zod's Standard Schema implementation. It seamlessly orchestrates a comprehensive suite of tools, empowering your AI to command databases autonomously. Monitor using observability resources, navigate via adaptable tool-filtering shortcuts, and automate using AI prompts.
+**mysql-mcp** empowers AI agents to autonomously manage and query your databases with unprecedented security and token efficiency. From rapid schema discovery to executing complex sandboxed operations, it transforms how AI interacts with your data.
 
 ## Enhance AI Autonomy
 
-Engineered for AI autonomy, security, and scalability, this server modernizes database operations and empowers AI agents with enterprise-grade capabilities. Minimize token overhead, execute multi-step operations via V8 isolation, and lock down your infrastructure using OAuth authentication.
+Minimize token overhead, safely execute multi-step operations via sandboxed Code Mode, and lock down your infrastructure using OAuth authentication. This server modernizes database operations, giving AI agents the power to perform safely at scale.
 
 ## Access Quick Links
 
@@ -44,7 +44,19 @@ Engineered for AI autonomy, security, and scalability, this server modernizes da
 ## Deploy Instantly
 
 - **PNPM**: `pnpm add -g @neverinfamous/mysql-mcp` (recommended)
-- **Docker**: `docker run -i --rm -e MYSQL_HOST=host.docker.internal -e MYSQL_USER=user -e MYSQL_PASSWORD=password -e MYSQL_DATABASE=database writenotenow/mysql-mcp:latest --transport stdio`
+- **Docker**:
+  ```bash
+  docker run -i --rm \
+    -e MYSQL_HOST=host.docker.internal \
+    -e MYSQL_USER=user \
+    -e MYSQL_PASSWORD=password \
+    -e MYSQL_DATABASE=database \
+    -e REDIS_URL=redis://host.docker.internal:6379 \
+    -e MCP_RATE_LIMIT_MAX=100 \
+    -e CODEMODE_RATE_LIMIT_MAX=60 \
+    writenotenow/mysql-mcp:latest \
+    --transport stdio
+  ```
 
 ## Leverage Core Features
 
