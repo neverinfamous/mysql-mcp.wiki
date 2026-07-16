@@ -15,7 +15,7 @@
 
 The server environment supports external configuration files. Review the repository root for working templates like `.env.example`.
 
-## Connect AI Agents Instantly
+## Configure AI Agents
 
 ### Cursor IDE
 

@@ -1,7 +1,7 @@
 # 📡 Database Telemetry: Autonomous Resources
 
 > **Value Proposition**
-> Empower agents with real-time database telemetry to autonomously monitor health, proactively detect performance bottlenecks, and rapidly respond to schema changes.
+> Provide real-time telemetry for autonomous database monitoring, proactively detect performance bottlenecks, and rapidly respond to schema changes.
 
 ## Real-Time Autonomous Telemetry
 

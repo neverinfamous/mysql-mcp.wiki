@@ -3,7 +3,7 @@
 > **Value Proposition**
 > Achieve unparalleled enterprise scale with high-throughput connection pooling, aggressive token optimization, and intelligent schema caching designed for multi-agent concurrency.
 
-## 1. Scale Connection Pooling
+## 1. Manage Connection Pooling
 
 - **Connection lifecycle:** `mysql2` keeps idle connections alive. There is no idle timeout in the pool. Connections persist until the server process exits or MySQL closes them via `wait_timeout`.
 
@@ -83,7 +83,7 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 
 > **Note:** Administrators should use the pre-configured Grafana dashboard for ongoing capacity planning (visualizing buffer pool stats) to reduce the need for constant manual polling.
 
-## 6. Optimize Token Budgets
+## 6. Manage Token Budgets
 
 Passing raw results to an LLM context window causes scaling bottlenecks in MCP servers.
 

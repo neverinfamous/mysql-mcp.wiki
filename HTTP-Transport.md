@@ -157,9 +157,9 @@ The HTTP server applies three timeout layers to prevent slow-connection DoS atta
 
 | Timeout            | Value      | Purpose                                         |
 |--------------------|------------|-------------------------------------------------|
-| `requestTimeout`   | `MCP_REQUEST_TIMEOUT=30000ms` | Maximum time for the entire request lifecycle |
-| `keepAliveTimeout` | `MCP_KEEPALIVE_TIMEOUT=5000ms` | Idle time before closing keep-alive connections |
-| `headersTimeout`   | `MCP_HEADERS_TIMEOUT=5000ms` | Maximum time to receive complete headers      |
+| `requestTimeout`   | `MCP_REQUEST_TIMEOUT=120000ms` | Maximum time for the entire request lifecycle |
+| `keepAliveTimeout` | `MCP_KEEPALIVE_TIMEOUT=65000ms` | Idle time before closing keep-alive connections |
+| `headersTimeout`   | `MCP_HEADERS_TIMEOUT=66000ms` | Maximum time to receive complete headers      |
 
 ### Manage Session Timeouts
 The HTTP transport enforces strict session lifecycle management to prevent memory leaks:

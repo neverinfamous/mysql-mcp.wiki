@@ -1,7 +1,7 @@
 # Token Optimization: Context-Aware Tooling
 
 > **Value Proposition**
-> Maximize agent focus and optimize token efficiency by curating precise, context-aware tool sets tailored to specific database missions.
+> Optimize agent focus by curating precise, context-aware tool sets tailored to specific database missions.
 
 ---
 

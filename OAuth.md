@@ -92,7 +92,7 @@ Download Keycloak from [keycloak.org](https://www.keycloak.org/downloads) and ex
 
 ```powershell
 cd keycloak-<version>/bin
-../kc.sh start-dev
+./kc.sh start-dev
 ```
 
 Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8080`

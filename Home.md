@@ -90,36 +90,13 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 
 ## Explore Tool Categories
 
-| Category           | Description                                         |
-| ------------------ | --------------------------------------------------- |
-| Core               | CRUD, schema, tables, indexes                       |
-| Transactions       | BEGIN, COMMIT, ROLLBACK, savepoints                 |
-| JSON               | JSON functions + merge, diff, stats                 |
-| Text               | REGEXP, LIKE, SOUNDEX                               |
-| FULLTEXT           | Natural language search                             |
-| Performance        | EXPLAIN, query analysis, anomaly detection          |
-| Optimization       | Index hints, recommendations                        |
-| Admin              | OPTIMIZE, ANALYZE, CHECK, insights                  |
-| Monitoring         | PROCESSLIST, status variables                       |
-| Backup             | Export, import, mysqldump, audit backups            |
-| Replication        | Master/slave, binlog                                |
-| Partitioning       | Partition management                                |
-| Router             | MySQL Router REST API                               |
-| ProxySQL           | Proxy management                                    |
-| Shell              | MySQL Shell utilities                               |
-| **Schema**         | Views, procedures, triggers, constraints            |
-| **Introspection**  | Dependency graphs, cascade simulation, snapshots    |
-| **Migration**      | Schema versioning, apply, rollback, history         |
-| **Events**         | Event Scheduler management                          |
-| **sys Schema**     | MySQL sys schema diagnostics                        |
-| **Statistics**     | Statistical analysis, window functions, sampling    |
-| **Spatial/GIS**    | Geometry operations, distance, GeoJSON              |
-| **Vector**         | Vector embeddings, KNN search, hybrid search        |
-| **Security**       | Audit, SSL, encryption, masking                     |
-| **Cluster**        | Group Replication, InnoDB Cluster                   |
-| **Roles**          | MySQL role management                           |
-| **Document Store** | JSON document collections                           |
-| **Code Mode** (`mysql_execute_code`) | Sandboxed code execution (isolated-vm V8 isolate)   |
+| Category | Description |
+|---|---|
+| **Core Database** | CRUD, schema, indexing, transactions, and text search |
+| **Performance & Admin** | EXPLAIN, insights, anomalies, statistics, partitioning |
+| **Ecosystem & Cloud** | Replication, cluster, proxy, router, and backup tools |
+| **Advanced Data** | Vector embeddings, spatial GIS, JSON document store |
+| **Code Mode** | Sandboxed JavaScript execution (`mysql_execute_code`) |
 
 ## Master Advanced Topics
 

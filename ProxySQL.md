@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Centralize and scale your database fleet intelligently. mysql-mcp seamlessly integrates with ProxySQL, delivering dynamic traffic routing, connection pooling, and deep analytical insights directly to your AI agents for robust architectures. [Read the full value proposition](Home).
+> Centralize and scale your database fleet. mysql-mcp seamlessly integrates with ProxySQL, delivering dynamic traffic routing, connection pooling, and deep analytical insights directly to your AI agents for robust architectures. [Read the full value proposition](Home).
 
 ---
 

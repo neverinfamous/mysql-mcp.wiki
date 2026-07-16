@@ -169,7 +169,7 @@ This exposes only the Router management tools.
 **Cause:** Authentication failed. This usually means the InnoDB Cluster is not running.
 
 **Solutions:**
-1. Start the InnoDB Cluster: `docker compose -f innodb-cluster.yml up -d`
+1. Start the InnoDB Cluster: `docker compose -f test-server/infrastructure/innodb-cluster.yml up -d`
 2. Reboot cluster from outage if needed: `dba.rebootClusterFromCompleteOutage()`
 3. Restart Router to reconnect: `docker restart mysql-router`
 4. Verify credentials match the `router_rest_accounts` table

@@ -9,7 +9,7 @@
 > **Value Proposition**
 > Build upon a robust, modular foundation designed for scalability, zero-trust telemetry, and secure AI agent orchestration. [Read the full value proposition](Home).
 
-## Unlock Core Capabilities
+## Core Capabilities
 - **Specialized Tool Library** distributed across **Tool Groups** to handle CRUD and spatial analysis.
 - **Shortcuts** (Tool Filtering) to configure context-friendly setups.
 - **Observability Resources** and **AI-Powered Prompts** to support agent workflows.
