@@ -58,6 +58,7 @@ Minimize token overhead, safely execute multi-step operations via sandboxed Code
 ## Leverage Core Features
 
 - **Extensive Specialized Tool Library** across categories (including Code Mode)
+- **Ecosystem Integrations** for MySQL Router, ProxySQL, and MySQL Shell
 - **Deterministic Error Handling** — Errors extend `MySQLMcpError` and return enriched `ErrorResponse` payloads. We prevent raw MCP exceptions.
 - **Adaptive Instruction Architecture** — The system dynamically loads help content based on active tools. This preserves tokens.
 - **Resource Subscriptions** — Native MCP subscriptions deliver real-time schema and status update notifications.
