@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Master your database topology. mysql-mcp provides robust MySQL Router integration, giving your agents unprecedented visibility into connection pools, route health, and cluster metadata. [Read the full value proposition](Home).
+> Master your database topology. mysql-mcp provides robust MySQL Router integration, giving your agents comprehensive visibility into connection pools, route health, and cluster metadata. [Read the full value proposition](Home).
 
 ---
 ## Check Prerequisites

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Supercharge your data migrations and batch operations. mysql-mcp seamlessly integrates MySQL Shell within an AI-driven workflow, unlocking parallel imports, instance dumps, and script execution at scale. [Read the full value proposition](Home).
+> Accelerate your data migrations and batch operations. mysql-mcp seamlessly integrates MySQL Shell within an AI-driven workflow, unlocking parallel imports, instance dumps, and script execution at scale. [Read the full value proposition](Home).
 
 ---
 ## Check Prerequisites

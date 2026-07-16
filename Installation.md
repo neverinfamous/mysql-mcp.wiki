@@ -68,7 +68,7 @@ docker run -i --rm \
 
 ### 🐋 Install via Docker Compose
 
-Run `docker compose up -d` from the root repository to instantly spin up the `mysql-mcp` server alongside a basic observability stack containing Prometheus and Grafana dashboards. Alternatively, run it from the `test-server/infrastructure` directory for the full Datadog and ProxySQL ecosystem.
+Run `docker compose up -d` from the root repository to quickly spin up the `mysql-mcp` server alongside a basic observability stack containing Prometheus and Grafana dashboards. Alternatively, run it from the `test-server/infrastructure` directory for the full Datadog and ProxySQL ecosystem.
 
 > **Note:** The Docker image uses the `writenotenow` namespace, whereas the GitHub repo and NPM package use `neverinfamous`.
 

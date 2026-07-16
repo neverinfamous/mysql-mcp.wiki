@@ -289,7 +289,7 @@ For security, use environment variables instead of connection strings:
 
 
 
-### Tune Performance Variables
+### Optimize Core Performance Variables
 
 Optimize your server for peak efficiency and lightning-fast responses by tuning these core parameters.
 

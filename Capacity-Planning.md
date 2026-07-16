@@ -3,7 +3,7 @@
 > **Value Proposition**
 > Achieve robust enterprise scale with high-throughput connection pooling, token-optimized payloads, and intelligent schema caching tailored for seamless multi-agent concurrency. [Read the full value proposition](Home).
 
-## 1. 🛜 Manage Connection Pooling
+## 1. 🛜 Optimize High-Throughput Connection Pooling
 
 - **Connection lifecycle:** `mysql2` keeps idle connections alive. There is no idle timeout in the pool. Connections persist until the server process exits or MySQL closes them via `wait_timeout`.
 

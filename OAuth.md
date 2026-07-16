@@ -14,13 +14,13 @@
 
 ## Get Started Quickly
 
-> **Important:** OAuth validation requires the HTTP or SSE transport to process bearer tokens. The default `stdio` transport does not support OAuth.
+> **Important:** OAuth validation requires the SSE transport to process bearer tokens. The default `stdio` transport does not support OAuth.
 
 Enable OAuth with CLI arguments:
 
 ```bash
 npx -y @neverinfamous/mysql-mcp --mysql mysql://root:pass@localhost/db \
-          --transport http \
+          --transport sse \
           --port 3001 \
           --server-host 0.0.0.0 \
           --allowed-io-roots "/tmp" \
@@ -44,7 +44,7 @@ export MYSQL_USER=root
 export MYSQL_PASSWORD=pass
 export MYSQL_DATABASE=db
 
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots "/tmp"
+npx -y @neverinfamous/mysql-mcp --transport sse --server-host 0.0.0.0 --port 3001 --allowed-io-roots "/tmp"
 ```
 
 ---

@@ -175,7 +175,7 @@ We hardcode CORS to allow all origins (`*`). This permissiveness defaults to int
 
 Enable `trustProxy` behind reverse proxies. This reads the client IP from `X-Forwarded-For`. It ensures rate limiting and logging use the real IP.
 
-### Configure Rate Limiting
+### Enforce Distributed Rate Limiting for Resiliency
 
 Default per-IP request throttling prevents abuse. The Transport Rate limiter uses a sliding window with deterministic cleanup. Redis distributes rate limiting across deployments via `REDIS_URL`. An in-memory fallback exists for all rate limits.
 - **`/health` bypass** — The server processes health checks before rate limiting. This ensures monitoring probes always succeed.
@@ -197,7 +197,7 @@ Default maximum body size: Configurable via `MCP_MAX_BODY_SIZE` environment vari
 For production deployments, use a structured `.env` file following fleet groupings:
 ```bash
 # Server
-MCP_PORT=3001
+MYSQLMCP_PORT=3001
 MCP_HOST=0.0.0.0
 TRUST_PROXY=false
 REDIS_URL=redis://localhost:6379
@@ -218,7 +218,7 @@ MYSQL_DATABASE=production
 | Argument | Environment Variable | Default | Description |
 |----------|----------------------|---------|-------------|
 | `--transport`, `-t` | `—` | `stdio` | Transport type (`stdio`, `http`, or `sse`) |
-| `--port` | `MCP_PORT` | `3001` | HTTP server port |
+| `--port` | `MYSQLMCP_PORT` | `3001` | HTTP server port |
 | `--server-host` | `MCP_HOST` | `localhost` | Host to bind HTTP transport to |
 | `--auth-token` | `MCP_AUTH_TOKEN` | — | Simple bearer token for HTTP auth |
 | `--stateless` | — | `false` | Stateless HTTP mode (no sessions, no SSE) |
@@ -244,8 +244,8 @@ MYSQL_DATABASE=production
 | — | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 | — | `REDIS_URL` | — | Redis connection URL (used for rate limiting) |
 | — | `CODEMODE_RATE_LIMIT_MAX` | `60` | Custom Code Mode execution rate limit |
-| — | MCP_MAX_BODY_SIZE | 1048576 | Maximum request body size in bytes |
-| — | MCP_REQUEST_TIMEOUT | 120000 | Global request timeout in ms |
+| — | `MCP_MAX_BODY_SIZE` | 1048576 | Maximum request body size in bytes |
+| — | `MCP_REQUEST_TIMEOUT` | 120000 | Global request timeout in ms |
 | — | `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
 | — | `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms |
 

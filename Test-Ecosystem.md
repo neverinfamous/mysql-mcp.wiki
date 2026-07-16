@@ -3,7 +3,7 @@
 This guide explains how to spin up, manage, and troubleshoot the lightweight MySQL test ecosystem (InnoDB Cluster, MySQL Router, ProxySQL) designed specifically for testing the `mysql-mcp` project.
 
 > **Value Proposition**
-> Validate your AI agents against real-world scenarios with a production-grade test ecosystem. Rapidly deploy a complete, metrics-integrated InnoDB Cluster, MySQL Router, and ProxySQL topology to rigorously validate reliability before going to production.
+> Validate your AI agents against real-world scenarios with a comprehensive test ecosystem. Rapidly deploy a complete, metrics-integrated InnoDB Cluster, MySQL Router, and ProxySQL topology to rigorously validate reliability before going to production.
 
 > [!NOTE]
 > **Note on Datadog:** This environment includes native Prometheus and Grafana for metrics observability. If you require full Datadog tracing/APM, you will need to manually inject a Datadog Agent container; it is omitted here to keep the test infrastructure lightweight.

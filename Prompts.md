@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Streamline automation workflows. mysql-mcp provides context-aware, ready-to-use prompts that standardize and execute complex database operations, allowing your agents to operate with expert-level precision. [Read the full value proposition](Home).
+> Streamline automation workflows. mysql-mcp provides context-aware, ready-to-use prompts that standardize and execute complex database operations, allowing your agents to operate with high precision. [Read the full value proposition](Home).
 
 ---
 
