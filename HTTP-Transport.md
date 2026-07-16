@@ -311,7 +311,7 @@ docker run -d \
 ```
 ### Docker Compose
 
-The root repository includes a minimal `docker-compose.yml` that deploys the `mysql-mcp` HTTP transport alongside a basic observability stack containing `prometheus` and `grafana` services. For the full, enterprise-grade test ecosystem with Datadog and ProxySQL, see the [Observability & Telemetry](Observability) page and `test-server/infrastructure`.
+The root repository includes a minimal `docker-compose.yml` that deploys the `mysql-mcp` HTTP transport alongside a basic observability stack containing `prometheus` and `grafana` services. For the full, enterprise-grade test ecosystem with Datadog, see the [Observability & Telemetry](Observability) page and `test-server/infrastructure`.
 
 ```yaml
 # Note: Always include a healthcheck when deploying HTTP transport

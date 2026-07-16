@@ -94,6 +94,6 @@ Each guide includes prerequisites, installation steps, configuration commands, a
 
 ## 🌐 Explore Related Topics
 
-* [Tools](Tools) - Complete list of all tools
-* [Resources](Resources) - Database telemetry resources (MCP)
-* [Observability & Telemetry](Observability) - System telemetry (Prometheus, Grafana, Datadog)
+- [Tools](Tools) - Complete list of all tools
+- [Resources](Resources) - Database telemetry resources (MCP)
+- [Observability & Telemetry](Observability) - System telemetry (Prometheus, Grafana, Datadog)

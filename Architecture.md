@@ -9,7 +9,7 @@
 > **Value Proposition**
 > **Deploy a resilient, enterprise-grade foundation engineered for robust scalability, deep telemetry, and strictly secure AI agent orchestration.** [Read the full value proposition](Home).
 
-## Enterprise Capabilities
+## 🏢 Core Enterprise Capabilities
 - **Supports database operations—ranging from core CRUD tasks to spatial analysis—while maintaining reliability and token efficiency.**
 - **Shortcuts** (Tool Filtering) to configure context-friendly setups.
 - **Observability Resources** and **AI-Powered Prompts** to support agent workflows.

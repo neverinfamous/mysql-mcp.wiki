@@ -7,7 +7,8 @@
 
 - **Connection lifecycle:** `mysql2` keeps idle connections alive. There is no idle timeout in the pool. Connections persist until the server process exits or MySQL closes them via `wait_timeout`.
 
-> **Rule of Thumb:** Set `--pool-size` to 2× the expected concurrent AI tool calls. For a single-agent setup, the default of 10 provides ample headroom.
+> [!TIP]
+> Set `--pool-size` to 2× the expected concurrent AI tool calls. For a single-agent setup, the default of 10 provides ample headroom.
 
 ## 2. 🗄️ Optimize Vector Storage
 
@@ -81,7 +82,8 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 - **Sizing rule of thumb:** Set `innodb_buffer_pool_size` to 70–80% of available RAM on a dedicated MySQL server.
 - **Hit rate target:** A hit rate below 99% indicates a pool too small for the working set. Use `mysql_buffer_pool_stats` to review this metric.
 
-> **Note:** Administrators should use the pre-configured Grafana dashboard for ongoing capacity planning (visualizing buffer pool stats) to reduce the need for constant manual polling.
+> [!NOTE]
+> Administrators should use the pre-configured Grafana dashboard for ongoing capacity planning (visualizing buffer pool stats) to reduce the need for constant manual polling.
 
 ## 6. 🪙 Manage Token Budgets
 

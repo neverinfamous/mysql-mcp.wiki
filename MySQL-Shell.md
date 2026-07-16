@@ -77,7 +77,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 | `MYSQLSH_PATH` | `mysqlsh` | Path to MySQL Shell binary |
 | `MYSQLSH_WORK_DIR` | Current directory | Working directory for dump/load operations |
 | `MYSQLSH_TIMEOUT` | `300000` | Command timeout in milliseconds (5 min) |
-| `MYSQL_X_PORT` | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
+| `MYSQL_X_PORT` | `33060` | X Protocol port (for `mysqlsh_import_json`) |
 
 > [!WARNING]
 > If your shell operations are expected to exceed the default HTTP request timeout, increase `MCP_REQUEST_TIMEOUT` to prevent dropped connections. This applies specifically when using HTTP/SSE clients, not standard `stdio`. When running heavy HTTP migrations, explicitly align `MCP_REQUEST_TIMEOUT` with `MYSQLSH_TIMEOUT`.

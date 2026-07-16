@@ -11,11 +11,11 @@
 
 ---
 
-## 🔒 Secure Your Environment
+## 🔒 Secure Your Enterprise Environment
 
 The server environment supports external configuration via environment variables (e.g., `.env` files) and explicit configuration files (e.g., `--config config.json`). While `.env` is typically used for secrets and simple variables, `--config` allows for complex JSON or YAML structured settings. Review the repository root for working templates like `.env.example`.
 
-## 🤖 Configure AI Agents
+## 🤖 Seamless AI Agent Integration
 
 ### Cursor IDE
 
@@ -87,8 +87,9 @@ The server environment supports external configuration via environment variables
 }
 ```
 
-> **Note:** Use `host.docker.internal` to connect to MySQL running on your host machine from Docker.
-> **Note:** Docker images use the `writenotenow` namespace. The GitHub repo and NPM package use `neverinfamous`.
+> [!NOTE]
+> Use `host.docker.internal` to connect to MySQL running on your host machine from Docker.
+> Docker images use the `writenotenow` namespace. The GitHub repo and NPM package use `neverinfamous`.
 
 ---
 
@@ -120,8 +121,9 @@ docker run -p 3001:3001 \
 - Enabling OAuth authentication
 - Running as a standalone network service
 
-> **💡 Tip:** Most users should use stdio mode for local development. See [HTTP Transport](HTTP-Transport) for HTTP deployment details.
-> **Note:** The CLI and ecosystem environments both default to port `3001` for frictionless out-of-the-box scaling.
+> [!TIP]
+> Most users should use stdio mode for local development. See [HTTP Transport](HTTP-Transport) for HTTP deployment details.
+> The CLI and ecosystem environments both default to port `3001` for frictionless out-of-the-box scaling.
 
 ---
 
@@ -178,7 +180,7 @@ docker run -p 3001:3001 \
 | —                         | `CODEMODE_ISOLATION`    | Code mode isolation level                           |
 | —                         | `CODEMODE_TIMEOUT_MS`   | Code mode execution timeout in ms                   |
 | —                         | `METADATA_CACHE_TTL_MS` | Cache TTL for schema metadata                       |
-| —                         | `CODE_MODE_MAX_RESULT_SIZE` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
+| —                         | `CODEMODE_MAX_RESULT_SIZE` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 | —                         | `REDIS_URL`             | Redis connection URL (used for rate limiting)       |
 | —                         | `MCP_RATE_LIMIT_MAX`    | HTTP request limit per IP per minute (default 100)   |
 | —                         | `CODEMODE_RATE_LIMIT_MAX`| Code Mode execution limit per IP address per minute (default 60) |
@@ -263,7 +265,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQLSH_PATH`       | -           | Path to mysqlsh executable                                     |
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 | `ALLOWED_IO_ROOTS`   | _none_         | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
-| `CODE_MODE_MAX_RESULT_SIZE` | `102400 (100KB)` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
+| `CODEMODE_MAX_RESULT_SIZE` | `102400 (100KB)` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 | `MCP_MAX_BODY_SIZE`  | `1048576`   | Maximum request body size in bytes                             |
 | `MCP_REQUEST_TIMEOUT`| `120000`    | Global request timeout in ms                                   |
 | `MCP_HEADERS_TIMEOUT`| `66000`     | Global headers timeout in ms                                   |
@@ -307,7 +309,8 @@ Optimize your server by tuning these core parameters.
 | `CODEMODE_TIMEOUT_MS`       | `30000`  | Code mode execution timeout (ms)                                          |
 
 
-> **Tip:** Lower `METADATA_CACHE_TTL_MS` for development. Increase it for production databases with stable schemas.
+> [!TIP]
+> Lower `METADATA_CACHE_TTL_MS` for development. Increase it for production databases with stable schemas.
 
 ### Use Token-Optimized Payloads
 
@@ -319,7 +322,8 @@ Many tools support optional parameters to reduce response size and token usage:
 | `limit` | Cap the number of returned rows/items (up to a configured maximum) | such as stats, spatial, and monitoring tools |
 | `compact: true` | Omit verbose fields from results | Applicable to tools that return large metadata objects |
 
-> **Tip:** Tools supporting `limit` return `limited` and `totalAvailable` flags. This informs you about truncated results.
+> [!TIP]
+> Tools supporting `limit` return `limited` and `totalAvailable` flags. This informs you about truncated results.
 
 ---
 
@@ -394,7 +398,8 @@ docker inspect mysql-container | grep IPAddress
 | PlanetScale      | `aws.connect.psdb.cloud` (SSL required)          |
 | DigitalOcean     | `your-cluster-do-user-xxx.db.ondigitalocean.com` |
 
-> **Tip:** Remote connections may require SSL. Check your provider's documentation.
+> [!TIP]
+> Remote connections may require SSL. Check your provider's documentation.
 
 ---
 
@@ -460,7 +465,8 @@ For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
 }
 ```
 
-> **Important:** Router REST API authentication requires a running InnoDB Cluster. See [MySQL Router](MySQL-Router) for troubleshooting steps.
+> [!IMPORTANT]
+> Router REST API authentication requires a running InnoDB Cluster. See [MySQL Router](MySQL-Router) for troubleshooting steps.
 
 ---
 

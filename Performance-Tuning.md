@@ -123,7 +123,7 @@ Our benchmarks confirm microsecond-level overhead on critical paths:
 | --- | --- | --- |
 | Tool dispatch | High-throughput O(1) hash resolution | O(1) hash-based tool resolution |
 | Schema validation | Sub-millisecond validation | Depends on schema complexity |
-| Token estimation | Sub-millisecond validation | Content-type-aware |
+| Token estimation | Sub-millisecond estimation | Content-type-aware |
 | Code Mode sandbox init | Optimized cold start | isolated-vm cold start |
 | Logger | High-throughput | Zero work when below `minLevel` |
 
@@ -136,7 +136,7 @@ Clone the source repository and run `pnpm run bench` locally for full results on
 
 ## Explore Related Topics
 
-* [Capacity Planning](Capacity-Planning)
-* [Tool Filtering](Tool-Filtering)
-* [Code Mode](Code-Mode)
-* [Configuration](Configuration)
+- [Capacity Planning](Capacity-Planning)
+- [Tool Filtering](Tool-Filtering)
+- [Code Mode](Code-Mode)
+- [Configuration](Configuration)

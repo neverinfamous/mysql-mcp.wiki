@@ -15,7 +15,7 @@
 Prefer Code Mode for high-efficiency operations that demand: Sequential Execution (drastically reducing round-trip latency by batching tool calls), and Conditional Branching (enabling autonomous on-server decision making).
 ---
 
-## Minimize Latency
+## ⚡ Minimize Network Latency & Accelerate Decisions
 
 ```javascript
 // Get all tables and their row counts in one call

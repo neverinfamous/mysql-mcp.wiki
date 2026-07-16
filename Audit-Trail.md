@@ -9,7 +9,7 @@
 > **Value Proposition**
 > **Ensure zero-compromise compliance and crystal-clear system visibility. Elevate your database operations with comprehensive, reliable audit trails that meticulously capture every critical action.** [Read the full value proposition](Home).
 
-## ⚙️ Configuration
+## ⚙️ Configuration & Compliance Enforcement
 
 Support data governance and compliance. Activate monitoring to capture pre-mutation snapshots and maintain system visibility.
 

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Optimize your database architecture with fleet-scale routing. The MCP seamlessly integrates with ProxySQL to deliver dynamic traffic management, connection pooling, and rich analytical insights, empowering your AI agents to manage complex workloads efficiently. [Read the full value proposition](Home).
+> **Optimize your database architecture with fleet-scale routing. The MCP seamlessly integrates with ProxySQL to deliver dynamic traffic management, connection pooling, and rich analytical insights, empowering your AI agents to manage complex workloads efficiently.** [Read the full value proposition](Home).
 
 ---
 
@@ -40,9 +40,9 @@ ProxySQL enables the admin interface by default on port 6032. Connect using:
 
 ```bash
 mysql -h127.0.0.1 -P6032 -uadmin -padmin
+```
 
 > **Tip:** We use `127.0.0.1` intentionally in the bash example to force a TCP connection, differentiating it from the `localhost` environment variable default.
-```
 
 ---
 
