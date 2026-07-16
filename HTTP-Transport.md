@@ -29,14 +29,13 @@
 - Running locally with Claude Desktop or Cursor IDE
 - Single-user development environment
 - Simplest setup with no network configuration needed
-> **💡 Tip:**
- Most users should use stdio mode. HTTP mode is for advanced deployments.
+> [!TIP]
+> Most users should use stdio mode. HTTP mode is for advanced deployments.
 ---
 ## Get Started Quickly
 
-> **Important:**
-
- You must set `--allowed-io-roots` in HTTP transport mode to explicitly authorize filesystem access. The server will fail to start without it to ensure safe bounds for I/O operations.
+> [!IMPORTANT]
+> You must set `--allowed-io-roots` in HTTP transport mode to explicitly authorize filesystem access. The server will fail to start without it to ensure safe bounds for I/O operations.
 
 ### Local Installation
 ```bash
@@ -111,9 +110,8 @@ curl -X POST http://localhost:3001/mcp \
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
 ```
 
-> **Important:**
-
- Streamable HTTP requests must include `Accept: application/json, text/event-stream`.
+> [!IMPORTANT]
+> Streamable HTTP requests must include `Accept: application/json, text/event-stream`.
 
 ### Legacy SSE (Backward Compatibility)
 
@@ -213,7 +211,8 @@ MYSQL_DATABASE=production
 
 ### CLI Arguments
 
-> **Note:** This table highlights HTTP-relevant arguments and general server configurations. See [Configuration](Configuration) for the complete list of CLI arguments.
+> [!NOTE]
+> This table highlights HTTP-relevant arguments and general server configurations. See [Configuration](Configuration) for the complete list of CLI arguments.
 
 | Argument | Environment Variable | Default | Description |
 |----------|----------------------|---------|-------------|
@@ -249,7 +248,8 @@ MYSQL_DATABASE=production
 | — | `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
 | — | `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms |
 
-> **Note:** The `--stateless` configuration lacks an environment variable equivalent.
+> [!NOTE]
+> The `--stateless` configuration lacks an environment variable equivalent.
 ---
 ## Secure with OAuth
 

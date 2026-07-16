@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Drive peak enterprise throughput and minimize latency for mission-critical AI workflows. mysql-mcp empowers you to decisively optimize agent performance through Code Mode token efficiency, high-performance connection pooling, and comprehensive query diagnostics. [Read the full value proposition](Home).
+> Optimize throughput and latency for your AI workflows. mysql-mcp allows you to improve agent performance through Code Mode token efficiency, connection pooling, and query diagnostics. [Read the full value proposition](Home).
 
 ---
 
@@ -126,7 +126,7 @@ Our benchmarks confirm microsecond-level overhead on critical paths:
 | Code Mode sandbox init | Optimized cold start | isolated-vm cold start |
 | Logger | High-throughput | Zero work when below `minLevel` |
 
-Run `pnpm run bench` locally for full results on your hardware.
+Clone the source repository and run `pnpm run bench` locally for full results on your hardware.
 
 > **Note:** Zod schemas are defined statically for instant boot times.
 

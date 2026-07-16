@@ -7,10 +7,10 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> Build upon an industrial-grade, modular foundation engineered for boundless scalability, zero-trust telemetry, and secure, high-performance AI agent orchestration. [Read the full value proposition](Home).
+> Build upon an industrial-grade, modular foundation engineered for robust scalability, zero-trust telemetry, and secure, high-performance AI agent orchestration. [Read the full value proposition](Home).
 
 ## Enterprise Capabilities
-- **Comprehensive Specialized Tool Library engineered to seamlessly orchestrate complex database operations—ranging from essential CRUD tasks to advanced spatial analysis—while ensuring high reliability and maximum token efficiency.**
+- **Comprehensive Specialized Tool Library engineered to seamlessly orchestrate complex database operations—ranging from essential CRUD tasks to advanced spatial analysis—while ensuring high reliability and optimal token efficiency.**
 - **Shortcuts** (Tool Filtering) to configure context-friendly setups.
 - **Observability Resources** and **AI-Powered Prompts** to support agent workflows.
 

@@ -18,9 +18,8 @@
 - Network access to Router REST API endpoint (default: HTTPS on port 8443)
 - **For InnoDB Cluster mode:** The cluster must be running for REST API authentication
 
-> **Important:**
-
- Router REST API typically authenticates against the InnoDB Cluster. Authentication fails with 401 errors if the cluster is down.
+> [!IMPORTANT]
+> Router REST API typically authenticates against the InnoDB Cluster. Authentication fails with 401 errors if the cluster is down.
 ---
 ## Browse Available Tools
 
@@ -111,7 +110,8 @@ Secure MySQL Router operations using OAuth validation. See the [OAuth](OAuth) pa
 | `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | API version path |
 | `MYSQL_ROUTER_INSECURE` | `false` | Skip TLS verification (for self-signed certs) |
 
-> ⚠️ **Never commit Router credentials to version control.** Use environment variables or secure secrets management.
+> [!WARNING]
+> Never commit Router credentials to version control. Use environment variables or secure secrets management.
 ---
 ## Integrate the Server
 ```json

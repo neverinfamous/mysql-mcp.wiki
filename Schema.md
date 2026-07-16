@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Drive deterministic and secure AI workflows through strict boundary enforcement. By leveraging robust structural validation and standardized schemas, you enhance security, data integrity, and developer confidence across all operations, ensuring autonomous reliability at scale. [Read the full value proposition](Home).
+> Enable reliable AI workflows through schema validation. Using standardized schemas improves security and data integrity. [Read the full value proposition](Home).
 
 ## 🛡️ Robust Schema Validation
 

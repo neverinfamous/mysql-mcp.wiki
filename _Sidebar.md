@@ -27,10 +27,15 @@
 - [ProxySQL](ProxySQL)
 - [MySQL Shell](MySQL-Shell)
 - [Test Ecosystem](Test-Ecosystem)
+- [MCP Inspector](MCP-Inspector)
+
+---
+
+### Security & Compliance
+
 - [Strict Schema Boundaries](Schema)
 - [OAuth](OAuth)
 - [Audit Trail](Audit-Trail)
-- [MCP Inspector](MCP-Inspector)
 
 ---
 

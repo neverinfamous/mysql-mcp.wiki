@@ -69,7 +69,7 @@ npx -y @neverinfamous/mysql-mcp --transport sse --server-host 0.0.0.0 --port 300
 | `admin` | Administrative operations | dba, users, shell |
 | `codemode` | Code execution | `mysql_execute_code` (Explicitly required) |
 
-**Note:** The `codemode` scope explicitly grants access to the `mysql_execute_code` tool. Note that `mysqlsh_run_script` operates under standard execution boundaries but does not require the strict OAuth `codemode` scope.
+**Note:** The `codemode` scope explicitly grants access to the `mysql_execute_code` tool. The `mysqlsh_run_script` tool operates under standard execution boundaries and requires the `admin` scope.
 
 ### Pattern Scopes
 

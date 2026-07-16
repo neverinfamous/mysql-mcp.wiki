@@ -1,4 +1,4 @@
-# Comprehensive MySQL Toolset: Extensive Database Capabilities for AI
+# Comprehensive MySQL Toolset
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -265,7 +265,7 @@
 | `mysql_show_status`        | SHOW STATUS variables      |
 | `mysql_show_variables`     | SHOW VARIABLES             |
 | `mysql_innodb_status`      | SHOW ENGINE INNODB STATUS  |
-| `mysql_replication_status` | SHOW SLAVE STATUS          |
+| `mysql_replication_status` | SHOW REPLICA STATUS        |
 | `mysql_pool_stats`         | Connection pool statistics |
 | `mysql_server_health`      | Server health check        |
 
@@ -304,8 +304,7 @@
 
 | Tool                    | Description               |
 | ----------------------- | ------------------------- |
-| `mysql_master_status`   | SHOW MASTER STATUS        |
-| `mysql_slave_status`    | SHOW SLAVE STATUS         |
+| `mysql_master_status`   | SHOW BINARY LOG STATUS    |
 | `mysql_binlog_events`   | SHOW BINLOG EVENTS        |
 | `mysql_gtid_status`     | GTID_EXECUTED status      |
 | `mysql_replication_lag` | Calculate replication lag |
@@ -314,6 +313,7 @@
 
 ## InnoDB Cluster & Group Replication
 
+> [!NOTE]
 > Group Replication / InnoDB Cluster
 
 | Tool                          | Description                                                      |

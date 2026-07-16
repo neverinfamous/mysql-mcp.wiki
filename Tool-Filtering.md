@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Optimize AI agent efficiency and focus by curating precise, context-aware tool sets. Tailoring capabilities to specific database missions reduces token overhead and streamlines autonomous operations, empowering your AI with enterprise-grade reliability. [Read the full value proposition](Home).
+> Optimize AI agent efficiency by curating tool sets. Tailoring capabilities reduces token overhead. [Read the full value proposition](Home).
 
 ---
 
@@ -115,7 +115,7 @@ List individual tool names (without `+` prefix) to create a fully custom whiteli
 --tool-filter "starter,+mysql_spatial_distance,+mysql_json_diff"
 ```
 
-This helps automated clients needing minimal capabilities. *Note: Filtering by group does not auto-inject `codemode`. Include it explicitly.*
+This helps automated clients needing minimal capabilities. *Note: Filtering by group auto-injects `codemode` unless explicitly excluded.*
 
 ---
 

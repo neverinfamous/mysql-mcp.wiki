@@ -9,7 +9,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Command total visibility over your automated operations. mysql-mcp delivers enterprise-grade observability and telemetry—seamlessly integrating with Prometheus, Grafana, and Datadog—to guarantee transparent, high-performance, and fully auditable AI-driven database management. [Read the full value proposition](Home).
+> Gain visibility into your automated operations. mysql-mcp provides observability and telemetry—integrating with Prometheus, Grafana, and Datadog—to support transparent and auditable AI-driven database management. [Read the full value proposition](Home).
 
 The mysql-mcp server integrates with multiple observability platforms to provide comprehensive monitoring of your database and the MCP server itself.
 
@@ -51,14 +51,14 @@ Metrics exposed include:
 
 ## 📊 Grafana Dashboards
 
-The test infrastructure repository includes a pre-configured Grafana dashboard that visualizes the Prometheus metrics.
+The project's source repository includes a pre-configured Grafana dashboard that visualizes the Prometheus metrics.
 
 - **Location**: The JSON definitions for the dashboards are located in the `test-server/infrastructure/config/grafana/dashboards` directory.
 - **Access**: When running the full ecosystem via `docker-compose up -d`, Grafana is available at `http://localhost:3000` with the dashboard pre-loaded.
 
 ## 🐶 Datadog Integration
 
-For enterprise-grade observability, the test ecosystem integrates with Datadog. This includes:
+For observability, the project's source repository integrates with Datadog. This includes:
 
 - **Autodiscovery**: The Datadog Agent automatically discovers and monitors all containers.
 - **eBPF System Probe**: Captures deep kernel-level network performance metrics.
@@ -74,7 +74,7 @@ To easily view and search container logs in real-time without using the CLI, the
 
 ## 🖼️ Dashboard Previews
 
-Below are previews of the Grafana and Datadog dashboards provided in the test infrastructure:
+Below are previews of the Grafana and Datadog dashboards provided in the project's source repository:
 
 ![Token & Tool Metrics](assets/dashboard-1.png)
 ![AI Efficiency](assets/dashboard-2.png)

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Empower your AI agents with real-time database telemetry. Proactively detect performance bottlenecks, rapidly respond to schema changes, and enable autonomous monitoring for a more resilient, self-healing infrastructure. [Read the full value proposition](Home).
+> Provide your AI agents with database telemetry. Detect performance issues and respond to schema changes. [Read the full value proposition](Home).
 
 ## ⏱️ Real-Time Autonomous Telemetry
 
@@ -37,7 +37,6 @@ The server seamlessly integrates with the MCP `resources/subscribe` feature, ens
 **Prominent Subscribable URIs:**
 - `mysql://schema`: Any DDL change across the database.
 - `mysql://health`: Periodic health status updates.
-- `mysql://insights`: Analyzes the database and surfaces potential performance bottlenecks or configuration issues.
 
 > [!NOTE]
 > Tool executions detect changes. External changes bypassing the MCP server delay notifications.

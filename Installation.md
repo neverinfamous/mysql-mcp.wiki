@@ -15,7 +15,7 @@
 ## ✅ Check Prerequisites
 
 - **Current Node.js LTS version** - Required to run the MCP server and Inspector smoothly.
-- **a modern MySQL enterprise release (a recent major release is required for native vector embeddings)** - Connect to enterprise servers.
+- **A modern MySQL enterprise release (a recent major release is required for native vector embeddings)** - Connect to enterprise servers.
 - **Redis (Optional)** - Required for distributed rate limiting.
 - **pnpm** - Package manager
 
@@ -70,7 +70,8 @@ docker run -i --rm \
 
 Run `docker compose up -d` from the root repository to quickly spin up the `mysql-mcp` server alongside a basic observability stack containing Prometheus and Grafana dashboards. Alternatively, run it from the `test-server/infrastructure` directory for the full Datadog and ProxySQL ecosystem.
 
-> **Note:** The Docker image uses the `writenotenow` namespace, whereas the GitHub repo and NPM package use `neverinfamous`.
+> [!NOTE]
+> The Docker image uses the `writenotenow` namespace, whereas the GitHub repo and NPM package use `neverinfamous`.
 
 For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/writenotenow/mysql-mcp).
 

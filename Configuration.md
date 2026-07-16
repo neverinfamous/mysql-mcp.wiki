@@ -291,7 +291,7 @@ For security, use environment variables instead of connection strings:
 
 ### Optimize Core Performance Variables
 
-Optimize your server for peak efficiency and lightning-fast responses by tuning these core parameters.
+Optimize your server by tuning these core parameters.
 
 | Variable                    | Default  | Description                                                               |
 | --------------------------- | -------- | ------------------------------------------------------------------------- |
@@ -310,7 +310,7 @@ Many tools support optional parameters to reduce response size and token usage:
 | Flag | Effect | Tool Groups |
 | --- | --- | --- |
 | `summary: boolean` | Condense large responses | monitoring (`innodb_status`), optimization (`optimizer_trace`) |
-| `limit` | Cap the number of returned rows/items (max 1000) | sysschema, stats, spatial, security, monitoring (`show_status`, `show_variables`), cluster, docstore |
+| `limit` | Cap the number of returned rows/items (up to a configured maximum) | sysschema, stats, spatial, security, monitoring (`show_status`, `show_variables`), cluster, docstore |
 | `compact: true` | Omit verbose fields from results | Applicable to tools that return large metadata objects |
 
 > **Tip:** Tools supporting `limit` return `limited` and `totalAvailable` flags. This informs you about truncated results.

@@ -29,7 +29,8 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
 ```
 
-> **Note:** When testing the HTTP transport, the `/metrics` endpoint also becomes available on the server for Prometheus scraping.
+> [!NOTE]
+> When testing the HTTP transport, the `/metrics` endpoint also becomes available on the server for Prometheus scraping.
 
 ---
 
@@ -80,7 +81,8 @@ docker run --rm -p 5173:5173 ghcr.io/modelcontextprotocol/inspector:latest
 
 
 
-> **Tip:** Connect to the `/sse` endpoint instead of `/mcp` when manually testing HTTP transport endpoints. The Inspector manages session negotiation automatically.
+> [!TIP]
+> Connect to the `/sse` endpoint instead of `/mcp` when manually testing HTTP transport endpoints. The Inspector manages session negotiation automatically.
 
 ---
 ## Explore Related Topics

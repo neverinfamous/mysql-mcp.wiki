@@ -99,11 +99,11 @@ Engineered for AI autonomy, security, and scalability, this server modernizes da
 ## Track Innovations
 
 ### Security Features
-- **Enterprise Security**: Implemented OAuth validator middleware for secure integrations.
+- **Enterprise Security**: Implements OAuth validator middleware for secure integrations.
 
 ### Core Architecture Capabilities
 - **Native Standard Schema**: Tools leverage Zod's Standard Schema implementation. This supports sophisticated aliases and type coercion. It preserves standard JSON Schema generation. It accelerates agent integrations.
-- **Graceful error handling**: All errors extend `MySQLMcpError` and return enriched `ErrorResponse` payloads. We never expose raw MCP exceptions. Integrates Standard Schema interfaces via strictly typed Zod boundaries (`.safeParse()`). This provides deterministic, type-safe I/O boundaries that gracefully reject hallucinated AI payloads without throwing unhandled exceptions.
+- **Graceful error handling**: Integrates Standard Schema interfaces via strictly typed Zod boundaries (`.safeParse()`). This provides deterministic, type-safe I/O boundaries that gracefully reject hallucinated AI payloads without throwing unhandled exceptions.
 
 ## Visit External Links
 
