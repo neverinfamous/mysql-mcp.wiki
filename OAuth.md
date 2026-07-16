@@ -12,16 +12,16 @@
 
 ---
 
-## Rapid Secure Deployment
+## Accelerate Secure Deployment
 
 > [!IMPORTANT]
-> OAuth validation requires the SSE transport to process bearer tokens. The default `stdio` transport does not support OAuth.
+> OAuth validation requires the HTTP transport to process bearer tokens. The default `stdio` transport does not support OAuth.
 
 Deploy securely in seconds. Enable OAuth with standard CLI arguments:
 
 ```bash
 npx -y @neverinfamous/mysql-mcp --mysql mysql://root:pass@localhost/db \
-          --transport sse \
+          --transport http \
           --port 3001 \
           --server-host 0.0.0.0 \
           --allowed-io-roots "/tmp" \
@@ -45,12 +45,12 @@ export MYSQL_USER=root
 export MYSQL_PASSWORD=pass
 export MYSQL_DATABASE=db
 
-npx -y @neverinfamous/mysql-mcp --transport sse --server-host 0.0.0.0 --port 3001 --allowed-io-roots "/tmp"
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots "/tmp"
 ```
 
 ---
 
-## Configure Options
+## Configure Authorization Parameters
 
 | Option | Environment | Description |
 |--------|-------------|-------------|
@@ -83,7 +83,7 @@ Fine-grained access with pattern scopes:
 
 ---
 
-## Integrate Keycloak
+## Implement Keycloak Identity Brokering
 
 ### Prerequisites
 
@@ -138,7 +138,7 @@ Your issuer URL is: `http://localhost:8080/realms/mysql-mcp`
 
 ---
 
-## Verify Standards Compliance
+## Ensure Industry Standards Compliance
 
 mysql-mcp implements:
 

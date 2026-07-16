@@ -12,14 +12,14 @@
 
 ---
 
-## ✅ Check Prerequisites
+## ✅ Verify Enterprise Prerequisites
 
 - **Current Node.js LTS version** - Required to run the MCP server and Inspector smoothly.
 - **A modern MySQL enterprise release (a recent major release is required for native vector embeddings)** - Connect to enterprise servers.
 - **Redis (Optional)** - Required for distributed rate limiting.
 - **pnpm** - Package manager
 
-## 📦 Choose Your Installation Method
+## 📦 Select Your Deployment Strategy
 
 ### 🚀 Install via PNPM (Recommended)
 
@@ -72,18 +72,18 @@ Run `docker compose up -d` from the root repository to quickly spin up the `mysq
 
 For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/writenotenow/mysql-mcp).
 
-## 🔍 Verify Your Installation
+## 🔍 Validate Deployment
 
 Test the server responds to MCP initialization:
 
 **Global Installation (`mysql-mcp`):**
 ```bash
-echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | mysql-mcp --transport stdio --mysql mysql://user:pass@localhost/db
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | mysql-mcp --transport stdio --mysql mysql://user:password@localhost:3306/database
 ```
 
 **Local Installation (`node dist/cli.js`):**
 ```bash
-echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | node dist/cli.js --transport stdio --mysql mysql://user:pass@localhost/db
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | node dist/cli.js --transport stdio --mysql mysql://user:password@localhost:3306/database
 ```
 
 ## 🌐 Explore Related Topics

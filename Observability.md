@@ -13,14 +13,14 @@
 
 Achieve total operational clarity. The mysql-mcp server integrates natively with industry-leading observability platforms—empowering you with comprehensive, real-time monitoring of both your database and the MCP server itself.
 
-## ⚖️ MCP Resources vs. System Telemetry
+## ⚖️ Distinguish Telemetry Domains
 
 It's important to differentiate between the two types of observability available:
 
 - **MCP Resources:** These are database-specific endpoints exposed to your AI agent (e.g., `mysql://schema`, `mysql://insights`, `mysql://metrics/performance`). They allow the AI to proactively read database state, performance metrics, and schema definitions. See [Resources](Resources) for more details.
 - **System Telemetry:** This refers to the passive metrics and logs exported by the server to external monitoring tools (Prometheus, Grafana, Datadog). This page focuses on setting up and using System Telemetry.
 
-## 📝 Server Logging Levels
+## 📝 Calibrate Server Logging
 
 The server outputs internal logs based on the configured log level. You can set the log level using the `--log-level` flag or the `LOG_LEVEL` environment variable.
 
@@ -33,12 +33,12 @@ Supported levels:
 > [!TIP]
 > **Forensic Audit Logging**: For complete forensic JSONL logging of all queries, mutations, and Code Mode executions, configure the Audit Subsystem. See [Audit Trail](Audit-Trail) for detailed setup instructions.
 
-## 📈 Prometheus Metrics
+## 📈 Harness Prometheus Metrics
 
 The server exports Prometheus metrics via the `/metrics` endpoint. 
 
 > [!IMPORTANT]
-> **Transport Requirement**: The `/metrics` endpoint is only available when using the HTTP transport (`--transport sse`). It is not available in `stdio` mode.
+> **Transport Requirement**: The `/metrics` endpoint is only available when using the HTTP transport (`--transport http`). It is not available in `stdio` mode.
 
 To enable the metrics endpoint, pass the `--metrics-export` flag or set `MCP_METRICS_EXPORT=true`. 
 
@@ -49,14 +49,14 @@ Metrics exposed include:
 - `mcp_active_sessions`: Number of current HTTP/SSE sessions.
 - V8 Isolate metrics (heap size, execution count).
 
-## 📊 Grafana Dashboards
+## 📊 Visualize with Grafana
 
 The project's source repository includes a pre-configured Grafana dashboard that visualizes the Prometheus metrics.
 
 - **Location**: The JSON definitions for the dashboards are located in the `test-server/infrastructure/config/grafana/dashboards` directory.
 - **Access**: When running the full ecosystem via `docker-compose up -d`, Grafana is available at `http://localhost:3000` with the dashboard pre-loaded.
 
-## 🐶 Datadog Integration
+## 🐶 Enable Datadog Telemetry
 
 For observability, the project's source repository integrates with Datadog. This includes:
 

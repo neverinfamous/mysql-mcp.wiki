@@ -101,7 +101,7 @@ If you only want ProxySQL tools:
     "--transport",
     "stdio",
     "--tool-filter",
-    "proxysql"
+    "proxysql,-codemode"
   ]
 }
 ```

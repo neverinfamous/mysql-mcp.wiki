@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-This guide explains how to spin up, manage, and troubleshoot the lightweight MySQL test ecosystem (InnoDB Cluster, MySQL Router, ProxySQL) designed specifically for testing the `mysql-mcp` project.
+This guide details how to seamlessly deploy, manage, and troubleshoot our lightweight, purpose-built MySQL test ecosystem. Leverage a fully integrated InnoDB Cluster, MySQL Router, and ProxySQL topology to ensure reliable AI agent behavior in rigorous, production-like scenarios.
 
 > **Value Proposition**
 > **Accelerate agent validation with a robust, production-grade test ecosystem. Deploy a fully integrated InnoDB Cluster, MySQL Router, and ProxySQL topology to rigorously validate agent behavior before hitting production.** [Read the full value proposition](Home).

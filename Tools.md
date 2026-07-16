@@ -16,6 +16,8 @@
 
 ## Core Database Operations (CLI Group: `--tool-filter core`)
 
+> Safely execute foundational data manipulation and schema queries with built-in parameterization and rigorous security controls.
+
 | Tool                       | Description                                |
 | -------------------------- | ------------------------------------------ |
 | `mysql_read_query`         | Execute SELECT with parameter binding      |
@@ -181,6 +183,8 @@
 
 ## Performance Monitoring (CLI Group: `--tool-filter performance`)
 
+> Empower agents to proactively diagnose query latency, analyze execution plans, and detect runtime anomalies in real time.
+
 | Tool                            | Description                                                 |
 | ------------------------------- | ----------------------------------------------------------- |
 | `mysql_explain`                 | EXPLAIN query execution plan. JSON/TREE/TRADITIONAL formats |
@@ -225,6 +229,8 @@
 ---
 
 ## Security (CLI Group: `--tool-filter security`)
+
+> Fortify your database posture by auditing privileges, masking sensitive PII, and ensuring enterprise-grade compliance.
 
 | Tool                               | Description                                               |
 | ---------------------------------- | --------------------------------------------------------- |

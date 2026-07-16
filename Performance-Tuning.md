@@ -8,11 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Maximize throughput and drastically slash latency for your AI workloads. mysql-mcp empowers you to optimize agent performance through aggressive Code Mode token efficiency, intelligent connection pooling, and deep query diagnostics.** [Read the full value proposition](Home).
+> **Maximize throughput and reduce latency for your AI workloads. mysql-mcp empowers you to optimize agent performance through aggressive Code Mode token efficiency, intelligent connection pooling, and deep query diagnostics.** [Read the full value proposition](Home).
 
 ---
 
-## Connection Pooling
+## Optimize Connection Pooling
 
 Maximize your throughput. The `mysql2` connection pool configuration is a critical lever that directly impacts concurrent tool execution.
 
@@ -31,13 +31,13 @@ Maximize your throughput. The `mysql2` connection pool configuration is a critic
 - **Short-lived queries:** If your workload is mostly reads, a pool of 10–15 handles high throughput because connections are returned quickly.
 - **Long-running analytics:** Increase the pool for complex aggregations holding connections. Consider using Code Mode. It batches work into a single connection.
 
-## Distributed Rate Limiting
+## Enforce Distributed Rate Limiting
 
 Configuring `REDIS_URL` synchronizes rate limits across both the SSE Transport layer (governed by `MCP_RATE_LIMIT_MAX`) and Code Mode (governed by `CODEMODE_RATE_LIMIT_MAX`). Crucially, the system features a graceful fallback to in-memory rate limiting if the Redis instance becomes unavailable.
 
 This distributed rate limiting is an essential safeguard for database resources, ensuring equitable access and uncompromised stability in high-concurrency, multi-agent enterprise environments.
 
-## Strategize Tool Filtering
+## Strategize Contextual Tool Filtering
 
 Exposing all tools to an LLM increases the system prompt payload. This costs more tokens and slows response time.
 
@@ -54,7 +54,7 @@ npx -y @neverinfamous/mysql-mcp --tool-filter starter
 
 *See [Tool Filtering](Tool-Filtering) for the complete list of groups and shortcuts.*
 
-## Maximize Efficiency
+## Maximize Token and Execution Efficiency
 
 Code Mode (`mysql_execute_code`) optimizes agent operations, delivering token savings over individual tool calls while accelerating complex data pipelines.
 
@@ -73,7 +73,7 @@ Code Mode (`mysql_execute_code`) optimizes agent operations, delivering token sa
 
 > *Rule of Thumb: Use Code Mode if a question requires more than two sequential queries.*
 
-## Analyze Query Performance
+## Diagnose Query Performance
 
 We include dedicated tools for diagnosing slow queries and optimizing execution plans.
 

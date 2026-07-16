@@ -12,7 +12,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Empower your enterprise architecture with highly scalable, secure remote deployments. The HTTP transport provides zero-trust OAuth authentication and extreme-throughput connection pooling, purposefully engineered to drive multi-agent concurrency and mission-critical workloads.** [Read the full value proposition](Home).
+> **Empower your enterprise architecture with highly scalable, secure remote deployments. The HTTP transport provides zero-trust OAuth authentication and high-throughput connection pooling, purposefully engineered to drive multi-agent concurrency and mission-critical workloads.** [Read the full value proposition](Home).
 
 
 ---
@@ -220,7 +220,7 @@ MYSQL_DATABASE=production
 | Argument | Environment Variable | Default | Description |
 |----------|----------------------|---------|-------------|
 | `--transport`, `-t` | `-` | `stdio` | Transport type (`stdio`, `http`, or `sse`) |
-| `--port` | `MYSQLMCP_PORT` | `3001` | HTTP server port |
+| `--port` | `MYSQLMCP_PORT`, `PORT` | `3001` | HTTP server port |
 | `--server-host` | `MCP_HOST` | `localhost` | Host to bind HTTP transport to |
 | `--auth-token` | `MCP_AUTH_TOKEN` | `-` | Simple bearer token for HTTP auth |
 | `--stateless` | `-` | `false` | Stateless HTTP mode (no sessions, no SSE) |
@@ -245,6 +245,7 @@ MYSQL_DATABASE=production
 | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | `0` | Connection pool queue limit |
 | `-` | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 | `-` | `REDIS_URL` | `-` | Redis connection URL (used for rate limiting) |
+| `-` | `MCP_RATE_LIMIT_MAX` | `100` | Custom HTTP request rate limit |
 | `-` | `CODEMODE_RATE_LIMIT_MAX` | `60` | Custom Code Mode execution rate limit |
 | `-` | `MCP_MAX_BODY_SIZE` | 1048576 | Maximum request body size in bytes |
 | `-` | `MCP_REQUEST_TIMEOUT` | 120000 | Global request timeout in ms |

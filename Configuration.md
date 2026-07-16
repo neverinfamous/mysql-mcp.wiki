@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Unlock limitless deployment flexibility. Seamlessly adapt to any AI agent architecture with versatile deployment modes, robust connection pooling, and intelligent, token-optimized payloads.** [Read the full value proposition](Home).
+> **Unlock comprehensive deployment flexibility. Seamlessly adapt to any AI agent architecture with versatile deployment modes, robust connection pooling, and intelligent, token-optimized payloads.** [Read the full value proposition](Home).
 
 ---
 
@@ -186,6 +186,9 @@ docker run -p 3001:3001 \
 | —                         | `MCP_REQUEST_TIMEOUT`   | Global request timeout in ms (default 120000)        |
 | —                         | `MCP_HEADERS_TIMEOUT`   | Global headers timeout in ms (default 66000)         |
 | —                         | `MCP_KEEPALIVE_TIMEOUT` | Keep-alive timeout in ms (default 65000)             |
+| —                         | `MCP_IDLE_TIMEOUT`      | Idle session timeout in ms (default 300000)          |
+| —                         | `MCP_ABSOLUTE_TIMEOUT`  | Absolute session timeout in ms (default 3600000)     |
+| —                         | `MCP_REAPER_INTERVAL`   | Session reaper interval in ms (default 60000)        |
 
 ---
 
@@ -265,6 +268,9 @@ For security, use environment variables instead of connection strings:
 | `MCP_REQUEST_TIMEOUT`| `120000`    | Global request timeout in ms                                   |
 | `MCP_HEADERS_TIMEOUT`| `66000`     | Global headers timeout in ms                                   |
 | `MCP_KEEPALIVE_TIMEOUT`| `65000`   | Keep-alive timeout in ms                                       |
+| `MCP_IDLE_TIMEOUT`   | `300000`    | Idle session timeout in ms                                     |
+| `MCP_ABSOLUTE_TIMEOUT`| `3600000`  | Absolute session timeout in ms                                 |
+| `MCP_REAPER_INTERVAL`| `60000`     | Session reaper interval in ms                                  |
 
 #### Audit Trail
 | Variable             | Default     | Description                                                    |

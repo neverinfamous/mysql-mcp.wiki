@@ -78,7 +78,7 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
 ## 🔒 Granular Access Control via Master Filter
 
 > [!NOTE]
-> Whitelist presets and Exclusion modes (`-`) cannot be mixed.
+> Exclusions (`-`) CAN be combined with whitelists/presets to exclude specific tools from a broader group.
 
 1. **Whitelist Mode (Recommended):** Simpler and safer. Start with `+group` or just `group`.
    - `group` → If only a group is specified without a preset, only tools in that group are enabled.
@@ -96,7 +96,8 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
 | `+` (or none) | Preset | `starter` | **Whitelist Mode:** Enable ONLY this preset |
 | (none) | Tool | `mysql_read_query` | **Whitelist Mode:** Enable ONLY this tool |
 | `-` | Group | `-admin` | Disable tools in that specific group |
-| `+` (or none) | Group | `+spatial` | Add tools from this group |
+| (none) | Group | `spatial` | **Strict Whitelist:** Enable ONLY tools in this group (when used in isolation) |
+| `+` | Group | `+spatial` | **Additive:** Add tools from this group to existing selection |
 | `-` | Tool | `-mysql_drop_table` | Disable one specific tool |
 | `+` | Tool | `+mysql_explain` | Enable one specific tool |
 

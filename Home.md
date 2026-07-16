@@ -62,7 +62,7 @@ Minimize token overhead, safely execute multi-step operations via sandboxed Code
 - **Adaptive Instruction Architecture** — The system dynamically loads help content based on active tools. This preserves tokens.
 - **Resource Subscriptions** — Native MCP subscriptions deliver real-time schema and status update notifications.
 - **Progress Tracking** — The system emits real-time progress notifications for long-running administrative operations.
-- **Audit Trail & Token Logging** — JSONL forensic logging with pre-mutation snapshots
+- **Audit Trail** — JSONL forensic logging with pre-mutation snapshots
 - **Observability Resources** for database observability
 - **Prometheus Metrics Export (`/metrics`)** and Pre-configured Grafana Dashboard
 - **Shortcuts** for rapid tool filtering
@@ -77,16 +77,16 @@ Minimize token overhead, safely execute multi-step operations via sandboxed Code
 
 ## Understand the Architecture
 
-`mysql-mcp` is designed as a secure, enterprise-grade middleware layer bridging AI agents and MySQL infrastructure. It enforces strict data boundaries, provides distributed rate limiting, and supports high-throughput connection pooling. With dual-transport capabilities (STDIO and HTTP/SSE) and native OAuth support, it integrates seamlessly into both local development environments and complex cloud-native architectures, ensuring secure, autonomous database operations at scale.
+`mysql-mcp` is designed as a secure, enterprise-grade middleware layer bridging AI agents and MySQL infrastructure. It enforces strict data boundaries, provides distributed rate limiting, and supports high-throughput connection pooling. With multi-transport capabilities (STDIO, modern HTTP, and legacy SSE) and native OAuth support, it integrates seamlessly into both local development environments and complex cloud-native architectures, ensuring secure, autonomous database operations at scale.
 
 ## Explore Tool Categories
 
 | Category | Description |
 |---|---|
 | **Core Database** | CRUD, schema, indexing, transactions, and text search |
-| **Performance & Admin** | EXPLAIN, insights, anomalies, statistics, partitioning |
-| **Ecosystem & Cloud** | Replication, cluster, proxy, router, and backup tools |
-| **Advanced Data** | Vector embeddings, spatial GIS, JSON document store |
+| **Performance & Admin** | EXPLAIN, insights, anomalies |
+| **Ecosystem & Cloud** | Replication, cluster, backup tools |
+| **Advanced Data** | Vector embeddings, JSON document store |
 | **Code Mode** | Sandboxed JavaScript execution (`mysql_execute_code`) |
 
 ## Master Advanced Topics
@@ -95,9 +95,6 @@ Minimize token overhead, safely execute multi-step operations via sandboxed Code
 | ------------------ | ------------------------------------ |
 | [OAuth](OAuth) | OAuth enterprise authentication  |
 | [HTTP Transport](HTTP-Transport) | Dual HTTP transport deployment guide |
-| [MySQL Router](MySQL-Router) | Configure MySQL Router tool access   |
-| [ProxySQL](ProxySQL) | Configure ProxySQL admin access      |
-| [MySQL Shell](MySQL-Shell) | Configure MySQL Shell integration    |
 | [Test Ecosystem](Test-Ecosystem) | Validate and test external integrations |
 | [Schema](Schema) | Strict schema boundaries and introspection |
 | [MCP Inspector](MCP-Inspector) | Visual debugging guide                                   |

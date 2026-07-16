@@ -37,7 +37,7 @@
 
 💡 **All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 ---
-## Review Pre-flight Requirements
+## Validate Pre-flight Operational Requirements
 
 | Tool | Requirements |
 |------|--------------|
@@ -48,7 +48,7 @@
 | `mysqlsh_dump_*` / `mysqlsh_load_dump` | Shell version should match server version |
 | `mysqlsh_run_script` | Operates under standard execution boundaries but explicitly requires the OAuth `admin` scope |
 ---
-## Optimize Your Setup
+## Optimize Operational Readiness
 
 ### 1. Verify Installation
 ```bash

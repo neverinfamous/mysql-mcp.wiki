@@ -11,7 +11,7 @@
 > Master your enterprise database topology. mysql-mcp delivers robust MySQL Router integration, empowering your AI agents with comprehensive visibility into connection pools, route health, and cluster metadata for seamless, scalable orchestration. [Read the full value proposition](Home).
 
 ---
-## Check Prerequisites
+## Verify Topology Prerequisites
 
 - **A recent version of MySQL Router with REST API enabled.**
 - Router REST API credentials (username/password)
@@ -40,7 +40,7 @@
 ⚠️ = Requires InnoDB Cluster. Note: `mysql_router_pool_status` instead requires router connection pool configuration; it does not require an InnoDB Cluster.
 💡 = **All Router tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 ---
-## Configure Authentication
+## Enforce Secure Authentication
 
 ### Authenticate via InnoDB Cluster (Recommended)
 
@@ -113,7 +113,7 @@ Secure MySQL Router operations using OAuth validation. See the [OAuth](OAuth) pa
 > [!WARNING]
 > Never commit Router credentials to version control. Use environment variables or secure secrets management.
 ---
-## Integrate the Server
+## Deploy Server Integration
 ```json
 {
   "mcpServers": {
@@ -139,7 +139,7 @@ Secure MySQL Router operations using OAuth validation. See the [OAuth](OAuth) pa
 ```
 
 ---
-## Isolate Your Workloads
+## Segment and Isolate Workloads
 
 If you only want Router tools (e.g., for a dedicated monitoring agent):
 ```json

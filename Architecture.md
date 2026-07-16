@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Deploy a highly resilient, enterprise-grade foundation engineered for seamless scalability, deep telemetry, and strictly secure AI agent orchestration.** [Read the full value proposition](Home).
+> **Deploy a resilient, enterprise-grade foundation engineered for robust scalability, deep telemetry, and strictly secure AI agent orchestration.** [Read the full value proposition](Home).
 
 ## Enterprise Capabilities
 - **Supports database operations—ranging from core CRUD tasks to spatial analysis—while maintaining reliability and token efficiency.**

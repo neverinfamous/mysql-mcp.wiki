@@ -11,7 +11,7 @@
 > **Accelerate workflow development and testing. mysql-mcp integrates flawlessly with the MCP Inspector, providing a powerful graphical interface to rapidly validate configurations, verify tool responses, and ensure total system reliability.** [Read the full value proposition](Home).
 
 ---
-## Get Started Quickly
+## Accelerate Your Validation Workflow
 ```bash
 # Launch Inspector with mysql-mcp
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
@@ -20,7 +20,7 @@ npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
 ```
 Open **http://localhost:5173** in your browser.
 
-### Test HTTP Transport
+### Test SSE Transport
 ```bash
 # Start the HTTP server in one terminal:
 npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
@@ -30,11 +30,11 @@ npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
 ```
 
 > [!NOTE]
-> When testing the HTTP transport, the `/metrics` endpoint also becomes available on the server for Prometheus scraping, provided the `--metrics-export` flag (`MCP_METRICS_EXPORT`) is explicitly enabled (it defaults to `false`).
+> When testing the SSE Transport, the `/metrics` endpoint also becomes available on the server for Prometheus scraping, provided the `--metrics-export` flag (`MCP_METRICS_EXPORT`) is explicitly enabled (it defaults to `false`).
 
 ---
 
-## Review Platform Capabilities
+## Leverage Inspector Capabilities
 
 | Tab | Capability |
 |-----|------------|
@@ -45,7 +45,7 @@ npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
 
 ---
 
-## Curate Focused Tool Contexts
+## Orchestrate Focused Tool Environments
 
 Test with specific tool subsets (e.g., starter or dba-monitor):
 ```bash
@@ -82,7 +82,7 @@ docker run --rm -p 5173:5173 ghcr.io/modelcontextprotocol/inspector:latest
 
 
 > [!TIP]
-> Connect to the `/sse` endpoint instead of `/mcp` when manually testing HTTP transport endpoints. The Inspector manages session negotiation automatically.
+> Connect to the `/sse` endpoint instead of `/mcp` when manually testing SSE Transport endpoints. The Inspector manages session negotiation automatically.
 
 ---
 ## Explore Related Topics
