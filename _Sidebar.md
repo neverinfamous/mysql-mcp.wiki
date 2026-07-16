@@ -2,7 +2,7 @@
 
 # Enterprise-Grade MySQL MCP
 
-*Secure, scalable AI-database integrations.*
+*Unlock robust, scalable AI-database integrations with strict security boundaries and comprehensive ecosystem tools.*
 
 **[🏠 Home](Home)**
 
@@ -12,10 +12,12 @@
 
 - [Installation](Installation)
 - [Configuration](Configuration)
+- [Architecture](Architecture)
 - [HTTP & SSE Transports](HTTP-Transport)
 - [Tool Filtering](Tool-Filtering)
 - [Code Mode](Code-Mode)
 - [Tool Reference](Tools)
+- [Prompts](Prompts)
 - [Database Resources](Resources)
 - [Observability & Telemetry](Observability)
 

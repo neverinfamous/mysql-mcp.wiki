@@ -8,13 +8,14 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Secure enterprise database workflows.** mysql-mcp provides robust OAuth authorization, ensuring strict standards-compliant access control, granular scope-based tool execution, and enterprise-grade security. [Read the full value proposition](Home).
+> **Secure your enterprise database workflows. mysql-mcp guarantees robust OAuth authorization, enforcing strictly standards-compliant access control, granular scope-based tool execution, and zero-trust enterprise-grade security.** [Read the full value proposition](Home).
 
 ---
 
 ## Rapid Secure Deployment
 
-> **Important:** OAuth validation requires the SSE transport to process bearer tokens. The default `stdio` transport does not support OAuth.
+> [!IMPORTANT]
+> OAuth validation requires the SSE transport to process bearer tokens. The default `stdio` transport does not support OAuth.
 
 Deploy securely in seconds. Enable OAuth with standard CLI arguments:
 

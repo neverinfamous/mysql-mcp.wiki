@@ -1,7 +1,7 @@
 # Scale Enterprise Workloads
 
 > **Value Proposition**
-> Achieve scale with connection pooling, token-optimized payloads, and intelligent schema caching for multi-agent concurrency. [Read the full value proposition](Home).
+> **Achieve unparalleled scale and flawless multi-agent concurrency with high-performance connection pooling, intelligent schema caching, and precision-optimized payloads.** [Read the full value proposition](Home).
 
 ## 1. 🛜 Optimize High-Throughput Connection Pooling
 
@@ -64,7 +64,7 @@ InnoDB does not automatically reclaim disk space from deleted rows. `OPTIMIZE TA
 ### `ANALYZE TABLE`
 
 - **When to use:** After bulk loads that change data distribution significantly. Stale statistics cause the query optimizer to choose suboptimal indexes.
-- **How:** Use the `mysql_admin_analyze_table` tool, or execute `mysql.admin.analyzeTable()` via Code Mode.
+- **How:** Use the `mysql_analyze_table` tool, or execute `mysql.admin.analyzeTable()` via Code Mode.
 - **Note:** For MySQL, consider using histogram statistics (`ANALYZE TABLE ... UPDATE HISTOGRAM ON ...`) for columns with skewed distributions.
 
 ### Partitioned Tables

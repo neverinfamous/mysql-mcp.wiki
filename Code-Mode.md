@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Improve token efficiency and performance.** By condensing multi-step operations into a single execution context, Code Mode can reduce token usage and network latency. [Read the full value proposition](Home).
+> **Dramatically multiply token efficiency and slash network latency.** Code Mode seamlessly condenses complex, multi-step operations into a single, blazing-fast server-side execution context. [Read the full value proposition](Home).
 
 ---
 ## Accelerate Agent Workflows
@@ -50,6 +50,8 @@ Tool names strip prefixes and convert to camelCase. Key exceptions exist:
 - JSON tools map to `mysql.json`
 - Transaction tools map to `mysql.transactions`
 - Stats tools map to `mysql.stats`
+- Admin tools map to `mysql.admin`
+- Vector tools map to `mysql.vector`
 
 
 | Tool Name | API Call |

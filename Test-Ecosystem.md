@@ -10,7 +10,7 @@
 This guide explains how to spin up, manage, and troubleshoot the lightweight MySQL test ecosystem (InnoDB Cluster, MySQL Router, ProxySQL) designed specifically for testing the `mysql-mcp` project.
 
 > **Value Proposition**
-> Accelerate agent validation with a production-grade, out-of-the-box test ecosystem. Deploy an integrated InnoDB Cluster, MySQL Router, and ProxySQL topology to validate agent behavior before going to production. [Read the full value proposition](Home).
+> **Accelerate agent validation with a robust, production-grade test ecosystem. Deploy a fully integrated InnoDB Cluster, MySQL Router, and ProxySQL topology to rigorously validate agent behavior before hitting production.** [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Note on Datadog:** This environment includes native Prometheus and Grafana for metrics observability. If you require full Datadog tracing/APM, you will need to manually inject a Datadog Agent container; it is omitted here to keep the test infrastructure lightweight.
@@ -92,6 +92,9 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 ## 4. 🔌 Connection Details
 
 ### 🐬 MySQL (via InnoDB Cluster)
+> [!NOTE]
+> The local test cluster uses non-standard ports (3307-3309) compared to the default `3306` shown in standard configuration examples to avoid conflicts with local installations.
+
 | Property | Value |
 |---|---|
 | Primary (R/W) | `localhost:3307` |

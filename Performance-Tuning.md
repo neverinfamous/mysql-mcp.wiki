@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Optimize throughput and latency for your AI workflows. mysql-mcp allows you to improve agent performance through Code Mode token efficiency, connection pooling, and query diagnostics. [Read the full value proposition](Home).
+> **Maximize throughput and drastically slash latency for your AI workloads. mysql-mcp empowers you to optimize agent performance through aggressive Code Mode token efficiency, intelligent connection pooling, and deep query diagnostics.** [Read the full value proposition](Home).
 
 ---
 
@@ -104,7 +104,8 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 | `innodb_log_file_size` | Large enough to hold 1–2 hours of writes | `mysql_read_query` |
 | Buffer pool hit rate | Target ≥99% | `mysql_buffer_pool_stats` |
 
-> **Note:** Tune these server-level settings in your MySQL configuration file or via `SET GLOBAL`. Use `mysql_read_query` to query system variables and status.
+> [!NOTE]
+> Tune these server-level settings in your MySQL configuration file or via `SET GLOBAL`. Use `mysql_read_query` to query system variables and status.
 
 ## Monitor Telemetry Real-Time
 
@@ -128,7 +129,8 @@ Our benchmarks confirm microsecond-level overhead on critical paths:
 
 Clone the source repository and run `pnpm run bench` locally for full results on your hardware.
 
-> **Note:** Zod schemas are defined statically for instant boot times.
+> [!NOTE]
+> Zod schemas are defined statically for instant boot times.
 
 ---
 

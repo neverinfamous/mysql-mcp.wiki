@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Maximize AI agent efficiency and minimize token overhead through granular, context-aware tool filtering. [Read the full value proposition](Home).
+> **Maximize AI agent efficiency and drastically slash token overhead through hyper-granular, context-aware tool filtering.** [Read the full value proposition](Home).
 
 ---
 
@@ -112,7 +112,7 @@ List individual tool names (without `+` prefix) to create a fully custom whiteli
 --tool-filter "mysql_read_query,mysql_explain,mysql_json_extract"
 
 # Combine with a shortcut or group
---tool-filter "starter,+mysql_spatial_distance,+mysql_json_diff"
+--tool-filter "starter,+mysql_explain_analyze,+mysql_slow_queries"
 ```
 
 This helps automated clients needing minimal capabilities. *Note: Filtering by group auto-injects `codemode` unless explicitly excluded.*
@@ -124,7 +124,7 @@ This helps automated clients needing minimal capabilities. *Note: Filtering by g
 Use meta-groups to instantly load tailored tools for missions. Direct your agent to run the `mysql_tool_index` prompt or use `--help` for the full, current list of shortcuts.
 
 **Prominent Examples:**
-- **`starter`**: The recommended default (Core CRUD, JSON, text, and Code Mode). `mysql_execute_code` is natively bundled in this preset; no need to append `+codemode`.
+- **`starter`**: The recommended default (Core CRUD, JSON, text, and Code Mode).
 - **`dba-monitor`**: Tailored for operations (Performance, monitoring, sysschema, optimization, and Code Mode).
 - **`ai-search`**: Tailored for search agents (Text, fulltext, vector, and Code Mode).
 
@@ -141,6 +141,9 @@ If you need fine-grained control, use individual groups. Run `--help` or the `my
 - **Query & Data (`core`, `json`, `text`)**: Foundational read/write capabilities and formatting.
 - **Admin & Ops (`admin`, `performance`, `sysschema`)**: Advanced diagnostics and optimization.
 - **Ecosystem (`proxysql`, `router`, `cluster`)**: Fleet management and routing capabilities.
+
+> [!NOTE]
+> `sysschema` and `cluster` are both tool groups for active diagnosis and resource URIs for passive telemetry. Ensure you are using the correct context (tool vs. resource) in your workflows.
 
 ---
 

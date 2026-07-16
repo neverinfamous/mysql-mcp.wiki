@@ -70,7 +70,6 @@ Minimize token overhead, safely execute multi-step operations via sandboxed Code
 - **Native Sandbox Isolation** — Code Mode executes within a native isolated-vm V8 instance. It features synchronous callbacks, enforced heap limits, and hard timeouts.
 - **Token-Optimized Payloads** — Tools with large responses offer `summary`, `limit`, and `compact` flags. These significantly reduce token usage.
 - **Distributed Redis-backed Rate Limiting** for both HTTP Transport and Code Mode, with automatic in-memory fallback for high-availability environments.
-- **Tool Filtering Shortcuts** (starter, dev-power, dba-monitor, etc.)
 - **Connection Pooling** via mysql2
 - **OAuth** enterprise authentication support
 - **Advanced Encryption** (TLS/SSL, masking, compliance tools)

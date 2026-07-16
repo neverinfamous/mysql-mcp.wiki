@@ -12,7 +12,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Empower your enterprise architecture with scalable, secure remote deployments. The HTTP transport provides robust OAuth authentication and high-throughput connection pooling, purposefully designed to support multi-agent concurrency and mission-critical workloads. [Read the full value proposition](Home).
+> **Empower your enterprise architecture with highly scalable, secure remote deployments. The HTTP transport provides zero-trust OAuth authentication and extreme-throughput connection pooling, purposefully engineered to drive multi-agent concurrency and mission-critical workloads.** [Read the full value proposition](Home).
 
 
 ---
@@ -152,7 +152,7 @@ All HTTP responses include the following headers:
 ### Configure Server Timeouts (Slowloris Protection)
 
 > [!WARNING]
-> **Load Balancer Trap:** Set your proxy's idle timeout lower than the server's `keepAliveTimeout` (`MCP_KEEPALIVE_TIMEOUT=65000ms`). Otherwise, the proxy might close active connections. This causes 502 Bad Gateway errors.
+> **Load Balancer Trap:** Set your proxy's idle timeout lower than the server's `keepAliveTimeout` (`MCP_KEEPALIVE_TIMEOUT=65000`). Otherwise, the proxy might close active connections. This causes 502 Bad Gateway errors.
 
 The HTTP server applies three timeout layers to prevent slow-connection DoS attacks:
 
@@ -250,6 +250,9 @@ MYSQL_DATABASE=production
 | `-` | `MCP_REQUEST_TIMEOUT` | 120000 | Global request timeout in ms |
 | `-` | `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
 | `-` | `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms |
+| `-` | `MCP_IDLE_TIMEOUT` | `300000` | Idle session timeout in ms |
+| `-` | `MCP_ABSOLUTE_TIMEOUT` | `3600000` | Absolute session timeout in ms |
+| `-` | `MCP_REAPER_INTERVAL` | `60000` | Session reaper interval in ms |
 
 > [!NOTE]
 > The `--stateless` configuration lacks an environment variable equivalent.

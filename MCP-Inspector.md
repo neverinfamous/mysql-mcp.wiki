@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Support workflow development and testing. mysql-mcp integrates with the MCP Inspector to help you validate configurations and tool responses. [Read the full value proposition](Home).
+> **Accelerate workflow development and testing. mysql-mcp integrates flawlessly with the MCP Inspector, providing a powerful graphical interface to rapidly validate configurations, verify tool responses, and ensure total system reliability.** [Read the full value proposition](Home).
 
 ---
 ## Get Started Quickly
@@ -30,7 +30,7 @@ npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
 ```
 
 > [!NOTE]
-> When testing the HTTP transport, the `/metrics` endpoint also becomes available on the server for Prometheus scraping.
+> When testing the HTTP transport, the `/metrics` endpoint also becomes available on the server for Prometheus scraping, provided the `--metrics-export` flag (`MCP_METRICS_EXPORT`) is explicitly enabled (it defaults to `false`).
 
 ---
 

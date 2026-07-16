@@ -305,6 +305,7 @@
 | Tool                    | Description               |
 | ----------------------- | ------------------------- |
 | `mysql_master_status`   | SHOW BINARY LOG STATUS    |
+| `mysql_slave_status`    | SHOW SLAVE STATUS         |
 | `mysql_binlog_events`   | SHOW BINLOG EVENTS        |
 | `mysql_gtid_status`     | GTID_EXECUTED status      |
 | `mysql_replication_lag` | Calculate replication lag |

@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Flexible deployment options.** mysql-mcp provides adaptable deployment architectures, connection pooling, and token-optimized payloads for various AI agent setups. [Read the full value proposition](Home).
+> **Unlock limitless deployment flexibility. Seamlessly adapt to any AI agent architecture with versatile deployment modes, robust connection pooling, and intelligent, token-optimized payloads.** [Read the full value proposition](Home).
 
 ---
 
