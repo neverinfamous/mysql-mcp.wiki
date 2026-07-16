@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Achieve peak agent throughput and minimal latency. mysql-mcp empowers you to optimize performance at scale through Code Mode token efficiency, intelligent connection pooling, and deep sysschema diagnostics, ensuring your workflows run at maximum velocity. [Read the full value proposition](Home).
+> Achieve peak throughput and minimal latency for your AI workflows. mysql-mcp empowers you to optimize agent performance at scale through Code Mode token efficiency, intelligent connection pooling, and comprehensive query diagnostics. [Read the full value proposition](Home).
 
 ---
 
@@ -83,16 +83,15 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 | --- | --- |
 | `mysql_explain` | Analyze query execution plans (EXPLAIN / EXPLAIN ANALYZE) |
 | `mysql_slow_queries` | Identify and analyze slow queries from the performance schema |
-| `mysql_optimizer_trace` | Trace optimizer decisions for a specific query |
-| `mysql_index_recommendation` | Suggest missing indexes based on query patterns. Supports database-wide audits |
+| `mysql_index_usage` | Analyze index usage statistics to find unused or inefficient indexes |
+| `mysql_table_stats` | Retrieve detailed table statistics and access patterns |
 | `mysql_buffer_pool_stats` | Monitor InnoDB buffer pool hit rates and memory usage |
-| `mysql_sys_*` | Expose MySQL `sysschema` diagnostics (redundant indexes, unused indexes, statement analysis) |
 
 ### Follow the Workflow
 
-1. **Identify slow queries** via `mysql_slow_queries` or `mysql_sys_statement_summary`.
+1. **Identify slow queries** via `mysql_slow_queries`.
 2. **Analyze the plan** with the `mysql_explain` tool for actual execution metrics.
-3. **Check for missing indexes** with `mysql_index_recommendation`.
+3. **Check for index usage** with `mysql_index_usage` and `mysql_table_stats`.
 4. **Verify improvements** by re-running `mysql_explain` after adding indexes.
 
 ## Review InnoDB Tuning Quick Reference
@@ -100,11 +99,11 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 | Setting | Recommendation | Tool to Monitor |
 | --- | --- | --- |
 | `innodb_buffer_pool_size` | 70–80% of available RAM on dedicated servers | `mysql_buffer_pool_stats` |
-| `innodb_flush_log_at_trx_commit` | `1` for durability, `2` for throughput (risk: 1s data loss on crash) | `mysql_show_variables` |
-| `innodb_log_file_size` | Large enough to hold 1–2 hours of writes | `mysql_show_status` |
+| `innodb_flush_log_at_trx_commit` | `1` for durability, `2` for throughput (risk: 1s data loss on crash) | `mysql_read_query` |
+| `innodb_log_file_size` | Large enough to hold 1–2 hours of writes | `mysql_read_query` |
 | Buffer pool hit rate | Target ≥99% | `mysql_buffer_pool_stats` |
 
-> **Note:** Tune these server-level settings in your MySQL configuration file or via `SET GLOBAL`.
+> **Note:** Tune these server-level settings in your MySQL configuration file or via `SET GLOBAL`. Use `mysql_read_query` to query system variables and status.
 
 ## Monitor Telemetry Real-Time
 

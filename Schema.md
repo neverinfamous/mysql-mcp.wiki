@@ -1,7 +1,7 @@
 # Strict Boundary Validation: Schema Definitions
 
 > **Value Proposition**
-> Enable deterministic workflows through strict boundaries and robust structural validation, providing maximum security and developer confidence.
+> Drive deterministic and secure AI workflows through strict boundary enforcement. By leveraging robust structural validation and standardized schemas, you ensure maximum security, data integrity, and developer confidence across all operations.
 
 ## Robust Schema Validation
 
@@ -22,6 +22,6 @@ These schemas are strictly enforced at the MCP boundary for secure integrations:
 
 ## Seamless, Type-Safe Integrations
 
-See the repository source for Zod schemas (`src/adapters/mysql/schemas/`). It is recommended to use Zod's `.safeParse(input)` to handle validation errors gracefully without exceptions.
+See the repository source for Zod schemas (`src/adapters/mysql/schemas/`). It is recommended to use the Standard Schema interface (`schema['~standard'].validate(input)`) to handle validation errors gracefully without exceptions.
 
 For runtime schema introspection, see the [Code Mode](Code-Mode) documentation. It lets you discover API parameters programmatically using the `.schema()` introspection method.

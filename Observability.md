@@ -72,7 +72,7 @@ For enterprise-grade observability, the test ecosystem integrates with Datadog. 
 ## Dozzle for Logs
 
 To easily view and search container logs in real-time without using the CLI, the ecosystem includes Dozzle.
-- **Access**: When running the test infrastructure, Dozzle is available at `http://localhost:8080`.
+- **Access**: When running the test infrastructure, Dozzle is available at `http://localhost:8081`.
 
 ## Dashboard Previews
 

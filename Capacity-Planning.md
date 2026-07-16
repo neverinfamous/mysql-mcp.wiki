@@ -1,7 +1,7 @@
 # Scale Enterprise Workloads
 
 > **Value Proposition**
-> Achieve unparalleled enterprise scale with high-throughput connection pooling, aggressive token optimization, and intelligent schema caching designed for multi-agent concurrency.
+> Achieve robust enterprise scale with high-throughput connection pooling, token-optimized payloads, and intelligent schema caching tailored for seamless multi-agent concurrency.
 
 ## 1. Manage Connection Pooling
 
@@ -88,7 +88,7 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 Passing raw results to an LLM context window causes scaling bottlenecks in MCP servers.
 
 - **Code Mode is your primary defense against context bloat:** Use `mysql_execute_code` for data aggregation. Fetching 10,000 rows to find anomalies wastes tokens. Instead, instruct your agent to write a script and process rows inside the V8 sandbox. We enforce strict `isolated-vm` restrictions, payload caps, and rate limits. Return only summaries.
-- **Default limit:** mysql-mcp enforces a configurable default row limit on `mysql_read_query`.
+- **Default limit:** mysql-mcp enforces default limits via tool arguments (e.g. LIMIT 50 on `mysql_read_query`) rather than a configurable global server default.
 - **Cursor pagination:** Use the `cursor` parameter for scanning large tables instead of `OFFSET`. `OFFSET 100000` forces MySQL to scan and discard 100,000 rows. Cursor pagination uses keyset ordering. This executes in O(1) time on indexed columns.
 - **Token-saving flags:** Many tools support `compact`, `summary`, and `limit` flags. These provide a significant reduction in token overhead. Truncating tools return `limited` and `totalAvailable` flags. This informs agents about capped results.
 

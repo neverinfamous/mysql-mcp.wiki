@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Secure your database workflows with confidence. mysql-mcp delivers enterprise-grade database operations equipped with robust OAuth authorization, ensuring standards-compliant access control and precise execution boundaries. [Read the full value proposition](Home).
+> Secure your database workflows with confidence. mysql-mcp delivers robust OAuth authorization, ensuring standards-compliant access control and precise, scope-based tool execution. [Read the full value proposition](Home).
 
 ---
 
@@ -64,7 +64,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 | Scope | Operations | Allowed Tool Groups |
 |-------|------------|---------------------|
 | `full` | All operations | All tool groups |
-| `read` | Read-only operations | schema, data read, stats, monitoring |
+| `read` | Read-only operations | schema, data-read, stats, monitoring |
 | `write` | Data modification | data-write |
 | `admin` | Administrative operations | dba, users |
 | `codemode` | Code execution | `mysql_execute_code` (Explicitly required) |

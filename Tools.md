@@ -8,28 +8,28 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate-Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> Provide AI agents with a schema-enforced suite of database tools spanning core CRUD to complex administrative tasks, all secured by robust OAuth integration and distributed rate limiting. [Read the full value proposition](Home).
+> Equip your AI agents with a comprehensive, schema-enforced suite of database tools. From core CRUD operations to complex administrative tasks, our toolset is secured by robust OAuth integration and distributed rate limiting to safely scale your automated workflows. [Read the full value proposition](Home).
+> 💡 **Global Parameter Note:** All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` parameters where applicable.
+
 
 ---
 
 ## Core Database Operations
 
-| Tool                       | Description                                                                            |
-| -------------------------- | -------------------------------------------------------------------------------------- |
-| `mysql_read_query`         | Execute SELECT with parameter binding                                                  |
-| `mysql_write_query`        | Execute INSERT/UPDATE/DELETE                                                           |
-| `mysql_list_tables`        | List tables with metadata                                                              |
-| `mysql_describe_table`     | Get column definitions                                                                 |
-| `mysql_create_table`       | CREATE TABLE with engine/charset                                                       |
-| `mysql_drop_table`         | DROP TABLE with IF EXISTS                                                              |
-| `mysql_create_index`       | CREATE INDEX (BTREE, HASH, FULLTEXT)                                                   |
-| `mysql_get_indexes`        | SHOW INDEX FROM table                                                                  |
-| `mysql_enable_versioning`  | Enable OCC on a table                                                                  |
-| `mysql_disable_versioning` | Disable OCC on a table                                                                 |
-| `mysql_check_version`      | Get current _version of a row                                                          |
-| `mysql_conditional_update` | Update row conditionally based on version. |
-
----
+| Tool                       | Description                                |
+| -------------------------- | ------------------------------------------ |
+| `mysql_read_query`         | Execute SELECT with parameter binding      |
+| `mysql_write_query`        | Execute INSERT/UPDATE/DELETE               |
+| `mysql_list_tables`        | List tables with metadata                  |
+| `mysql_describe_table`     | Get column definitions                     |
+| `mysql_create_table`       | CREATE TABLE with engine/charset           |
+| `mysql_drop_table`         | DROP TABLE with IF EXISTS                  |
+| `mysql_create_index`       | CREATE INDEX (BTREE, HASH, FULLTEXT)       |
+| `mysql_get_indexes`        | SHOW INDEX FROM table                      |
+| `mysql_enable_versioning`  | Enable OCC on a table                      |
+| `mysql_disable_versioning` | Disable OCC on a table                     |
+| `mysql_check_version`      | Get current _version of a row              |
+| `mysql_conditional_update` | Update row conditionally based on version. |---
 
 ## Schema Management
 
@@ -46,9 +46,7 @@
 | `mysql_list_triggers`          | List triggers                |
 | `mysql_create_trigger`         | CREATE TRIGGER               |
 | `mysql_drop_trigger`           | DROP TRIGGER                 |
-| `mysql_list_constraints`       | List foreign keys and checks |
-
----
+| `mysql_list_constraints`       | List foreign keys and checks |---
 
 ## Transaction Control
 
@@ -60,9 +58,7 @@
 | `mysql_transaction_savepoint`   | SAVEPOINT name                         |
 | `mysql_transaction_release`     | RELEASE SAVEPOINT                      |
 | `mysql_transaction_rollback_to` | ROLLBACK TO SAVEPOINT                  |
-| `mysql_transaction_execute`     | Execute statements atomically          |
-
----
+| `mysql_transaction_execute`     | Execute statements atomically          |---
 
 ## JSON & Document Processing
 
@@ -84,9 +80,7 @@
 | `mysql_json_diff`          | Compare two JSON documents             |
 | `mysql_json_normalize`     | Normalize keys and formats             |
 | `mysql_json_stats`         | Calculate depth, keys count, size      |
-| `mysql_json_index_suggest` | Suggest generated columns for indexing |
-
----
+| `mysql_json_index_suggest` | Suggest generated columns for indexing |---
 
 ## Document Store
 
@@ -102,9 +96,7 @@
 | `mysql_doc_modify`            | Modify documents matching criteria    |
 | `mysql_doc_remove`            | Remove documents matching criteria    |
 | `mysql_doc_create_index`      | Create index on JSON path             |
-| `mysql_doc_collection_info`   | Get collection stats. |
-
----
+| `mysql_doc_collection_info`   | Get collection stats.                 |---
 
 ## Text Processing
 
@@ -115,21 +107,17 @@
 | `mysql_soundex`           | SOUNDEX phonetic matching |
 | `mysql_substring`         | SUBSTRING extraction      |
 | `mysql_concat`            | String concatenation      |
-| `mysql_collation_convert` | Character set conversion  |
-
----
+| `mysql_collation_convert` | Character set conversion  |---
 
 ## FULLTEXT Search
 
-| Tool                     | Description                                                       |
-| ------------------------ | ----------------------------------------------------------------- |
-| `mysql_fulltext_create`  | Create FULLTEXT index                                             |
-| `mysql_fulltext_drop`    | Drop FULLTEXT index                                               |
+| Tool                     | Description                      |
+| ------------------------ | -------------------------------- |
+| `mysql_fulltext_create`  | Create FULLTEXT index            |
+| `mysql_fulltext_drop`    | Drop FULLTEXT index              |
 | `mysql_fulltext_search`  | MATCH...AGAINST natural language |
 | `mysql_fulltext_boolean` | Boolean mode search              |
-| `mysql_fulltext_expand`  | WITH QUERY EXPANSION             |
-
----
+| `mysql_fulltext_expand`  | WITH QUERY EXPANSION             |---
 
 ## Spatial / GIS
 
@@ -146,9 +134,7 @@
 | `mysql_spatial_intersection`    | Get geometry intersection          |
 | `mysql_spatial_buffer`          | Create buffer around geometry      |
 | `mysql_spatial_transform`       | Transform SRID (CS conversion)     |
-| `mysql_spatial_geojson`         | Import/Export GeoJSON              |
-
----
+| `mysql_spatial_geojson`         | Import/Export GeoJSON              |---
 
 ## Statistics
 
@@ -173,70 +159,60 @@
 | `mysql_stats_top_n`         | Top N items per category              |
 | `mysql_stats_distinct`      | Count distinct values                 |
 | `mysql_stats_frequency`     | Value frequency and mode              |
-| `mysql_stats_summary`       | Comprehensive numeric summary         |
-
----
+| `mysql_stats_summary`       | Comprehensive numeric summary         |---
 
 ## Performance Monitoring
 
-| Tool                            | Description                                                           |
-| ------------------------------- | --------------------------------------------------------------------- |
+| Tool                            | Description                                                 |
+| ------------------------------- | ----------------------------------------------------------- |
 | `mysql_explain`                 | EXPLAIN query execution plan. JSON/TREE/TRADITIONAL formats |
-| `mysql_explain_analyze`         | EXPLAIN ANALYZE                                           |
-| `mysql_slow_queries`            | Query slow query log                                                  |
-| `mysql_query_stats`             | Performance schema stats                                              |
-| `mysql_index_usage`             | Index usage statistics                                                |
+| `mysql_explain_analyze`         | EXPLAIN ANALYZE                                             |
+| `mysql_slow_queries`            | Query slow query log                                        |
+| `mysql_query_stats`             | Performance schema stats                                    |
+| `mysql_index_usage`             | Index usage statistics                                      |
 | `mysql_table_stats`             | Table statistics. Fast existence check                      |
-| `mysql_buffer_pool_stats`       | InnoDB buffer pool info                                               |
-| `mysql_thread_stats`            | Thread activity stats                                                 |
-| `mysql_detect_query_anomalies`  | Detect unusual query execution patterns                               |
-| `mysql_detect_bloat_risk`       | Identify tables with high risk of fragmentation                       |
-| `mysql_detect_connection_spike` | Detect connection pool anomalies                                      |
-
----
+| `mysql_buffer_pool_stats`       | InnoDB buffer pool info                                     |
+| `mysql_thread_stats`            | Thread activity stats                                       |
+| `mysql_detect_query_anomalies`  | Detect unusual query execution patterns                     |
+| `mysql_detect_bloat_risk`       | Identify tables with high risk of fragmentation             |
+| `mysql_detect_connection_spike` | Detect connection pool anomalies                            |---
 
 ## Optimization
 
-| Tool                         | Description                                        |
-| ---------------------------- | -------------------------------------------------- |
+| Tool                         | Description                                                                                                          |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `mysql_index_recommendation` | Suggest missing indexes. `queries`, `includeRedundant`, `includeUnindexed` params. Allows database-wide index audit. |
-| `mysql_query_rewrite`        | Query optimization hints                           |
-| `mysql_force_index`          | Generate FORCE INDEX hints                         |
-| `mysql_optimizer_trace`      | View optimizer decisions. `summary` mode |
-
----
+| `mysql_query_rewrite`        | Query optimization hints                                                                                             |
+| `mysql_force_index`          | Generate FORCE INDEX hints                                                                                           |
+| `mysql_optimizer_trace`      | View optimizer decisions                                                                                             |---
 
 ## Database Administration
 
-| Tool                   | Description                                                                   |
-| ---------------------- | ----------------------------------------------------------------------------- |
-| `mysql_optimize_table` | OPTIMIZE TABLE                                                                |
-| `mysql_analyze_table`  | ANALYZE TABLE statistics                                                      |
-| `mysql_check_table`    | CHECK TABLE integrity                                                         |
-| `mysql_repair_table`   | REPAIR TABLE (MyISAM)                                                         |
-| `mysql_flush_tables`   | FLUSH TABLES                                                                  |
-| `mysql_kill_query`     | KILL connection/query                                                         |
-| `mysql_append_insight` | Append insight to log. Feeds the `mysql://insights` resource                  |
-| `mysql_server_config`  | Manage server configs. |
-| `mysql_audit_search`   | Search and filter system audit logs. Requires at least one filter. |
-
----
+| Tool                   | Description                                                        |
+| ---------------------- | ------------------------------------------------------------------ |
+| `mysql_optimize_table` | OPTIMIZE TABLE                                                     |
+| `mysql_analyze_table`  | ANALYZE TABLE statistics                                           |
+| `mysql_check_table`    | CHECK TABLE integrity                                              |
+| `mysql_repair_table`   | REPAIR TABLE (MyISAM)                                              |
+| `mysql_flush_tables`   | FLUSH TABLES                                                       |
+| `mysql_kill_query`     | KILL connection/query                                              |
+| `mysql_append_insight` | Append insight to log. Feeds the `mysql://insights` resource       |
+| `mysql_server_config`  | Manage server configs.                                             |
+| `mysql_audit_search`   | Search and filter system audit logs. Requires at least one filter. |---
 
 ## Security
 
-| Tool                               | Description                                        |
-| ---------------------------------- | -------------------------------------------------- |
-| `mysql_security_audit`             | Audit user privileges and settings                 |
-| `mysql_security_firewall_status`   | Firewall status (Enterprise/MariaDB)               |
-| `mysql_security_firewall_rules`    | List firewall rules                                |
+| Tool                               | Description                                               |
+| ---------------------------------- | --------------------------------------------------------- |
+| `mysql_security_audit`             | Audit user privileges and settings                        |
+| `mysql_security_firewall_status`   | Firewall status (Enterprise/MariaDB)                      |
+| `mysql_security_firewall_rules`    | List firewall rules                                       |
 | `mysql_security_mask_data`         | Mask PII data patterns. Alias validation at MCP boundary. |
-| `mysql_security_password_validate` | Check password strength policy                     |
-| `mysql_security_ssl_status`        | SSL/TLS connection status                          |
-| `mysql_security_user_privileges`   | List privileges for user. `summary` mode |
-| `mysql_security_sensitive_tables`  | Scan for sensitive table names                     |
-| `mysql_security_encryption_status` | TDE/Encryption-at-rest status                      |
-
----
+| `mysql_security_password_validate` | Check password strength policy                            |
+| `mysql_security_ssl_status`        | SSL/TLS connection status                                 |
+| `mysql_security_user_privileges`   | List privileges for user                                  |
+| `mysql_security_sensitive_tables`  | Scan for sensitive table names                            |
+| `mysql_security_encryption_status` | TDE/Encryption-at-rest status                             |---
 
 ## Role Management
 
@@ -251,52 +227,44 @@
 | `mysql_role_grant`  | GRANT privileges TO role   |
 | `mysql_role_assign` | GRANT role TO user         |
 | `mysql_role_revoke` | REVOKE role FROM user      |
-| `mysql_user_roles`  | List active roles for user |
-
----
+| `mysql_user_roles`  | List active roles for user |---
 
 ## Monitoring
 
-| Tool                       | Description                                         |
-| -------------------------- | --------------------------------------------------- |
-| `mysql_show_processlist`   | SHOW PROCESSLIST                                    |
-| `mysql_show_status`        | SHOW STATUS variables                               |
-| `mysql_show_variables`     | SHOW VARIABLES                                      |
-| `mysql_innodb_status`      | SHOW ENGINE INNODB STATUS. `summary` mode |
-| `mysql_replication_status` | SHOW SLAVE STATUS                                   |
-| `mysql_pool_stats`         | Connection pool statistics                          |
-| `mysql_server_health`      | Server health check                                 |
-
----
+| Tool                       | Description                |
+| -------------------------- | -------------------------- |
+| `mysql_show_processlist`   | SHOW PROCESSLIST           |
+| `mysql_show_status`        | SHOW STATUS variables      |
+| `mysql_show_variables`     | SHOW VARIABLES             |
+| `mysql_innodb_status`      | SHOW ENGINE INNODB STATUS  |
+| `mysql_replication_status` | SHOW SLAVE STATUS          |
+| `mysql_pool_stats`         | Connection pool statistics |
+| `mysql_server_health`      | Server health check        |---
 
 ## System Schema Diagnostics
 
-| Tool                          | Description                 |
-| ----------------------------- | --------------------------- |
-| `mysql_sys_user_summary`      | Resource usage by user. Safe parsing via Standard Schema      |
-| `mysql_sys_io_summary`        | I/O usage by thread/file    |
-| `mysql_sys_statement_summary` | Statement analysis          |
-| `mysql_sys_wait_summary`      | Wait events analysis        |
-| `mysql_sys_innodb_lock_waits` | Blocked transactions info   |
-| `mysql_sys_schema_stats`      | Table/index sizes and bloat |
-| `mysql_sys_host_summary`      | Metrics by source host. Safe parsing via Standard Schema      |
-| `mysql_sys_memory_summary`    | Memory usage breakdown      |
-
----
+| Tool                          | Description                                                         |
+| ----------------------------- | ------------------------------------------------------------------- |
+| `mysql_sys_user_summary`      | Resource usage by user. Safe parsing via Standard Schema validation |
+| `mysql_sys_io_summary`        | I/O usage by thread/file                                            |
+| `mysql_sys_statement_summary` | Statement analysis                                                  |
+| `mysql_sys_wait_summary`      | Wait events analysis                                                |
+| `mysql_sys_innodb_lock_waits` | Blocked transactions info                                           |
+| `mysql_sys_schema_stats`      | Table/index sizes and bloat                                         |
+| `mysql_sys_host_summary`      | Metrics by source host. Safe parsing via Standard Schema validation |
+| `mysql_sys_memory_summary`    | Memory usage breakdown                                              |---
 
 ## Backup & Restore
 
-| Tool                         | Description                                                         |
-| ---------------------------- | ------------------------------------------------------------------- |
-| `mysql_export_table`         | Export table to SQL/CSV. Configurable row limit parameter. |
-| `mysql_import_data`          | LOAD DATA INFILE                                                    |
-| `mysql_create_dump`          | mysqldump command generation                                        |
-| `mysql_restore_dump`         | Restore from dump                                                   |
-| `mysql_audit_list_backups`   | List available snapshots                                            |
-| `mysql_audit_restore_backup` | Restore a snapshot                                                  |
-| `mysql_audit_diff_backup`    | Diff a snapshot                                                     |
-
----
+| Tool                         | Description                  |
+| ---------------------------- | ---------------------------- |
+| `mysql_export_table`         | Export table to SQL/CSV      |
+| `mysql_import_data`          | LOAD DATA INFILE             |
+| `mysql_create_dump`          | mysqldump command generation |
+| `mysql_restore_dump`         | Restore from dump            |
+| `mysql_audit_list_backups`   | List available snapshots     |
+| `mysql_audit_restore_backup` | Restore a snapshot           |
+| `mysql_audit_diff_backup`    | Diff a snapshot              |---
 
 ## Replication
 
@@ -306,9 +274,7 @@
 | `mysql_slave_status`    | SHOW SLAVE STATUS         |
 | `mysql_binlog_events`   | SHOW BINLOG EVENTS        |
 | `mysql_gtid_status`     | GTID_EXECUTED status      |
-| `mysql_replication_lag` | Calculate replication lag |
-
----
+| `mysql_replication_lag` | Calculate replication lag |---
 
 ## InnoDB Cluster & Group Replication
 
@@ -321,13 +287,11 @@
 | `mysql_gr_primary`            | Get/Set primary member                                           |
 | `mysql_gr_transactions`       | Check distributed transactions                                   |
 | `mysql_gr_flow_control`       | Tuning flow control                                              |
-| `mysql_cluster_status`        | InnoDB Cluster overall status. `summary` mode          |
-| `mysql_cluster_instances`     | List instance details |
+| `mysql_cluster_status`        | InnoDB Cluster overall status                                    |
+| `mysql_cluster_instances`     | List instance details                                            |
 | `mysql_cluster_topology`      | View cluster topology map. Includes offline instance visibility. |
-| `mysql_cluster_router_status` | Connected Routers. `summary` mode                      |
-| `mysql_cluster_switchover`    | Validates switchover readiness                                   |
-
----
+| `mysql_cluster_router_status` | Connected Routers                                                |
+| `mysql_cluster_switchover`    | Validates switchover readiness                                   |---
 
 ## Partition Management
 
@@ -336,9 +300,7 @@
 | `mysql_partition_info`       | Partition information |
 | `mysql_add_partition`        | ADD PARTITION         |
 | `mysql_drop_partition`       | DROP PARTITION        |
-| `mysql_reorganize_partition` | REORGANIZE PARTITION  |
-
----
+| `mysql_reorganize_partition` | REORGANIZE PARTITION  |---
 
 ## Event Scheduler
 
@@ -351,9 +313,7 @@
 | `mysql_event_drop`       | DROP EVENT                   |
 | `mysql_event_list`       | SHOW EVENTS                  |
 | `mysql_event_status`     | Check event last run/status  |
-| `mysql_scheduler_status` | Check if scheduler is ON/OFF |
-
----
+| `mysql_scheduler_status` | Check if scheduler is ON/OFF |---
 
 ## MySQL Router Integration
 
@@ -361,16 +321,15 @@
 
 | Tool                               | Description                             |
 | ---------------------------------- | --------------------------------------- |
-| `mysql_router_status`              | Get Router process status and version. **Params:** `summary`, `limit`, `compact` |
-| `mysql_router_routes`              | List all configured routes. **Params:** `summary`, `limit`, `compact` |
-| `mysql_router_route_status`        | Get status of a specific route. **Params:** `routeName`, `summary`, `limit`, `compact` |
-| `mysql_router_route_health`        | Check health/liveness of a route. **Params:** `routeName`, `summary`, `limit`, `compact` |
-| `mysql_router_route_connections`   | List active connections on route. **Params:** `routeName`, `summary`, `limit`, `compact` |
-| `mysql_router_route_destinations`  | List backend MySQL server destinations. **Params:** `routeName`, `summary`, `limit`, `compact` |
-| `mysql_router_route_blocked_hosts` | List blocked IP addresses for a route. **Params:** `routeName`, `summary`, `limit`, `compact` |
-| `mysql_router_metadata_status`     | InnoDB Cluster metadata cache status ⚠️ **Params:** `metadataName` (typically `bootstrap`), `summary`, `limit`, `compact` |
-| `mysql_router_pool_status`         | Connection pool statistics ⚠️ **Params:** `poolName`, `summary`, `limit`, `compact` |
-
+| `mysql_router_status`              | Get Router process status and version.  |
+| `mysql_router_routes`              | List all configured routes.             |
+| `mysql_router_route_status`        | Get status of a specific route.         |
+| `mysql_router_route_health`        | Check health/liveness of a route.       |
+| `mysql_router_route_connections`   | List active connections on route.       |
+| `mysql_router_route_destinations`  | List backend MySQL server destinations. |
+| `mysql_router_route_blocked_hosts` | List blocked IP addresses for a route.  |
+| `mysql_router_metadata_status`     | InnoDB Cluster metadata cache status ⚠️ |
+| `mysql_router_pool_status`         | Connection pool statistics ⚠️           |
 ⚠️ = Requires InnoDB Cluster
 
 ---
@@ -379,60 +338,55 @@
 
 > **Note:** Requires access to ProxySQL admin interface. See [ProxySQL](ProxySQL).
 
-| Tool                        | Description                                                                                        |
-| --------------------------- | -------------------------------------------------------------------------------------------------- |
-| `proxysql_status`           | Get ProxySQL version, uptime, and runtime stats. `summary` mode                          |
-| `proxysql_servers`          | List configured backend MySQL servers                                                              |
-| `proxysql_query_rules`      | List query routing rules                                                                           |
-| `proxysql_query_digest`     | Get query digest statistics (top queries)                                                          |
-| `proxysql_connection_pool`  | Get connection pool statistics per server                                                          |
-| `proxysql_users`            | List configured MySQL users                                                                        |
-| `proxysql_global_variables` | Get global variables (mysql-* and admin-*). `limit`, `like` params |
-| `proxysql_runtime_status`   | Get runtime configuration status. `summary` mode                   |
-| `proxysql_memory_stats`     | Get memory usage metrics.                                            |
-| `proxysql_commands`         | Execute LOAD/SAVE admin commands                                                                   |
-| `proxysql_process_list`     | Get active sessions                                                                                |
-
----
+| Tool                        | Description                                              |
+| --------------------------- | -------------------------------------------------------- |
+| `proxysql_status`           | Get ProxySQL version, uptime, and runtime stats          |
+| `proxysql_servers`          | List configured backend MySQL servers                    |
+| `proxysql_query_rules`      | List query routing rules                                 |
+| `proxysql_query_digest`     | Get query digest statistics (top queries)                |
+| `proxysql_connection_pool`  | Get connection pool statistics per server                |
+| `proxysql_users`            | List configured MySQL users                              |
+| `proxysql_global_variables` | Get global variables (mysql-* and admin-*). `like` param |
+| `proxysql_runtime_status`   | Get runtime configuration status                         |
+| `proxysql_memory_stats`     | Get memory usage metrics.                                |
+| `proxysql_commands`         | Execute LOAD/SAVE admin commands                         |
+| `proxysql_process_list`     | Get active sessions                                      |---
 
 ## MySQL Shell Integration
 
 > **Note:** Requires MySQL Shell installed. See [MySQL-Shell](MySQL-Shell).
 
-| Tool                    | Description                                                                         |
-| ----------------------- | ----------------------------------------------------------------------------------- |
-| `mysqlsh_version`       | Get MySQL Shell version and installation status. **Params:** `summary`, `limit`, `compact` |
-| `mysqlsh_check_upgrade` | Check server upgrade compatibility. **Params:** `targetVersion`, `summary`, `limit`, `compact` |
-| `mysqlsh_export_table`  | Export table to file (CSV, TSV). **Params:** `schema`, `table`, `file`, `summary`, `limit`, `compact` |
-| `mysqlsh_import_table`  | Parallel table import. `updateServerSettings` auto-enables `local_infile`. **Params:** `file`, `schema`, `table`, `updateServerSettings`, `summary`, `limit`, `compact` |
-| `mysqlsh_import_json`   | Import JSON documents to collection or table. **Params:** `file`, `schema`, `collection`, `summary`, `limit`, `compact` |
-| `mysqlsh_dump_instance` | Dump entire MySQL instance. **Params:** `outputDir`, `ddlOnly`, `summary`, `limit`, `compact` |
-| `mysqlsh_dump_schemas`  | Dump selected schemas. `ddlOnly` dumps only DDL. **Params:** `schemas`, `outputDir`, `ddlOnly`, `summary`, `limit`, `compact` |
-| `mysqlsh_dump_tables`   | Dump specific tables. `all` controls trigger inclusion. **Params:** `schema`, `tables`, `outputDir`, `all`, `summary`, `limit`, `compact` |
-| `mysqlsh_load_dump`     | Load MySQL Shell dump. `updateServerSettings` auto-enables `local_infile`. **Params:** `dumpDir`, `updateServerSettings`, `summary`, `limit`, `compact` |
-| `mysqlsh_run_script`    | Execute JS/Python/SQL script via MySQL Shell. **Params:** `code`, `language`, `summary`, `limit`, `compact` |
-
+| Tool                    | Description                                                                |
+| ----------------------- | -------------------------------------------------------------------------- |
+| `mysqlsh_version`       | Get MySQL Shell version and installation status.                           |
+| `mysqlsh_check_upgrade` | Check server upgrade compatibility.                                        |
+| `mysqlsh_export_table`  | Export table to file (CSV, TSV).                                           |
+| `mysqlsh_import_table`  | Parallel table import. `updateServerSettings` auto-enables `local_infile`. |
+| `mysqlsh_import_json`   | Import JSON documents to collection or table.                              |
+| `mysqlsh_dump_instance` | Dump entire MySQL instance.                                                |
+| `mysqlsh_dump_schemas`  | Dump selected schemas. `ddlOnly` dumps only DDL.                           |
+| `mysqlsh_dump_tables`   | Dump specific tables. `all` controls trigger inclusion.                    |
+| `mysqlsh_load_dump`     | Load MySQL Shell dump. `updateServerSettings` auto-enables `local_infile`. |
+| `mysqlsh_run_script`    | Execute JS/Python/SQL script via MySQL Shell.                              |
 ---
 
 ## Vector Search & Embeddings
 
 > Vector embeddings, KNN search, and hybrid search
 
-| Tool                           | Description                                                                 |
-| ------------------------------ | --------------------------------------------------------------------------- |
-| `mysql_vector_store`           | Store a single vector embedding                                             |
-| `mysql_vector_batch_store`     | Bulk insert vector embeddings                                               |
-| `mysql_vector_delete`          | Delete a vector by primary key                                              |
-| `mysql_vector_get`             | Retrieve a vector by primary key                                            |
-| `mysql_vector_search`          | Top-k nearest neighbors (KNN) search                                        |
-| `mysql_vector_range_search`    | Find all vectors within a distance threshold                                |
-| `mysql_vector_hybrid_search`   | Combine vector distance with FULLTEXT relevance using Reciprocal Rank Fusion. `metric`, `rrfK`, `select`, `filter` parameters |
-| `mysql_vector_info`            | View table vector columns and dimensions                                    |
-| `mysql_vector_create_index`    | Create HNSW vector index                                       |
-| `mysql_vector_optimize`        | Optimize vector index statistics                                            |
-| `mysql_vector_stats`           | Get vector dimension, count, and distance statistics                        |
-
----
+| Tool                         | Description                                                                                                                   |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `mysql_vector_store`         | Store a single vector embedding                                                                                               |
+| `mysql_vector_batch_store`   | Bulk insert vector embeddings                                                                                                 |
+| `mysql_vector_delete`        | Delete a vector by primary key                                                                                                |
+| `mysql_vector_get`           | Retrieve a vector by primary key                                                                                              |
+| `mysql_vector_search`        | Top-k nearest neighbors (KNN) search                                                                                          |
+| `mysql_vector_range_search`  | Find all vectors within a distance threshold                                                                                  |
+| `mysql_vector_hybrid_search` | Combine vector distance with FULLTEXT relevance using Reciprocal Rank Fusion. `metric`, `rrfK`, `select`, `filter` parameters |
+| `mysql_vector_info`          | View table vector columns and dimensions                                                                                      |
+| `mysql_vector_create_index`  | Create HNSW vector index                                                                                                      |
+| `mysql_vector_optimize`      | Optimize vector index statistics                                                                                              |
+| `mysql_vector_stats`         | Get vector dimension, count, and distance statistics                                                                          |---
 
 ## Schema Introspection
 
@@ -445,9 +399,7 @@
 | `mysql_cascade_simulator`   | Simulate cascading deletes/updates without actual data modification        |
 | `mysql_schema_snapshot`     | Capture the state of the schema definition at a given point in time        |
 | `mysql_constraint_analysis` | Detect circular dependencies, missing indexes, and overlapping constraints |
-| `mysql_migration_risks`     | Run pre-flight checks on DDL to identify downtime or locking risks         |
-
----
+| `mysql_migration_risks`     | Run pre-flight checks on DDL to identify downtime or locking risks         |---
 
 ## Schema Migration
 
@@ -460,19 +412,15 @@
 | `mysql_migration_apply`    | Apply a single forward migration step                     |
 | `mysql_migration_rollback` | Revert a recently applied migration                       |
 | `mysql_migration_history`  | View applied migrations history                           |
-| `mysql_migration_status`   | Check the current state of applied vs. pending migrations |
-
----
+| `mysql_migration_status`   | Check the current state of applied vs. pending migrations |---
 
 ## Code Mode Sandbox
 
 > Execute JavaScript in a native isolated-vm V8 instance with access to all MySQL tools. Read [Code-Mode](Code-Mode) for API documentation.
 
-| Tool                 | Description                                                          |
-| -------------------- | -------------------------------------------------------------------- |
-| `mysql_execute_code` | Execute code with access to all `mysql.*` APIs. Yields significant token savings. |
-
----
+| Tool                 | Description                                                                       |
+| -------------------- | --------------------------------------------------------------------------------- |
+| `mysql_execute_code` | Execute code with access to all `mysql.*` APIs. Yields significant token savings. |---
 
 ## Explore Related Topics
 

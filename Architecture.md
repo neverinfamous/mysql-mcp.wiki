@@ -10,7 +10,7 @@
 > Build upon a robust, modular foundation designed for scalability, zero-trust telemetry, and secure AI agent orchestration. [Read the full value proposition](Home).
 
 ## Core Capabilities
-- **Specialized Tool Library** distributed across **Tool Groups** to handle CRUD and spatial analysis.
+- **Comprehensive Specialized Tool Library** designed to seamlessly orchestrate diverse database operations, from essential CRUD tasks to advanced spatial analysis, distributed across **Tool Groups**.
 - **Shortcuts** (Tool Filtering) to configure context-friendly setups.
 - **Observability Resources** and **AI-Powered Prompts** to support agent workflows.
 

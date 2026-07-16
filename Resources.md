@@ -1,7 +1,7 @@
 # 📡 Database Telemetry: Autonomous Resources
 
 > **Value Proposition**
-> Provide real-time telemetry for autonomous database monitoring, proactively detect performance bottlenecks, and rapidly respond to schema changes.
+> Empower your agents with real-time database telemetry. Proactively detect performance bottlenecks, rapidly respond to schema changes, and enable autonomous monitoring for a more resilient and self-healing infrastructure.
 
 ## Real-Time Autonomous Telemetry
 
@@ -50,7 +50,7 @@ The server exposes detailed telemetry through standard MCP resources. Use the `m
 
 **Prominent Categories:**
 - **Database & Schema**: Overview of structures and tables (e.g., `mysql://schema`, `mysql://tables`).
-- **Performance & Health**: Active diagnostics and query insights (e.g., `mysql://health`, `mysql://performance`, `mysql://sysschema`).
+- **Performance & Health**: Active diagnostics and query insights (e.g., `mysql://health`, `mysql://performance`, `mysql://sysschema`, `mysql://locks`).
 - **Replication & Topology**: Cluster and slave telemetry (e.g., `mysql://replication`, `mysql://cluster`).
 
 ---

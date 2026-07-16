@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Gain seamless orchestration and deep observability into your database topology. mysql-mcp delivers enterprise-grade router management with OAuth security, Code Mode efficiency, and strict execution boundaries. [Read the full value proposition](Home).
+> Effortlessly orchestrate and observe your database topology. mysql-mcp delivers seamless MySQL Router integration, giving your agents complete visibility into connection pools, route health, and cluster metadata. [Read the full value proposition](Home).
 
 ---
 ## Check Prerequisites
@@ -53,9 +53,9 @@ Bootstrapping Router against an InnoDB Cluster uses `metadata_cache` authenticat
 
 ```bash
 # Use mysqlrouter_passwd to generate the password hash
-mysqlrouter_passwd set /tmp/rest_api.pwd rest_api
+mysqlrouter_passwd set /tmp/router_admin.pwd router_admin
 # Insert into cluster metadata (on PRIMARY node)
-mysql -h localhost -P 3307 -u cluster_admin -p -e "INSERT INTO mysql_innodb_cluster_metadata.router_rest_accounts(cluster_id, user, authentication_method, authentication_string, description) SELECT cluster_id, 'rest_api', 'modular_crypt_format', '<hash_from_mysqlrouter_passwd>', 'REST API user' FROM mysql_innodb_cluster_metadata.clusters LIMIT 1;"
+mysql -h localhost -P 3307 -u cluster_admin -p -e "INSERT INTO mysql_innodb_cluster_metadata.router_rest_accounts(cluster_id, user, authentication_method, authentication_string, description) SELECT cluster_id, 'router_admin', 'modular_crypt_format', '<hash_from_mysqlrouter_passwd>', 'REST API user' FROM mysql_innodb_cluster_metadata.clusters LIMIT 1;"
 ```
 **2. Router config uses metadata_cache backend:**
 ```ini
@@ -161,7 +161,7 @@ This exposes only the Router management tools.
 **Solutions:**
 1. Verify Router is running: `docker ps | grep router`
 2. Check Router logs: `docker logs mysql-router`
-3. Test API manually: `curl -k -u rest_api:router_api https://localhost:8443/api/20190715/router/status`
+3. Test API manually: `curl -k -u router_admin:router_password https://localhost:8443/api/20190715/router/status`
 4. Ensure `MYSQL_ROUTER_INSECURE=true` is set for self-signed certificates
 
 ### Resolve 401 Unauthorized Error

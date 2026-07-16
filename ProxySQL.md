@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Centralize and scale your database fleet. mysql-mcp seamlessly integrates with ProxySQL, delivering dynamic traffic routing, connection pooling, and deep analytical insights directly to your AI agents for robust architectures. [Read the full value proposition](Home).
+> Enhance your database architecture with fleet-scale routing. The MCP seamlessly integrates with ProxySQL to deliver dynamic traffic management, connection pooling, and rich analytical insights, empowering your AI agents to manage complex workloads efficiently. [Read the full value proposition](Home).
 
 ---
 
@@ -68,11 +68,14 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
         "-y",
         "@neverinfamous/mysql-mcp",
         "--transport",
-        "stdio",
-        "--mysql",
-        "mysql://user:<YOUR_PASSWORD>@localhost:3306/database"
+        "stdio"
       ],
       "env": {
+        "MYSQL_HOST": "localhost",
+        "MYSQL_PORT": "3306",
+        "MYSQL_USER": "user",
+        "MYSQL_PASSWORD": "<YOUR_PASSWORD>",
+        "MYSQL_DATABASE": "database",
         "PROXYSQL_HOST": "localhost",
         "PROXYSQL_PORT": "6032",
         "PROXYSQL_USER": "admin",

@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> mysql-mcp offers flexible deployment options, connection pooling, and token-optimized payloads for diverse AI agent environments. [Read the full value proposition](Home).
+> mysql-mcp delivers highly adaptable deployment architectures, robust connection pooling, and token-optimized payloads to seamlessly support diverse AI agent ecosystems. [Read the full value proposition](Home).
 
 ---
 
@@ -152,7 +152,7 @@ docker run -p 3001:3001 \
 | `--enable-hsts`           | `MCP_ENABLE_HSTS`       | Enable HTTP Strict Transport Security               |
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | Enable prometheus metrics endpoint                  |
 | `--log-level`             | `LOG_LEVEL`             | Log level: debug, info, warn, error                 |
-| `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | Explicitly authorize filesystem boundaries |
+| `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
 | `--audit-log`             | `AUDIT_LOG`             | Path to the audit log file                          |
 | `--audit-backup`          | `AUDIT_BACKUP`          | Enable pre-mutation snapshots for DDL changes       |
 | `--audit-reads`           | `AUDIT_READS`           | Include read-scope tool calls in the audit log      |
@@ -259,7 +259,7 @@ For security, use environment variables instead of connection strings:
 | `PROXYSQL_PASSWORD`  | -           | ProxySQL admin password                                        |
 | `MYSQLSH_PATH`       | -           | Path to mysqlsh executable                                     |
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
-| `ALLOWED_IO_ROOTS`   | _none_         | Explicitly authorize filesystem boundaries |
+| `ALLOWED_IO_ROOTS`   | _none_         | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
 | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 | `MCP_MAX_BODY_SIZE`  | -           | Maximum request body size in bytes                             |
 | `MCP_REQUEST_TIMEOUT`| `120000`    | Global request timeout in ms                                   |

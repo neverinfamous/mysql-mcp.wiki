@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate-Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> Establish a secure and powerful foundation for your database infrastructure. mysql-mcp delivers enterprise-grade operations equipped with robust OAuth integration, an ultra-efficient Code Mode, Distributed Rate Limiting, and strict execution boundaries. [Read the full value proposition](Home).
+> Lay a resilient, secure foundation for your data infrastructure. mysql-mcp empowers enterprise operations with seamless OAuth integration, a highly efficient Code Mode, distributed rate limiting, and robust execution boundaries. [Read the full value proposition](Home).
 
 ---
 

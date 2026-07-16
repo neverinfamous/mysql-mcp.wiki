@@ -3,7 +3,7 @@
 This guide explains how to spin up, manage, and troubleshoot the lightweight MySQL test ecosystem (InnoDB Cluster, MySQL Router, ProxySQL) designed specifically for testing the `mysql-mcp` project.
 
 > **Value Proposition**
-> Deploy a production-grade test ecosystem. Spin up a complete InnoDB Cluster, MySQL Router, and ProxySQL topology with integrated metrics to rigorously validate AI agents against complex database scenarios.
+> Validate your AI agents against real-world scenarios with a production-grade test ecosystem. Rapidly deploy a complete, metrics-integrated InnoDB Cluster, MySQL Router, and ProxySQL topology to rigorously ensure reliability before going to production.
 
 > **Note on Datadog:** This environment includes native Prometheus and Grafana for metrics observability. If you require full Datadog tracing/APM, you will need to manually inject a Datadog Agent container; it is omitted here to keep the test infrastructure lightweight.
 
@@ -117,7 +117,7 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 This environment runs on **native `docker-ce` inside WSL2 Ubuntu** (no Docker Desktop). WSL2 has a known failure mode where the distro instance is terminated when no Windows-side WSL client sessions are holding it open, which kills Docker and all containers.
 
 ### Keepalive Mechanism
-A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It executes `scripts/wsl-keepalive.vbs`, which launches `wsl.exe -d Ubuntu-24.04 --exec sleep infinity` with a hidden window. This holds the distro alive indefinitely.
+A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It executes `scripts/wsl-keepalive.vbs`, which launches `wsl.exe -d <Distro-Name> --exec sleep infinity` with a hidden window. This holds the distro alive indefinitely.
 
 ### Diagnosing Crashes
 If containers are cycling (green → red → green repeatedly):

@@ -12,7 +12,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Unlock scalable and secure remote deployments. mysql-mcp's HTTP transport delivers robust OAuth authentication, streamlined connection pooling, and multi-agent concurrency. [Read the full value proposition](Home).
+> Empower your infrastructure with scalable, secure remote deployments. The HTTP transport ensures robust OAuth authentication and streamlined connection pooling, natively supporting high-performance multi-agent concurrency. [Read the full value proposition](Home).
 
 
 ---
@@ -93,7 +93,7 @@ In **stateless mode** (`--stateless`): `GET /mcp` returns 405. `DELETE /mcp` ret
 > [!WARNING]
 > **Stateless Limitations:** `--stateless` disables resource subscriptions and progress notifications. It entirely disables Server-Sent Events. Do not use this mode if your AI needs long-running task updates.
 
-The `Mcp-Session-Id` header manages sessions. The server returns a session ID during `initialize`. Clients must include it in subsequent requests.
+The `Mcp-Session-Id` header manages sessions. The server returns a session ID during `initialize`. Clients must include it in subsequent requests. (Note: The `Mcp-Session-Id` header may be structurally required by strict MCP clients even though `--stateless` mode ignores it internally.)
 
 **Example — Initialize a session:**
 ```bash
@@ -197,7 +197,6 @@ Default maximum body size: Configurable via environment variables with sensible 
 For production deployments, use a structured `.env` file following fleet groupings:
 ```bash
 # Server
-MCP_TRANSPORT=http
 MYSQLMCP_PORT=3001
 MCP_HOST=0.0.0.0
 TRUST_PROXY=false

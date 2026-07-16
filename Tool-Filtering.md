@@ -1,7 +1,7 @@
 # Token Optimization: Context-Aware Tooling
 
 > **Value Proposition**
-> Optimize agent focus by curating precise, context-aware tool sets tailored to specific database missions.
+> Maximize AI agent efficiency and focus by curating precise, context-aware tool sets. Tailoring capabilities to specific database missions reduces token overhead and streamlines autonomous operations.
 
 ---
 
@@ -21,12 +21,15 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
         "@neverinfamous/mysql-mcp",
         "--transport",
         "stdio",
-        "--mysql",
-        "mysql://user:<YOUR_PASSWORD>@localhost:3306/database",
         "--tool-filter",
         "starter"
       ],
       "env": {
+        "MYSQL_HOST": "localhost",
+        "MYSQL_PORT": "3306",
+        "MYSQL_USER": "user",
+        "MYSQL_PASSWORD": "<YOUR_PASSWORD>",
+        "MYSQL_DATABASE": "database",
         "REDIS_URL": "redis://localhost:6379"
       }
     }
@@ -45,12 +48,15 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
         "@neverinfamous/mysql-mcp",
         "--transport",
         "stdio",
-        "--mysql",
-        "mysql://user:<YOUR_PASSWORD>@localhost:3306/database",
         "--tool-filter",
         "starter,+spatial"
       ],
       "env": {
+        "MYSQL_HOST": "localhost",
+        "MYSQL_PORT": "3306",
+        "MYSQL_USER": "user",
+        "MYSQL_PASSWORD": "<YOUR_PASSWORD>",
+        "MYSQL_DATABASE": "database",
         "REDIS_URL": "redis://localhost:6379"
       }
     }
@@ -62,7 +68,7 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
 
 ## Granular Access Control via Master Filter
 
-> **Note:** Whitelist and Exclusion modes are mutually exclusive. You cannot mix `-` with `+` together.
+> **Note:** Whitelist presets and Exclusion modes (`-`) cannot be mixed.
 
 1. **Whitelist Mode (Recommended):** Simpler and safer. Start with `+group` or just `group`.
    - `starter` → Enables ONLY starter tools.
@@ -76,7 +82,7 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
 
 | Prefix | Target | Example | Effect |
 |--------|--------|---------|--------|
-| `+` (or none) | Shortcut | `starter` | **Whitelist Mode:** Enable ONLY this shortcut |
+| `+` (or none) | Preset | `starter` | **Whitelist Mode:** Enable ONLY this preset |
 | (none) | Tool | `mysql_read_query` | **Whitelist Mode:** Enable ONLY this tool |
 | `-` | Group | `-admin` | Disable tools in that specific group |
 | `+` | Group | `+spatial` | Add tools from this group |

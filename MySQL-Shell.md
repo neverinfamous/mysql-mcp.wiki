@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Supercharge your data migrations and batch operations. mysql-mcp safely unlocks the power of MySQL Shell within an AI-driven workflow, protected by OAuth authorization and strict execution boundaries. [Read the full value proposition](Home).
+> Supercharge your data migrations and batch operations. mysql-mcp safely unlocks the power of MySQL Shell within an AI-driven workflow, enabling rapid parallel imports, instance dumps, and robust script execution. [Read the full value proposition](Home).
 
 ---
 ## Check Prerequisites
@@ -91,7 +91,8 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
         "@neverinfamous/mysql-mcp",
         "--transport", "stdio",
         "--mysql", "mysql://user:password@localhost:3306/database",
-        "--allowed-io-roots", "C:/temp,/tmp"
+        "--allowed-io-roots", "C:/temp",
+        "--allowed-io-roots", "/tmp"
       ],
       "env": {
         "MYSQLSH_PATH": "mysqlsh"

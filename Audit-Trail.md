@@ -11,7 +11,7 @@
 
 ## ⚙️ Configuration
 
-Deploy comprehensive forensic visibility by enabling the Audit Trail. Activate it by passing the following flags during server initialization:
+Achieve uncompromising compliance and deep forensic visibility with our robust Audit Trail. Activate enterprise-grade monitoring by passing the following flags during server initialization:
 
 - `--audit-log <path>`: Enables the audit log and specifies the file path (e.g., `--audit-log /var/log/mcp-audit.jsonl`).
 - `--audit-backup`: Enables pre-mutation snapshots for DDL changes.
