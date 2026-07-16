@@ -12,7 +12,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Enable scalable, secure remote deployments. The HTTP transport provides OAuth authentication and connection pooling to support multi-agent concurrency. [Read the full value proposition](Home).
+> Empower your architecture. Enable scalable, secure remote deployments. The HTTP transport provides OAuth authentication and connection pooling to support multi-agent concurrency. [Read the full value proposition](Home).
 
 
 ---
@@ -88,7 +88,7 @@ Modern protocol — single endpoint, session-based:
 | `DELETE` | `/mcp`   | Session termination                              |
 | `GET`    | `/metrics` | Prometheus metrics export (when enabled)       |
 
-In **stateless mode** (`--stateless`): `GET /mcp` returns 405. `DELETE /mcp` returns 204. `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport. It relies solely on synchronous request-response cycles.
+In **stateless mode** (`--stateless`): `GET /mcp` returns 405 (Method Not Allowed) since streams are unsupported. `DELETE /mcp` returns 204. `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport. It relies solely on synchronous request-response cycles.
 
 > [!WARNING]
 > **Stateless Limitations:** `--stateless` disables resource subscriptions and progress notifications. It entirely disables Server-Sent Events. Do not use this mode if your AI needs long-running task updates.
@@ -157,9 +157,9 @@ The HTTP server applies three timeout layers to prevent slow-connection DoS atta
 
 | Timeout            | Value      | Purpose                                         |
 |--------------------|------------|-------------------------------------------------|
-| `requestTimeout`   | `MCP_REQUEST_TIMEOUT=300000ms` | Maximum time for the entire request lifecycle |
-| `keepAliveTimeout` | `MCP_KEEPALIVE_TIMEOUT=65000ms` | Idle time before closing keep-alive connections |
-| `headersTimeout`   | `MCP_HEADERS_TIMEOUT=66000ms` | Maximum time to receive complete headers      |
+| `requestTimeout`   | `MCP_REQUEST_TIMEOUT` | Maximum time for the entire request lifecycle |
+| `keepAliveTimeout` | `MCP_KEEPALIVE_TIMEOUT` | Idle time before closing keep-alive connections |
+| `headersTimeout`   | `MCP_HEADERS_TIMEOUT` | Maximum time to receive complete headers      |
 
 ### Manage Session Timeouts
 The HTTP transport enforces strict session lifecycle management to prevent memory leaks:
@@ -180,7 +180,7 @@ Enable `trustProxy` behind reverse proxies. This reads the client IP from `X-For
 Default per-IP request throttling prevents abuse. The Transport Rate limiter uses a sliding window with deterministic cleanup. Redis distributes rate limiting across deployments via `REDIS_URL`. An in-memory fallback exists for all rate limits.
 - **`/health` bypass** — The server processes health checks before rate limiting. This ensures monitoring probes always succeed.
 - **`Retry-After` header** — Rate-limited responses include a `Retry-After` header. It shows seconds until the window resets.
-- **Environment override** — Set `MCP_RATE_LIMIT_MAX` (default: 100) to customize the HTTP request limit. Set `CODEMODE_RATE_LIMIT_MAX` (default: 60) to customize the Code Mode execution limit.
+- **Environment override** — Set `MCP_RATE_LIMIT_MAX` to customize the HTTP request limit. Set `CODEMODE_RATE_LIMIT_MAX` to customize the Code Mode execution limit.
 
 ### Enforce Body Size Limits
 
@@ -188,7 +188,7 @@ Two layers enforce request body size:
 1. **Content-Length header check** — fast rejection for well-behaved clients
 2. **Streaming byte tracking** — catches missing headers and chunked encoding
 
-Default maximum body size: Configurable via `MCP_MAX_BODY_SIZE` environment variable with a default of `4194304` bytes.
+Default maximum body size: Configurable via `MCP_MAX_BODY_SIZE` environment variable.
 ---
 ## Configure Your Server
 

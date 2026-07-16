@@ -14,7 +14,7 @@
 
 ## ⚡ Instant Workflows: Available Prompts
 
-The server provides numerous built-in prompts to instantly bootstrap complex tasks. Direct your agent to run the `mysql_prompt_index` prompt or use the CLI `--help` for the complete current list.
+The server provides numerous built-in prompts to instantly bootstrap complex tasks. Direct your agent to run the `mysql_tool_index` prompt or use the CLI `--help` for the complete current list.
 
 ### Prominent Categories
 
@@ -24,7 +24,7 @@ The server provides numerous built-in prompts to instantly bootstrap complex tas
 
 ---
 
-## Accelerate Workflows: Using Prompts
+## 🚀 Accelerate Workflows: Using Prompts
 
 In Claude Desktop or Cursor, you can invoke prompts directly:
 
@@ -41,7 +41,7 @@ Help me setup replication
 
 ---
 
-## Deep Dive: Prompt Features
+## 🔎 Deep Dive: Prompt Features
 
 ### mysql_database_health_check
 
@@ -92,7 +92,7 @@ Each guide includes prerequisites, installation steps, configuration commands, a
 
 ---
 
-## Explore Related Topics
+## 🌐 Explore Related Topics
 
 * [Tools](Tools) - Complete list of all tools
 * [Resources](Resources) - Database telemetry resources (MCP)

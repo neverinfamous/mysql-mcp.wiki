@@ -11,11 +11,11 @@
 
 ---
 
-## Secure Your Environment
+## 🔒 Secure Your Environment
 
-The server environment supports external configuration files. Review the repository root for working templates like `.env.example`.
+The server environment supports external configuration via environment variables (e.g., `.env` files) and explicit configuration files (e.g., `--config config.json`). While `.env` is typically used for secrets and simple variables, `--config` allows for complex JSON or YAML structured settings. Review the repository root for working templates like `.env.example`.
 
-## Configure AI Agents
+## 🤖 Configure AI Agents
 
 ### Cursor IDE
 
@@ -92,7 +92,7 @@ The server environment supports external configuration files. Review the reposit
 
 ---
 
-## Scale HTTP Transport
+## ⚖️ Scale HTTP Transport
 
 Run `mysql-mcp` as an HTTP server for remote deployments instead of using stdio:
 
@@ -125,7 +125,7 @@ docker run -p 3001:3001 \
 
 ---
 
-## Master CLI Flags
+## 🚩 Master CLI Flags
 
 | Option                    | Environment Variable    | Description                                         |
 | ------------------------- | ----------------------- | --------------------------------------------------- |
@@ -189,7 +189,7 @@ docker run -p 3001:3001 \
 
 ---
 
-## Configure Secure Variables
+## 🔐 Configure Secure Variables
 
 For security, use environment variables instead of connection strings:
 
@@ -317,7 +317,7 @@ Many tools support optional parameters to reduce response size and token usage:
 
 ---
 
-## Connect Databases Instantly
+## 🔌 Connect Databases Instantly
 
 ### 🖥️ Local MySQL (Installed on Your Machine)
 
@@ -392,7 +392,7 @@ docker inspect mysql-container | grep IPAddress
 
 ---
 
-## Configure Observability & Telemetry
+## 📊 Configure Observability & Telemetry
 
 Enable native Prometheus metrics export via the `/metrics` endpoint using the `--metrics-export` CLI flag or the `MCP_METRICS_EXPORT=true` environment variable.
 
@@ -408,7 +408,7 @@ When deploying via the repository's `docker-compose.yml`, Prometheus and Grafana
 
 ---
 
-## Optimize Connection Pooling
+## 🏊 Optimize Connection Pooling
 
 MySQL benefits from connection pooling. Configure via environment variables:
 
@@ -428,7 +428,7 @@ MySQL benefits from connection pooling. Configure via environment variables:
 
 ---
 
-## Integrate Ecosystem Tools
+## 🧩 Integrate Ecosystem Tools
 
 For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
 
@@ -458,7 +458,7 @@ For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
 
 ---
 
-## Explore Related Topics
+## 🌐 Explore Related Topics
 
 - [HTTP Transport](HTTP-Transport) - HTTP transport deployment
 - [OAuth](OAuth) - OAuth authentication setup

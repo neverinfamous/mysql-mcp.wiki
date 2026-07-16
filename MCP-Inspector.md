@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Support workflow development and testing. mysql-mcp integrates with the MCP Inspector to help you validate configurations and tool responses. [Read the full value proposition](Home).
+> Accelerate workflow development and testing. mysql-mcp integrates seamlessly with the MCP Inspector to help you rapidly validate configurations and tool responses. [Read the full value proposition](Home).
 
 ---
 ## Get Started Quickly
@@ -46,15 +46,15 @@ npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
 
 ## Curate Focused Tool Contexts
 
-Test with specific tool subsets:
+Test with specific tool subsets (e.g., starter or dba-monitor):
 ```bash
-# Test with starter tools only
+# Example: Test with starter tools only
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
   --mysql mysql://user:pass@localhost:3306/db \
   --tool-filter "starter"
 
-# Test with DBA Monitoring tools
+# Example: Test with DBA Monitoring tools
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
   --mysql mysql://user:pass@localhost:3306/db \

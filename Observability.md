@@ -13,14 +13,14 @@
 
 The mysql-mcp server integrates with multiple observability platforms to provide comprehensive monitoring of your database and the MCP server itself.
 
-## MCP Resources vs. System Telemetry
+## ⚖️ MCP Resources vs. System Telemetry
 
 It's important to differentiate between the two types of observability available:
 
 - **MCP Resources:** These are database-specific endpoints exposed to your AI agent (e.g., `mysql://schema`, `mysql://insights`, `mysql://metrics/performance`). They allow the AI to proactively read database state, performance metrics, and schema definitions. See [Resources](Resources) for more details.
 - **System Telemetry:** This refers to the passive metrics and logs exported by the server to external monitoring tools (Prometheus, Grafana, Datadog). This page focuses on setting up and using System Telemetry.
 
-## Server Logging Levels
+## 📝 Server Logging Levels
 
 The server outputs internal logs based on the configured log level. You can set the log level using the `--log-level` flag or the `LOG_LEVEL` environment variable.
 
@@ -33,7 +33,7 @@ Supported levels:
 > [!TIP]
 > **Forensic Audit Logging**: For complete forensic JSONL logging of all queries, mutations, and Code Mode executions, configure the Audit Subsystem. See [Audit Trail](Audit-Trail) for detailed setup instructions.
 
-## Prometheus Metrics
+## 📈 Prometheus Metrics
 
 The server exports Prometheus metrics via the `/metrics` endpoint. 
 
@@ -49,14 +49,14 @@ Metrics exposed include:
 - `mcp_active_sessions`: Number of current HTTP/SSE sessions.
 - V8 Isolate metrics (heap size, execution count).
 
-## Grafana Dashboards
+## 📊 Grafana Dashboards
 
 The test infrastructure repository includes a pre-configured Grafana dashboard that visualizes the Prometheus metrics.
 
 - **Location**: The JSON definitions for the dashboards are located in the `test-server/infrastructure/config/grafana/dashboards` directory.
 - **Access**: When running the full ecosystem via `docker-compose up -d`, Grafana is available at `http://localhost:3000` with the dashboard pre-loaded.
 
-## Datadog Integration
+## 🐶 Datadog Integration
 
 For enterprise-grade observability, the test ecosystem integrates with Datadog. This includes:
 
@@ -67,16 +67,15 @@ For enterprise-grade observability, the test ecosystem integrates with Datadog. 
 
 *Configuration*: The `datadog-unified` agent is configured via `docker-compose.yml` and `config/datadog-integration-configs/` in the `test-server/infrastructure` directory.
 
-## Dozzle for Logs
+## 📜 Dozzle for Logs
 
 To easily view and search container logs in real-time without using the CLI, the ecosystem includes Dozzle.
 - **Access**: When running the test infrastructure, Dozzle is available at `http://localhost:8081`.
 
-## Dashboard Previews
+## 🖼️ Dashboard Previews
 
 Below are previews of the Grafana and Datadog dashboards provided in the test infrastructure:
 
 ![Token & Tool Metrics](assets/dashboard-1.png)
 ![AI Efficiency](assets/dashboard-2.png)
 ![Error Log & Resource Reads](assets/dashboard-3.png)
-![MySQL Laptop](assets/dashboard-4.png)

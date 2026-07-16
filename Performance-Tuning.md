@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Achieve peak throughput and minimal latency for your AI workflows. mysql-mcp empowers you to optimize agent performance at scale through Code Mode token efficiency, intelligent connection pooling, and comprehensive query diagnostics. [Read the full value proposition](Home).
+> Drive peak throughput and minimize latency for your AI workflows. mysql-mcp empowers you to optimize agent performance at unprecedented scales through Code Mode token efficiency, intelligent connection pooling, and comprehensive query diagnostics. [Read the full value proposition](Home).
 
 ---
 
@@ -81,7 +81,8 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 
 | Tool | Purpose |
 | --- | --- |
-| `mysql_explain` | Analyze query execution plans (EXPLAIN / EXPLAIN ANALYZE) |
+| `mysql_explain` | Analyze query execution plans (EXPLAIN) |
+| `mysql_explain_analyze` | Analyze query execution plans (EXPLAIN ANALYZE) |
 | `mysql_slow_queries` | Identify and analyze slow queries from the performance schema |
 | `mysql_index_usage` | Analyze index usage statistics to find unused or inefficient indexes |
 | `mysql_table_stats` | Retrieve detailed table statistics and access patterns |

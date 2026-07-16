@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Drive Unprecedented Token Efficiency. By condensing multi-step operations into a single execution context, Code Mode delivers profound reductions in token usage and network latency.
+> Unlock unprecedented token efficiency. By condensing multi-step operations into a single execution context, Code Mode delivers profound reductions in token usage and network latency.
 
 ---
 ## Accelerate Agent Workflows
@@ -106,8 +106,8 @@ Code Mode replaces multiple sequential tool calls with one execution:
 
 | Approach | Tool Calls | Typical Tokens |
 |----------|------------|----------------|
-| Individual tools | 5-10+ calls | Baseline usage |
-| Code Mode        | 1 call      | Up to 10x token savings |
+| Individual tools | Multiple sequential calls | Baseline usage |
+| Code Mode        | 1 call      | Substantial token savings |
 
 > [!TIP]
 > **Maximize Token Savings:**

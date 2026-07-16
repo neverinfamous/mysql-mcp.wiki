@@ -10,7 +10,7 @@ This guide explains how to spin up, manage, and troubleshoot the lightweight MyS
 
 ---
 
-## 1. Quick Start: Recreating the Cluster
+## 1. 🚀 Quick Start: Recreating the Cluster
 
 The entire process of tearing down, spinning up the containers, and bootstrapping Group Replication is automated and idempotent.
 
@@ -29,7 +29,7 @@ This master script will:
 
 ---
 
-## 2. Architecture Overview
+## 2. 🏛️ Architecture Overview
 
 This test ecosystem includes only the necessary components to validate the `mysql-mcp` server:
 
@@ -65,7 +65,7 @@ This test ecosystem includes only the necessary components to validate the `mysq
 
 ---
 
-## 3. Disaster Recovery & Operations
+## 3. 🚑 Disaster Recovery & Operations
 
 ### Data Reset (Re-seed E2E Test DB)
 If you need to re-seed the `testdb` for the E2E tests without tearing down the entire cluster:
@@ -82,7 +82,7 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 
 ---
 
-## 4. Connection Details
+## 4. 🔌 Connection Details
 
 ### MySQL (via InnoDB Cluster)
 | Property | Value |
@@ -113,7 +113,7 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 
 ---
 
-## 5. WSL2 Stability (Critical)
+## 5. ⚠️ WSL2 Stability (Critical)
 
 This environment runs on **native `docker-ce` inside WSL2 Ubuntu** (no Docker Desktop). WSL2 has a known failure mode where the distro instance is terminated when no Windows-side WSL client sessions are holding it open, which kills Docker and all containers.
 
@@ -127,7 +127,7 @@ If containers are cycling (green → red → green repeatedly):
 2. **Check for the smoking gun:** `wsl bash -c "dmesg | grep InitTerminateInstanceInternal"` — this message means WSL sent `systemctl poweroff` to the distro.
 3. **Check the keepalive task:** `Get-ScheduledTask -TaskName 'WSL-KeepAlive' | Select State` — must be `Running`.
 4. **Check Docker daemon:** `wsl bash -c "systemctl status docker"` — must be `active (running)`.
-5. **Check iptables backend:** The kernel (`6.18+`) requires `iptables-nft`. If Docker fails to start, check `/etc/docker/daemon.json` and `update-alternatives --display iptables`.
+5. **Check iptables backend:** Modern kernel versions require `iptables-nft`. If Docker fails to start, check `/etc/docker/daemon.json` and `update-alternatives --display iptables`.
 
 ### Key Config Files
 | File | Purpose |

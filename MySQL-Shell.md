@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Enhance your data migrations and batch operations. mysql-mcp integrates MySQL Shell within an AI-driven workflow, enabling parallel imports, instance dumps, and script execution. [Read the full value proposition](Home).
+> Supercharge your data migrations and batch operations. mysql-mcp seamlessly integrates MySQL Shell within an AI-driven workflow, unlocking parallel imports, instance dumps, and script execution at scale. [Read the full value proposition](Home).
 
 ---
 ## Check Prerequisites
@@ -19,6 +19,8 @@
  **Version Mismatch**: Ensure your Shell version matches your server version.
 ---
 ## Browse Available Tools
+
+*Includes, but is not limited to:*
 
 | Tool | Description | Parameters |
 |------|-------------|------------|
@@ -39,7 +41,7 @@
 
 | Tool | Requirements |
 |------|--------------|
-| `mysqlsh_import_json` | Requires X Protocol (port 33060) for collection imports. NDJSON format only |
+| `mysqlsh_import_json` | Requires X Protocol (typically port 33060) for collection imports. NDJSON format only |
 | `mysqlsh_import_table` | Requires target tables to have a PRIMARY KEY when importing to InnoDB Cluster |
 | `mysqlsh_load_dump` / `mysqlsh_import_table` | Requires `local_infile=ON` in MySQL Server config. Use `updateServerSettings` to auto-enable it. |
 | `mysqlsh_check_upgrade` | User needs RELOAD, PROCESS, SELECT privileges |

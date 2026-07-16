@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Orchestrate and observe your database topology. mysql-mcp provides MySQL Router integration, giving your agents visibility into connection pools, route health, and cluster metadata. [Read the full value proposition](Home).
+> Master your database topology. mysql-mcp provides robust MySQL Router integration, giving your agents unprecedented visibility into connection pools, route health, and cluster metadata. [Read the full value proposition](Home).
 
 ---
 ## Check Prerequisites
@@ -23,6 +23,8 @@
  Router REST API typically authenticates against the InnoDB Cluster. Authentication fails with 401 errors if the cluster is down.
 ---
 ## Browse Available Tools
+
+*Includes, but is not limited to:*
 
 | Tool | Description | Parameters |
 |------|-------------|------------|

@@ -10,7 +10,7 @@
 > **Value Proposition**
 > Empower your AI agents with real-time database telemetry. Proactively detect performance bottlenecks, rapidly respond to schema changes, and enable autonomous monitoring for a more resilient, self-healing infrastructure. [Read the full value proposition](Home).
 
-## Real-Time Autonomous Telemetry
+## ⏱️ Real-Time Autonomous Telemetry
 
 MCP clients access resources automatically. In Claude Desktop or Cursor, reference them directly:
 
@@ -30,7 +30,7 @@ Show me any locking issues
 
 ---
 
-## Event-Driven Subscriptions
+## 🔔 Event-Driven Subscriptions
 
 The server seamlessly integrates with the MCP `resources/subscribe` feature, ensuring your agents receive immediate, real-time notifications when critical data or schema changes occur.
 
@@ -44,7 +44,7 @@ The server seamlessly integrates with the MCP `resources/subscribe` feature, ens
 
 ---
 
-## Active vs. Passive Telemetry
+## 🔍 Active vs. Passive Telemetry
 
 - **Passive Telemetry:** System-level telemetry (Prometheus, Grafana, Datadog) silently collects data in the background. See [Observability & Telemetry](Observability).
 - **Active Troubleshooting:** MCP Resources (like `mysql://insights`) and Tools are actively invoked by the AI agent to drill down into specific database issues identified by the passive telemetry.
@@ -53,7 +53,7 @@ The server seamlessly integrates with the MCP `resources/subscribe` feature, ens
 
 ---
 
-## Resource Metrics Reference
+## 📊 Resource Metrics Reference
 
 The server exposes detailed telemetry through standard MCP resources. Use the `mysql_tool_index` prompt (which indexes both tools and resources) or check `--help` for the full, current list.
 
@@ -64,7 +64,7 @@ The server exposes detailed telemetry through standard MCP resources. Use the `m
 
 ---
 
-## Explore Related Topics
+## 🌐 Explore Related Topics
 
 - [Tools](Tools) - Complete list of all tools
 - [Tool Filtering](Tool-Filtering) - Reduce tool count for IDE limits

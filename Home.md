@@ -70,23 +70,7 @@ Engineered for AI autonomy, security, and scalability, this server modernizes da
 
 ## Understand the Architecture
 
-The `mysql-mcp` project is organized into modular directories under `src/`:
-
-- `src/adapters/` — Database driver adapters and comprehensive suite of tool implementations using dual-schema validation.
-- `src/audit/` — JSONL forensic logging and token tracking
-- `src/auth/` — OAuth authentication flow
-- `src/cli/` — CLI argument parsing and help output
-- `src/codemode/` — Isolated-vm sandbox execution and TS type injection
-- `src/constants/` — Static strings, error codes, and configuration defaults
-- `src/filtering/` — Meta-group tool shortcuts and filtering logic
-- `src/logging/` — Console logging utilities
-- `src/observability/` — MCP resources and prompts for database diagnostics
-- `src/pool/` — MySQL connection pool management
-- `src/progress/` — Real-time progress notifications for long-running tasks
-- `src/server/` — Core MCP server initialization and request handling
-- `src/transports/` — Stdio, HTTP, and SSE transport layers
-- `src/types/` — Shared TypeScript interfaces and Zod schemas
-- `src/utils/` — Helper functions and common utilities
+`mysql-mcp` is designed as a secure, enterprise-grade middleware layer bridging AI agents and MySQL infrastructure. It enforces strict data boundaries, provides distributed rate limiting, and supports high-throughput connection pooling. With dual-transport capabilities (STDIO and HTTP/SSE) and native OAuth support, it integrates seamlessly into both local development environments and complex cloud-native architectures, ensuring secure, autonomous database operations at scale.
 
 ## Explore Tool Categories
 

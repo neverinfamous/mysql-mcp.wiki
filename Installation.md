@@ -12,16 +12,16 @@
 
 ---
 
-## Check Prerequisites
+## ✅ Check Prerequisites
 
 - **Current Node.js LTS version** - Required to run the MCP server and Inspector smoothly.
-- **MySQL 5.7 or newer (a recent major release is required for native vector embeddings)** - Connect to enterprise servers.
+- **a modern MySQL enterprise release (a recent major release is required for native vector embeddings)** - Connect to enterprise servers.
 - **Redis (Optional)** - Required for distributed rate limiting.
 - **pnpm** - Package manager
 
-## Choose Your Installation Method
+## 📦 Choose Your Installation Method
 
-### Install via NPM / PNPM (Recommended)
+### 🚀 Install via NPM / PNPM (Recommended)
 
 ```bash
 # Install globally
@@ -30,11 +30,9 @@ pnpm add -g @neverinfamous/mysql-mcp
 # Run
 mysql-mcp --transport stdio --mysql mysql://user:password@localhost:3306/database
 
-# Or run locally via node
-node dist/cli.js --transport stdio --mysql mysql://user:password@localhost:3306/database
 ```
 
-### Clone from GitHub
+### 🐙 Clone from GitHub
 
 ```bash
 # Clone the repository
@@ -53,7 +51,7 @@ pnpm run build
 node dist/cli.js --transport stdio --mysql mysql://user:password@localhost:3306/database
 ```
 
-### Install via Docker
+### 🐳 Install via Docker
 
 ```bash
 docker run -i --rm \
@@ -68,7 +66,7 @@ docker run -i --rm \
   --transport stdio
 ```
 
-### Install via Docker Compose
+### 🐋 Install via Docker Compose
 
 Run `docker compose up -d` from the root repository to instantly spin up the `mysql-mcp` server alongside a basic observability stack containing Prometheus and Grafana dashboards. Alternatively, run it from the `test-server/infrastructure` directory for the full Datadog and ProxySQL ecosystem.
 
@@ -76,7 +74,7 @@ Run `docker compose up -d` from the root repository to instantly spin up the `my
 
 For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/writenotenow/mysql-mcp).
 
-## Verify Your Installation
+## 🔍 Verify Your Installation
 
 Test the server responds to MCP initialization:
 
@@ -90,7 +88,7 @@ echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":
 echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | node dist/cli.js --transport stdio --mysql mysql://user:pass@localhost/db
 ```
 
-## Explore Related Topics
+## 🌐 Explore Related Topics
 
 * [Configuration](Configuration) - Configure MCP clients and environment variables
 * [Tools](Tools) - Complete tool list
