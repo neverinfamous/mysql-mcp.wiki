@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Enhance your database architecture with fleet-scale routing. The MCP seamlessly integrates with ProxySQL to deliver dynamic traffic management, connection pooling, and rich analytical insights, empowering your AI agents to manage complex workloads efficiently. [Read the full value proposition](Home).
+> Optimize your database architecture with fleet-scale routing. The MCP seamlessly integrates with ProxySQL to deliver dynamic traffic management, connection pooling, and rich analytical insights, empowering your AI agents to manage complex workloads efficiently. [Read the full value proposition](Home).
 
 ---
 

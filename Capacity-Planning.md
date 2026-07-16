@@ -75,7 +75,7 @@ Consider range partitioning for exceptionally large tables or time-series segmen
 
 ## 5. 🚀 Maximize Buffer Pool
 
-The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impacts query performance and serves as a cornerstone for responsive, enterprise-scale AI data operations.
+The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impacts query performance and supports enterprise-scale AI data operations.
 
 - **Monitoring:** Use `mysql_buffer_pool_stats` to inspect hit rates, dirty page ratios, and free buffer counts.
 - **Sizing rule of thumb:** Set `innodb_buffer_pool_size` to 70–80% of available RAM on a dedicated MySQL server.
@@ -85,7 +85,7 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 
 ## 6. 🪙 Manage Token Budgets
 
-- **Cost Optimization and Context Efficiency:** Passing raw results directly to an LLM context window creates immediate scaling and cost bottlenecks. Code Mode acts as an intelligent processing layer, drastically reducing context bloat by aggregating data server-side.
+- **Cost Optimization and Context Efficiency:** Passing raw results directly to an LLM context window creates immediate scaling and cost bottlenecks. Code Mode acts as an intelligent processing layer, optimizing context bloat by aggregating data server-side.
 - **Default limit:** mysql-mcp enforces default limits via tool arguments (e.g., enforcing sensible default row limits on read queries) rather than a configurable global server default.
 - **Cursor pagination:** Use the `cursor` parameter for scanning large tables instead of `OFFSET`. `OFFSET 100000` forces MySQL to scan and discard 100,000 rows. Cursor pagination uses keyset ordering. This executes in O(1) time on indexed columns.
 - **Token-saving flags:** Many tools support `compact`, `summary`, and `limit` flags. These provide a significant reduction in token overhead. Truncating tools return `limited` and `totalAvailable` flags. This informs agents about capped results.

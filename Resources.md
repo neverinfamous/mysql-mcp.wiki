@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Provide your AI agents with database telemetry to proactively detect performance issues and respond to schema changes. [Read the full value proposition](Home).
+> Equip your AI agents with real-time, autonomous database telemetry to proactively diagnose performance bottlenecks and respond to schema changes. [Read the full value proposition](Home).
 
 ## ⏱️ Real-Time Autonomous Telemetry
 
@@ -57,7 +57,7 @@ The server exposes detailed telemetry through standard MCP resources. Use the `m
 
 **Prominent Categories:**
 - **Database & Schema**: Overview of structures and tables (e.g., `mysql://schema`, `mysql://tables`).
-- **Performance & Health**: Active diagnostics and query insights (e.g., `mysql://health`, `mysql://performance`, `mysql://sysschema`, `mysql://locks`).
+- **Performance & Health**: Active diagnostics and query insights (e.g., `mysql://health`, `mysql://insights`, `mysql://sysschema`, `mysql://locks`).
 - **Replication & Topology**: Cluster and slave telemetry (e.g., `mysql://replication`, `mysql://cluster`).
 
 ---

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Enable reliable AI workflows through standardized schema validation, improving overall security and data integrity. [Read the full value proposition](Home).
+> Fortify your AI operations with strict boundary controls and standardized schema validation, improving overall security and data integrity. [Read the full value proposition](Home).
 
 ## 🛡️ Robust Schema Validation
 
@@ -29,7 +29,7 @@ These schemas are strictly enforced at the MCP boundary for secure integrations:
 
 ## 🔗 Seamless, Type-Safe Integrations
 
-See the repository source for Zod schemas (`src/adapters/mysql/schemas/`). It is recommended to use the Standard Schema interface (`schema['~standard'].validate(input)`) to handle validation errors gracefully without exceptions.
+See the repository source for Zod schemas. It is recommended to use the Standard Schema interface (`schema['~standard'].validate(input)`) to handle validation errors gracefully without exceptions.
 
 For runtime schema introspection, see the [Code Mode](Code-Mode) documentation. It lets you discover API parameters programmatically using the `.schema()` introspection method.
 

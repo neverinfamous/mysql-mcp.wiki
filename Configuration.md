@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Deploy architectures with confidence.** mysql-mcp delivers highly adaptable deployment architectures, connection pooling, and token-optimized payloads to support and scale diverse AI agent ecosystems. [Read the full value proposition](Home).
+> **Flexible deployment options.** mysql-mcp provides adaptable deployment architectures, connection pooling, and token-optimized payloads for various AI agent setups. [Read the full value proposition](Home).
 
 ---
 
@@ -133,7 +133,7 @@ docker run -p 3001:3001 \
 | `--dump-config`           | —                       | Dump current configuration to stdout and exit       |
 
 | `--transport`, `-t`       | —                       | Transport type: stdio, http (unified modern HTTP/SSE), sse (legacy standalone SSE) |
-| `--port`, `-p`            | `MYSQLMCP_PORT`         | HTTP port for http/sse transports                   |
+| `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | HTTP port for http/sse transports                   |
 | `--server-host`           | `MCP_HOST`              | Host to bind HTTP transport to (default: localhost) |
 | `--mysql`, `-m`           | —                       | MySQL connection string                             |
 | `--mysql-host`            | `MYSQL_HOST`            | MySQL host                                          |

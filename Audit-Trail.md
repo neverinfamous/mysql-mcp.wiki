@@ -11,7 +11,7 @@
 
 ## ⚙️ Configuration
 
-Secure your data governance with uncompromised compliance. Activate monitoring to capture comprehensive, pre-mutation snapshots and maintain detailed system visibility, ensuring complete accountability.
+Support data governance and compliance. Activate monitoring to capture pre-mutation snapshots and maintain system visibility.
 
 Configure by passing the following flags during server initialization:
 

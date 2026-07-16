@@ -10,7 +10,7 @@
 > Build upon a modular foundation engineered for scalability, telemetry, and secure AI agent orchestration. [Read the full value proposition](Home).
 
 ## Enterprise Capabilities
-- **Comprehensive Specialized Tool Library engineered to seamlessly orchestrate complex database operations—ranging from essential CRUD tasks to advanced spatial analysis—while ensuring high reliability and optimal token efficiency.**
+- **Supports database operations—ranging from core CRUD tasks to spatial analysis—while maintaining reliability and token efficiency.**
 - **Shortcuts** (Tool Filtering) to configure context-friendly setups.
 - **Observability Resources** and **AI-Powered Prompts** to support agent workflows.
 
@@ -22,7 +22,7 @@
 
 ## Engineered for Resilience
 - **Strict Execution Boundaries**: Enforce zero-trust security by validating parameters and query aliases at the MCP layer prior to database execution.
-- **Optimized Payload Delivery**: Drastically reduce LLM token costs by enforcing explicit filters for high-cardinality operations.
+- **Optimized Payload Delivery**: Optimize LLM token costs by enforcing explicit filters for high-cardinality operations.
 
 ## Enforce Robust Security
 - **Dual-Schema Validation Pattern**: Tools use a Base schema for visibility. They use a Derived schema for parsing. This supports aliases without breaking JSON Schema. Integrates Standard Schema interfaces via strictly typed Zod boundaries (`.safeParse()`). This provides deterministic, type-safe I/O boundaries that gracefully reject hallucinated AI payloads without throwing unhandled exceptions.

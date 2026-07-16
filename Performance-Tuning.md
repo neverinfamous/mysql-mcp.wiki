@@ -14,7 +14,7 @@
 
 ## Connection Pooling
 
-The `mysql2` connection pool configuration directly impacts concurrent tool execution.
+Maximize your throughput. The `mysql2` connection pool configuration is a critical lever that directly impacts concurrent tool execution.
 
 ### Key Parameters
 
@@ -27,7 +27,7 @@ The `mysql2` connection pool configuration directly impacts concurrent tool exec
 ### Guidance
 
 - **stdio (single agent):** Default 10 works well. AI agents usually issue queries sequentially.
-- **Streamable HTTP (multiple agents):** Increase to 20–50. Each tool call needs a connection. Monitor for `acquireTimeout` errors.
+- **SSE Transport (--transport sse) (multiple agents):** Increase to 20–50. Each tool call needs a connection. Monitor for `acquireTimeout` errors.
 - **Short-lived queries:** If your workload is mostly reads, a pool of 10–15 handles high throughput because connections are returned quickly.
 - **Long-running analytics:** Increase the pool for complex aggregations holding connections. Consider using Code Mode. It batches work into a single connection.
 

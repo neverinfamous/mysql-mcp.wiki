@@ -12,11 +12,11 @@
 
 ---
 
-## Get Started Quickly
+## Rapid Secure Deployment
 
 > **Important:** OAuth validation requires the SSE transport to process bearer tokens. The default `stdio` transport does not support OAuth.
 
-Enable OAuth with CLI arguments:
+Deploy securely in seconds. Enable OAuth with standard CLI arguments:
 
 ```bash
 npx -y @neverinfamous/mysql-mcp --mysql mysql://root:pass@localhost/db \

@@ -102,7 +102,7 @@ The `Mcp-Session-Id` header manages sessions. The server returns a session ID du
 curl -X POST http://localhost:3001/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"my-client","version":"1.0.0"}}}'
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"my-client","version":"<client-version>"}}}'
 ```
 **Example — List tools (with session):**
 ```bash
@@ -132,7 +132,7 @@ curl -N http://localhost:3001/sse
 # Send a message (in another terminal, using the sessionId from the SSE stream)
 curl -X POST "http://localhost:3001/messages?sessionId=<id>" \
   -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"my-client","version":"1.0.0"}}}'
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"my-client","version":"<client-version>"}}}'
 ```
 
 ### Review Security Headers
@@ -189,7 +189,7 @@ Two layers enforce request body size:
 1. **Content-Length header check** — fast rejection for well-behaved clients
 2. **Streaming byte tracking** — catches missing headers and chunked encoding
 
-Default maximum body size: Configurable via `MCP_MAX_BODY_SIZE` environment variable.
+Default maximum body size is 1MB. Configurable via `MCP_MAX_BODY_SIZE` environment variable.
 ---
 ## Configure Your Server
 
@@ -219,37 +219,37 @@ MYSQL_DATABASE=production
 
 | Argument | Environment Variable | Default | Description |
 |----------|----------------------|---------|-------------|
-| `--transport`, `-t` | `—` | `stdio` | Transport type (`stdio`, `http`, or `sse`) |
+| `--transport`, `-t` | `-` | `stdio` | Transport type (`stdio`, `http`, or `sse`) |
 | `--port` | `MYSQLMCP_PORT` | `3001` | HTTP server port |
 | `--server-host` | `MCP_HOST` | `localhost` | Host to bind HTTP transport to |
-| `--auth-token` | `MCP_AUTH_TOKEN` | — | Simple bearer token for HTTP auth |
-| `--stateless` | — | `false` | Stateless HTTP mode (no sessions, no SSE) |
+| `--auth-token` | `MCP_AUTH_TOKEN` | `-` | Simple bearer token for HTTP auth |
+| `--stateless` | `-` | `false` | Stateless HTTP mode (no sessions, no SSE) |
 | `--trust-proxy` | `TRUST_PROXY` | `false` | Trust X-Forwarded-For for client IP |
 | `--enable-hsts` | `MCP_ENABLE_HSTS` | `false` | Enable HTTP Strict Transport Security |
 | `--metrics-export` | `MCP_METRICS_EXPORT` | `false` | Enable prometheus metrics endpoint `/metrics` |
-| `--allowed-io-roots` | `ALLOWED_IO_ROOTS` | — | Explicitly authorize filesystem boundaries (Required for HTTP mode) |
+| `--allowed-io-roots` | `ALLOWED_IO_ROOTS` | `-` | Explicitly authorize filesystem boundaries (Required for HTTP mode) |
 | `--oauth-enabled`, `-o` | `OAUTH_ENABLED` | `false` | Enable OAuth authentication |
-| `--oauth-issuer` | `OAUTH_ISSUER` | — | OAuth issuer URL |
+| `--oauth-issuer` | `OAUTH_ISSUER` | `-` | OAuth issuer URL |
 | `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth audience |
-| `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | — | JWKS URI (auto-discovered) |
+| `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | `-` | JWKS URI (auto-discovered) |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | 60 | Clock tolerance in seconds |
-| `--audit-log` | `AUDIT_LOG` | — | Path to the audit log file (enables forensic logging) |
+| `--audit-log` | `AUDIT_LOG` | `-` | Path to the audit log file (enables forensic logging) |
 | `--audit-backup` | `AUDIT_BACKUP` | `false` | Enable audit backups |
 | `--audit-reads` | `AUDIT_READS` | `false` | Include read-scope tool calls in audit log |
 | `--audit-redact` | `AUDIT_REDACT` | `false` | Redact sensitive arguments in audit log |
-| `--audit-log-max-size` | `AUDIT_LOG_MAX_SIZE` | — | Max file size before rotation (bytes) |
+| `--audit-log-max-size` | `AUDIT_LOG_MAX_SIZE` | `-` | Max file size before rotation (bytes) |
 | `--audit-backup-data` | `AUDIT_BACKUP_DATA` | `false` | Include sample data in pre-mutation snaps |
-| `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | — | Max table size in bytes for data capture |
+| `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | `-` | Max table size in bytes for data capture |
 | `--pool-size` | `MYSQL_POOL_SIZE` | `10` | Maximum connection pool size |
 | `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | `30000` | Connection pool timeout in ms |
 | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | `0` | Connection pool queue limit |
-| — | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
-| — | `REDIS_URL` | — | Redis connection URL (used for rate limiting) |
-| — | `CODEMODE_RATE_LIMIT_MAX` | `60` | Custom Code Mode execution rate limit |
-| — | `MCP_MAX_BODY_SIZE` | 1048576 | Maximum request body size in bytes |
-| — | `MCP_REQUEST_TIMEOUT` | 120000 | Global request timeout in ms |
-| — | `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
-| — | `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms |
+| `-` | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
+| `-` | `REDIS_URL` | `-` | Redis connection URL (used for rate limiting) |
+| `-` | `CODEMODE_RATE_LIMIT_MAX` | `60` | Custom Code Mode execution rate limit |
+| `-` | `MCP_MAX_BODY_SIZE` | 1048576 | Maximum request body size in bytes |
+| `-` | `MCP_REQUEST_TIMEOUT` | 120000 | Global request timeout in ms |
+| `-` | `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
+| `-` | `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms |
 
 > [!NOTE]
 > The `--stateless` configuration lacks an environment variable equivalent.

@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate-Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> Equip your enterprise AI agents with a comprehensive, schema-enforced suite of advanced database tools. From core CRUD operations to complex administrative tasks, our extensive toolset is secured by distributed rate limiting and strict isolation boundaries to safely scale your autonomous workflows. [Read the full value proposition](Home).
+> Empower your enterprise AI agents with an expansive, schema-enforced suite of advanced MySQL tools. From core CRUD operations to complex administrative tasks, our extensive toolset is secured by distributed rate limiting and strict isolation boundaries to safely scale your autonomous workflows. [Read the full value proposition](Home).
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` parameters where applicable.
 

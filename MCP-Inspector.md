@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Accelerate workflow development and testing. mysql-mcp integrates with the MCP Inspector to help you rapidly validate configurations and tool responses. [Read the full value proposition](Home).
+> Support workflow development and testing. mysql-mcp integrates with the MCP Inspector to help you validate configurations and tool responses. [Read the full value proposition](Home).
 
 ---
 ## Get Started Quickly

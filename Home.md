@@ -21,7 +21,7 @@ _Enterprise-grade MySQL MCP Server with OAuth, Extensive Specialized Tool Librar
 
 ## Optimize Database Operations
 
-**mysql-mcp** empowers AI agents to autonomously manage and query your databases with unprecedented security and token efficiency. From rapid schema discovery to executing complex sandboxed operations, it transforms how AI interacts with your data.
+**mysql-mcp** empowers AI agents to autonomously manage and query your databases with enterprise-grade security and robust token efficiency. From rapid schema discovery to executing complex sandboxed operations, it optimizes how AI interacts with your data.
 
 ## Enhance AI Autonomy
 
@@ -51,9 +51,6 @@ Minimize token overhead, safely execute multi-step operations via sandboxed Code
     -e MYSQL_USER=user \
     -e MYSQL_PASSWORD=password \
     -e MYSQL_DATABASE=database \
-    -e REDIS_URL=redis://host.docker.internal:6379 \
-    -e MCP_RATE_LIMIT_MAX=100 \
-    -e CODEMODE_RATE_LIMIT_MAX=60 \
     writenotenow/mysql-mcp:latest \
     --transport stdio
   ```
@@ -71,7 +68,7 @@ Minimize token overhead, safely execute multi-step operations via sandboxed Code
 - **Shortcuts** for rapid tool filtering
 - **AI-Powered Prompts** for guided workflows
 - **Native Sandbox Isolation** — Code Mode executes within a native isolated-vm V8 instance. It features synchronous callbacks, enforced heap limits, and hard timeouts.
-- **Token-Optimized Payloads** — Tools with large responses offer `summary`, `limit`, and `compact` flags. These drastically reduce token usage.
+- **Token-Optimized Payloads** — Tools with large responses offer `summary`, `limit`, and `compact` flags. These significantly reduce token usage.
 - **Distributed Redis-backed Rate Limiting** for both HTTP Transport and Code Mode, with automatic in-memory fallback for high-availability environments.
 - **Tool Filtering Shortcuts** (starter, dev-power, dba-monitor, etc.)
 - **Connection Pooling** via mysql2
