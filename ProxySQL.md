@@ -1,5 +1,9 @@
 # ProxySQL Management: Fleet-Scale Routing & Analytics
 
+![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
+
 > **Value Proposition**
 > Centralize proxy management and dynamically route traffic with native ProxySQL tools.
 

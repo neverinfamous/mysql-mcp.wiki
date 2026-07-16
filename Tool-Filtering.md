@@ -111,7 +111,7 @@ Use meta-groups to instantly load tailored tools for missions. Direct your agent
 - **`dba-monitor`**: Tailored for operations (Performance, monitoring, sysschema, optimization, and Code Mode).
 - **`ai-search`**: Tailored for search agents (Text, fulltext, vector, and Code Mode).
 
-> **\* Note on `dba-monitor`:** While these tools are designed for active agentic troubleshooting, baseline continuous monitoring should be offloaded to Prometheus/Grafana.
+> **\* Note on `dba-monitor`:** While these tools are designed for active agentic troubleshooting, baseline continuous monitoring should be offloaded to the broader observability stack: Prometheus, Grafana, Datadog, and Dozzle. See [Observability & Telemetry](Observability).
 
 ---
 

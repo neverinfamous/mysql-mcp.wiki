@@ -38,6 +38,7 @@ Engineered for AI autonomy, security, and scalability, this server modernizes da
 | [Tools](Tools) | Complete list of all available tools                  |
 | [Code Mode](Code-Mode) | Sandboxed code execution (`mysql_execute_code`) (Up to 90% token savings) |
 | [Resources](Resources) | Database observability resources                |
+| [Observability & Telemetry](Observability) | System telemetry, Datadog, Prometheus, Grafana |
 | [Prompts](Prompts) | AI-powered workflows               |
 | [Audit Trail](Audit-Trail) | JSONL forensic logging & token metrics          |
 

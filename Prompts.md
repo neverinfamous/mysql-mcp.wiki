@@ -1,5 +1,9 @@
 # Workflow Automation: Available Prompts
 
+![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
+
 > **Value Proposition**
 > Accelerate your workflows with context-injected, ready-to-use prompts for common database scenarios.
 
@@ -88,4 +92,5 @@ Each guide includes prerequisites, installation steps, configuration commands, a
 ## Explore Related Topics
 
 * [Tools](Tools) - Complete list of all tools
-* [Resources](Resources) - Database observability resources
+* [Resources](Resources) - Database telemetry resources (MCP)
+* [Observability & Telemetry](Observability) - System telemetry (Prometheus, Grafana, Datadog)

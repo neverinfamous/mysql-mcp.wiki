@@ -1,5 +1,9 @@
 # Performance Tuning
 
+![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
+
 > **Value Proposition**
 > Maximize agent throughput with Code Mode token savings, connection pool tuning, and sysschema diagnostics.
 
@@ -101,7 +105,11 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 
 ## Monitor Telemetry Real-Time
 
-Connection pool metrics, system latency, and active sessions can be monitored in real-time via the Prometheus `/metrics` endpoint and visualized in the Grafana dashboard.
+Connection pool metrics, system latency, and active sessions can be monitored in real-time via the Prometheus `/metrics` endpoint and visualized in the Grafana dashboard. 
+> [!IMPORTANT]
+> The `/metrics` endpoint requires the HTTP transport (`--transport http`).
+
+For full setup instructions, see [Observability & Telemetry](Observability).
 
 ## Verify Performance Characteristics
 
