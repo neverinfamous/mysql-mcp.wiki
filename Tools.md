@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate-Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> Empower your AI with unparalleled database capabilities. mysql-mcp equips your AI agents with a comprehensive, schema-enforced suite of database operations across specialized categories, all secured by robust OAuth integration and distributed rate limiting. [Read the full value proposition](Home).
+> Equip your AI agents with a comprehensive, schema-enforced suite of database operations spanning core CRUD to complex administrative tasks, all secured by robust OAuth integration and distributed rate limiting. [Read the full value proposition](Home).
 
 ---
 
@@ -470,7 +470,7 @@
 
 | Tool                 | Description                                                          |
 | -------------------- | -------------------------------------------------------------------- |
-| `mysql_execute_code` | Execute code with access to all `mysql.*` APIs. Up to 90% token savings |
+| `mysql_execute_code` | Execute code with access to all `mysql.*` APIs. Yields significant token savings. |
 
 ---
 

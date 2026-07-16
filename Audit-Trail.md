@@ -17,7 +17,7 @@ Deploy comprehensive forensic visibility by enabling the Audit Trail. Activate i
 - `--audit-backup`: Enables pre-mutation snapshots for DDL changes.
 - `--audit-reads`: Includes read-scope tool calls (like SELECTs) in the audit log.
 - `--audit-redact`: Automatically redacts sensitive parameters from the JSONL output.
-- `--audit-log-max-size`: Maximum size for the audit log file.
+- `--audit-log-max-size`: Maximum size for the audit log file (reaching this maximum triggers automatic log rotation).
 - `--audit-backup-data`: Includes sample data in pre-mutation snapshots.
 - `--audit-backup-max-size`: Maximum table size in bytes for data capture.
 

@@ -20,10 +20,10 @@
 - **Observability & Telemetry**: Native Prometheus `/metrics` export on HTTP transport for pre-configured Grafana dashboards.
 - **Authentication**: We support Simple Bearer Tokens or full OAuth (RFC 9728/8414) via OIDC-compliant Enterprise Identity Providers.
 
-## Review Architectural Pillars
+## Engineered for Resilience
 - **Strict Execution Boundaries**: Secure parameters and query aliases at the MCP layer before interacting with the database.
 - **Optimized Payload Delivery**: Require explicit filters for high-cardinality operations to guarantee token efficiency.
 
 ## Enforce Robust Security
-- **Dual-Schema Validation Pattern**: Tools use a Base schema for visibility. They use a Derived schema for parsing. This supports aliases without breaking JSON Schema. Integrates Standard Schema interfaces via Zod's safe parsing patterns to enforce tool boundaries. This rejects invalid or hallucinated payloads at the MCP boundary, ensuring predictable AI agent execution.
+- **Dual-Schema Validation Pattern**: Tools use a Base schema for visibility. They use a Derived schema for parsing. This supports aliases without breaking JSON Schema. Integrates Standard Schema interfaces via strictly typed Zod boundaries (`.safeParse()`). This provides deterministic, type-safe I/O boundaries that gracefully reject hallucinated AI payloads without throwing unhandled exceptions.
 

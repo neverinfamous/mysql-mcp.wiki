@@ -142,7 +142,7 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 
 ### Core Architecture Enhancements
 - **Native Standard Schema**: Tools leverage Zod's Standard Schema implementation. This supports sophisticated aliases and type coercion. It preserves standard JSON Schema generation. It accelerates agent integrations.
-- **Graceful error handling**: All errors extend `MySQLMcpError` and return enriched `ErrorResponse` payloads. We never expose raw MCP exceptions. Zod's `.safeParse()` I/O boundaries secure these payloads. This ensures predictable AI agent parsing.
+- **Graceful error handling**: All errors extend `MySQLMcpError` and return enriched `ErrorResponse` payloads. We never expose raw MCP exceptions. Integrates Standard Schema interfaces via strictly typed Zod boundaries (`.safeParse()`). This provides deterministic, type-safe I/O boundaries that gracefully reject hallucinated AI payloads without throwing unhandled exceptions.
 
 ## Visit External Links
 

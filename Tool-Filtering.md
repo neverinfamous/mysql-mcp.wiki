@@ -1,7 +1,7 @@
 # Token Optimization: Context-Aware Tooling
 
 > **Value Proposition**
-> Optimize your token budget by curating tool sets specific to the agent's current mission.
+> Maximize agent focus and optimize token efficiency by curating precise, context-aware tool sets tailored to specific database missions.
 
 ---
 
@@ -107,7 +107,7 @@ This helps automated clients needing minimal capabilities. *Note: Filtering by g
 Use meta-groups to instantly load tailored tools for missions. Direct your agent to run the `mysql_tool_index` prompt or use `--help` for the full, current list of shortcuts.
 
 **Prominent Examples:**
-- **`starter`**: The recommended default (Core CRUD, JSON, text, and Code Mode).
+- **`starter`**: The recommended default (Core CRUD, JSON, text, and Code Mode). `mysql_execute_code` is natively bundled in this preset; no need to append `+codemode`.
 - **`dba-monitor`**: Tailored for operations (Performance, monitoring, sysschema, optimization, and Code Mode).
 - **`ai-search`**: Tailored for search agents (Text, fulltext, vector, and Code Mode).
 

@@ -3,7 +3,7 @@
 This guide explains how to spin up, manage, and troubleshoot the lightweight MySQL test ecosystem (InnoDB Cluster, MySQL Router, ProxySQL) designed specifically for testing the `mysql-mcp` project.
 
 > **Value Proposition**
-> Ensure production-grade reliability with a comprehensive, lightweight test ecosystem. Instantly spin up a complete InnoDB Cluster, MySQL Router, and ProxySQL topology integrated with metrics observability to rigorously validate your AI agents against complex database scenarios.
+> Deploy a production-grade, lightweight test ecosystem instantly. Spin up a complete InnoDB Cluster, MySQL Router, and ProxySQL topology with integrated metrics to rigorously validate AI agents against complex database scenarios.
 
 > **Note on Datadog:** This environment includes native Prometheus and Grafana for metrics observability. If you require full Datadog tracing/APM, you will need to manually inject a Datadog Agent container; it is omitted here to keep the test infrastructure lightweight.
 
@@ -50,10 +50,15 @@ This test ecosystem includes only the necessary components to validate the `mysq
 │            │ REST API: 8443   │           │ Data:  6033  │  │              │ │
 │            └──────────────────┴───────────┴──────────────┘  └──────────────┘ │
 │                                                                              │
-│            ┌──────────────────┐           ┌──────────────┐                   │
-│            │    Prometheus    │           │   Grafana    │                   │
-│            │   Port: 9090     │           │  Port: 3001  │                   │
-│            └──────────────────┘           └──────────────┘                   │
+│            ┌──────────────────┐           ┌──────────────┐  ┌──────────────┐ │
+│            │    Prometheus    │           │   Grafana    │  │   Adminer    │ │
+│            │   Port: 9090     │           │  Port: 3001  │  │  Port: 8081  │ │
+│            └──────────────────┘           └──────────────┘  └──────────────┘ │
+│                                                                              │
+│            ┌──────────────────┐                                              │
+│            │      Dozzle      │                                              │
+│            │    Port: 8080    │                                              │
+│            └──────────────────┘                                              │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 

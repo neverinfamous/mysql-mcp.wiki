@@ -1,7 +1,17 @@
 [![GitHub Release](https://img.shields.io/github/v/release/neverinfamous/mysql-mcp)](https://github.com/neverinfamous/mysql-mcp) [![npm](https://img.shields.io/npm/v/@neverinfamous/mysql-mcp.svg)](https://www.npmjs.com/package/@neverinfamous/mysql-mcp) [![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/mysql-mcp)](https://hub.docker.com/r/writenotenow/mysql-mcp)
-[![MCP](https://img.shields.io/badge/MCP-Registry-green.svg)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.neverinfamous/mysql-mcp) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg) ![Coverage](https://img.shields.io/badge/Coverage-89.21%25-green.svg) ![E2E](https://img.shields.io/badge/E2E-393%20passing%20%C2%B7%200%20skipped-blue.svg)](https://opensource.org/licenses/MIT)
+[![MCP](https://img.shields.io/badge/MCP-Registry-green.svg)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.neverinfamous/mysql-mcp) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg) ![Coverage](https://img.shields.io/badge/Coverage-89.21%25-green.svg) ![E2E](https://img.shields.io/badge/E2E-Passing-blue.svg)](https://opensource.org/licenses/MIT)
 
 # Observability & Telemetry
+
+![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
+<br>
+![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
+![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+
+> **Value Proposition**
+> Maintain complete visibility over your automated operations. mysql-mcp provides enterprise-grade observability and telemetry—integrating seamlessly with Prometheus, Grafana, and Datadog—to ensure transparent, auditable, and performant AI-driven database management. [Read the full value proposition](Home).
 
 The mysql-mcp server integrates with multiple observability platforms to provide comprehensive monitoring of your database and the MCP server itself.
 

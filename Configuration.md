@@ -182,6 +182,7 @@ docker run -p 3001:3001 \
 | —                         | `REDIS_URL`             | Redis connection URL (used for rate limiting)       |
 | —                         | `MCP_RATE_LIMIT_MAX`    | HTTP request limit per IP per minute (default 100)   |
 | —                         | `CODEMODE_RATE_LIMIT_MAX`| Code Mode execution limit per IP address per minute (default 60) |
+| —                         | `MCP_MAX_BODY_SIZE`     | Maximum request body size in bytes                   |
 | —                         | `MCP_REQUEST_TIMEOUT`   | Global request timeout in ms (default 120000)        |
 | —                         | `MCP_HEADERS_TIMEOUT`   | Global headers timeout in ms (default 66000)         |
 | —                         | `MCP_KEEPALIVE_TIMEOUT` | Keep-alive timeout in ms (default 65000)             |
@@ -260,6 +261,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 | `ALLOWED_IO_ROOTS`   | _none_         | Explicitly authorize filesystem boundaries |
 | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
+| `MCP_MAX_BODY_SIZE`  | -           | Maximum request body size in bytes                             |
 | `MCP_REQUEST_TIMEOUT`| `120000`    | Global request timeout in ms                                   |
 | `MCP_HEADERS_TIMEOUT`| `66000`     | Global headers timeout in ms                                   |
 | `MCP_KEEPALIVE_TIMEOUT`| `65000`   | Keep-alive timeout in ms                                       |

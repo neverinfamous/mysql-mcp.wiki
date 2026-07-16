@@ -3,15 +3,18 @@
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
+<br>
+![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
+![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Accelerate your workflows with context-injected, ready-to-use prompts for common database scenarios.
+> Accelerate your automation workflows instantly. mysql-mcp provides context-aware, ready-to-use prompts that standardize and execute complex database operations, allowing your agents to operate with expert-level precision. [Read the full value proposition](Home).
 
 ---
 
 ## ⚡ Instant Workflows: Available Prompts
 
-The server provides numerous built-in prompts to instantly bootstrap complex tasks. Direct your agent to run the `mysql_tool_index` prompt or use the CLI `--help` for the complete current list.
+The server provides numerous built-in prompts to instantly bootstrap complex tasks. Direct your agent to run the `mysql_prompt_index` prompt or use the CLI `--help` for the complete current list.
 
 ### Prominent Categories
 

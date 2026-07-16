@@ -123,4 +123,4 @@ This exposes only the MySQL Shell management tools.
 
 ## Ensure Safe Parsing
 
-The `mysqlsh_*` tools use Zod's `safeParse()` for robust input validation. This enforces strict Standard Schema boundaries. It improves error handling for unexpected parameters. Semantic validation still depends on the database engine.
+The `mysqlsh_*` tools use Zod for robust input validation, which natively implements the Standard Schema specification. Using `.safeParse()` improves error handling for unexpected parameters. Semantic validation still depends on the database engine.

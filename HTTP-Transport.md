@@ -151,15 +151,15 @@ All HTTP responses include the following headers:
 ### Configure Server Timeouts (Slowloris Protection)
 
 > [!WARNING]
-> **Load Balancer Trap:** Set your proxy's idle timeout lower than the server's `keepAliveTimeout` (configurable via environment variables with sensible defaults). Otherwise, the proxy might close active connections. This causes 502 Bad Gateway errors.
+> **Load Balancer Trap:** Set your proxy's idle timeout lower than the server's `keepAliveTimeout` (`MCP_KEEPALIVE_TIMEOUT=5000ms`). Otherwise, the proxy might close active connections. This causes 502 Bad Gateway errors.
 
 The HTTP server applies three timeout layers to prevent slow-connection DoS attacks:
 
 | Timeout            | Value      | Purpose                                         |
 |--------------------|------------|-------------------------------------------------|
-| `requestTimeout`   | configurable via environment variables with sensible defaults | Maximum time for the entire request lifecycle |
-| `keepAliveTimeout` | configurable via environment variables with sensible defaults | Idle time before closing keep-alive connections |
-| `headersTimeout`   | configurable via environment variables with sensible defaults | Maximum time to receive complete headers      |
+| `requestTimeout`   | `MCP_REQUEST_TIMEOUT=30000ms` | Maximum time for the entire request lifecycle |
+| `keepAliveTimeout` | `MCP_KEEPALIVE_TIMEOUT=5000ms` | Idle time before closing keep-alive connections |
+| `headersTimeout`   | `MCP_HEADERS_TIMEOUT=5000ms` | Maximum time to receive complete headers      |
 
 ### Manage Session Timeouts
 The HTTP transport enforces strict session lifecycle management to prevent memory leaks:
@@ -232,7 +232,7 @@ MYSQL_DATABASE=production
 | `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth audience |
 | `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | — | JWKS URI (auto-discovered) |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | 60 | Clock tolerance in seconds |
-| `--audit-log` | `AUDIT_LOG` | — | Enable JSONL forensic logging and tokens |
+| `--audit-log` | `AUDIT_LOG` | — | Path to the audit log file (enables forensic logging) |
 | `--audit-backup` | `AUDIT_BACKUP` | `false` | Enable audit backups |
 | `--audit-reads` | `AUDIT_READS` | `false` | Include read-scope tool calls in audit log |
 | `--audit-redact` | `AUDIT_REDACT` | `false` | Redact sensitive arguments in audit log |

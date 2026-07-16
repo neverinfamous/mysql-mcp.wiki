@@ -1,4 +1,4 @@
-# Code Mode (acts as an additional tool group)
+# Code Mode: Advanced Multi-Step Execution
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)

@@ -1,11 +1,13 @@
 # Strict Boundary Validation: Schema Definitions
 
 > **Value Proposition**
-> Understand the strict execution boundaries and structural validation guaranteeing reliable, deterministic database workflows.
+> Ensure reliable, deterministic database workflows through strict execution boundaries and robust structural validation, providing maximum security and developer confidence.
 
 ## Robust Schema Validation
 
 Schema validation is treated as a strict data boundary. Every input parameter is strictly validated, ensuring reliable workflows.
+
+When updating schemas or validation logic, please refer to the `/zod` skill for best practices on Standard Schema and Safe Parsing.
 
 ## Strict Zero-Trust Boundary Controls
 

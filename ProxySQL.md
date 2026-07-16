@@ -3,9 +3,12 @@
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
+<br>
+![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
+![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Centralize proxy management and dynamically route traffic with native ProxySQL tools.
+> Centralize and scale your database fleet intelligently. mysql-mcp seamlessly integrates with ProxySQL, delivering dynamic traffic routing, connection pooling, and deep analytical insights directly to your AI agents for robust architectures. [Read the full value proposition](Home).
 
 ---
 
@@ -73,8 +76,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
         "PROXYSQL_HOST": "localhost",
         "PROXYSQL_PORT": "6032",
         "PROXYSQL_USER": "admin",
-        "PROXYSQL_PASSWORD": "<YOUR_ADMIN_PASSWORD>",
-        "REDIS_URL": "redis://localhost:6379"
+        "PROXYSQL_PASSWORD": "<YOUR_ADMIN_PASSWORD>"
       }
     }
   }
