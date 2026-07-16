@@ -18,7 +18,7 @@
 - **Code Mode (`mysql_execute_code`)**: Advanced sandbox for multi-step data manipulation executing securely within a native isolated-vm V8 instance inside the MCP server without round trips. This delivers cost savings and reduces error points. It includes configurable payload caps and distributed Redis-backed rate limiting (with seamless in-memory fallback).
 - **Supported Transports**: Switch between `stdio`, `http` (unified modern HTTP/SSE), and `sse` (Legacy `/sse`).
 - **Observability & Telemetry**: Native Prometheus `/metrics` export on HTTP transport for pre-configured Grafana dashboards.
-- **Authentication**: We support Simple Bearer Tokens or full OAuth 2.1 authentication via OIDC-compliant Enterprise Identity Providers.
+- **Authentication**: We support Simple Bearer Tokens or full OAuth 2.0 / OIDC authentication via OIDC-compliant Enterprise Identity Providers.
 
 ## Engineered for Resilience
 - **Strict Execution Boundaries**: Enforce zero-trust security by validating parameters and query aliases at the MCP layer prior to database execution.

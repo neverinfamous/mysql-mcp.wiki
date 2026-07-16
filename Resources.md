@@ -39,7 +39,8 @@ The server seamlessly integrates with the MCP `resources/subscribe` feature, ens
 - `mysql://health`: Periodic health status updates.
 - `mysql://insights`: Analyzes the database and surfaces potential performance bottlenecks or configuration issues.
 
-*Note: Tool executions detect changes. External changes bypassing the MCP server delay notifications.*
+> [!NOTE]
+> Tool executions detect changes. External changes bypassing the MCP server delay notifications.
 
 ---
 
@@ -47,7 +48,8 @@ The server seamlessly integrates with the MCP `resources/subscribe` feature, ens
 
 - **Passive Telemetry:** System-level telemetry (Prometheus, Grafana, Datadog) silently collects data in the background. See [Observability & Telemetry](Observability).
 - **Active Troubleshooting:** MCP Resources (like `mysql://insights`) and Tools are actively invoked by the AI agent to drill down into specific database issues identified by the passive telemetry.
-*Note: Run the `mysql_tool_index` prompt (which indexes both tools and resources) or the CLI `--help` command for the full list of supported resources.*
+> [!NOTE]
+> Run the `mysql_tool_index` prompt (which indexes both tools and resources) or the CLI `--help` command for the full list of supported resources.
 
 ---
 

@@ -109,7 +109,7 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 
 Connection pool metrics, system latency, and active sessions can be monitored in real-time via the Prometheus `/metrics` endpoint and visualized in the Grafana dashboard. 
 > [!IMPORTANT]
-> The `/metrics` endpoint requires the HTTP transport (`--transport http`).
+> The `/metrics` endpoint requires the SSE transport (`--transport sse`).
 
 For full setup instructions, see [Observability & Telemetry](Observability).
 

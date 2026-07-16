@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Seamlessly orchestrate and observe your database topology. mysql-mcp delivers seamless MySQL Router integration, giving your agents complete visibility into connection pools, route health, and cluster metadata. [Read the full value proposition](Home).
+> Orchestrate and observe your database topology. mysql-mcp provides MySQL Router integration, giving your agents visibility into connection pools, route health, and cluster metadata. [Read the full value proposition](Home).
 
 ---
 ## Check Prerequisites

@@ -75,7 +75,7 @@ Consider range partitioning for tables exceeding 50 GB or time-series segments. 
 
 ## 5. Maximize Buffer Pool
 
-The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impacts query performance.
+The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impacts query performance and serves as a cornerstone for responsive, enterprise-scale AI data operations.
 
 - **Monitoring:** Use `mysql_buffer_pool_stats` to inspect hit rates, dirty page ratios, and free buffer counts.
 - **Sizing rule of thumb:** Set `innodb_buffer_pool_size` to 70–80% of available RAM on a dedicated MySQL server.

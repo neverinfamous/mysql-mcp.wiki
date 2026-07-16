@@ -12,7 +12,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Empower your infrastructure with scalable, secure remote deployments. The HTTP transport ensures robust OAuth authentication and streamlined connection pooling, natively supporting high-performance multi-agent concurrency. [Read the full value proposition](Home).
+> Enable scalable, secure remote deployments. The HTTP transport provides OAuth authentication and connection pooling to support multi-agent concurrency. [Read the full value proposition](Home).
 
 
 ---
@@ -36,7 +36,7 @@
 
 > **Important:**
 
- You must set `--allowed-io-roots` in HTTP transport mode to authorize filesystem boundaries. The server fails to start without it.
+ You must set `--allowed-io-roots` in HTTP transport mode to explicitly authorize filesystem access. The server will fail to start without it to ensure safe bounds for I/O operations.
 
 ### Local Installation
 ```bash
@@ -100,7 +100,7 @@ The `Mcp-Session-Id` header manages sessions. The server returns a session ID du
 curl -X POST http://localhost:3001/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"my-client","version":"1.0.0"}}}'
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"my-client","version":"1.0.0"}}}'
 ```
 **Example — List tools (with session):**
 ```bash
@@ -131,7 +131,7 @@ curl -N http://localhost:3001/sse
 # Send a message (in another terminal, using the sessionId from the SSE stream)
 curl -X POST "http://localhost:3001/messages?sessionId=<id>" \
   -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"my-client","version":"1.0.0"}}}'
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"my-client","version":"1.0.0"}}}'
 ```
 
 ### Review Security Headers
@@ -197,7 +197,7 @@ Default maximum body size: Configurable via `MCP_MAX_BODY_SIZE` environment vari
 For production deployments, use a structured `.env` file following fleet groupings:
 ```bash
 # Server
-MYSQLMCP_PORT=3001
+MCP_PORT=3001
 MCP_HOST=0.0.0.0
 TRUST_PROXY=false
 REDIS_URL=redis://localhost:6379
@@ -218,7 +218,7 @@ MYSQL_DATABASE=production
 | Argument | Environment Variable | Default | Description |
 |----------|----------------------|---------|-------------|
 | `--transport`, `-t` | `—` | `stdio` | Transport type (`stdio`, `http`, or `sse`) |
-| `--port` | `MYSQLMCP_PORT` | `3001` | HTTP server port |
+| `--port` | `MCP_PORT` | `3001` | HTTP server port |
 | `--server-host` | `MCP_HOST` | `localhost` | Host to bind HTTP transport to |
 | `--auth-token` | `MCP_AUTH_TOKEN` | — | Simple bearer token for HTTP auth |
 | `--stateless` | — | `false` | Stateless HTTP mode (no sessions, no SSE) |

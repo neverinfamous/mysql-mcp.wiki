@@ -8,7 +8,8 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate-Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
 > Equip your AI agents with a comprehensive, schema-enforced suite of database tools. From core CRUD operations to complex administrative tasks, our toolset is secured by distributed rate limiting to safely scale your automated workflows. [Read the full value proposition](Home).
-> 💡 **Global Parameter Note:** All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` parameters where applicable.
+> [!NOTE]
+> **Global Parameter Note:** All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` parameters where applicable.
 
 
 ---
@@ -316,7 +317,8 @@
 
 ## MySQL Router Integration
 
-> **Note:** Requires MySQL Router with REST API enabled. For InnoDB Cluster deployments, the cluster must be running for REST API authentication. See [MySQL-Router](MySQL-Router).
+> [!NOTE]
+> Requires MySQL Router with REST API enabled. For InnoDB Cluster deployments, the cluster must be running for REST API authentication. See [MySQL-Router](MySQL-Router).
 
 | Tool                               | Description                             |
 | ---------------------------------- | --------------------------------------- |
@@ -335,7 +337,8 @@
 
 ## ProxySQL Integration
 
-> **Note:** Requires access to ProxySQL admin interface. See [ProxySQL](ProxySQL).
+> [!NOTE]
+> Requires access to ProxySQL admin interface. See [ProxySQL](ProxySQL).
 
 | Tool                        | Description                                              |
 | --------------------------- | -------------------------------------------------------- |
@@ -353,7 +356,8 @@
 
 ## MySQL Shell Integration
 
-> **Note:** Requires MySQL Shell installed. See [MySQL-Shell](MySQL-Shell).
+> [!NOTE]
+> Requires MySQL Shell installed. See [MySQL-Shell](MySQL-Shell).
 
 | Tool                    | Description                                                                |
 | ----------------------- | -------------------------------------------------------------------------- |

@@ -281,7 +281,7 @@ For security, use environment variables instead of connection strings:
 #### OAuth
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.1 authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
+| `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.0 / OIDC authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `OAUTH_ISSUER`       | `-` | OAuth issuer URL                   |
 | `OAUTH_AUDIENCE`     | `mysql-mcp-client` | OAuth audience                                                 |
 | `OAUTH_JWKS_URI`     | -           | JWKS URI (auto-discovered)                                     |
@@ -290,6 +290,8 @@ For security, use environment variables instead of connection strings:
 
 
 ### Tune Performance Variables
+
+Optimize your server for peak efficiency and lightning-fast responses by tuning these core parameters.
 
 | Variable                    | Default  | Description                                                               |
 | --------------------------- | -------- | ------------------------------------------------------------------------- |

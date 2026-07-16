@@ -8,14 +8,14 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate-Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> Lay a resilient, secure foundation for your data infrastructure. mysql-mcp empowers enterprise operations with seamless OAuth integration, a highly efficient Code Mode, distributed rate limiting, and robust execution boundaries. [Read the full value proposition](Home).
+> Establish a secure foundation for your data infrastructure. mysql-mcp supports OAuth integration, Code Mode, distributed rate limiting, and execution boundaries. [Read the full value proposition](Home).
 
 ---
 
 ## Check Prerequisites
 
 - **Current Node.js LTS version** - Required to run the MCP server and Inspector smoothly.
-- **MySQL 5.7 or newer (MySQL 9.0+ required for native vector embeddings)** - Connect to enterprise servers.
+- **MySQL 5.7 or newer (a recent major release is required for native vector embeddings)** - Connect to enterprise servers.
 - **Redis (Optional)** - Required for distributed rate limiting.
 - **pnpm** - Package manager
 
@@ -82,12 +82,12 @@ Test the server responds to MCP initialization:
 
 **Global Installation (`mysql-mcp`):**
 ```bash
-echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | mysql-mcp --transport stdio --mysql mysql://user:pass@localhost/db
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | mysql-mcp --transport stdio --mysql mysql://user:pass@localhost/db
 ```
 
 **Local Installation (`node dist/cli.js`):**
 ```bash
-echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | node dist/cli.js --transport stdio --mysql mysql://user:pass@localhost/db
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"0.1.0"}}}' | node dist/cli.js --transport stdio --mysql mysql://user:pass@localhost/db
 ```
 
 ## Explore Related Topics

@@ -53,7 +53,8 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 | `PROXYSQL_USER`     | `admin`     | Admin username (often `radmin` for remote admin) |
 | `PROXYSQL_PASSWORD` | `<YOUR_ADMIN_PASSWORD>` | Admin password                                   |
 
-> ⚠️ **Change default ProxySQL admin credentials in production.** Use environment variables or secure secrets management.
+> [!CAUTION]
+> **Change default ProxySQL admin credentials in production.** Use environment variables or secure secrets management.
 
 ---
 

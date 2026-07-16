@@ -9,7 +9,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Maintain complete visibility over your automated operations. mysql-mcp provides enterprise-grade observability and telemetry—integrating seamlessly with Prometheus, Grafana, and Datadog—to ensure transparent, auditable, and performant AI-driven database management. [Read the full value proposition](Home).
+> Maintain visibility over your automated operations. mysql-mcp provides observability and telemetry—integrating with Prometheus, Grafana, and Datadog—to support transparent and auditable AI-driven database management. [Read the full value proposition](Home).
 
 The mysql-mcp server integrates with multiple observability platforms to provide comprehensive monitoring of your database and the MCP server itself.
 
@@ -17,7 +17,7 @@ The mysql-mcp server integrates with multiple observability platforms to provide
 
 It's important to differentiate between the two types of observability available:
 
-- **MCP Resources:** These are database-specific endpoints exposed to your AI agent (e.g., `mysql://schema`, `mysql://insights`, `mysql://metrics/performance`). They allow the AI to proactively read database state, performance metrics, and schema definitions. See [Resources](Resources.md) for more details.
+- **MCP Resources:** These are database-specific endpoints exposed to your AI agent (e.g., `mysql://schema`, `mysql://insights`, `mysql://metrics/performance`). They allow the AI to proactively read database state, performance metrics, and schema definitions. See [Resources](Resources) for more details.
 - **System Telemetry:** This refers to the passive metrics and logs exported by the server to external monitoring tools (Prometheus, Grafana, Datadog). This page focuses on setting up and using System Telemetry.
 
 ## Server Logging Levels
@@ -31,7 +31,7 @@ Supported levels:
 - `error`: Critical failures and unhandled exceptions.
 
 > [!TIP]
-> **Forensic Audit Logging**: For complete forensic JSONL logging of all queries, mutations, and Code Mode executions, configure the Audit Subsystem. See [Audit Trail](Audit-Trail.md) for detailed setup instructions.
+> **Forensic Audit Logging**: For complete forensic JSONL logging of all queries, mutations, and Code Mode executions, configure the Audit Subsystem. See [Audit Trail](Audit-Trail) for detailed setup instructions.
 
 ## Prometheus Metrics
 

@@ -7,9 +7,8 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-## 💎 Enterprise-Grade Value Proposition
-
-Drive Unprecedented Token Efficiency. By condensing multi-step operations into a single execution context, Code Mode delivers profound reductions in token usage and network latency.
+> **Value Proposition**
+> Drive Unprecedented Token Efficiency. By condensing multi-step operations into a single execution context, Code Mode delivers profound reductions in token usage and network latency.
 
 ---
 ## Accelerate Agent Workflows
@@ -107,8 +106,8 @@ Code Mode replaces multiple sequential tool calls with one execution:
 
 | Approach | Tool Calls | Typical Tokens |
 |----------|------------|----------------|
-| Individual tools | 5-10+ calls | ~5,000-15,000 |
-| Code Mode        | 1 call      | ~500-1,500    |
+| Individual tools | 5-10+ calls | Baseline usage |
+| Code Mode        | 1 call      | Up to 10x token savings |
 
 > [!TIP]
 > **Maximize Token Savings:**

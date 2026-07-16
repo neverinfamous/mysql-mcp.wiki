@@ -107,6 +107,7 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 | [MySQL Router](MySQL-Router) | Configure MySQL Router tool access   |
 | [ProxySQL](ProxySQL) | Configure ProxySQL admin access      |
 | [MySQL Shell](MySQL-Shell) | Configure MySQL Shell integration    |
+| [Test Ecosystem](Test-Ecosystem) | Validate and test external integrations |
 | [Schema](Schema) | Strict schema boundaries and introspection |
 | [MCP Inspector](MCP-Inspector) | Visual debugging guide                                   |
 | [Capacity Planning](Capacity-Planning) | Database sizing, caching, maintenance, token budgets     |

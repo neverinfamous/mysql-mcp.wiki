@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Supercharge your data migrations and batch operations. mysql-mcp safely unlocks the power of MySQL Shell within an AI-driven workflow, enabling rapid parallel imports, instance dumps, and robust script execution. [Read the full value proposition](Home).
+> Enhance your data migrations and batch operations. mysql-mcp integrates MySQL Shell within an AI-driven workflow, enabling parallel imports, instance dumps, and script execution. [Read the full value proposition](Home).
 
 ---
 ## Check Prerequisites
@@ -44,13 +44,14 @@
 | `mysqlsh_load_dump` / `mysqlsh_import_table` | Requires `local_infile=ON` in MySQL Server config. Use `updateServerSettings` to auto-enable it. |
 | `mysqlsh_check_upgrade` | User needs RELOAD, PROCESS, SELECT privileges |
 | `mysqlsh_dump_*` / `mysqlsh_load_dump` | Shell version should match server version |
+| `mysqlsh_run_script` | Operates under standard execution boundaries but does not require the strict OAuth codemode scope |
 ---
 ## Optimize Your Setup
 
 ### 1. Verify Installation
 ```bash
 mysqlsh --version
-# Expected: mysqlsh   Ver 8.x or 9.x for ...
+# Expected: mysqlsh   Ver <version> for ...
 ```
 ### 2. Enable local_infile (for mysqlsh_load_dump)
 ```sql

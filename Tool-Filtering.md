@@ -1,7 +1,7 @@
 # Token Optimization: Context-Aware Tooling
 
 > **Value Proposition**
-> Optimize AI agent efficiency and focus by curating precise, context-aware tool sets. Tailoring capabilities to specific database missions reduces token overhead and streamlines autonomous operations.
+> Optimize AI agent efficiency and focus by curating precise, context-aware tool sets. Tailoring capabilities to specific database missions reduces token overhead and streamlines autonomous operations, empowering your AI with enterprise-grade reliability.
 
 ---
 
@@ -70,7 +70,8 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
 
 ## Granular Access Control via Master Filter
 
-> **Note:** Whitelist presets and Exclusion modes (`-`) cannot be mixed.
+> [!NOTE]
+> Whitelist presets and Exclusion modes (`-`) cannot be mixed.
 
 1. **Whitelist Mode (Recommended):** Simpler and safer. Start with `+group` or just `group`.
    - `starter` → Enables ONLY starter tools.
@@ -87,7 +88,7 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
 | `+` (or none) | Preset | `starter` | **Whitelist Mode:** Enable ONLY this preset |
 | (none) | Tool | `mysql_read_query` | **Whitelist Mode:** Enable ONLY this tool |
 | `-` | Group | `-admin` | Disable tools in that specific group |
-| `+` | Group | `+spatial` | Add tools from this group |
+| `+` (or none) | Group | `+spatial` | Add tools from this group |
 | `-` | Tool | `-mysql_drop_table` | Disable one specific tool |
 | `+` | Tool | `+mysql_explain` | Enable one specific tool |
 
@@ -119,6 +120,7 @@ Use meta-groups to instantly load tailored tools for missions. Direct your agent
 - **`dba-monitor`**: Tailored for operations (Performance, monitoring, sysschema, optimization, and Code Mode).
 - **`ai-search`**: Tailored for search agents (Text, fulltext, vector, and Code Mode).
 
+> [!NOTE]
 > **\* Note on `dba-monitor`:** While these tools are designed for active agentic troubleshooting, baseline continuous monitoring should be offloaded to the broader observability stack: Prometheus, Grafana, Datadog, and Dozzle. See [Observability & Telemetry](Observability).
 
 ---

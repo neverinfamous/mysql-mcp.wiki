@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Secure your database workflows with confidence. mysql-mcp delivers robust OAuth authorization, ensuring standards-compliant access control and precise, scope-based tool execution. [Read the full value proposition](Home).
+> Secure your database workflows. mysql-mcp provides OAuth authorization, ensuring standards-compliant access control and scope-based tool execution. [Read the full value proposition](Home).
 
 ---
 
@@ -69,7 +69,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 | `admin` | Administrative operations | dba, users |
 | `codemode` | Code execution | `mysql_execute_code` (Explicitly required) |
 
-**Note:** The `codemode` scope explicitly grants access to the `mysql_execute_code` tool.
+**Note:** The `codemode` scope explicitly grants access to the `mysql_execute_code` tool. Note that `mysqlsh_run_script` operates under standard execution boundaries but does not require the strict OAuth `codemode` scope.
 
 ### Pattern Scopes
 
