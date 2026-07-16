@@ -109,6 +109,7 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 | Dozzle (Logs) | `http://localhost:8080` |
 | Adminer (DB UI) | `http://localhost:8081` (Server: `mysql-node1`, User: `root`, Pass: `root`) |
 | ProxySQL Admin | `localhost:6032` |
+| ProxySQL Data | `localhost:6033` |
 | Redis | `localhost:6379` |
 
 ---

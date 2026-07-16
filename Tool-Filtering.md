@@ -74,6 +74,7 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
 > Whitelist presets and Exclusion modes (`-`) cannot be mixed.
 
 1. **Whitelist Mode (Recommended):** Simpler and safer. Start with `+group` or just `group`.
+   - `group` → If only a group is specified without a preset, only tools in that group are enabled.
    - `starter` → Enables ONLY starter tools.
    - `starter,+spatial` → Enables starter AND spatial tools.
 

@@ -21,7 +21,7 @@
 
 ## 📦 Choose Your Installation Method
 
-### 🚀 Install via NPM / PNPM (Recommended)
+### 🚀 Install via PNPM (Recommended)
 
 ```bash
 # Install globally

@@ -38,7 +38,7 @@ Supported levels:
 The server exports Prometheus metrics via the `/metrics` endpoint. 
 
 > [!IMPORTANT]
-> **Transport Requirement**: The `/metrics` endpoint is only available when using the HTTP transport (`--transport http`). It is not available in `stdio` mode.
+> **Transport Requirement**: The `/metrics` endpoint is only available when using the HTTP transport (`--transport sse`). It is not available in `stdio` mode.
 
 To enable the metrics endpoint, pass the `--metrics-export` flag or set `MCP_METRICS_EXPORT=true`. 
 

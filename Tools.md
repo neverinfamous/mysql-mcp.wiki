@@ -29,7 +29,9 @@
 | `mysql_enable_versioning`  | Enable OCC on a table                      |
 | `mysql_disable_versioning` | Disable OCC on a table                     |
 | `mysql_check_version`      | Get current _version of a row              |
-| `mysql_conditional_update` | Update row conditionally based on version. |---
+| `mysql_conditional_update` | Update row conditionally based on version. |
+
+---
 
 ## Schema Management
 
@@ -46,7 +48,9 @@
 | `mysql_list_triggers`          | List triggers                |
 | `mysql_create_trigger`         | CREATE TRIGGER               |
 | `mysql_drop_trigger`           | DROP TRIGGER                 |
-| `mysql_list_constraints`       | List foreign keys and checks |---
+| `mysql_list_constraints`       | List foreign keys and checks |
+
+---
 
 ## Transaction Control
 
@@ -58,7 +62,9 @@
 | `mysql_transaction_savepoint`   | SAVEPOINT name                         |
 | `mysql_transaction_release`     | RELEASE SAVEPOINT                      |
 | `mysql_transaction_rollback_to` | ROLLBACK TO SAVEPOINT                  |
-| `mysql_transaction_execute`     | Execute statements atomically          |---
+| `mysql_transaction_execute`     | Execute statements atomically          |
+
+---
 
 ## JSON & Document Processing
 
@@ -80,7 +86,9 @@
 | `mysql_json_diff`          | Compare two JSON documents             |
 | `mysql_json_normalize`     | Normalize keys and formats             |
 | `mysql_json_stats`         | Calculate depth, keys count, size      |
-| `mysql_json_index_suggest` | Suggest generated columns for indexing |---
+| `mysql_json_index_suggest` | Suggest generated columns for indexing |
+
+---
 
 ## Document Store
 
@@ -96,7 +104,9 @@
 | `mysql_doc_modify`            | Modify documents matching criteria    |
 | `mysql_doc_remove`            | Remove documents matching criteria    |
 | `mysql_doc_create_index`      | Create index on JSON path             |
-| `mysql_doc_collection_info`   | Get collection stats.                 |---
+| `mysql_doc_collection_info`   | Get collection stats.                 |
+
+---
 
 ## Text Processing
 
@@ -107,7 +117,9 @@
 | `mysql_soundex`           | SOUNDEX phonetic matching |
 | `mysql_substring`         | SUBSTRING extraction      |
 | `mysql_concat`            | String concatenation      |
-| `mysql_collation_convert` | Character set conversion  |---
+| `mysql_collation_convert` | Character set conversion  |
+
+---
 
 ## FULLTEXT Search
 
@@ -117,7 +129,9 @@
 | `mysql_fulltext_drop`    | Drop FULLTEXT index              |
 | `mysql_fulltext_search`  | MATCH...AGAINST natural language |
 | `mysql_fulltext_boolean` | Boolean mode search              |
-| `mysql_fulltext_expand`  | WITH QUERY EXPANSION             |---
+| `mysql_fulltext_expand`  | WITH QUERY EXPANSION             |
+
+---
 
 ## Spatial / GIS
 
@@ -134,7 +148,9 @@
 | `mysql_spatial_intersection`    | Get geometry intersection          |
 | `mysql_spatial_buffer`          | Create buffer around geometry      |
 | `mysql_spatial_transform`       | Transform SRID (CS conversion)     |
-| `mysql_spatial_geojson`         | Import/Export GeoJSON              |---
+| `mysql_spatial_geojson`         | Import/Export GeoJSON              |
+
+---
 
 ## Statistics
 
@@ -159,7 +175,9 @@
 | `mysql_stats_top_n`         | Top N items per category              |
 | `mysql_stats_distinct`      | Count distinct values                 |
 | `mysql_stats_frequency`     | Value frequency and mode              |
-| `mysql_stats_summary`       | Comprehensive numeric summary         |---
+| `mysql_stats_summary`       | Comprehensive numeric summary         |
+
+---
 
 ## Performance Monitoring
 
@@ -175,7 +193,9 @@
 | `mysql_thread_stats`            | Thread activity stats                                       |
 | `mysql_detect_query_anomalies`  | Detect unusual query execution patterns                     |
 | `mysql_detect_bloat_risk`       | Identify tables with high risk of fragmentation             |
-| `mysql_detect_connection_spike` | Detect connection pool anomalies                            |---
+| `mysql_detect_connection_spike` | Detect connection pool anomalies                            |
+
+---
 
 ## Optimization
 
@@ -184,7 +204,9 @@
 | `mysql_index_recommendation` | Suggest missing indexes. `queries`, `includeRedundant`, `includeUnindexed` params. Allows database-wide index audit. |
 | `mysql_query_rewrite`        | Query optimization hints                                                                                             |
 | `mysql_force_index`          | Generate FORCE INDEX hints                                                                                           |
-| `mysql_optimizer_trace`      | View optimizer decisions                                                                                             |---
+| `mysql_optimizer_trace`      | View optimizer decisions                                                                                             |
+
+---
 
 ## Database Administration
 
@@ -198,7 +220,9 @@
 | `mysql_kill_query`     | KILL connection/query                                              |
 | `mysql_append_insight` | Append insight to log. Feeds the `mysql://insights` resource       |
 | `mysql_server_config`  | Manage server configs.                                             |
-| `mysql_audit_search`   | Search and filter system audit logs. Requires at least one filter. |---
+| `mysql_audit_search`   | Search and filter system audit logs. Requires at least one filter. |
+
+---
 
 ## Security
 
@@ -212,7 +236,9 @@
 | `mysql_security_ssl_status`        | SSL/TLS connection status                                 |
 | `mysql_security_user_privileges`   | List privileges for user                                  |
 | `mysql_security_sensitive_tables`  | Scan for sensitive table names                            |
-| `mysql_security_encryption_status` | TDE/Encryption-at-rest status                             |---
+| `mysql_security_encryption_status` | TDE/Encryption-at-rest status                             |
+
+---
 
 ## Role Management
 
@@ -227,7 +253,9 @@
 | `mysql_role_grant`  | GRANT privileges TO role   |
 | `mysql_role_assign` | GRANT role TO user         |
 | `mysql_role_revoke` | REVOKE role FROM user      |
-| `mysql_user_roles`  | List active roles for user |---
+| `mysql_user_roles`  | List active roles for user |
+
+---
 
 ## Monitoring
 
@@ -239,7 +267,9 @@
 | `mysql_innodb_status`      | SHOW ENGINE INNODB STATUS  |
 | `mysql_replication_status` | SHOW SLAVE STATUS          |
 | `mysql_pool_stats`         | Connection pool statistics |
-| `mysql_server_health`      | Server health check        |---
+| `mysql_server_health`      | Server health check        |
+
+---
 
 ## System Schema Diagnostics
 
@@ -252,7 +282,9 @@
 | `mysql_sys_innodb_lock_waits` | Blocked transactions info                                           |
 | `mysql_sys_schema_stats`      | Table/index sizes and bloat                                         |
 | `mysql_sys_host_summary`      | Metrics by source host. Safe parsing via Standard Schema validation |
-| `mysql_sys_memory_summary`    | Memory usage breakdown                                              |---
+| `mysql_sys_memory_summary`    | Memory usage breakdown                                              |
+
+---
 
 ## Backup & Restore
 
@@ -264,7 +296,9 @@
 | `mysql_restore_dump`         | Restore from dump            |
 | `mysql_audit_list_backups`   | List available snapshots     |
 | `mysql_audit_restore_backup` | Restore a snapshot           |
-| `mysql_audit_diff_backup`    | Diff a snapshot              |---
+| `mysql_audit_diff_backup`    | Diff a snapshot              |
+
+---
 
 ## Replication
 
@@ -274,7 +308,9 @@
 | `mysql_slave_status`    | SHOW SLAVE STATUS         |
 | `mysql_binlog_events`   | SHOW BINLOG EVENTS        |
 | `mysql_gtid_status`     | GTID_EXECUTED status      |
-| `mysql_replication_lag` | Calculate replication lag |---
+| `mysql_replication_lag` | Calculate replication lag |
+
+---
 
 ## InnoDB Cluster & Group Replication
 
@@ -291,7 +327,9 @@
 | `mysql_cluster_instances`     | List instance details                                            |
 | `mysql_cluster_topology`      | View cluster topology map. Includes offline instance visibility. |
 | `mysql_cluster_router_status` | Connected Routers                                                |
-| `mysql_cluster_switchover`    | Validates switchover readiness                                   |---
+| `mysql_cluster_switchover`    | Validates switchover readiness                                   |
+
+---
 
 ## Partition Management
 
@@ -300,7 +338,9 @@
 | `mysql_partition_info`       | Partition information |
 | `mysql_add_partition`        | ADD PARTITION         |
 | `mysql_drop_partition`       | DROP PARTITION        |
-| `mysql_reorganize_partition` | REORGANIZE PARTITION  |---
+| `mysql_reorganize_partition` | REORGANIZE PARTITION  |
+
+---
 
 ## Event Scheduler
 
@@ -313,7 +353,9 @@
 | `mysql_event_drop`       | DROP EVENT                   |
 | `mysql_event_list`       | SHOW EVENTS                  |
 | `mysql_event_status`     | Check event last run/status  |
-| `mysql_scheduler_status` | Check if scheduler is ON/OFF |---
+| `mysql_scheduler_status` | Check if scheduler is ON/OFF |
+
+---
 
 ## MySQL Router Integration
 
@@ -352,7 +394,9 @@
 | `proxysql_runtime_status`   | Get runtime configuration status                         |
 | `proxysql_memory_stats`     | Get memory usage metrics.                                |
 | `proxysql_commands`         | Execute LOAD/SAVE admin commands                         |
-| `proxysql_process_list`     | Get active sessions                                      |---
+| `proxysql_process_list`     | Get active sessions                                      |
+
+---
 
 ## MySQL Shell Integration
 
@@ -371,6 +415,7 @@
 | `mysqlsh_dump_tables`   | Dump specific tables. `all` controls trigger inclusion.                    |
 | `mysqlsh_load_dump`     | Load MySQL Shell dump. `updateServerSettings` auto-enables `local_infile`. |
 | `mysqlsh_run_script`    | Execute JS/Python/SQL script via MySQL Shell.                              |
+
 ---
 
 ## Vector Search & Embeddings
@@ -389,7 +434,9 @@
 | `mysql_vector_info`          | View table vector columns and dimensions                                                                                      |
 | `mysql_vector_create_index`  | Create HNSW vector index                                                                                                      |
 | `mysql_vector_optimize`      | Optimize vector index statistics                                                                                              |
-| `mysql_vector_stats`         | Get vector dimension, count, and distance statistics                                                                          |---
+| `mysql_vector_stats`         | Get vector dimension, count, and distance statistics                                                                          |
+
+---
 
 ## Schema Introspection
 
@@ -402,7 +449,9 @@
 | `mysql_cascade_simulator`   | Simulate cascading deletes/updates without actual data modification        |
 | `mysql_schema_snapshot`     | Capture the state of the schema definition at a given point in time        |
 | `mysql_constraint_analysis` | Detect circular dependencies, missing indexes, and overlapping constraints |
-| `mysql_migration_risks`     | Run pre-flight checks on DDL to identify downtime or locking risks         |---
+| `mysql_migration_risks`     | Run pre-flight checks on DDL to identify downtime or locking risks         |
+
+---
 
 ## Schema Migration
 
@@ -415,7 +464,9 @@
 | `mysql_migration_apply`    | Apply a single forward migration step                     |
 | `mysql_migration_rollback` | Revert a recently applied migration                       |
 | `mysql_migration_history`  | View applied migrations history                           |
-| `mysql_migration_status`   | Check the current state of applied vs. pending migrations |---
+| `mysql_migration_status`   | Check the current state of applied vs. pending migrations |
+
+---
 
 ## Code Mode Sandbox
 
@@ -423,7 +474,9 @@
 
 | Tool                 | Description                                                                       |
 | -------------------- | --------------------------------------------------------------------------------- |
-| `mysql_execute_code` | Execute code with access to all `mysql.*` APIs. Yields significant token savings. |---
+| `mysql_execute_code` | Execute code with access to all `mysql.*` APIs. Yields significant token savings. |
+
+---
 
 ## Explore Related Topics
 

@@ -151,7 +151,7 @@ All HTTP responses include the following headers:
 ### Configure Server Timeouts (Slowloris Protection)
 
 > [!WARNING]
-> **Load Balancer Trap:** Set your proxy's idle timeout lower than the server's `keepAliveTimeout` (`MCP_KEEPALIVE_TIMEOUT=5000ms`). Otherwise, the proxy might close active connections. This causes 502 Bad Gateway errors.
+> **Load Balancer Trap:** Set your proxy's idle timeout lower than the server's `keepAliveTimeout` (`MCP_KEEPALIVE_TIMEOUT=65000ms`). Otherwise, the proxy might close active connections. This causes 502 Bad Gateway errors.
 
 The HTTP server applies three timeout layers to prevent slow-connection DoS attacks:
 
@@ -244,8 +244,8 @@ MYSQL_DATABASE=production
 | — | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 | — | `REDIS_URL` | — | Redis connection URL (used for rate limiting) |
 | — | `CODEMODE_RATE_LIMIT_MAX` | `60` | Custom Code Mode execution rate limit |
-| — | `MCP_MAX_BODY_SIZE` | `4194304` | Maximum request body size in bytes |
-| — | `MCP_REQUEST_TIMEOUT` | `300000` | Global request timeout in ms |
+| — | MCP_MAX_BODY_SIZE | 1048576 | Maximum request body size in bytes |
+| — | MCP_REQUEST_TIMEOUT | 120000 | Global request timeout in ms |
 | — | `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
 | — | `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms |
 

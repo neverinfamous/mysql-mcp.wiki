@@ -48,8 +48,7 @@ The server seamlessly integrates with the MCP `resources/subscribe` feature, ens
 
 - **Passive Telemetry:** System-level telemetry (Prometheus, Grafana, Datadog) silently collects data in the background. See [Observability & Telemetry](Observability).
 - **Active Troubleshooting:** MCP Resources (like `mysql://insights`) and Tools are actively invoked by the AI agent to drill down into specific database issues identified by the passive telemetry.
-> [!NOTE]
-> Run the `mysql_tool_index` prompt (which indexes both tools and resources) or the CLI `--help` command for the full list of supported resources.
+
 
 ---
 

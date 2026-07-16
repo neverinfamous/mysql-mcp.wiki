@@ -12,13 +12,12 @@ _Enterprise-grade MySQL MCP Server with OAuth, Extensive Specialized Tool Librar
 
 ---
 
-## 💎 Enterprise-Grade Value Proposition
-
-- **Optimize AI Context Windows**: Streamline intricate database operations natively with Code Mode, significantly reducing token overhead while maximizing throughput.
-- **Streamline Agent Deployments**: Integrate AI safely using zero-trust telemetry and strict execution boundaries.
-- **Enable Autonomous Operations**: Provide intelligent agents with granular, schema-enforced database capabilities.
-- **Scale Reliably**: Support high-throughput agent concurrency with robust connection pooling and distributed Redis-backed rate limiting.
-- **Secure Transactions**: Protect your infrastructure with native OAuth authentication and sandboxed execution.
+> **Value Proposition**
+> - **Optimize AI Context Windows**: Streamline intricate database operations natively with Code Mode, significantly reducing token overhead while maximizing throughput.
+> - **Streamline Agent Deployments**: Integrate AI safely using zero-trust telemetry and strict execution boundaries.
+> - **Enable Autonomous Operations**: Provide intelligent agents with granular, schema-enforced database capabilities.
+> - **Scale Reliably**: Support high-throughput agent concurrency with robust connection pooling and distributed Redis-backed rate limiting.
+> - **Secure Transactions**: Protect your infrastructure with native OAuth authentication and sandboxed execution.
 
 ## Optimize Database Operations
 
