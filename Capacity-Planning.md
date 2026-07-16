@@ -19,9 +19,9 @@ MySQL VECTOR columns store embeddings as compact binary arrays (4 bytes per floa
 
 | Embedding Profile        | Dimensions | Storage/Row | 100K Rows | 1M Rows |
 | ------------------------ | ---------- | ----------- | --------- | ------- |
-| Small Model / Base       | 384        | ~1.5 KB     | ~150 MB   | ~1.5 GB |
-| Medium Model / Standard  | 1536       | ~6 KB       | ~600 MB   | ~6 GB   |
-| Large Model / High-Res   | 3072       | ~12 KB      | ~1.2 GB   | ~12 GB  |
+| Example Profile A        | 384        | ~1.5 KB     | ~150 MB   | ~1.5 GB |
+| Example Profile B        | 1536       | ~6 KB       | ~600 MB   | ~6 GB   |
+| Example Profile C        | 3072       | ~12 KB      | ~1.2 GB   | ~12 GB  |
 
 ### Performance Considerations
 
@@ -85,9 +85,7 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 
 ## 6. Manage Token Budgets
 
-Passing raw results to an LLM context window causes scaling bottlenecks in MCP servers.
-
-- **Code Mode is your primary defense against context bloat:** Use `mysql_execute_code` for data aggregation. Fetching 10,000 rows to find anomalies wastes tokens. Instead, instruct your agent to write a script and process rows inside the V8 sandbox. We enforce strict `isolated-vm` restrictions, payload caps, and rate limits. Return only summaries.
+- **Cost Optimization and Context Efficiency:** Passing raw results directly to an LLM context window creates immediate scaling and cost bottlenecks. Code Mode acts as an intelligent processing layer, drastically reducing context bloat by aggregating data server-side.
 - **Default limit:** mysql-mcp enforces default limits via tool arguments (e.g. LIMIT 50 on `mysql_read_query`) rather than a configurable global server default.
 - **Cursor pagination:** Use the `cursor` parameter for scanning large tables instead of `OFFSET`. `OFFSET 100000` forces MySQL to scan and discard 100,000 rows. Cursor pagination uses keyset ordering. This executes in O(1) time on indexed columns.
 - **Token-saving flags:** Many tools support `compact`, `summary`, and `limit` flags. These provide a significant reduction in token overhead. Truncating tools return `limited` and `totalAvailable` flags. This informs agents about capped results.

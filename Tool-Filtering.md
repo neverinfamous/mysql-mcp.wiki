@@ -1,7 +1,7 @@
 # Token Optimization: Context-Aware Tooling
 
 > **Value Proposition**
-> Maximize AI agent efficiency and focus by curating precise, context-aware tool sets. Tailoring capabilities to specific database missions reduces token overhead and streamlines autonomous operations.
+> Optimize AI agent efficiency and focus by curating precise, context-aware tool sets. Tailoring capabilities to specific database missions reduces token overhead and streamlines autonomous operations.
 
 ---
 
@@ -30,7 +30,8 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
         "MYSQL_USER": "user",
         "MYSQL_PASSWORD": "<YOUR_PASSWORD>",
         "MYSQL_DATABASE": "database",
-        "REDIS_URL": "redis://localhost:6379"
+        "REDIS_URL": "redis://localhost:6379",
+        "ALLOWED_IO_ROOTS": "/path/to/allowed/dir"
       }
     }
   }
@@ -57,7 +58,8 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
         "MYSQL_USER": "user",
         "MYSQL_PASSWORD": "<YOUR_PASSWORD>",
         "MYSQL_DATABASE": "database",
-        "REDIS_URL": "redis://localhost:6379"
+        "REDIS_URL": "redis://localhost:6379",
+        "ALLOWED_IO_ROOTS": "/path/to/allowed/dir"
       }
     }
   }

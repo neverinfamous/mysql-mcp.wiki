@@ -4,11 +4,10 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate-Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> Equip your AI agents with a comprehensive, schema-enforced suite of database tools. From core CRUD operations to complex administrative tasks, our toolset is secured by robust OAuth integration and distributed rate limiting to safely scale your automated workflows. [Read the full value proposition](Home).
+> Equip your AI agents with a comprehensive, schema-enforced suite of database tools. From core CRUD operations to complex administrative tasks, our toolset is secured by distributed rate limiting to safely scale your automated workflows. [Read the full value proposition](Home).
 > 💡 **Global Parameter Note:** All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` parameters where applicable.
 
 

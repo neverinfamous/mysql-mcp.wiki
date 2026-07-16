@@ -3,7 +3,7 @@
 This guide explains how to spin up, manage, and troubleshoot the lightweight MySQL test ecosystem (InnoDB Cluster, MySQL Router, ProxySQL) designed specifically for testing the `mysql-mcp` project.
 
 > **Value Proposition**
-> Validate your AI agents against real-world scenarios with a production-grade test ecosystem. Rapidly deploy a complete, metrics-integrated InnoDB Cluster, MySQL Router, and ProxySQL topology to rigorously ensure reliability before going to production.
+> Validate your AI agents against real-world scenarios with a production-grade test ecosystem. Rapidly deploy a complete, metrics-integrated InnoDB Cluster, MySQL Router, and ProxySQL topology to rigorously validate reliability before going to production.
 
 > **Note on Datadog:** This environment includes native Prometheus and Grafana for metrics observability. If you require full Datadog tracing/APM, you will need to manually inject a Datadog Agent container; it is omitted here to keep the test infrastructure lightweight.
 
@@ -69,13 +69,13 @@ This test ecosystem includes only the necessary components to validate the `mysq
 ### Data Reset (Re-seed E2E Test DB)
 If you need to re-seed the `testdb` for the E2E tests without tearing down the entire cluster:
 ```powershell
-node test-server/infrastructure/scripts/reset-database.mjs
+node scripts/reset-database.mjs
 ```
 
 ### Manual Cluster Recovery
 If containers are restarted and the cluster fails to auto-recover via `SET PERSIST`:
 ```powershell
-node test-server/infrastructure/scripts/reboot-cluster.mjs
+node scripts/reboot-cluster.mjs
 ```
 This script executes `dba.rebootClusterFromCompleteOutage()`.
 

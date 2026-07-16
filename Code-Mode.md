@@ -9,16 +9,12 @@
 
 ## 💎 Enterprise-Grade Value Proposition
 
-Code Mode (`mysql_execute_code`) delivers an advanced, secure JavaScript sandbox tailored to drastically reduce token consumption while orchestrating complex, multi-step database workflows within a single, highly efficient agent step. Code Mode executions are safeguarded by distributed Redis-backed rate limiting (`CODEMODE_RATE_LIMIT_MAX`) with automatic in-memory failover, protecting infrastructure from runaway agent loops.
+Drive Unprecedented Token Efficiency. By condensing multi-step operations into a single execution context, Code Mode delivers profound reductions in token usage and network latency.
 
 ---
-## Empower AI Agents
+## Accelerate Agent Workflows
 
-Prefer Code Mode when a task requires:
-- **Multiple sequential tool calls** — batch them into one execution
-- **Conditional branching** — make decisions based on query results
-- **Data transformation** — process and aggregate across multiple tables
-- **Complex orchestrations** — loops, error handling, and multi-step workflows
+Prefer Code Mode for high-efficiency operations that demand: Sequential Execution (drastically reducing round-trip latency by batching tool calls), and Conditional Branching (enabling autonomous on-server decision making).
 ---
 
 ## Minimize Latency
@@ -161,7 +157,7 @@ This exposes only `mysql_execute_code`. The agent writes JavaScript against the 
 ---
 ## Explore Related Topics
 
-- [Tool-Filtering](Tool-Filtering) — Presets and custom tool filtering
+- [Tool Filtering](Tool-Filtering) — Presets and custom tool filtering
 - [Tools](Tools) — Complete tool list
 - [Configuration](Configuration) — MCP client configuration
 

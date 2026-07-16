@@ -36,7 +36,7 @@ Engineered for AI autonomy, security, and scalability, this server modernizes da
 | [Configuration](Configuration) | Environment variables, MCP client configs       |
 | [Tool Filtering](Tool-Filtering) | Reduce tool count for IDE limits                |
 | [Tools](Tools) | Complete list of all available tools                  |
-| [Code Mode](Code-Mode) | Sandboxed code execution (`mysql_execute_code`) (Up to 90% token savings) |
+| [Code Mode](Code-Mode) | Sandboxed code execution (`mysql_execute_code`) (Substantial token savings) |
 | [Resources](Resources) | Database observability resources                |
 | [Observability & Telemetry](Observability) | System telemetry, Datadog, Prometheus, Grafana |
 | [Prompts](Prompts) | AI-powered workflows               |
@@ -114,10 +114,10 @@ The `mysql-mcp` project is organized into modular directories under `src/`:
 
 ## Track Innovations
 
-### Latest Security Updates
+### Security Features
 - **Enterprise Security**: Implemented OAuth validator middleware for secure integrations.
 
-### Core Architecture Enhancements
+### Core Architecture Capabilities
 - **Native Standard Schema**: Tools leverage Zod's Standard Schema implementation. This supports sophisticated aliases and type coercion. It preserves standard JSON Schema generation. It accelerates agent integrations.
 - **Graceful error handling**: All errors extend `MySQLMcpError` and return enriched `ErrorResponse` payloads. We never expose raw MCP exceptions. Integrates Standard Schema interfaces via strictly typed Zod boundaries (`.safeParse()`). This provides deterministic, type-safe I/O boundaries that gracefully reject hallucinated AI payloads without throwing unhandled exceptions.
 

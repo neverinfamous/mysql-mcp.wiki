@@ -1,7 +1,14 @@
 # 📡 Database Telemetry: Autonomous Resources
 
+![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
+<br>
+![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
+![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+
 > **Value Proposition**
-> Empower your agents with real-time database telemetry. Proactively detect performance bottlenecks, rapidly respond to schema changes, and enable autonomous monitoring for a more resilient and self-healing infrastructure.
+> Empower your AI agents with real-time database telemetry. Proactively detect performance bottlenecks, rapidly respond to schema changes, and enable autonomous monitoring for a more resilient, self-healing infrastructure. [Read the full value proposition](Home).
 
 ## Real-Time Autonomous Telemetry
 
@@ -25,7 +32,7 @@ Show me any locking issues
 
 ## Event-Driven Subscriptions
 
-The server supports the MCP `resources/subscribe` feature. Clients receive real-time notifications when data changes.
+The server seamlessly integrates with the MCP `resources/subscribe` feature, ensuring your agents receive immediate, real-time notifications when critical data or schema changes occur.
 
 **Prominent Subscribable URIs:**
 - `mysql://schema`: Any DDL change across the database.
@@ -40,13 +47,13 @@ The server supports the MCP `resources/subscribe` feature. Clients receive real-
 
 - **Passive Telemetry:** System-level telemetry (Prometheus, Grafana, Datadog) silently collects data in the background. See [Observability & Telemetry](Observability).
 - **Active Troubleshooting:** MCP Resources (like `mysql://insights`) and Tools are actively invoked by the AI agent to drill down into specific database issues identified by the passive telemetry.
-*Note: Run the `mysql_tool_index` prompt or the CLI `--help` command for the full list of supported resources.*
+*Note: Run the `mysql_tool_index` prompt (which indexes both tools and resources) or the CLI `--help` command for the full list of supported resources.*
 
 ---
 
 ## Resource Metrics Reference
 
-The server exposes detailed telemetry through standard MCP resources. Use the `mysql_tool_index` prompt or check `--help` for the full, current list.
+The server exposes detailed telemetry through standard MCP resources. Use the `mysql_tool_index` prompt (which indexes both tools and resources) or check `--help` for the full, current list.
 
 **Prominent Categories:**
 - **Database & Schema**: Overview of structures and tables (e.g., `mysql://schema`, `mysql://tables`).

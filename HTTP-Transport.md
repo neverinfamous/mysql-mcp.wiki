@@ -157,7 +157,7 @@ The HTTP server applies three timeout layers to prevent slow-connection DoS atta
 
 | Timeout            | Value      | Purpose                                         |
 |--------------------|------------|-------------------------------------------------|
-| `requestTimeout`   | `MCP_REQUEST_TIMEOUT=120000ms` | Maximum time for the entire request lifecycle |
+| `requestTimeout`   | `MCP_REQUEST_TIMEOUT=300000ms` | Maximum time for the entire request lifecycle |
 | `keepAliveTimeout` | `MCP_KEEPALIVE_TIMEOUT=65000ms` | Idle time before closing keep-alive connections |
 | `headersTimeout`   | `MCP_HEADERS_TIMEOUT=66000ms` | Maximum time to receive complete headers      |
 
@@ -188,7 +188,7 @@ Two layers enforce request body size:
 1. **Content-Length header check** — fast rejection for well-behaved clients
 2. **Streaming byte tracking** — catches missing headers and chunked encoding
 
-Default maximum body size: Configurable via environment variables with sensible defaults.
+Default maximum body size: Configurable via `MCP_MAX_BODY_SIZE` environment variable with a default of `4194304` bytes.
 ---
 ## Configure Your Server
 
@@ -225,7 +225,7 @@ MYSQL_DATABASE=production
 | `--trust-proxy` | `TRUST_PROXY` | `false` | Trust X-Forwarded-For for client IP |
 | `--enable-hsts` | `MCP_ENABLE_HSTS` | `false` | Enable HTTP Strict Transport Security |
 | `--metrics-export` | `MCP_METRICS_EXPORT` | `false` | Enable prometheus metrics endpoint `/metrics` |
-| `--allowed-io-roots` | `ALLOWED_IO_ROOTS` | — | Explicitly authorize filesystem boundaries |
+| `--allowed-io-roots` | `ALLOWED_IO_ROOTS` | — | Explicitly authorize filesystem boundaries (Required for HTTP mode) |
 | `--oauth-enabled`, `-o` | `OAUTH_ENABLED` | `false` | Enable OAuth authentication |
 | `--oauth-issuer` | `OAUTH_ISSUER` | — | OAuth issuer URL |
 | `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth audience |
@@ -244,8 +244,8 @@ MYSQL_DATABASE=production
 | — | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 | — | `REDIS_URL` | — | Redis connection URL (used for rate limiting) |
 | — | `CODEMODE_RATE_LIMIT_MAX` | `60` | Custom Code Mode execution rate limit |
-| — | `MCP_MAX_BODY_SIZE` | — | Maximum request body size in bytes |
-| — | `MCP_REQUEST_TIMEOUT` | `120000` | Global request timeout in ms |
+| — | `MCP_MAX_BODY_SIZE` | `4194304` | Maximum request body size in bytes |
+| — | `MCP_REQUEST_TIMEOUT` | `300000` | Global request timeout in ms |
 | — | `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
 | — | `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms |
 

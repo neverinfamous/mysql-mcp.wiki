@@ -56,7 +56,7 @@ npx -y @neverinfamous/mysql-mcp --tool-filter starter
 
 ## Maximize Efficiency
 
-Code Mode (`mysql_execute_code`) provides significant token savings over individual tool calls.
+Code Mode (`mysql_execute_code`) dramatically optimizes agent operations, delivering significant token savings over individual tool calls while accelerating complex data pipelines.
 
 ### Decide When to Use Individual Tools
 

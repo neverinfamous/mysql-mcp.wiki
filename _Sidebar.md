@@ -14,7 +14,7 @@
 - [Tool Filtering](Tool-Filtering)
 - [Code Mode](Code-Mode)
 - [Tool Reference](Tools)
-- [Database Telemetry & Resources](Resources)
+- [Database Resources](Resources)
 - [Observability & Telemetry](Observability)
 
 ---
