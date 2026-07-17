@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Secure your AI database operations with standards-compliant access control. Deliver granular, scope-based permissions to establish a secure and reliable operational foundation. [Read the full value proposition](Home).
+> Secure your AI database operations with standards-compliant access control. Deliver granular, scope-based permissions to establish a secure and reliable operational foundation. [Read the full value proposition](Home)
 
 ---
 
@@ -17,7 +17,7 @@
 > [!IMPORTANT]
 > OAuth validation requires the HTTP transport to process bearer tokens. The default `stdio` transport does not support OAuth.
 
-Deploy securely in seconds. Enable OAuth with standard CLI arguments:
+Streamline secure deployments. Enable OAuth with standard CLI arguments:
 
 ```bash
 npx -y @neverinfamous/mysql-mcp --mysql mysql://root:pass@localhost:3306/db \

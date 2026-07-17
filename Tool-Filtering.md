@@ -45,7 +45,7 @@ Filter easily using **whitelist mode** — specify the desired preset or group t
 }
 ```
 
-**Starter + Text:**
+**Core + Text:**
 ```json
 {
   "mcpServers": {
@@ -94,6 +94,8 @@ Filter easily using **whitelist mode** — specify the desired preset or group t
         "MYSQL_DATABASE=database",
         "-e",
         "REDIS_URL=redis://host.docker.internal:6379",
+        "-e",
+        "ALLOWED_IO_ROOTS=/tmp/sandbox",
         "writenotenow/mysql-mcp:latest",
         "--transport",
         "stdio",
@@ -156,7 +158,7 @@ This helps automated clients needing minimal capabilities. *Note: Filtering by g
 Use presets to load relevant tools for specific tasks. Direct your agent to use `--help` for the full, current list of presets.
 
 **Prominent Examples:**
-- **`starter`**: The recommended default (Core CRUD, JSON, text, and Code Mode).
+- **`starter`**: The recommended default (a preset containing multiple groups: core, json, text, and codemode).
 
 ---
 

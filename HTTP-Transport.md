@@ -21,24 +21,24 @@
 > [!NOTE]
 > `--transport http` and `--transport sse` are functionally identical in mysql-mcp. The `sse` alias is maintained for backwards compatibility with earlier MCP specifications.
 
-**Use HTTP mode when:**
+**Use HTTP Transport when:**
 - Deploying the server to a remote location (cloud, Docker container)
 - Multiple AI clients need to connect to the same database
 - You need OAuth authentication for enterprise security
 - Running the server as a standalone network service
 - Serverless/stateless deployments (`--stateless`)
 
-**Use stdio mode (default) when:**
+**Use stdio Transport (default) when:**
 - Running locally with Claude Desktop or Cursor IDE
 - Single-user development environment
 - Simplest setup with no network configuration needed
 > [!TIP]
-> Most users should use stdio mode. HTTP mode is for advanced deployments.
+> Most users should use stdio Transport. HTTP Transport is for advanced deployments.
 ---
 ## Get Started Quickly
 
 > [!IMPORTANT]
-> You must set `--allowed-io-roots` in HTTP transport mode to explicitly authorize filesystem access. The server will fail to start without it to ensure safe bounds for I/O operations.
+> You must set `--allowed-io-roots` in HTTP Transport to explicitly authorize filesystem access. The server will fail to start without it to ensure safe bounds for I/O operations.
 
 ### Local Installation
 ```bash
@@ -225,11 +225,11 @@ MYSQL_DATABASE=production
 | `--server-host` | `MCP_HOST` | `localhost` | Host to bind HTTP transport to (Alias: HOST) |
 | `--mysql`, `-m` | `-` | `-` | MySQL connection string |
 | `--auth-token` | `MCP_AUTH_TOKEN` | `-` | Simple bearer token for HTTP auth |
-| `--stateless` | `-` | `false` | Stateless HTTP mode (no sessions, no SSE) |
+| `--stateless` | `-` | `false` | Stateless HTTP Transport (no sessions, no SSE) |
 | `--trust-proxy` | `TRUST_PROXY` | `false` | Trust X-Forwarded-For for client IP |
 | `--enable-hsts` | `MCP_ENABLE_HSTS` | `false` | Enable HTTP Strict Transport Security |
-| `--metrics-export` | `MCP_METRICS_EXPORT` | `false` | Enable prometheus metrics endpoint `/metrics` |
-| `--allowed-io-roots` | `ALLOWED_IO_ROOTS` | `-` | Explicitly authorize filesystem boundaries (Required for HTTP mode) |
+| `--metrics-export` | `MCP_METRICS_EXPORT` | `false` | Enable Prometheus metrics endpoint `/metrics` |
+| `--allowed-io-roots` | `ALLOWED_IO_ROOTS` | `-` | Explicitly authorize filesystem boundaries (Required for HTTP Transport) |
 | `--oauth-enabled`, `-o` | `OAUTH_ENABLED` | `false` | Enable OAuth authentication |
 | `--oauth-issuer` | `OAUTH_ISSUER` | `-` | OAuth issuer URL |
 | `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth audience |
@@ -258,11 +258,11 @@ MYSQL_DATABASE=production
 | `-` | `MCP_REAPER_INTERVAL` | `60000` | Session reaper interval in ms |
 
 > [!NOTE]
-> The `--stateless` configuration lacks an environment variable equivalent.
+> The `--stateless` configuration lacks an environment variable equivalent. Standard `MYSQL_*` environment variables are natively parsed in the absence of the `--mysql` CLI flag.
 ---
 ## Enforce Enterprise Security with OAuth
 
-HTTP mode supports OAuth authentication for enterprise deployments:
+HTTP Transport supports OAuth authentication for enterprise deployments:
 ```bash
 npx -y @neverinfamous/mysql-mcp \
   --transport http \
@@ -316,7 +316,7 @@ docker run -d \
 ```
 ### Docker Compose
 
-The root repository includes a minimal `docker-compose.yml` that deploys the `mysql-mcp` HTTP transport alongside a basic observability stack containing `prometheus` and `grafana` services. For the full, enterprise-grade test ecosystem with Datadog, see the [Observability & Telemetry](Observability) page and `test-server/infrastructure`.
+The root repository includes a minimal `docker-compose.yml` that deploys the `mysql-mcp` HTTP transport alongside a basic observability stack containing Prometheus and Grafana services. For the full, enterprise-grade test ecosystem with Datadog, see the [Observability & Telemetry](Observability) page and `test-server/infrastructure`.
 
 ```yaml
 # Note: Always include a healthcheck when deploying HTTP transport
@@ -382,7 +382,7 @@ gcloud run deploy mysql-mcp \
   --image gcr.io/PROJECT_ID/mysql-mcp \
   --port 3001 \
   --set-env-vars MYSQL_HOST=...,MYSQL_USER=...,MYSQL_PASSWORD=... \
-  --command "--transport,http,--port,3001,--allowed-io-roots,/data,--stateless"
+  --args="--transport","http","--port","3001","--allowed-io-roots","/data","--stateless"
 ```
 ### Azure Container Instances
 ```bash
@@ -395,7 +395,7 @@ az container create \
     MYSQL_HOST=... \
     MYSQL_USER=... \
     MYSQL_PASSWORD=... \
-  --command-line "--transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --stateless"
+  --command-line "node dist/cli.js --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --stateless"
 ```
 
 ---

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Maximize throughput and minimize latency for high-demand AI workloads. mysql-mcp equips your agents with intelligent connection pooling, token-optimized Code Mode execution, and deep query diagnostics—delivering peak performance at enterprise scale. [Read the full value proposition](Home)
+> Maximize throughput and minimize latency for high-demand AI workloads. mysql-mcp equips your agents with intelligent connection pooling, token-optimized Code Mode execution, and deep query diagnostics—ensuring reliable performance across diverse multi-agent workloads. [Read the full value proposition](Home)
 
 ---
 
@@ -56,7 +56,7 @@ npx -y @neverinfamous/mysql-mcp --tool-filter "starter"
 
 ## Maximize Token and Execution Efficiency
 
-Code Mode (`mysql_execute_code`) optimizes agent operations, delivering token savings by reducing token usage and batching pipelines.
+Code Mode (`mysql_execute_code`) optimizes agent operations, reducing token overhead by batching complex data pipelines.
 
 ### Decide When to Use Individual Tools
 
@@ -117,7 +117,7 @@ For full setup instructions, see [Observability & Telemetry](Observability).
 
 ## Verify Performance Characteristics
 
-Our benchmarks confirm microsecond-level overhead on critical paths:
+Our benchmarks confirm sub-millisecond overhead on critical paths:
 
 | Area | Key Metric | Notes |
 | --- | --- | --- |

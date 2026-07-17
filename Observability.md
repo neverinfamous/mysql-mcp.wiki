@@ -11,7 +11,7 @@
 > **Value Proposition**
 > Gain comprehensive visibility into your automated database operations. By integrating natively with industry-leading telemetry platforms like Prometheus, Grafana, and Datadog, mysql-mcp ensures every AI-driven action is fully transparent, highly auditable, and easily measurable. [Read the full value proposition](Home)
 
-Achieve complete operational clarity. The mysql-mcp server integrates natively with industry-leading observability platforms—empowering you with comprehensive, real-time monitoring of both your database and the MCP server itself.
+Achieve deep operational visibility. The mysql-mcp server integrates natively with industry-leading observability platforms—empowering you with comprehensive, real-time monitoring of both your database and the MCP server itself.
 
 ## Distinguish Telemetry Domains
 
@@ -44,7 +44,7 @@ The server exports Prometheus metrics via the `/metrics` endpoint.
 > [!IMPORTANT]
 > **Transport Requirement**: The `/metrics` endpoint is only available when using the HTTP transport (`--transport http`). It is not available in `stdio` mode.
 
-To enable the metrics endpoint, pass the `--metrics-export` flag or set `MCP_METRICS_EXPORT=prometheus`. 
+To enable the metrics endpoint, pass the `--metrics-export prometheus` flag or set `MCP_METRICS_EXPORT=prometheus`. 
 
 Metrics exposed include:
 - `mysql_mcp_tool_calls_total`: Total number of MCP tool invocations.

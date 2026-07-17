@@ -136,7 +136,7 @@ docker run -p 3001:3001 \
 | `--dump-config`           | —                       | Dump current configuration to stdout and exit       |
 
 | `--transport`, `-t`       | —                       | Transport type: stdio, http (unified modern HTTP/SSE), sse (backward-compatibility alias for http) |
-| `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | HTTP port for http/sse transports                   |
+| `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | HTTP port for http/sse transports (fallback alias: `PORT`) |
 | `--server-host`           | `MCP_HOST`              | Host to bind HTTP transport to                      |
 | `--mysql`, `-m`           | —                       | MySQL connection string                             |
 | `--mysql-host`            | `MYSQL_HOST`            | MySQL host                                          |
@@ -172,7 +172,7 @@ docker run -p 3001:3001 \
 
 ---
 
-## 🔐 Secure Variables
+## 🔐 Secure Enterprise Deployment via Environment Variables
 
 For security, use environment variables instead of connection strings:
 
@@ -220,7 +220,7 @@ For security, use environment variables instead of connection strings:
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `MCP_SERVER_NAME`    | -           | Server name for identification                                 |
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to (Alias: `HOST`)                 |
-| `MYSQLMCP_PORT`      | `3001`      | HTTP port for http/sse transports (Alias: `PORT`)              |
+| `MYSQLMCP_PORT`      | `3001`      | HTTP port for http/sse transports (fallback alias: `PORT`)     |
 | `MCP_AUTH_TOKEN`     | -           | Simple bearer token for HTTP authentication                    |
 | `MCP_RATE_LIMIT_MAX` | `100`       | Max HTTP requests per minute per IP address (requires REDIS_URL for distributed tracking, falls back to in-memory) |
 | `CODEMODE_RATE_LIMIT_MAX` | `60`       | Code Mode executions per minute per IP address (requires REDIS_URL for distributed tracking, falls back to in-memory) |
@@ -271,7 +271,7 @@ For security, use environment variables instead of connection strings:
 
 
 
-### Core Performance Variables
+### Optimize Core Performance Parameters
 
 Optimize your server by tuning these core parameters.
 
@@ -286,7 +286,7 @@ Optimize your server by tuning these core parameters.
 > [!TIP]
 > Lower `METADATA_CACHE_TTL_MS` for development. Increase it for production databases with stable schemas.
 
-### Use Token-Optimized Payloads
+### Maximize Efficiency with Token-Optimized Payloads
 
 Many tools support optional parameters to reduce response size and token usage:
 

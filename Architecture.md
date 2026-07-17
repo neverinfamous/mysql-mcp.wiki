@@ -16,7 +16,7 @@
 
 ## Scale Infrastructure Seamlessly for Enterprise Demands
 - **Code Mode (`mysql_execute_code`):** An advanced runtime sandbox that executes complex, multi-step data manipulations securely within a native V8 isolate directly on the MCP server. This eliminates network round trips, reducing latency and operational costs while minimizing error vectors. Features include configurable payload thresholds and distributed Redis-backed rate limiting with seamless in-memory fallbacks.
-- **Supported Transports:** Switch smoothly between `stdio`, `http` (unified modern HTTP/SSE), and `sse` (Legacy `/sse`).
+- **Supported Transports:** Switch smoothly between `stdio`, `http` (unified modern HTTP/SSE), and `sse` (backward-compatibility alias for HTTP).
 - **Observability & Telemetry:** Native Prometheus `/metrics` export on the HTTP transport, enabling pre-configured Grafana dashboards.
 - **Authentication:** Secure deployments with Simple Bearer Tokens or full OAuth 2.0 / OIDC authentication via standard Enterprise Identity Providers.
 
@@ -25,5 +25,5 @@
 - **Optimized Payload Delivery:** Manage LLM token consumption efficiently by enforcing explicit filters for high-cardinality operations.
 
 ## Enforce Zero-Trust Security and Robust Validation
-- **Dual-Schema Validation Pattern**: Tools use a Base schema for visibility. They use a Derived schema for parsing. This supports aliases without breaking JSON Schema. Integrates Standard Schema interfaces via strictly typed Zod boundaries (`.safeParse()`). This provides deterministic, type-safe I/O boundaries that gracefully reject hallucinated AI payloads without throwing unhandled exceptions.
+- **Dual-Schema Validation Pattern**: We leverage a robust dual-schema architecture for pristine visibility and rigorous parsing. It gracefully intercepts and rejects hallucinated AI payloads before they can compromise system integrity.
 

@@ -10,9 +10,11 @@
 > **Value Proposition**
 > Enforce execution boundaries with rigorous schema validation, ensuring secure isolation and predictable data operations at scale. [Read the full value proposition](Home).
 
+---
+
 ## 🛡️ Robust Schema Validation
 
-Schema validation acts as a strict, impenetrable data boundary. Every input parameter is rigorously verified, guaranteeing pristine data integrity and highly reliable agent workflows.
+Schema validation acts as a strict boundary. Every input parameter is rigorously verified, ensuring data integrity and reliable agent workflows.
 
 
 ## 🚧 Strict Zero-Trust Boundary Controls

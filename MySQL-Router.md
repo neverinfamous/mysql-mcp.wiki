@@ -56,6 +56,7 @@ Bootstrapping Router against an InnoDB Cluster uses `metadata_cache` authenticat
 ```bash
 # Use mysqlrouter_passwd to generate the password hash
 mysqlrouter_passwd set /tmp/router_admin.pwd router_admin
+# Manually read the generated hash from /tmp/router_admin.pwd and replace <hash_from_mysqlrouter_passwd> below
 # Insert into cluster metadata (on PRIMARY node)
 mysql -h localhost -P 3307 -u cluster_admin -p -e "INSERT INTO mysql_innodb_cluster_metadata.router_rest_accounts(cluster_id, user, authentication_method, authentication_string, description) SELECT cluster_id, 'router_admin', 'modular_crypt_format', '<hash_from_mysqlrouter_passwd>', 'REST API user' FROM mysql_innodb_cluster_metadata.clusters LIMIT 1;"
 ```
@@ -148,6 +149,8 @@ If you only want Router tools (e.g., for a dedicated monitoring agent):
   "args": [
     "--transport",
     "stdio",
+    "--mysql",
+    "mysql://user:password@localhost:3306/database",
     "--tool-filter",
     "router"
   ]

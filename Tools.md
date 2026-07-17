@@ -8,6 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
 > Equip AI agents with a comprehensive, schema-validated MySQL toolset designed for secure and scalable data operations. Safely execute complex data workflows within strict isolation boundaries. [Read the full value proposition](Home).
+
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` parameters where applicable.
 

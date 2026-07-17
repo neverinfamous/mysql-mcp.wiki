@@ -38,7 +38,7 @@ export METADATA_CACHE_TTL_MS=300000
 
 ## 3. 🏥 Automate Database Healing for Peak Performance
 
-AI agents rapidly modify data. This causes InnoDB tables to accumulate fragmentation. It also creates stale optimizer statistics.
+As AI agents continuously modify data at scale, InnoDB tables naturally accumulate fragmentation and stale optimizer statistics. Proactively maintain peak throughput by automating our database healing workflows.
 
 ### `OPTIMIZE TABLE`
 
@@ -73,7 +73,7 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 
 ## 5. 🪙 Manage Token Budgets
 
-- **Cost Optimization and Context Efficiency:** Passing raw results directly to an LLM context window creates immediate scaling and cost bottlenecks. Code Mode acts as a server-side processing layer, optimizing context bloat by aggregating data server-side.
+- **Cost Optimization and Context Efficiency:** Transmitting raw query results directly to an LLM context window rapidly incurs scaling limits and cost bottlenecks. Code Mode strategically mitigates this by functioning as a high-performance, server-side processing layer, optimizing context bloat by aggregating data server-side.
 - **Default limit:** mysql-mcp enforces default limits via tool arguments (e.g., enforcing sensible default row limits on read queries) rather than a configurable global server default.
 - **Cursor pagination:** Use the `cursor` parameter for scanning large tables instead of `OFFSET`. `OFFSET 100000` forces MySQL to scan and discard 100,000 rows. Cursor pagination uses keyset ordering. This executes in O(1) time on indexed columns.
 - **Token-saving flags:** Many tools support `compact`, `summary`, and `limit` flags. These provide a significant reduction in token overhead. Truncating tools return `limited` and `totalAvailable` flags. This informs agents about capped results.

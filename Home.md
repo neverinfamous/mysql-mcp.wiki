@@ -53,8 +53,8 @@ Minimize token overhead, safely execute multi-step operations via sandboxed Code
 
 - **Extensive Specialized Tool Library** across categories (including Code Mode)
 - **Ecosystem Integrations** for MySQL Router, ProxySQL, and MySQL Shell
-- **Deterministic Error Handling** — Errors extend `MySQLMcpError` and return enriched `ErrorResponse` payloads. We prevent raw MCP exceptions.
-- **Adaptive Instruction Architecture** — The system dynamically loads help content based on active tools. This preserves tokens.
+- **Deterministic Error Handling** — All system errors are rigorously managed, returning enriched, actionable ErrorResponse payloads. This guarantees resilient execution.
+- **Adaptive Instruction Architecture** — The system intelligently loads targeted help content based exclusively on the active toolset, seamlessly preserving valuable token bandwidth.
 - **Resource Subscriptions** — Native MCP subscriptions deliver real-time schema and status update notifications.
 - **Progress Tracking** — The system emits real-time progress notifications for long-running administrative operations.
 - **Audit Trail** — JSONL forensic logging with pre-mutation snapshots
@@ -72,7 +72,7 @@ Minimize token overhead, safely execute multi-step operations via sandboxed Code
 
 ## Understand the Architecture
 
-`mysql-mcp` is designed as a secure, enterprise-grade middleware layer bridging AI agents and MySQL infrastructure. It enforces strict data boundaries, provides distributed rate limiting, and supports high-throughput connection pooling. With multi-transport capabilities (STDIO, HTTP, and SSE) and native OAuth support, it integrates seamlessly into both local development environments and complex cloud-native architectures, ensuring secure, autonomous database operations at scale.
+`mysql-mcp` is designed as a secure, enterprise-grade middleware layer bridging AI agents and MySQL infrastructure. It enforces strict data boundaries, provides distributed rate limiting, and supports high-throughput connection pooling. With multi-transport capabilities (STDIO and unified HTTP/SSE) and native OAuth support, it integrates seamlessly into both local development environments and complex cloud-native architectures, ensuring secure, autonomous database operations at scale.
 
 ## Explore Tool Categories
 

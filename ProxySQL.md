@@ -29,7 +29,7 @@ The server provides a suite of tools for ProxySQL management. Direct users to th
 - `proxysql_query_rules`: List query routing rules.
 - `proxysql_process_list`: Get active sessions.
 
-💡 **All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
+💡 **Data retrieval tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 ---
 
 ## Secure Admin Access

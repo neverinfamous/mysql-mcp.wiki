@@ -144,7 +144,7 @@ You can run with only Code Mode enabled. This single tool provides access to an 
   }
 }
 ```
-This exposes only `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK, composing queries and chaining operations across all tool groups. By returning exactly the required data in one execution, this mirrors standard serverless edge execution patterns and fixes token costs regardless of capability counts.
+This exposes only `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK, composing queries and chaining operations across all tool groups. By returning exactly the required data in one execution, this mirrors standard serverless edge execution patterns, neutralizing token bloat and fixing costs regardless of the underlying operational complexity.
 ---
 ## Explore Related Topics
 
