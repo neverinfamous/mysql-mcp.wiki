@@ -10,7 +10,7 @@
 > **Significantly optimize token efficiency and minimize network latency.** Code Mode consolidates complex, multi-step operations into a single, high-performance server-side execution context. [Read the full value proposition](Home).
 
 ---
-## Accelerate Agent Workflows
+## Accelerate Agent Workflows with High-Performance Server-Side Execution
 
 Leverage Code Mode for high-efficiency operations requiring sequential execution (significantly reducing round-trip latency) and conditional branching (enabling autonomous, server-side decision making).
 ---
@@ -42,9 +42,8 @@ The `mysql` object exposes all other tool groups via the API. (Use `mysql.help()
 
 ### Follow Naming Conventions
 
-Tool names strip prefixes and convert to camelCase. Key exceptions exist:
+Tool names strip prefixes and convert to camelCase. A key exception exists:
 - Core tools map to `mysql.core`
-
 
 | Tool Name | API Call |
 |-----------|----------|

@@ -98,6 +98,8 @@ Streamline agent context by isolating ProxySQL capabilities for focused administ
 ```json
 {
   "args": [
+    "-y",
+    "@neverinfamous/mysql-mcp",
     "--transport",
     "stdio",
     "--tool-filter",

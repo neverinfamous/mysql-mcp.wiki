@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Unlock comprehensive deployment flexibility. Seamlessly adapt to your AI agent architecture. We offer versatile deployment modes, robust connection pooling, and optimized payloads.** [Read the full value proposition](Home).
+> **Unlock comprehensive deployment flexibility for your AI architecture. Adapt seamlessly to any environment with versatile transport modes, robust connection pooling, and advanced payload optimizations designed for high-performance integrations.** [Read the full value proposition](Home).
 
 ---
 
@@ -367,7 +367,7 @@ docker inspect mysql-container | grep IPAddress
 | Provider         | Example Hostname                                 |
 | ---------------- | ------------------------------------------------ |
 | AWS RDS          | `your-instance.xxxx.us-east-1.rds.amazonaws.com` |
-| Google Cloud SQL | `project:region:instance` (via Cloud SQL Proxy)  |
+| Google Cloud SQL | `127.0.0.1` (when using Cloud SQL Proxy locally)  |
 | Azure MySQL      | `your-server.mysql.database.azure.com`           |
 | PlanetScale      | `aws.connect.psdb.cloud` (SSL required)          |
 | DigitalOcean     | `your-cluster-do-user-xxx.db.ondigitalocean.com` |

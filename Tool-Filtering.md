@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Optimize AI agent efficiency and reduce token overhead through context-aware tool filtering. [Read the full value proposition](Home).
+> Optimize AI agent efficiency and strictly minimize context window overhead through precision, context-aware tool filtering. [Read the full value proposition](Home).
 
 ---
 
@@ -57,7 +57,7 @@ Filter easily using **whitelist mode** — specify the desired preset or group t
         "--transport",
         "stdio",
         "--tool-filter",
-        "starter,+text"
+        "core,+text"
       ],
       "env": {
         "MYSQL_HOST": "localhost",
@@ -115,11 +115,10 @@ Filter easily using **whitelist mode** — specify the desired preset or group t
 1. **Whitelist Mode (Recommended):** Simpler and safer. Start with just a preset or standalone `group`.
    - `group` → If only a group is specified without a preset, only tools in that group are enabled.
    - `starter` → Enables ONLY starter tools.
-   - `starter,+text` → Enables starter AND text tools.
+   - `core,+text` → Enables core AND text tools.
 
 2. **Legacy/Exclusion Mode:** Start with `-group`.
    - `-core` → Enables ALL tools, then removes core tools.
-   - **Warning:** This will exceed tool limits in most IDEs.
 
 **Syntax Reference:**
 
@@ -145,7 +144,7 @@ List individual tool names (without `+` prefix) to create a fully custom whiteli
 --tool-filter "mysql_read_query,mysql_create_index,mysql_json_extract"
 
 # Combine with a preset or group
---tool-filter "starter,+mysql_like_search,+mysql_json_stats"
+--tool-filter "core,+mysql_like_search,+mysql_json_stats"
 ```
 
 This helps automated clients needing minimal capabilities. *Note: Filtering by group no longer auto-injects `codemode`.*

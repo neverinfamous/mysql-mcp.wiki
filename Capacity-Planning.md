@@ -1,5 +1,11 @@
 # Scale Enterprise Workloads
 
+![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
+<br>
+![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
+![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
 > **Achieve robust scale and reliable multi-agent concurrency. We provide high-performance connection pooling, efficient schema caching, and optimized payloads to maximize throughput.** [Read the full value proposition](Home).
 
@@ -30,7 +36,7 @@ The server caches schema metadata in memory. This reduces redundant `INFORMATION
 export METADATA_CACHE_TTL_MS=300000
 ```
 
-## 3. 🏥 Automate Database Healing
+## 3. 🏥 Automate Database Healing for Peak Performance
 
 AI agents rapidly modify data. This causes InnoDB tables to accumulate fragmentation. It also creates stale optimizer statistics.
 
@@ -54,7 +60,7 @@ Consider range partitioning for exceptionally large tables or time-series segmen
 - Partition pruning reduces scan scope for time-bounded queries.
 - `ALTER TABLE ... DROP PARTITION` is instant compared to `DELETE FROM ... WHERE date < X`.
 
-## 4. 🚀 Maximize Buffer Pool
+## 4. 🚀 Maximize Buffer Pool for High-Throughput AI Operations
 
 The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impacts query performance and supports enterprise-scale AI data operations.
 
@@ -74,4 +80,4 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 
 ---
 
-*See also: [Performance-Tuning](Performance-Tuning) · [Configuration](Configuration) · [Tool-Filtering](Tool-Filtering)*
+*See also: [Performance-Tuning](Performance-Tuning) · [Configuration](Configuration) · [Tool Filtering](Tool-Filtering)*

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Fortify your AI database operations with rigorous, standards-compliant access control. Deliver granular, scope-based tool execution and establish a secure, enterprise-grade operational foundation. [Read the full value proposition](Home).
+> Secure your AI database operations with standards-compliant access control. Deliver granular, scope-based permissions to establish a secure and reliable operational foundation. [Read the full value proposition](Home).
 
 ---
 
@@ -106,21 +106,23 @@ Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8080`
 
 ### 3. Create Realm and Client (CLI)
 
+Open a new terminal and navigate to the `keycloak-<version>/bin` directory.
+
 ```powershell
 # Login to admin CLI
-../kcadm.sh config credentials --server http://localhost:8080 --realm master --user admin --password YOUR_PASSWORD
+./kcadm.sh config credentials --server http://localhost:8080 --realm master --user admin --password YOUR_PASSWORD
 
 # Create mysql-mcp realm
-../kcadm.sh create realms -s realm=mysql-mcp -s enabled=true
+./kcadm.sh create realms -s realm=mysql-mcp -s enabled=true
 
 # Create client with client_credentials grant
-../kcadm.sh create clients -r mysql-mcp -s clientId=mysql-mcp-client -s enabled=true -s clientAuthenticatorType=client-secret -s secret=test-secret -s serviceAccountsEnabled=true
+./kcadm.sh create clients -r mysql-mcp -s clientId=mysql-mcp-client -s enabled=true -s clientAuthenticatorType=client-secret -s secret=test-secret -s serviceAccountsEnabled=true
 
 # Create scopes
-../kcadm.sh create client-scopes -r mysql-mcp -s name=read -s protocol=openid-connect
-../kcadm.sh create client-scopes -r mysql-mcp -s name=write -s protocol=openid-connect
-../kcadm.sh create client-scopes -r mysql-mcp -s name=admin -s protocol=openid-connect
-../kcadm.sh create client-scopes -r mysql-mcp -s name=full -s protocol=openid-connect
+./kcadm.sh create client-scopes -r mysql-mcp -s name=read -s protocol=openid-connect
+./kcadm.sh create client-scopes -r mysql-mcp -s name=write -s protocol=openid-connect
+./kcadm.sh create client-scopes -r mysql-mcp -s name=admin -s protocol=openid-connect
+./kcadm.sh create client-scopes -r mysql-mcp -s name=full -s protocol=openid-connect
 ```
 
 ### 4. Verify Token Endpoint

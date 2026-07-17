@@ -37,7 +37,7 @@
 | `mysql_router_metadata_status` | InnoDB Cluster metadata cache status ⚠️ | `metadataName` |
 | `mysql_router_pool_status` | Connection pool statistics | `poolName` |
 
-⚠️ = Requires InnoDB Cluster. Note: `mysql_router_pool_status` instead requires router connection pool configuration; it does not require an InnoDB Cluster.
+⚠️ = Requires InnoDB Cluster. Note: The `mysql_router_pool_status` tool does not require an InnoDB Cluster; it only relies on the router's connection pool configuration being active.
 
 **Note:** All Router tools operate safely under the `read` OAuth scope.
 ---
