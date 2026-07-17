@@ -32,7 +32,7 @@ return results;
 
 ---
 
-## Browse API Reference
+## Accelerate Development with the API Reference
 
 The `mysql` object exposes all other tool groups via the API. Use `mysql.help()` in Code Mode. This lists all available tools and categories:
 
@@ -40,7 +40,7 @@ The `mysql` object exposes all other tool groups via the API. Use `mysql.help()`
 |-------|---------|---------|
 | `mysql.core`         | includes methods like `readQuery`, `writeQuery`, `listTables`, etc.   | `mysql.core.readQuery("SELECT 1")`        |
 
-### Follow Naming Conventions
+### Enforce Consistent Naming Conventions
 
 Tool names strip prefixes and convert to camelCase. A key exception exists:
 - Core tools map to `mysql.core`
@@ -50,7 +50,7 @@ Tool names strip prefixes and convert to camelCase. A key exception exists:
 | `mysql_read_query`        | `mysql.core.readQuery(query)`      |
 | `mysql_check_version`     | `mysql.core.checkVersion()`      |
 
-### Use Positional Shorthand
+### Streamline Code with Positional Shorthand
 
 Common tools accept positional arguments for convenience:
 ```javascript
@@ -59,7 +59,7 @@ await mysql.core.readQuery("SELECT * FROM users");
 await mysql.core.readQuery({ query: "SELECT * FROM users" });
 ```
 
-### Access Built-in Help
+### Discover Features with Built-in Help
 
 ```javascript
 // Full API overview
@@ -71,11 +71,11 @@ mysql.core.help();
 > **Note:**
 > The complete Code Mode API reference is available to agents dynamically. Gotchas and tool parameter aliases are also included. Access these via the `mysql://help` and `mysql://help/[group]` resources.
 
-### Leverage TypeScript Types
+### Ensure Reliability with TypeScript Types
 
 The server automatically injects TypeScript definitions. This enables rich IntelliSense and validation. You write type-safe code validated before execution. Dynamic types enforce tool filters.
 
-### Introspect Runtime Schemas
+### Adapt Dynamically by Introspecting Runtime Schemas
 
 Agents can dynamically introspect the database schema during Code Mode execution. Use this to discover tables, columns, and relationships. Do this before constructing complex queries:
 
@@ -105,7 +105,7 @@ Code Mode replaces multiple sequential tool calls with one execution:
 > **Maximize Token Savings:**
 > Instruct your AI agent to prefer Code Mode over individual tool calls:
 >
-> _"When using mysql-mcp, prefer `mysql_execute_code` (Code Mode) for multi-step database operations to minimize token usage."_
+> _"When using mysql-mcp, prefer `mysql_execute_code` for multi-step database operations. This choice minimizes token usage."_
 >
 > For maximum savings, use `--tool-filter codemode` to run Code Mode exclusively. See configuration details below.
 >
@@ -113,13 +113,13 @@ Code Mode replaces multiple sequential tool calls with one execution:
 
 > **Telemetry Note:** Metrics are continuously exported via the Prometheus `/metrics` endpoint. This includes token usage, execution times, and sandbox telemetry.
 ---
-## Use Built-in Shortcuts
+## Speed Up Workflows with Built-in Shortcuts
 
 The system automatically includes Code Mode in all curated shortcuts (meta-groups). You can filter by individual tool groups. If so, it must be added explicitly.
 ---
-## Deploy Code Mode Only
+## Optimize Costs by Deploying Code Mode Only
 
-You can run with only Code Mode enabled. This single tool provides access to an extensive suite of capabilities via the `mysql.*` API:
+You can run with only Code Mode enabled. This single tool provides access to an extensive suite of capabilities. It uses the `mysql.*` API:
 ```json
 {
   "mcpServers": {

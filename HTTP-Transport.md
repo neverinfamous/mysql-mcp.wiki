@@ -12,7 +12,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Enhance your enterprise architecture with scalable, secure remote deployments.** The HTTP transport provides secure OAuth authentication and high-throughput connection pooling, designed to support multi-agent concurrency and demanding workloads. [Read the full value proposition](Home).
+> **Enhance your enterprise architecture with scalable, secure remote deployments.** The HTTP transport provides secure OAuth authentication and high-throughput connection pooling. It is designed to support multi-agent concurrency and demanding workloads. [Read the full value proposition](Home).
 
 
 ---
@@ -38,7 +38,7 @@
 ## Get Started Quickly
 
 > [!IMPORTANT]
-> You must set `--allowed-io-roots` in HTTP Transport to explicitly authorize filesystem access. The server will fail to start without it to ensure safe bounds for I/O operations.
+> You must set `--allowed-io-roots` in HTTP Transport to explicitly authorize filesystem access. The server will fail to start without it. This ensures safe bounds for I/O operations.
 
 ### Local Installation
 ```bash
@@ -91,7 +91,7 @@ The modern protocol uses a single, session-based endpoint:
 | `DELETE` | `/mcp`   | Session termination                              |
 | `GET`    | `/metrics` | Prometheus metrics export (when enabled)       |
 
-In **stateless mode** (`--stateless`): `GET /mcp` returns 405 (Method Not Allowed) since streams are unsupported. `DELETE /mcp` returns 204. `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport, relying solely on synchronous request-response cycles.
+In **stateless mode** (`--stateless`), streams are unsupported. `GET /mcp` returns 405 (Method Not Allowed). `DELETE /mcp` returns 204. `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport. It relies solely on synchronous request-response cycles.
 
 > [!WARNING]
 > **Stateless Limitations:** `--stateless` disables resource subscriptions and progress notifications. It entirely disables Server-Sent Events. Do not use this mode if your AI needs long-running task updates.
@@ -167,7 +167,7 @@ The HTTP server applies three timeout layers to prevent slow-connection DoS atta
 The HTTP transport enforces strict session lifecycle management to prevent memory leaks:
 - **Idle TTL:** Configurable via environment variables with sensible defaults. The server terminates idle sessions.
 - **Absolute TTL:** Configurable via environment variables with sensible defaults. Hard limit for any session duration.
-- **Reaper Interval:** Configurable via environment variables with sensible defaults. A background sweep cleans up orphaned sessions, while in-flight requests protect active sessions from early termination.
+- **Reaper Interval:** Configurable via environment variables with sensible defaults. A background sweep cleans up orphaned sessions. In-flight requests protect active sessions from early termination.
 
 ### Configure CORS
 
@@ -175,13 +175,13 @@ We hardcode CORS to allow all origins (`*`). This permissiveness defaults to int
 
 ### Enable Trust Proxy
 
-Enable `trustProxy` behind reverse proxies. This reads the client IP from `X-Forwarded-For`, ensuring rate limiting and logging use the real IP.
+Enable `trustProxy` behind reverse proxies. This reads the client IP from `X-Forwarded-For`. Rate limiting and logging use the real IP.
 
 ### Enforce Distributed Rate Limiting for Resiliency
 
 Default per-IP request throttling prevents abuse. The Transport Rate limiter uses a sliding window with deterministic cleanup. Redis distributes rate limiting across deployments via `REDIS_URL`. An in-memory fallback exists for all rate limits.
-- **`/health` bypass** — The server processes health checks before rate limiting to ensure monitoring probes always succeed.
-- **`Retry-After` header** — Rate-limited responses include a `Retry-After` header indicating the seconds remaining until the window resets.
+- **`/health` bypass** — The server processes health checks before rate limiting. This ensures monitoring probes always succeed.
+- **`Retry-After` header** — Rate-limited responses include a `Retry-After` header. It indicates the seconds remaining until the window resets.
 - **Environment override** — Set `MCP_RATE_LIMIT_MAX` to customize the HTTP request limit. Set `CODEMODE_RATE_LIMIT_MAX` to customize the Code Mode execution limit.
 
 ### Enforce Body Size Limits
@@ -228,7 +228,7 @@ MYSQL_DATABASE=production
 | `--stateless` | `-` | `false` | Stateless HTTP Transport (no sessions, no SSE) |
 | `--trust-proxy` | `TRUST_PROXY` | `false` | Trust X-Forwarded-For for client IP |
 | `--enable-hsts` | `MCP_ENABLE_HSTS` | `false` | Enable HTTP Strict Transport Security |
-| `--metrics-export` | `MCP_METRICS_EXPORT` | `false` | Enable Prometheus metrics endpoint `/metrics` |
+| `--metrics-export` | `MCP_METRICS_EXPORT` | `disabled` | Enable Prometheus metrics endpoint `/metrics` (requires a string provider, e.g., `prometheus`) |
 | `--allowed-io-roots` | `ALLOWED_IO_ROOTS` | `-` | Explicitly authorize filesystem boundaries (Required for HTTP Transport) |
 | `--oauth-enabled`, `-o` | `OAUTH_ENABLED` | `false` | Enable OAuth authentication |
 | `--oauth-issuer` | `OAUTH_ISSUER` | `-` | OAuth issuer URL |
@@ -316,7 +316,7 @@ docker run -d \
 ```
 ### Docker Compose
 
-The root repository includes a minimal `docker-compose.yml` that deploys the `mysql-mcp` HTTP transport alongside a basic observability stack containing Prometheus and Grafana services. For the full, enterprise-grade test ecosystem with Datadog, see the [Observability & Telemetry](Observability) page and `test-server/infrastructure`.
+The root repository includes a minimal `docker-compose.yml`. This deploys the `mysql-mcp` HTTP transport. It includes a basic observability stack with Prometheus and Grafana services. See the [Observability & Telemetry](Observability) page for the full Datadog test ecosystem. It is located in `test-server/infrastructure`.
 
 ```yaml
 # Note: Always include a healthcheck when deploying HTTP transport

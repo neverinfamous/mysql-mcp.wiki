@@ -13,11 +13,11 @@
 This guide details how to deploy, manage, and troubleshoot the MySQL test ecosystem. Deploy an integrated topology. Combine InnoDB Cluster, MySQL Router, and ProxySQL. Ensure reliable AI agent behavior in rigorous scenarios.
 
 > [!NOTE]
-> **Note on Datadog:** This environment natively includes `datadog-unified` alongside Prometheus and Grafana for comprehensive metrics observability and APM.
+> **Note on Datadog:** This environment natively includes `datadog-unified`. It runs alongside Prometheus and Grafana. This enables comprehensive metrics observability and APM.
 
 ---
 
-## 1. 🚀 Quick Start: Recreating the Cluster
+## 1. 🚀 Accelerate with Quick Start: Recreate the Cluster
 
 Accelerate your testing lifecycle. The teardown and deployment process is fully automated. The scripts bootstrap Group Replication idempotently. Get a production-grade environment in minutes.
 
@@ -36,7 +36,7 @@ This master script will:
 
 ---
 
-## 2. 🏛️ Architecture Overview
+## 2. 🏛️ Review the Architecture Overview
 
 This test ecosystem includes only the necessary components to validate the `mysql-mcp` server:
 
@@ -74,13 +74,13 @@ This test ecosystem includes only the necessary components to validate the `mysq
 
 ## 3. 🚑 Execute Disaster Recovery Operations
 
-### 🔄 Data Reset (Re-seed E2E Test DB)
-Rapidly restore a pristine state. If you need to re-seed the testdb for E2E validation without the overhead of tearing down the entire cluster:
+### 🔄 Reset Data (Re-seed E2E Test DB)
+Rapidly restore a pristine state. You may need to re-seed the testdb for E2E validation. This avoids the overhead of tearing down the entire cluster:
 ```powershell
 node scripts/reset-database.mjs
 ```
 
-### 🛠️ Manual Cluster Recovery
+### 🛠️ Perform Manual Cluster Recovery
 If containers are restarted and the cluster fails to auto-recover via `SET PERSIST`:
 ```powershell
 node scripts/reboot-cluster.mjs
@@ -89,11 +89,11 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 
 ---
 
-## 4. 🔌 Connection Details
+## 4. 🔌 Review Connection Details
 
 ### 🐬 MySQL (via InnoDB Cluster)
 > [!NOTE]
-> The local test cluster uses non-standard ports (3307-3309) compared to the default `3306` shown in standard configuration examples to avoid conflicts with local installations.
+> The local test cluster uses non-standard ports (3307-3309). This differs from the default `3306` shown in standard configuration examples. This avoids conflicts with local installations.
 
 | Property | Value |
 |---|---|
@@ -129,19 +129,19 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 
 This environment runs on **native `docker-ce` inside WSL2 Ubuntu** (no Docker Desktop). WSL2 has a known failure mode. The distro terminates without active Windows-side client sessions. This kills Docker and all containers.
 
-### 🛡️ Keepalive Mechanism
-A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It executes `scripts/wsl-keepalive.vbs`, which launches `wsl.exe -d <Distro-Name> --exec sleep infinity` with a hidden window. This holds the distro alive indefinitely.
+### 🛡️ Maintain the Keepalive Mechanism
+A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It executes `scripts/wsl-keepalive.vbs`. This script launches `wsl.exe -d <Distro-Name> --exec sleep infinity` with a hidden window. This holds the distro alive indefinitely.
 
-### 🩺 Diagnosing Crashes
+### 🩺 Diagnose Crashes
 If containers are cycling (green → red → green repeatedly):
 
-1. **Check if WSL is rebooting:** `wsl bash -c "journalctl --list-boots"` — multiple short-lived boots = WSL termination issue.
-2. **Check for the smoking gun:** `wsl bash -c "dmesg | grep InitTerminateInstanceInternal"` — this message means WSL sent `systemctl poweroff` to the distro.
+1. **Check if WSL is rebooting:** `wsl bash -c "journalctl --list-boots"`. Multiple short-lived boots indicates a WSL termination issue.
+2. **Check for the smoking gun:** Run `wsl bash -c "dmesg | grep InitTerminateInstanceInternal"`. This message means WSL sent `systemctl poweroff` to the distro.
 3. **Check the keepalive task:** `Get-ScheduledTask -TaskName 'WSL-KeepAlive' | Select State` — must be `Running`.
 4. **Check Docker daemon:** `wsl bash -c "systemctl status docker"` — must be `active (running)`.
 5. **Check iptables backend:** Modern kernel versions require `iptables-nft`. If Docker fails to start, check `/etc/docker/daemon.json` and `update-alternatives --display iptables`.
 
-### 📄 Key Config Files
+### 📄 Review Key Config Files
 | File | Purpose |
 |---|---|
 | `%USERPROFILE%\.wslconfig` | WSL2 VM config: memory, swap, `vmIdleTimeout=-1` |

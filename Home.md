@@ -7,15 +7,15 @@ _Enterprise-grade MySQL MCP Server with OAuth, Extensive Specialized Tool Librar
 ---
 
 > **Value Proposition**
-> **Architected for scale and engineered for demanding multi-agent concurrency, this server empowers AI workflows with strict execution boundaries, native OAuth security, hardened V8 sandboxed isolation, and comprehensive enterprise observability.**
+> **This server is architected for scale. It is engineered for demanding multi-agent concurrency. It empowers AI workflows with strict execution boundaries. It features native OAuth security and hardened V8 sandboxed isolation. It also provides comprehensive enterprise observability.**
 
 ## Optimize Database Operations with Context-Aware AI
 
-**mysql-mcp** empowers AI agents to autonomously manage and query databases, delivering enterprise-grade security and robust token efficiency. By providing comprehensive support—from rapid schema discovery to sandboxed operations—it seamlessly optimizes how AI interacts with your data.
+**mysql-mcp** empowers AI agents to autonomously manage and query databases. It delivers enterprise-grade security and robust token efficiency. It provides comprehensive support from rapid schema discovery to sandboxed operations. This seamlessly optimizes how AI interacts with your data.
 
 ## Scale AI Autonomy with Confidence
 
-Minimize token overhead and safely execute complex, multi-step operations via the sandboxed Code Mode. By locking down your infrastructure with robust OAuth authentication, this server modernizes database operations and empowers AI agents to perform securely at any scale.
+Minimize token overhead and safely execute complex, multi-step operations via the sandboxed Code Mode. Lock down your infrastructure with robust OAuth authentication. This server modernizes database operations. It empowers AI agents to perform securely at any scale.
 
 ## Access Quick Links
 
@@ -68,7 +68,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 
 ## Understand the Architecture
 
-`mysql-mcp` is designed as a secure, enterprise-grade middleware layer bridging AI agents and MySQL infrastructure. It enforces strict data boundaries, provides distributed rate limiting, and supports high-throughput connection pooling. With multi-transport capabilities (STDIO and unified HTTP/SSE) and native OAuth support, it integrates seamlessly into both local development environments and complex cloud-native architectures, ensuring secure, autonomous database operations at scale.
+`mysql-mcp` is designed as a secure, enterprise-grade middleware layer. It bridges AI agents and MySQL infrastructure. It enforces strict data boundaries, provides distributed rate limiting, and supports high-throughput connection pooling. It offers multi-transport capabilities (STDIO and unified HTTP/SSE) and native OAuth support. It integrates seamlessly into local development environments. It also supports complex cloud-native architectures. This ensures secure, autonomous database operations at scale.
 
 ## Explore Tool Categories
 
@@ -99,7 +99,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 
 ### Core Architecture Capabilities
 - **Native Standard Schema**: Tools leverage Zod's Standard Schema implementation. This supports sophisticated aliases and type coercion. It preserves standard JSON Schema generation. It accelerates agent integrations.
-- **Graceful error handling**: Integrates Standard Schema interfaces via strictly typed Zod boundaries (`.safeParse()`). This provides deterministic, type-safe I/O boundaries that gracefully reject hallucinated AI payloads without throwing unhandled exceptions.
+- **Graceful error handling**: Integrates Standard Schema interfaces via strictly typed Zod boundaries (`.safeParse()`). This provides deterministic, type-safe I/O boundaries. They gracefully reject hallucinated AI payloads. They do not throw unhandled exceptions.
 
 ## Visit External Links
 

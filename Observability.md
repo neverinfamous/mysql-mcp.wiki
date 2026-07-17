@@ -9,20 +9,20 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Gain comprehensive, real-time visibility into your automated database operations.** Designed for enterprise scale, mysql-mcp integrates natively with industry-leading telemetry platforms—including Prometheus, Grafana, and Datadog. This ensures every AI-driven action remains transparent, auditable, and highly measurable. [Read the full value proposition](Home)
+> **Gain comprehensive, real-time visibility into your automated database operations.** mysql-mcp is designed for enterprise scale. It integrates natively with industry-leading telemetry platforms. Examples include Prometheus, Grafana, and Datadog. This ensures every AI-driven action remains transparent, auditable, and highly measurable. [Read the full value proposition](Home)
 
 
 
 ## Distinguish Telemetry Domains
 
-Establish a clear operational baseline by differentiating between the two pillars of our observability architecture:
+Establish a clear operational baseline. Differentiate between the two pillars of our observability architecture:
 
-- **MCP Resources:** These are database-specific endpoints exposed to your AI agent (e.g., `mysql://schema`, `mysql://insights`, `mysql://metrics/performance`, and `mysql://sys/*` for wait events and I/O summaries). They allow the AI to proactively read database state, performance metrics, and schema definitions. See [Resources](Resources) for more details.
-- **System Telemetry:** This refers to the passive metrics and logs exported by the server to external monitoring tools (Prometheus, Grafana, Datadog). This page focuses on setting up and using System Telemetry.
+- **MCP Resources:** These are database-specific endpoints. They are exposed to your AI agent. Examples include `mysql://schema`, `mysql://insights`, and `mysql://metrics/performance`. They also include `mysql://sys/*` for wait events and I/O summaries. They allow the AI to proactively read database state, performance metrics, and schema definitions. See [Resources](Resources) for more details.
+- **System Telemetry:** This refers to passive metrics and logs. The server exports these to external monitoring tools. Examples include Prometheus, Grafana, and Datadog. This page focuses on setting up and using System Telemetry.
 
 ## Calibrate Enterprise Server Logging
 
-Maintain precise control over system verbosity. The server outputs structured internal logs based on your meticulously configured log level, which you can set seamlessly via the `--log-level` flag or the `LOG_LEVEL` environment variable.
+The server outputs structured internal logs. These are based on your configured log level. Set this seamlessly via the `--log-level` flag. You can also use the `LOG_LEVEL` environment variable.
 
 Supported levels:
 - `debug`: Verbose output, including payload serialization sizes and internal function traces.
@@ -31,11 +31,11 @@ Supported levels:
 - `error`: Critical failures and unhandled exceptions.
 
 > [!TIP]
-> **Forensic Audit Logging**: For complete forensic JSONL logging of all queries, mutations, and Code Mode executions, configure the Audit Subsystem. See [Audit Trail](Audit-Trail) for detailed setup instructions.
+> **Forensic Audit Logging**: You may want complete forensic JSONL logging. This includes all queries, mutations, and Code Mode executions. If so, configure the Audit Subsystem. See [Audit Trail](Audit-Trail) for detailed setup instructions.
 
 ## Persist Metrics with Autonomous SQLite Storage
 
-`mysql-mcp` automatically persists crucial telemetry and agent activities directly to a resilient, local `SQLite SystemDb`. This architecture provides comprehensive audit trails, token usage tracking, and AI efficiency metrics out-of-the-box. Edge-local storage guarantees that critical operational intelligence remains highly accessible to your AI agents, even in the event of upstream observability pipeline disruptions.
+`mysql-mcp` automatically persists crucial telemetry and agent activities. It writes directly to a local `SQLite SystemDb`. This architecture provides comprehensive audit trails, token usage tracking, and AI efficiency metrics out-of-the-box. Edge-local storage guarantees high accessibility for critical operational intelligence. Your AI agents retain access during upstream observability pipeline disruptions.
 
 ## Harness Prometheus Metrics
 
@@ -58,7 +58,7 @@ Metrics exposed include:
 The project's source repository includes a pre-configured Grafana dashboard that visualizes the Prometheus metrics.
 
 - **Location**: The JSON definitions for the dashboards are located in the `test-server/infrastructure/config/grafana/dashboards` directory.
-- **Access**: When running the full ecosystem via `docker-compose up -d`, Grafana is available at `http://localhost:3001` with the dashboard pre-loaded.
+- **Access**: Run the full ecosystem via `docker-compose up -d`. Grafana is then available at `http://localhost:3001`. The dashboard is pre-loaded.
 
 ## Enable Datadog Telemetry
 
@@ -68,15 +68,15 @@ For observability, the project's source repository integrates with Datadog. This
 - **eBPF System Probe**: Captures deep kernel-level network performance metrics.
 - **APM Tracing**: Enabled for application containers to trace requests across boundaries.
 - **Live Processes**: Tracks host and container processes.
-- **Custom Dashboards**: Includes `datadog-ai-dashboard.json` for Token & Tool Metrics and AI Efficiency, plus `datadog-dashboard.json` for deep database insights.
+- **Custom Dashboards**: It includes `datadog-ai-dashboard.json` for Token and Tool Metrics. This also covers AI Efficiency. It includes `datadog-dashboard.json` for deep database insights.
 
 *Configuration*: The `datadog-unified` agent is configured via `docker-compose.yml` and `config/datadog-integration-configs/` in the `test-server/infrastructure` directory.
 
 ## Monitor Logs with Dozzle
 
-To easily view and search container logs in real-time without using the CLI, the ecosystem includes Dozzle.
+To easily view and search container logs in real-time, the ecosystem includes Dozzle. You can do this without the CLI.
 - **Access**: When running the test infrastructure, Dozzle is available at `http://localhost:8080`.
 
 ## Review Dashboard Previews
 
-Below are previews of the Grafana and Datadog dashboards provided in the project's source repository:
+Below are previews of the Grafana and Datadog dashboards. These are in the project's source repository:

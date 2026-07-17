@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Validate system reliability and establish predictable testing workflows.** Prototype and debug rapidly by securely auditing tool configurations in an isolated environment before deploying AI agents. [Read the full value proposition](Home).
+> **Validate system reliability and establish predictable testing workflows.** Prototype and debug rapidly. Securely audit tool configurations in an isolated environment. Do this before deploying AI agents. [Read the full value proposition](Home).
 
 ---
 ## Accelerate Your Validation Workflow
@@ -30,7 +30,7 @@ npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
 ```
 
 > [!NOTE]
-> Testing the SSE Transport exposes the `/metrics` endpoint. Prometheus can scrape this endpoint. The `--metrics-export` flag (`MCP_METRICS_EXPORT`) defaults to disabled and must be provided a string provider (e.g., `prometheus`) to be explicitly enabled.
+> Testing the SSE Transport exposes the `/metrics` endpoint. Prometheus can scrape this endpoint. The `--metrics-export` flag (`MCP_METRICS_EXPORT`) defaults to disabled. It must be provided a string provider (e.g., `prometheus`). This explicitly enables it.
 
 ---
 

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Optimize your database architecture with intelligent, fleet-scale routing.** The MCP integrates natively with ProxySQL, delivering dynamic traffic management, sophisticated connection pooling, and deep analytical insights. Empower your AI agents to autonomously govern complex, high-throughput enterprise workloads with unparalleled efficiency. [Read the full value proposition](Home)
+> **Optimize your database architecture with intelligent, fleet-scale routing.** The MCP integrates natively with ProxySQL. It delivers dynamic traffic management and sophisticated connection pooling. It also provides deep analytical insights. Empower your AI agents. They can autonomously govern complex, high-throughput enterprise workloads with unparalleled efficiency. [Read the full value proposition](Home)
 
 ---
 
@@ -22,7 +22,7 @@
 
 ## Browse Enterprise ProxySQL Tools
 
-The server provides a comprehensive suite of tools engineered for advanced ProxySQL management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete, dynamic list of capabilities.
+The server provides a comprehensive suite of tools engineered for advanced ProxySQL management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt. They can then explore the complete, dynamic list of capabilities.
 
 **Prominent Examples:**
 - `proxysql_status`: Get ProxySQL version, uptime, and runtime stats.
@@ -42,7 +42,7 @@ Securely command your infrastructure's routing layer. ProxySQL natively exposes 
 mysql -h127.0.0.1 -P6032 -uadmin -padmin
 ```
 
-> **Tip:** We use `127.0.0.1` intentionally in the bash example to force a TCP connection, differentiating it from the `localhost` environment variable default.
+> **Tip:** We use `127.0.0.1` intentionally in the bash example. This forces a TCP connection. This differentiates it from the `localhost` environment variable default.
 
 ---
 
@@ -93,7 +93,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ## Isolate Administrative Workloads
 
-Streamline your agent's operational context by isolating ProxySQL capabilities, allowing for highly focused, context-efficient administrative workflows:
+Streamline your agent's operational context by isolating ProxySQL capabilities. This allows for highly focused, context-efficient administrative workflows:
 
 ```json
 {

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate-Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> **Deploy a secure, enterprise-grade foundation for AI-driven data infrastructure.** Our architecture natively delivers comprehensive security, utilizing distributed rate limiting and strict boundaries to safely isolate and scale autonomous agent operations. [Read the full value proposition](Home).
+> **Deploy a secure, enterprise-grade foundation for AI-driven data infrastructure.** Our architecture natively delivers comprehensive security. It utilizes distributed rate limiting and strict boundaries. This safely isolates and scales autonomous agent operations. [Read the full value proposition](Home).
 
 ---
 
@@ -65,7 +65,7 @@ docker run -i --rm \
 
 ### 🐋 Install via Docker Compose
 
-Run `docker compose up -d` from the `test-server/infrastructure` directory. This quickly spins up the `mysql-mcp` server alongside a basic observability stack containing Prometheus and Grafana dashboards, as well as the full Datadog ecosystem.
+Run `docker compose up -d` from the `test-server/infrastructure` directory. This quickly spins up the `mysql-mcp` server. It includes a basic observability stack. This stack contains Prometheus and Grafana dashboards. It also includes the full Datadog ecosystem.
 
 > [!NOTE]
 > The Docker image uses the `writenotenow` namespace, whereas the GitHub repo and NPM package use `neverinfamous`.

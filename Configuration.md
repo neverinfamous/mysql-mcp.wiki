@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Unlock comprehensive deployment flexibility for your AI architecture. Adapt seamlessly to any environment with versatile transport modes, robust connection pooling, and advanced payload optimizations designed for high-performance integrations.** [Read the full value proposition](Home).
+> **Unlock comprehensive deployment flexibility for your AI architecture. Adapt seamlessly to any environment. Use versatile transport modes and robust connection pooling. Advanced optimizations deliver high-performance integrations.** [Read the full value proposition](Home).
 
 ---
 
@@ -15,9 +15,9 @@
 
 Configure the server externally via environment variables like `.env` files. You can also use explicit files like `--config config.json`. Store secrets and simple variables in `.env` files. Define complex JSON or YAML settings using `--config`. Review the repository root for working templates like `.env.example`.
 
-## 🤖 Seamless AI Agent Integration
+## 🤖 Integrate AI Agents Seamlessly
 
-### Cursor IDE
+### Configure Cursor IDE
 
 ```json
 {
@@ -39,7 +39,7 @@ Configure the server externally via environment variables like `.env` files. You
 }
 ```
 
-### Claude Desktop
+### Configure Claude Desktop
 
 ```json
 {
@@ -59,7 +59,7 @@ Configure the server externally via environment variables like `.env` files. You
 }
 ```
 
-### Docker Configuration
+### Configure Docker
 
 ```json
 {
@@ -223,8 +223,8 @@ For security, use environment variables instead of connection strings:
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to (Alias: `HOST`)                 |
 | `MYSQLMCP_PORT`      | `3001`      | HTTP port for http/sse transports (fallback alias: `PORT`)     |
 | `MCP_AUTH_TOKEN`     | -           | Simple bearer token for HTTP authentication                    |
-| `MCP_RATE_LIMIT_MAX` | `100`       | Max HTTP requests per minute per IP address (requires REDIS_URL for distributed tracking, falls back to in-memory) |
-| `CODEMODE_RATE_LIMIT_MAX` | `60`       | Code Mode executions per minute per IP address (requires REDIS_URL for distributed tracking, falls back to in-memory) |
+| `MCP_RATE_LIMIT_MAX` | `100`       | Max HTTP requests per minute per IP address. Requires REDIS_URL for distributed tracking. Falls back to in-memory. |
+| `CODEMODE_RATE_LIMIT_MAX` | `60`       | Code Mode executions per minute per IP address. Requires REDIS_URL for distributed tracking. Falls back to in-memory. |
 | `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
 | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |
@@ -238,7 +238,7 @@ For security, use environment variables instead of connection strings:
 | `PROXYSQL_USER`      | `admin`     | ProxySQL admin username                                        |
 | `PROXYSQL_PASSWORD`  | `admin`     | ProxySQL admin password                                        |
 | `MYSQLSH_PATH`       | -           | Path to mysqlsh executable                                     |
-| `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
+| `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
 | `ALLOWED_IO_ROOTS`   | `-`            | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
 | `CODE_MODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (a configurable upper bound) |
 | `MCP_MAX_BODY_SIZE`  | `1048576`   | Maximum request body size in bytes                             |
@@ -293,7 +293,6 @@ Many tools support optional parameters to reduce response size and token usage:
 
 | Flag | Effect | Tool Groups |
 | --- | --- | --- |
-| `summary: boolean` | Condense large responses | monitoring (`innodb_status`), optimization (`optimizer_trace`) |
 | `limit` | Cap the number of returned rows/items (up to a configured maximum) | such as stats, spatial, and monitoring tools |
 | `compact: true` | Omit verbose fields from results | Applicable to tools that return large metadata objects |
 
@@ -380,7 +379,7 @@ docker inspect mysql-container | grep IPAddress
 
 ## 📊 Configure Observability & Telemetry
 
-Enable native Prometheus format metrics export via the `/metrics` endpoint (available exclusively on the HTTP transport) using the `--metrics-export` CLI flag or the `MCP_METRICS_EXPORT=true` environment variable.
+Enable native Prometheus format metrics export via the `/metrics` endpoint. This is available exclusively on the HTTP transport. Use the `--metrics-export` CLI flag or the `MCP_METRICS_EXPORT=true` environment variable.
 
 ```json
 {
@@ -390,11 +389,11 @@ Enable native Prometheus format metrics export via the `/metrics` endpoint (avai
 }
 ```
 
-When deploying via the repository's `docker-compose.yml`, Prometheus and Grafana are pre-configured to scrape this endpoint and display metrics instantly.
+Deploy via the repository's `docker-compose.yml`. Prometheus and Grafana are pre-configured. They scrape this endpoint and display metrics instantly.
 
 ---
 
-## 🏊 Connection Pooling
+## 🏊 Configure Connection Pooling
 
 MySQL benefits from connection pooling. Configure via environment variables:
 

@@ -11,12 +11,12 @@
 > Equip your AI agents with a comprehensive, enterprise-grade MySQL toolset. Execute secure, scalable data operations and safely run autonomous workflows within strict isolation boundaries. [Read the full value proposition](Home).
 
 > [!NOTE]
-> **Global Parameter Note:** All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` parameters where applicable.
+> **Global Parameter Note:** All tools support token-optimized payloads. They use optional `summary`, `limit`, and `compact` parameters where applicable.
 
 
 ---
 
-## Curated Presets
+## Utilize Curated Presets
 
 Tool filters can use convenient presets to unlock specific groups of tools instantly. 
 
@@ -26,9 +26,9 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 ---
 
-## Core Database Operations (CLI Group: `--tool-filter core`)
+## Execute Core Database Operations (CLI Group: `--tool-filter core`)
 
-> Safely execute foundational data manipulation and schema queries with built-in parameterization and rigorous security controls. The tools below are foundational examples rather than an exhaustive list.
+> Safely execute foundational data manipulation and schema queries. These feature built-in parameterization and rigorous security controls. The tools below are foundational examples rather than an exhaustive list.
 
 | Tool                       | Description                                |
 | -------------------------- | ------------------------------------------ |
@@ -47,7 +47,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 ---
 
-## JSON Operations (CLI Group: `--tool-filter json`)
+## Perform JSON Operations (CLI Group: `--tool-filter json`)
 
 > Deep integration with MySQL's native JSON capabilities. Read, mutate, and validate JSON documents securely. The tools below are foundational examples rather than an exhaustive list.
 
@@ -73,7 +73,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 ---
 
-## Text Operations (CLI Group: `--tool-filter text`)
+## Execute Text Operations (CLI Group: `--tool-filter text`)
 
 > Execute text-based operations and matching strategies directly within the database engine. The tools below are foundational examples rather than an exhaustive list.
 
@@ -88,7 +88,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 ---
 
-## Code Mode Sandbox (CLI Group: `--tool-filter codemode`)
+## Run Code Mode Sandbox (CLI Group: `--tool-filter codemode`)
 
 > Execute JavaScript in a native isolated-vm V8 instance with access to MySQL tools. Note: Code Mode is bound by `--tool-filter` rules. It cannot execute explicitly filtered tools. Read [Code Mode](Code-Mode) for API documentation.
 
@@ -98,13 +98,13 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 ---
 
-## Performance Tuning (CLI Group: `--tool-filter performance`)
+## Analyze Performance Tuning (CLI Group: `--tool-filter performance`)
 
-> Analyze and optimize query execution plans and database performance. (Use the `mysql_tool_index` prompt to view the full list of available performance tools, such as `mysql_explain`).
+> Analyze and optimize query execution plans and database performance. (Use the `mysql_tool_index` prompt to view the full list of available performance tools. One example is `mysql_explain`).
 
 ---
 
-## ProxySQL Operations (CLI Group: `--tool-filter proxysql`)
+## Manage ProxySQL Operations (CLI Group: `--tool-filter proxysql`)
 
 > Manage ProxySQL configuration, query routing rules, and connection pooling metrics dynamically. (Use the `mysql_tool_index` prompt to view the full list of available ProxySQL tools).
 
@@ -116,7 +116,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 - [Configuration](Configuration) - MCP client configuration
 - [Database Resources](Resources) - Monitor and query resources
 
-> **💡 Pro Tip:** Use the `mysql_tool_index` prompt for dynamic discoverability of the complete, up-to-date tools and schemas.
+> **💡 Pro Tip:** Use the `mysql_tool_index` prompt. It enables dynamic discoverability of the complete, up-to-date tools and schemas.
 
 ---
 

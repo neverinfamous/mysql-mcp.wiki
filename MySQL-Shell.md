@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Enable AI agents to execute high-performance parallel imports.** Perform comprehensive instance dumps and run secure script executions across your enterprise database environments. [Read the full value proposition](Home).
+> **Enable AI agents to execute high-performance parallel imports.** Perform comprehensive instance dumps. Run secure script executions across your enterprise database environments. [Read the full value proposition](Home).
 
 ---
 ## Verify Enterprise Prerequisites
@@ -133,4 +133,4 @@ This exposes only the MySQL Shell management tools.
 
 ## Ensure Safe Parsing
 
-The MCP server automatically validates all tool parameters before execution, ensuring reliable operations and preventing invalid arguments from reaching MySQL Shell.
+The MCP server automatically validates all tool parameters before execution. This ensures reliable operations. It prevents invalid arguments from reaching MySQL Shell.

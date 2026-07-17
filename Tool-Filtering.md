@@ -8,11 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Optimize AI agent efficiency and strictly minimize context window overhead through precision, context-aware tool filtering tailored for enterprise scale. [Read the full value proposition](Home).
+> Optimize AI agent efficiency. Strictly minimize context window overhead. Use precision, context-aware tool filtering. This is tailored for enterprise scale. [Read the full value proposition](Home).
 
 ---
 
-## ⚡ Streamlined Provisioning: Recommended Configurations
+## ⚡ Streamline Provisioning with Recommended Configurations
 
 Filter easily using **whitelist mode**. Specify the desired preset or group. This automatically disables everything else.
 
@@ -109,10 +109,10 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
 
 ---
 
-## 🔒 Granular Access Control via Master Filter
+## 🔒 Enforce Granular Access Control via Master Filter
 
 > [!NOTE]
-> Exclusions (`-`) CAN be combined with whitelists/presets to exclude specific tools from a broader group.
+> Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group.
 
 1. **Whitelist Mode (Recommended):** Simpler and safer. Start with just a preset or standalone `group`.
    - `group` → Specify a group without a preset. Only tools in that group are enabled.
@@ -153,7 +153,7 @@ This helps automated clients needing minimal capabilities. *Note: Filtering by g
 
 ---
 
-## 📦 Curated Tool Presets
+## 📦 Utilize Curated Presets
 
 Use presets to load relevant tools for specific tasks. Direct your agent to use `--help` for the full, current list of presets.
 
@@ -162,7 +162,7 @@ Use presets to load relevant tools for specific tasks. Direct your agent to use 
 
 ---
 
-## 🗂️ Available Tool Groups
+## 🗂️ Browse Available Tool Groups
 
 If you need fine-grained control, use individual groups. Run `--help` for the complete current mapping. Note that the `mysql_tool_index` prompt indexes *tools* only, not tool groups.
 

@@ -8,13 +8,13 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Maximize throughput and minimize latency for high-demand AI workloads.** Designed for scale, mysql-mcp equips your agents with intelligent connection pooling, token-optimized Code Mode, and deep query diagnostics. This guarantees consistently reliable performance across diverse, concurrent multi-agent workloads. [Read the full value proposition](Home)
+> **Maximize throughput and minimize latency for high-demand AI workloads.** mysql-mcp is designed for scale. It equips your agents with intelligent connection pooling. It includes token-optimized Code Mode and deep query diagnostics. This guarantees consistently reliable performance across diverse, concurrent multi-agent workloads. [Read the full value proposition](Home)
 
 ---
 
 ## Optimize Intelligent Connection Pooling
 
-Fine-tuning the underlying `mysql2` connection pool configuration is a critical lever that directly dictates the ceiling of concurrent tool execution and overall agent responsiveness.
+Fine-tune the underlying `mysql2` connection pool configuration. This is a critical lever. It directly dictates the ceiling of concurrent tool execution. It impacts overall agent responsiveness.
 
 ### Key Parameters
 
@@ -33,19 +33,19 @@ Fine-tuning the underlying `mysql2` connection pool configuration is a critical 
 
 ## Enforce Distributed Rate Limiting
 
-Configuring `REDIS_URL` harmonizes and synchronizes rate limits seamlessly across the HTTP Transport layer and Code Mode sandboxes. These limits are strictly governed by `MCP_RATE_LIMIT_MAX` and `CODEMODE_RATE_LIMIT_MAX`. Our architecture features a highly resilient, graceful fallback to in-memory rate limiting, instantly activating should the Redis instance experience temporary unavailability.
+Configuring `REDIS_URL` harmonizes and synchronizes rate limits seamlessly. This applies across the HTTP Transport layer and Code Mode sandboxes. These limits are strictly governed by `MCP_RATE_LIMIT_MAX` and `CODEMODE_RATE_LIMIT_MAX`. Our architecture features a highly resilient, graceful fallback to in-memory rate limiting. It activates instantly should the Redis instance experience temporary unavailability.
 
-This distributed rate limiting strategy acts as an essential safeguard for your critical database resources, guaranteeing equitable compute access and uncompromised platform stability in dense multi-agent environments.
+This distributed rate limiting strategy acts as an essential safeguard for critical database resources. It guarantees equitable compute access. It ensures uncompromised platform stability in dense multi-agent environments.
 
 ## Strategize Contextual Tool Filtering
 
-Indiscriminately exposing the full tool library to an LLM expands the system prompt payload unnecessarily. This introduces steep token costs and artificially inflates response latency.
+Indiscriminately exposing the full tool library to an LLM is a problem. It expands the system prompt payload unnecessarily. This introduces steep token costs and artificially inflates response latency.
 
 ### Understand the Impact of Filters
 
-The robust `--tool-filter` CLI flag empowers you to selectively mount only the precise tools your specific workload demands.
+The robust `--tool-filter` CLI flag empowers you to selectively mount precise tools. You mount only what your specific workload demands.
 
-Avoid mounting the entire toolset simultaneously, as it incurs significant performance penalties. Strategically leverage specialized presets like `starter` or `dba-monitor` to streamline your agent's context and drive optimal token efficiency.
+Avoid mounting the entire toolset simultaneously, as it incurs significant performance penalties. Strategically leverage specialized presets like `starter` or `dba-monitor`. This streamlines your agent's context and drives optimal token efficiency.
 
 ```bash
 # Mount only the tools your agent needs
@@ -109,7 +109,7 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 
 ## Monitor Telemetry Real-Time
 
-System latency and active sessions can be monitored in real-time via the Prometheus `/metrics` endpoint and visualized in the Grafana dashboard.
+System latency and active sessions can be monitored in real-time. Do this via the Prometheus `/metrics` endpoint. Visualize them in the Grafana dashboard.
 > [!IMPORTANT]
 > The `/metrics` endpoint requires the HTTP transport (`--transport http`).
 
