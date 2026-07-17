@@ -32,7 +32,7 @@ Show me any locking issues
 
 ## 🔔 Event-Driven Subscriptions
 
-The server seamlessly integrates with the MCP `resources/subscribe` feature, ensuring your agents receive immediate, real-time notifications when critical data or schema changes occur.
+The server seamlessly integrates with the MCP `resources/subscribe` feature, ensuring your agents receive timely notifications when critical data or schema changes occur.
 
 **Prominent Subscribable URIs:**
 - `mysql://schema`: Any DDL change across the database.

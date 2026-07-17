@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Validate system reliability and streamline your iteration cycles.** [Read the full value proposition](Home).
+> **Validate system reliability and establish predictable testing workflows.** [Read the full value proposition](Home).
 
 ---
 ## Accelerate Your Validation Workflow

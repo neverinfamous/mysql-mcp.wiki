@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Empower your AI agents with deep, real-time visibility into connection pools and route health.** [Read the full value proposition](Home).
+> **Provide AI agents with reliable, real-time visibility into connection pools and route health.** [Read the full value proposition](Home).
 
 ---
 ## Verify Topology Prerequisites

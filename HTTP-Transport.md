@@ -12,7 +12,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Enhance your enterprise architecture with scalable, secure remote deployments. The HTTP transport provides zero-trust OAuth authentication and high-throughput connection pooling, engineered to support multi-agent concurrency and demanding workloads.** [Read the full value proposition](Home).
+> **Enhance your enterprise architecture with scalable, secure remote deployments. The HTTP transport provides secure OAuth authentication and high-throughput connection pooling, designed to support multi-agent concurrency and demanding workloads.** [Read the full value proposition](Home).
 
 
 ---
@@ -47,24 +47,8 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 ```
 ### Docker
 
-**Quick Start**
 ```bash
-# Run with port mapping
-docker run -p 3001:3001 \
-  -e MYSQL_HOST=host.docker.internal \
-  -e MYSQL_USER=user \
-  -e MYSQL_PASSWORD=password \
-  -e MYSQL_DATABASE=database \
-  writenotenow/mysql-mcp:latest \
-  --transport http \
-  --server-host 0.0.0.0 \
-  --port 3001 \
-  --allowed-io-roots /data
-```
-
-**Production/Enterprise**
-```bash
-# Run with port mapping, Redis, and distributed rate limiting
+# Run with port mapping (include Redis and rate limiting env vars for production/enterprise)
 docker run -p 3001:3001 \
   -e MYSQL_HOST=host.docker.internal \
   -e MYSQL_USER=user \
@@ -320,6 +304,9 @@ docker run -d \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
+  -e REDIS_URL=redis://host.docker.internal:6379 \
+  -e MCP_RATE_LIMIT_MAX=100 \
+  -e CODEMODE_RATE_LIMIT_MAX=60 \
   writenotenow/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \

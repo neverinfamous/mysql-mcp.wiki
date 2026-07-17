@@ -14,9 +14,7 @@
 ## Enterprise Prerequisites
 
 - MySQL Shell binary accessible (in PATH or via environment variable)
-- **Version Compatibility**: MySQL Shell version should match your MySQL Server version
-> [!WARNING]
-> **Version Mismatch**: Ensure your Shell version matches your server version.
+- **Version Compatibility**: MySQL Shell version should match your MySQL Server version.
 ---
 ## Browse Available Tools
 

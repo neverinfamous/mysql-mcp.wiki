@@ -47,11 +47,12 @@ Tool names strip prefixes and convert to camelCase. Key exceptions exist:
 - Shell tools map to `mysql.shell`
 - Stats tools map to `mysql.stats`
 - Admin tools map to `mysql.admin`
+- Monitoring tools map to `mysql.monitoring`
 
 
 | Tool Name | API Call |
 |-----------|----------|
-| `mysql_read_query`        | `mysql.core.readQuery(sql)`      |
+| `mysql_read_query`        | `mysql.core.readQuery(query)`      |
 | `mysql_server_health`     | `mysql.monitoring.serverHealth()`|
 | `mysql_check_version`     | `mysql.core.checkVersion()`      |
 | `mysqlsh_version`         | `mysql.shell.version()`          |

@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Enforce rigorous compliance and comprehensive system visibility. Secure your database operations with tamper-evident audit trails that systematically capture critical actions.** [Read the full value proposition](Home).
+> **Enforce rigorous compliance and comprehensive system visibility. Secure your database operations with structured audit trails that systematically capture critical actions.** [Read the full value proposition](Home).
 
 ## ⚙️ Configuration & Compliance Enforcement
 

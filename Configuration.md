@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Unlock comprehensive deployment flexibility. Seamlessly adapt to any AI agent architecture. We offer versatile deployment modes, robust connection pooling, and token-optimized payloads.** [Read the full value proposition](Home).
+> **Unlock comprehensive deployment flexibility. Seamlessly adapt to your AI agent architecture. We offer versatile deployment modes, robust connection pooling, and optimized payloads.** [Read the full value proposition](Home).
 
 ---
 

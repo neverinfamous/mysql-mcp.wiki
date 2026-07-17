@@ -8,11 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Initialize enterprise automation workflows. mysql-mcp provides context-aware, ready-to-use prompts. These streamline and execute complex database operations to empower your AI agents to operate with increased precision, reliability, and speed. [Read the full value proposition](Home).
+> Initialize enterprise automation workflows. mysql-mcp provides context-aware, ready-to-use prompts. These streamline and execute complex database operations to empower your AI agents to operate with increased precision, reliability, and speed. [Read the full **value proposition**](Home).
 
 ---
 
-## ⚡ Instant Workflows: Available Prompts
+## Instant Workflows: Available Prompts
 
 The server provides a comprehensive library of context-aware prompts designed to initialize complex tasks, streamline autonomous workflows, and minimize boilerplate. Query the server via the MCP protocol for the complete current list of prompts (Note: the `mysql_tool_index` prompt lists *only* available tools, not resources or prompts).
 
@@ -25,7 +25,7 @@ The server provides a comprehensive library of context-aware prompts designed to
 
 ---
 
-## 🚀 Accelerate Workflows: Using Prompts
+## Accelerate Workflows: Using Prompts
 
 In Claude Desktop or Cursor, you can invoke prompts directly:
 
@@ -42,7 +42,7 @@ Help me setup replication
 
 ---
 
-## 🔎 Deep Dive: Prompt Features
+## Deep Dive: Prompt Features
 
 ### mysql_database_health_check
 
@@ -93,7 +93,7 @@ Each guide includes prerequisites, installation steps, configuration commands, a
 
 ---
 
-## 🌐 Explore Related Topics
+## Explore Related Topics
 
 - [Tools](Tools) - Complete list of all tools
 - [Resources](Resources) - Database telemetry resources (MCP)

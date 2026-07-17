@@ -20,7 +20,7 @@ Schema validation is treated as a strict data boundary. Every input parameter is
 These schemas are strictly enforced at the MCP boundary for secure integrations:
 
 1. **Strict Error Responses**: Failing tools return a structured `MySQLMcpError` object. This empowers autonomous workflows to recover gracefully from failures.
-2. **Deterministic Table Queries**: Table queries return `{ exists: false, table: string }` for missing tables. This enables graceful fallback handling in AI workflows.
+2. **Deterministic Table Queries**: Table queries return `{ exists: boolean, table: string }` for missing tables. This enables graceful fallback handling in AI workflows.
 3. **Sandboxed File Operations**: File interactions are bounded using `ALLOWED_IO_ROOTS`. This prevents directory traversal and ensures isolated, secure execution.
 4. **Safe Parsing & Interoperability**: Tools use strict standard schema validation libraries for safe parsing. This supports aliases and type coercion while preserving JSON Schema compatibility.
 5. **Static Schemas**: All schemas must be defined statically as constants at the module level.

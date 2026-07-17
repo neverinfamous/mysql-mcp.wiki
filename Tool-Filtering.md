@@ -14,7 +14,7 @@
 
 ## ⚡ Streamlined Provisioning: Recommended Configurations
 
-Filter easily using **whitelist mode** — specify the desired group to disable everything else automatically.
+Filter easily using **whitelist mode** — specify the desired preset or group to disable everything else automatically.
 
 **Recommended Default:**
 
@@ -144,7 +144,7 @@ List individual tool names (without `+` prefix) to create a fully custom whiteli
 # Mix tools from different groups
 --tool-filter "mysql_read_query,mysql_explain,mysql_json_extract"
 
-# Combine with a shortcut or group
+# Combine with a preset or group
 --tool-filter "starter,+mysql_explain_analyze,+mysql_slow_queries"
 ```
 

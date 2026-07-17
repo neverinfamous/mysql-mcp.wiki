@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> Equip your AI agents with a schema-enforced MySQL toolset. Safely manage core CRUD operations and administrative tasks within secure isolation boundaries. [Read the full value proposition](Home).
+> Equip your AI agents with a schema-enforced MySQL toolset providing broad capabilities securely. Safely manage core CRUD operations, comprehensive JSON document handling, and advanced text operations within secure isolation boundaries. [Read the full value proposition](Home).
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` parameters where applicable.
 
@@ -45,7 +45,46 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 ---
 
+## JSON Operations (CLI Group: `--tool-filter json`)
 
+> Deep integration with MySQL's native JSON capabilities. Read, mutate, and validate JSON documents securely.
+
+| Tool                       | Description                                |
+| -------------------------- | ------------------------------------------ |
+| `mysql_json_extract`       | Extract data from JSON documents           |
+| `mysql_json_set`           | Insert/update data in JSON documents       |
+| `mysql_json_insert`        | Insert data into JSON documents            |
+| `mysql_json_replace`       | Replace values in JSON documents           |
+| `mysql_json_remove`        | Remove data from JSON documents            |
+| `mysql_json_contains`      | Check if JSON document contains data       |
+| `mysql_json_keys`          | Return keys from JSON documents            |
+| `mysql_json_array_append`  | Append values to JSON array                |
+| `mysql_json_get`           | Get value from JSON document               |
+| `mysql_json_update`        | Update JSON document                       |
+| `mysql_json_search`        | Search for values within JSON document     |
+| `mysql_json_validate`      | Validate JSON document against schema      |
+| `mysql_json_merge`         | Merge multiple JSON documents              |
+| `mysql_json_diff`          | Compare two JSON documents                 |
+| `mysql_json_normalize`     | Normalize JSON document                    |
+| `mysql_json_stats`         | Get statistics about JSON document         |
+| `mysql_json_index_suggest` | Suggest indexes for JSON document          |
+
+---
+
+## Text Operations (CLI Group: `--tool-filter text`)
+
+> Execute text-based operations and matching strategies directly within the database engine.
+
+| Tool                       | Description                                |
+| -------------------------- | ------------------------------------------ |
+| `mysql_regexp_match`       | Perform regular expression pattern matches |
+| `mysql_like_search`        | Perform LIKE pattern matching              |
+| `mysql_soundex`            | Perform SOUNDEX string phonetic matching   |
+| `mysql_substring`          | Extract substrings                         |
+| `mysql_concat`             | Concatenate strings                        |
+| `mysql_collation_convert`  | Convert string collation                   |
+
+---
 
 ## Code Mode Sandbox (CLI Group: `--tool-filter codemode`)
 

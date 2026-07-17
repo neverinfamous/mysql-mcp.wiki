@@ -9,18 +9,18 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Gain visibility into your automated operations. mysql-mcp integrates with industry-leading telemetry platforms. We leverage Prometheus, Grafana, and Datadog to enable transparent and auditable AI-driven database management. [Read the full value proposition](Home).
+> **Gain visibility into your automated operations. mysql-mcp integrates with industry-leading telemetry platforms. We leverage Prometheus, Grafana, and Datadog to enable transparent and auditable AI-driven database management.** [Read the full value proposition](Home).
 
 Achieve complete operational clarity. The mysql-mcp server integrates natively with industry-leading observability platforms—empowering you with comprehensive, real-time monitoring of both your database and the MCP server itself.
 
-## ⚖️ Distinguish Telemetry Domains
+## Distinguish Telemetry Domains
 
 It's important to differentiate between the two types of observability available:
 
 - **MCP Resources:** These are database-specific endpoints exposed to your AI agent (e.g., `mysql://schema`, `mysql://insights`, `mysql://metrics/performance`, and `mysql://sys/*` for wait events and I/O summaries). They allow the AI to proactively read database state, performance metrics, and schema definitions. See [Resources](Resources) for more details.
 - **System Telemetry:** This refers to the passive metrics and logs exported by the server to external monitoring tools (Prometheus, Grafana, Datadog). This page focuses on setting up and using System Telemetry.
 
-## 📝 Calibrate Server Logging
+## Calibrate Server Logging
 
 The server outputs internal logs based on the configured log level. You can set the log level using the `--log-level` flag or the `LOG_LEVEL` environment variable.
 
@@ -33,11 +33,11 @@ Supported levels:
 > [!TIP]
 > **Forensic Audit Logging**: For complete forensic JSONL logging of all queries, mutations, and Code Mode executions, configure the Audit Subsystem. See [Audit Trail](Audit-Trail) for detailed setup instructions.
 
-## 💾 SQLite SystemDb Metrics Persistence
+## SQLite SystemDb Metrics Persistence
 
 `mysql-mcp` persists deep telemetry and agent activities directly to a local `SQLite SystemDb`. This provides comprehensive forensic audit trails, long-term token usage tracking, and AI efficiency metrics out-of-the-box. The local storage guarantees that critical operational data remains accessible to the agent even if external observability pipelines are temporarily unavailable.
 
-## 📈 Harness Prometheus Metrics
+## Harness Prometheus Metrics
 
 The server exports Prometheus metrics via the `/metrics` endpoint. 
 
@@ -53,14 +53,14 @@ Metrics exposed include:
 - `mysql_mcp_resource_reads_total`: Total number of resource reads.
 - `mysql_mcp_uptime_seconds`: Server uptime.
 
-## 📊 Visualize with Grafana
+## Visualize with Grafana
 
 The project's source repository includes a pre-configured Grafana dashboard that visualizes the Prometheus metrics.
 
 - **Location**: The JSON definitions for the dashboards are located in the `test-server/infrastructure/config/grafana/dashboards` directory.
 - **Access**: When running the full ecosystem via `docker-compose up -d`, Grafana is available at `http://localhost:3000` with the dashboard pre-loaded.
 
-## 🐶 Enable Datadog Telemetry
+## Enable Datadog Telemetry
 
 For observability, the project's source repository integrates with Datadog. This includes:
 
@@ -72,11 +72,11 @@ For observability, the project's source repository integrates with Datadog. This
 
 *Configuration*: The `datadog-unified` agent is configured via `docker-compose.yml` and `config/datadog-integration-configs/` in the `test-server/infrastructure` directory.
 
-## 📜 Dozzle for Logs
+## Dozzle for Logs
 
 To easily view and search container logs in real-time without using the CLI, the ecosystem includes Dozzle.
 - **Access**: When running the test infrastructure, Dozzle is available at `http://localhost:8081`.
 
-## 🖼️ Dashboard Previews
+## Dashboard Previews
 
 Below are previews of the Grafana and Datadog dashboards provided in the project's source repository:
