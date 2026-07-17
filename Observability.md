@@ -17,7 +17,7 @@ Achieve total operational clarity. The mysql-mcp server integrates natively with
 
 It's important to differentiate between the two types of observability available:
 
-- **MCP Resources:** These are database-specific endpoints exposed to your AI agent (e.g., `mysql://schema`, `mysql://insights`, `mysql://metrics/performance`). They allow the AI to proactively read database state, performance metrics, and schema definitions. See [Resources](Resources) for more details.
+- **MCP Resources:** These are database-specific endpoints exposed to your AI agent (e.g., `mysql://schema`, `mysql://insights`, `mysql://metrics/performance`, and `mysql://sys/*` for wait events and I/O summaries). They allow the AI to proactively read database state, performance metrics, and schema definitions. See [Resources](Resources) for more details.
 - **System Telemetry:** This refers to the passive metrics and logs exported by the server to external monitoring tools (Prometheus, Grafana, Datadog). This page focuses on setting up and using System Telemetry.
 
 ## 📝 Calibrate Server Logging
@@ -32,6 +32,10 @@ Supported levels:
 
 > [!TIP]
 > **Forensic Audit Logging**: For complete forensic JSONL logging of all queries, mutations, and Code Mode executions, configure the Audit Subsystem. See [Audit Trail](Audit-Trail) for detailed setup instructions.
+
+## 💾 SystemDb Metrics Persistence
+
+`mysql-mcp` persists deep telemetry and agent activities directly to a local `SystemDb`. This provides comprehensive forensic audit trails, long-term token usage tracking, and AI efficiency metrics out-of-the-box. The local storage guarantees that critical operational data remains accessible to the agent even if external observability pipelines are temporarily unavailable.
 
 ## 📈 Harness Prometheus Metrics
 
@@ -64,6 +68,7 @@ For observability, the project's source repository integrates with Datadog. This
 - **eBPF System Probe**: Captures deep kernel-level network performance metrics.
 - **APM Tracing**: Enabled for application containers to trace requests across boundaries.
 - **Live Processes**: Tracks host and container processes.
+- **Custom Dashboards**: Includes `datadog-ai-dashboard.json` for Token & Tool Metrics and AI Efficiency, plus `datadog-dashboard.json` for deep database insights.
 
 *Configuration*: The `datadog-unified` agent is configured via `docker-compose.yml` and `config/datadog-integration-configs/` in the `test-server/infrastructure` directory.
 
@@ -76,6 +81,6 @@ To easily view and search container logs in real-time without using the CLI, the
 
 Below are previews of the Grafana and Datadog dashboards provided in the project's source repository:
 
-![Token & Tool Metrics](assets/dashboard-1.png)
-![AI Efficiency](assets/dashboard-2.png)
-![Error Log & Resource Reads](assets/dashboard-3.png)
+![MySQL-MCP AI Efficiency](assets/datadog-ai-efficiency.png)
+![MySQL-MCP Token & Tool Metrics](assets/dashboard-1.png)
+![MySQL Laptop](assets/datadog-mysql-laptop.png)
