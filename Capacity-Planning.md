@@ -74,7 +74,7 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 ## 5. 🪙 Drive Down Operational Costs & Maximize Token Efficiency
 
 - **Cost Optimization:** Transmitting raw query results to LLMs incurs scaling limits and cost bottlenecks. Code Mode mitigates this as a high-performance processing layer. It aggregates data server-side to optimize context bloat.
-- **Default limit:** mysql-mcp enforces default limits via tool arguments (e.g., enforcing sensible default row limits on read queries) rather than a configurable global server default.
+- **Default limit:** While standard limits use tool arguments (e.g., enforcing sensible default row limits on read queries) rather than a configurable global server default, Code Mode strictly enforces a global configurable payload boundary (`CODE_MODE_MAX_RESULT_SIZE`).
 - **Cursor pagination:** Use the `cursor` parameter for scanning large tables instead of `OFFSET`. `OFFSET 100000` forces MySQL to scan and discard 100,000 rows. Cursor pagination uses keyset ordering. This executes in O(1) time on indexed columns.
 - **Token-saving flags:** Many tools support `compact`, `summary`, and `limit` flags. These provide a significant reduction in token overhead. Truncating tools return `limited` and `totalAvailable` flags. This informs agents about capped results.
 

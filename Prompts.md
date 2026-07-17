@@ -8,13 +8,13 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Initialize automation workflows with a library of context-aware prompts. Streamline database operations and empower your AI agents to execute tasks reliably. [Read the full value proposition](Home)
+> Initialize enterprise automation workflows with a comprehensive library of context-aware prompts. Streamline database operations and empower your AI agents to execute complex tasks reliably at scale. [Read the full value proposition](Home)
 
 ---
 
 ## Discover Instant Workflows
 
-The server provides a comprehensive library of context-aware prompts. These prompts initialize complex tasks and streamline autonomous workflows. They also minimize boilerplate code. Query the server via the MCP protocol for the current list of prompts. Note that `mysql_tool_index` lists only available tools. It does not list resources or prompts.
+The server provides a comprehensive library of context-aware prompts. These prompts initialize complex tasks and streamline autonomous workflows, minimizing boilerplate code. Query the server via the MCP protocol for the current list of prompts. Note that the `mysql_tool_index` prompt lists only available tools. It does not list resources or prompts.
 
 ### Explore Prominent Categories
 

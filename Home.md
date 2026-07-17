@@ -11,11 +11,11 @@ _Enterprise-grade MySQL MCP Server with OAuth, Extensive Specialized Tool Librar
 
 ## Optimize Database Operations with Context-Aware AI
 
-**mysql-mcp** empowers AI agents to autonomously manage and query databases. We provide enterprise-grade security and robust token efficiency. Support ranges from rapid schema discovery to sandboxed operations. It optimizes how AI interacts with your data.
+**mysql-mcp** empowers AI agents to autonomously manage and query databases, delivering enterprise-grade security and robust token efficiency. By providing comprehensive support—from rapid schema discovery to sandboxed operations—it seamlessly optimizes how AI interacts with your data.
 
 ## Scale AI Autonomy with Confidence
 
-Minimize token overhead. Safely execute multi-step operations via sandboxed Code Mode. Lock down your infrastructure using OAuth authentication. This server modernizes database operations. It empowers AI agents to perform safely at scale.
+Minimize token overhead and safely execute complex, multi-step operations via the sandboxed Code Mode. By locking down your infrastructure with robust OAuth authentication, this server modernizes database operations and empowers AI agents to perform securely at any scale.
 
 ## Access Quick Links
 

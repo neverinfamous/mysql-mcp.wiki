@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Validate system reliability and establish predictable testing workflows.** Prototype and debug rapidly. Securely audit tool configurations in an isolated environment. Do this before deploying AI agents. [Read the full value proposition](Home).
+> **Validate system reliability and establish predictable testing workflows.** Prototype and debug rapidly by securely auditing tool configurations in an isolated environment before deploying AI agents. [Read the full value proposition](Home).
 
 ---
 ## Accelerate Your Validation Workflow

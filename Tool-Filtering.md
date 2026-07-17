@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Optimize AI agent efficiency and strictly minimize context window overhead through precision, context-aware tool filtering. [Read the full value proposition](Home).
+> Optimize AI agent efficiency and strictly minimize context window overhead through precision, context-aware tool filtering tailored for enterprise scale. [Read the full value proposition](Home).
 
 ---
 
@@ -169,6 +169,7 @@ If you need fine-grained control, use individual groups. Run `--help` for the co
 **Prominent Categories:**
 - **Query & Data (`core`, `json`, `text`)**: Foundational read/write capabilities and formatting.
 - **Code Mode (`codemode`)**: V8 sandbox for server-side execution.
+- **Performance (`performance`)**: Query execution plans and optimization tools.
 - **ProxySQL (`proxysql`)**: Manage routing rules and connection pooling.
 
 ---

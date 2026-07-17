@@ -1,4 +1,4 @@
-# Performance Tuning
+# Enterprise Performance Tuning
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -8,13 +8,13 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Maximize throughput and minimize latency for high-demand AI workloads. mysql-mcp equips your agents with intelligent connection pooling and token-optimized Code Mode. It also provides deep query diagnostics. This ensures reliable performance across diverse multi-agent workloads. [Read the full value proposition](Home)
+> **Maximize throughput and minimize latency for high-demand AI workloads.** Designed for scale, mysql-mcp equips your agents with intelligent connection pooling, token-optimized Code Mode, and deep query diagnostics. This guarantees consistently reliable performance across diverse, concurrent multi-agent workloads. [Read the full value proposition](Home)
 
 ---
 
-## Optimize Connection Pooling
+## Optimize Intelligent Connection Pooling
 
-Optimizing the `mysql2` connection pool configuration is a critical lever that directly impacts concurrent tool execution.
+Fine-tuning the underlying `mysql2` connection pool configuration is a critical lever that directly dictates the ceiling of concurrent tool execution and overall agent responsiveness.
 
 ### Key Parameters
 
@@ -33,19 +33,19 @@ Optimizing the `mysql2` connection pool configuration is a critical lever that d
 
 ## Enforce Distributed Rate Limiting
 
-Configuring `REDIS_URL` synchronizes rate limits across the HTTP Transport layer and Code Mode. These are governed by `MCP_RATE_LIMIT_MAX` and `CODEMODE_RATE_LIMIT_MAX`. The system features a graceful fallback to in-memory rate limiting. This activates if the Redis instance becomes unavailable.
+Configuring `REDIS_URL` harmonizes and synchronizes rate limits seamlessly across the HTTP Transport layer and Code Mode sandboxes. These limits are strictly governed by `MCP_RATE_LIMIT_MAX` and `CODEMODE_RATE_LIMIT_MAX`. Our architecture features a highly resilient, graceful fallback to in-memory rate limiting, instantly activating should the Redis instance experience temporary unavailability.
 
-This distributed rate limiting is an essential safeguard for database resources. It ensures equitable access and uncompromised stability in multi-agent environments.
+This distributed rate limiting strategy acts as an essential safeguard for your critical database resources, guaranteeing equitable compute access and uncompromised platform stability in dense multi-agent environments.
 
 ## Strategize Contextual Tool Filtering
 
-Exposing all tools to an LLM increases the system prompt payload. This costs more tokens and slows response time.
+Indiscriminately exposing the full tool library to an LLM expands the system prompt payload unnecessarily. This introduces steep token costs and artificially inflates response latency.
 
 ### Understand the Impact of Filters
 
-The `--tool-filter` CLI flag selectively mounts only needed tools.
+The robust `--tool-filter` CLI flag empowers you to selectively mount only the precise tools your specific workload demands.
 
-Avoid mounting all tools, as it incurs high latency and token costs. Use presets like `starter` or `dba-monitor` to streamline the agent's context.
+Avoid mounting the entire toolset simultaneously, as it incurs significant performance penalties. Strategically leverage specialized presets like `starter` or `dba-monitor` to streamline your agent's context and drive optimal token efficiency.
 
 ```bash
 # Mount only the tools your agent needs

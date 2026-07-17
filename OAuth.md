@@ -1,4 +1,4 @@
-# Robust Authorization
+# Enterprise Authorization & Identity Management
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -8,16 +8,16 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Secure your AI database operations with standards-compliant access control.** Deliver granular, scope-based permissions to establish a secure and reliable operational foundation. [Read the full value proposition](Home)
+> **Secure your AI-driven database operations with industry-standard access controls.** Architected for zero-trust environments, our OAuth integration delivers granular, scope-based permissions to establish a highly secure and reliable operational foundation for your enterprise. [Read the full value proposition](Home)
 
 ---
 
-## Accelerate Secure Deployment
+## Accelerate Secure Deployments
 
 > [!IMPORTANT]
 > OAuth validation requires the HTTP transport to process bearer tokens. The default `stdio` transport does not support OAuth.
 
-Streamline secure deployments. Enable OAuth with standard CLI arguments:
+Streamline your secure deployments and enforce strict access boundaries. Enable enterprise OAuth effortlessly via standard CLI arguments:
 
 ```bash
 npx -y @neverinfamous/mysql-mcp --mysql mysql://root:pass@localhost:3306/db \
@@ -52,7 +52,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 
 ---
 
-## Configure Authorization Parameters
+## Configure Enterprise Authorization Parameters
 
 | Option | Environment | Description |
 |--------|-------------|-------------|

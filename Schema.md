@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Enforce execution boundaries with rigorous schema validation. Ensure secure isolation and predictable operations at scale. [Read the full value proposition](Home).
+> Enforce execution boundaries with rigorous enterprise schema validation. Ensure secure isolation, data integrity, and highly predictable operations at scale. [Read the full value proposition](Home).
 
 ---
 

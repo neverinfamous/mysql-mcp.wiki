@@ -1,5 +1,5 @@
 
-# Observability & Telemetry
+# Enterprise Observability & Telemetry
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -9,20 +9,20 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Gain comprehensive visibility into your automated database operations. mysql-mcp integrates natively with leading telemetry platforms like Prometheus, Grafana, and Datadog. This ensures every AI-driven action is transparent, auditable, and measurable. [Read the full value proposition](Home)
+> **Gain comprehensive, real-time visibility into your automated database operations.** Designed for enterprise scale, mysql-mcp integrates natively with industry-leading telemetry platforms—including Prometheus, Grafana, and Datadog. This ensures every AI-driven action remains transparent, auditable, and highly measurable. [Read the full value proposition](Home)
 
 
 
 ## Distinguish Telemetry Domains
 
-It's important to differentiate between the two types of observability available:
+Establish a clear operational baseline by differentiating between the two pillars of our observability architecture:
 
 - **MCP Resources:** These are database-specific endpoints exposed to your AI agent (e.g., `mysql://schema`, `mysql://insights`, `mysql://metrics/performance`, and `mysql://sys/*` for wait events and I/O summaries). They allow the AI to proactively read database state, performance metrics, and schema definitions. See [Resources](Resources) for more details.
 - **System Telemetry:** This refers to the passive metrics and logs exported by the server to external monitoring tools (Prometheus, Grafana, Datadog). This page focuses on setting up and using System Telemetry.
 
-## Calibrate Server Logging
+## Calibrate Enterprise Server Logging
 
-The server outputs internal logs based on the configured log level. You can set the log level using the `--log-level` flag or the `LOG_LEVEL` environment variable.
+Maintain precise control over system verbosity. The server outputs structured internal logs based on your meticulously configured log level, which you can set seamlessly via the `--log-level` flag or the `LOG_LEVEL` environment variable.
 
 Supported levels:
 - `debug`: Verbose output, including payload serialization sizes and internal function traces.
@@ -33,9 +33,9 @@ Supported levels:
 > [!TIP]
 > **Forensic Audit Logging**: For complete forensic JSONL logging of all queries, mutations, and Code Mode executions, configure the Audit Subsystem. See [Audit Trail](Audit-Trail) for detailed setup instructions.
 
-## Persist Metrics with SQLite SystemDb
+## Persist Metrics with Autonomous SQLite Storage
 
-`mysql-mcp` persists telemetry and agent activities directly to a local `SQLite SystemDb`. This provides comprehensive audit trails, token tracking, and AI efficiency metrics out-of-the-box. Local storage guarantees critical operational data remains accessible to the agent. This applies even if external observability pipelines fail.
+`mysql-mcp` automatically persists crucial telemetry and agent activities directly to a resilient, local `SQLite SystemDb`. This architecture provides comprehensive audit trails, token usage tracking, and AI efficiency metrics out-of-the-box. Edge-local storage guarantees that critical operational intelligence remains highly accessible to your AI agents, even in the event of upstream observability pipeline disruptions.
 
 ## Harness Prometheus Metrics
 

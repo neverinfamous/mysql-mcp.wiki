@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Validate enterprise architectures within a comprehensive test ecosystem. Test scalable deployments. Enforce secure isolation. Maintain robust operational oversight. [Read the full value proposition](Home).
+> Validate complex enterprise architectures within a comprehensive test ecosystem. Test scalable deployments, rigorously enforce secure isolation, and maintain robust operational oversight. [Read the full value proposition](Home).
 
 This guide details how to deploy, manage, and troubleshoot the MySQL test ecosystem. Deploy an integrated topology. Combine InnoDB Cluster, MySQL Router, and ProxySQL. Ensure reliable AI agent behavior in rigorous scenarios.
 

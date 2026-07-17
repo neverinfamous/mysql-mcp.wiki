@@ -12,7 +12,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Enhance your enterprise architecture with scalable, secure remote deployments. The HTTP transport provides secure OAuth authentication and high-throughput connection pooling, designed to support multi-agent concurrency and demanding workloads.** [Read the full value proposition](Home).
+> **Enhance your enterprise architecture with scalable, secure remote deployments.** The HTTP transport provides secure OAuth authentication and high-throughput connection pooling, designed to support multi-agent concurrency and demanding workloads. [Read the full value proposition](Home).
 
 
 ---
@@ -91,7 +91,7 @@ The modern protocol uses a single, session-based endpoint:
 | `DELETE` | `/mcp`   | Session termination                              |
 | `GET`    | `/metrics` | Prometheus metrics export (when enabled)       |
 
-In **stateless mode** (`--stateless`): `GET /mcp` returns 405 (Method Not Allowed) since streams are unsupported. `DELETE /mcp` returns 204. `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport. It relies solely on synchronous request-response cycles.
+In **stateless mode** (`--stateless`): `GET /mcp` returns 405 (Method Not Allowed) since streams are unsupported. `DELETE /mcp` returns 204. `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport, relying solely on synchronous request-response cycles.
 
 > [!WARNING]
 > **Stateless Limitations:** `--stateless` disables resource subscriptions and progress notifications. It entirely disables Server-Sent Events. Do not use this mode if your AI needs long-running task updates.
@@ -153,7 +153,7 @@ All HTTP responses include the following headers:
 ### Configure Server Timeouts (Slowloris Protection)
 
 > [!WARNING]
-> **Load Balancer Trap:** Set your proxy's idle timeout lower than the server's `keepAliveTimeout` (`MCP_KEEPALIVE_TIMEOUT=65000`). Otherwise, the proxy might close active connections. This causes 502 Bad Gateway errors.
+> **Load Balancer Trap:** Set your proxy's idle timeout lower than the server's `keepAliveTimeout` (`MCP_KEEPALIVE_TIMEOUT=65000`). Otherwise, the proxy might close active connections, which causes 502 Bad Gateway errors.
 
 The HTTP server applies three timeout layers to prevent slow-connection DoS attacks:
 
@@ -167,7 +167,7 @@ The HTTP server applies three timeout layers to prevent slow-connection DoS atta
 The HTTP transport enforces strict session lifecycle management to prevent memory leaks:
 - **Idle TTL:** Configurable via environment variables with sensible defaults. The server terminates idle sessions.
 - **Absolute TTL:** Configurable via environment variables with sensible defaults. Hard limit for any session duration.
-- **Reaper Interval:** Configurable via environment variables with sensible defaults. A background sweep cleans up orphaned sessions. In-flight requests protect sessions from early termination.
+- **Reaper Interval:** Configurable via environment variables with sensible defaults. A background sweep cleans up orphaned sessions, while in-flight requests protect active sessions from early termination.
 
 ### Configure CORS
 
@@ -175,13 +175,13 @@ We hardcode CORS to allow all origins (`*`). This permissiveness defaults to int
 
 ### Enable Trust Proxy
 
-Enable `trustProxy` behind reverse proxies. This reads the client IP from `X-Forwarded-For`. It ensures rate limiting and logging use the real IP.
+Enable `trustProxy` behind reverse proxies. This reads the client IP from `X-Forwarded-For`, ensuring rate limiting and logging use the real IP.
 
 ### Enforce Distributed Rate Limiting for Resiliency
 
 Default per-IP request throttling prevents abuse. The Transport Rate limiter uses a sliding window with deterministic cleanup. Redis distributes rate limiting across deployments via `REDIS_URL`. An in-memory fallback exists for all rate limits.
-- **`/health` bypass** — The server processes health checks before rate limiting. This ensures monitoring probes always succeed.
-- **`Retry-After` header** — Rate-limited responses include a `Retry-After` header. It shows seconds until the window resets.
+- **`/health` bypass** — The server processes health checks before rate limiting to ensure monitoring probes always succeed.
+- **`Retry-After` header** — Rate-limited responses include a `Retry-After` header indicating the seconds remaining until the window resets.
 - **Environment override** — Set `MCP_RATE_LIMIT_MAX` to customize the HTTP request limit. Set `CODEMODE_RATE_LIMIT_MAX` to customize the Code Mode execution limit.
 
 ### Enforce Body Size Limits
@@ -245,7 +245,7 @@ MYSQL_DATABASE=production
 | `--pool-size` | `MYSQL_POOL_SIZE` | `10` | Maximum connection pool size |
 | `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | `10000` | Connection pool timeout in ms |
 | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | `0` | Connection pool queue limit |
-| `-` | `CODEMODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
+| `-` | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 | `-` | `REDIS_URL` | `-` | Redis connection URL (used for rate limiting) |
 | `-` | `MCP_RATE_LIMIT_MAX` | `100` | Custom HTTP request rate limit |
 | `-` | `CODEMODE_RATE_LIMIT_MAX` | `60` | Custom Code Mode execution rate limit |

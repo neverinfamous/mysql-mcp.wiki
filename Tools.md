@@ -6,8 +6,9 @@
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+
 > **Value Proposition**
-> Equip AI agents with a comprehensive MySQL toolset. Execute secure and scalable data operations. Safely run workflows within strict isolation boundaries. [Read the full value proposition](Home).
+> Equip your AI agents with a comprehensive, enterprise-grade MySQL toolset. Execute secure, scalable data operations and safely run autonomous workflows within strict isolation boundaries. [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` parameters where applicable.
@@ -27,7 +28,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 ## Core Database Operations (CLI Group: `--tool-filter core`)
 
-> Safely execute foundational data manipulation and schema queries with built-in parameterization and rigorous security controls.
+> Safely execute foundational data manipulation and schema queries with built-in parameterization and rigorous security controls. The tools below are foundational examples rather than an exhaustive list.
 
 | Tool                       | Description                                |
 | -------------------------- | ------------------------------------------ |
@@ -48,7 +49,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 ## JSON Operations (CLI Group: `--tool-filter json`)
 
-> Deep integration with MySQL's native JSON capabilities. Read, mutate, and validate JSON documents securely.
+> Deep integration with MySQL's native JSON capabilities. Read, mutate, and validate JSON documents securely. The tools below are foundational examples rather than an exhaustive list.
 
 | Tool                       | Description                                |
 | -------------------------- | ------------------------------------------ |
@@ -74,7 +75,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 ## Text Operations (CLI Group: `--tool-filter text`)
 
-> Execute text-based operations and matching strategies directly within the database engine.
+> Execute text-based operations and matching strategies directly within the database engine. The tools below are foundational examples rather than an exhaustive list.
 
 | Tool                       | Description                                |
 | -------------------------- | ------------------------------------------ |
