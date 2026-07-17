@@ -10,10 +10,10 @@
 This guide details how to seamlessly deploy, manage, and troubleshoot our lightweight, purpose-built MySQL test ecosystem. Leverage a fully integrated InnoDB Cluster, MySQL Router, and ProxySQL topology to ensure reliable AI agent behavior in rigorous, production-like scenarios.
 
 > **Value Proposition**
-> Validate agent behaviors securely within a comprehensive, production-grade test ecosystem. Deploy an integrated InnoDB Cluster, MySQL Router, and ProxySQL topology to ensure reliable operation before production deployment. [Read the full value proposition](Home).
+> Accelerate validation with a comprehensive, production-mirroring test ecosystem. [Read the full value proposition](Home).
 
 > [!NOTE]
-> **Note on Datadog:** This environment includes native Prometheus and Grafana for metrics observability. If you require full Datadog tracing/APM, you will need to manually inject a Datadog Agent container; it is omitted here to keep the test infrastructure lightweight.
+> **Note on Datadog:** This environment natively includes `datadog-unified` alongside Prometheus and Grafana for comprehensive metrics observability and APM.
 
 ---
 

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Provide your AI agents with deep, real-time database telemetry. Enable autonomous diagnosis of performance bottlenecks and immediate responses to schema changes within a secure operational framework. [Read the full value proposition](Home).
+> Empower your AI agents with comprehensive, real-time database telemetry. Enable autonomous diagnosis of performance bottlenecks and immediate responses to schema changes within a secure operational framework. [Read the full value proposition](Home).
 
 ## ⏱️ Real-Time Autonomous Telemetry
 
@@ -53,7 +53,7 @@ The server seamlessly integrates with the MCP `resources/subscribe` feature, ens
 
 ## 📊 Resource Metrics Reference
 
-The server exposes detailed telemetry through standard MCP resources. Use the `mysql_tool_index` prompt (which indexes both tools and resources) or check `--help` for the full, current list.
+The server exposes detailed telemetry through standard MCP resources. Use `--help` for the full, current list of tools and resources (the `mysql_tool_index` prompt only indexes tools).
 
 **Prominent Categories:**
 - **Database & Schema**: Overview of structures and tables (e.g., `mysql://schema`, `mysql://tables`).

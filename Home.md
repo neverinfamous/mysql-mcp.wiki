@@ -13,11 +13,11 @@ _Enterprise-grade MySQL MCP Server with OAuth, Extensive Specialized Tool Librar
 > - **Scale with Confidence**: Support high-throughput multi-agent concurrency via robust connection pooling and distributed Redis-backed rate limiting.
 > - **Secure Mission-Critical Data**: Protect your infrastructure with native OAuth authentication and fully sandboxed V8 execution.
 
-## Optimize Database Operations
+## Optimize Database Operations with Context-Aware AI
 
 **mysql-mcp** empowers AI agents to autonomously manage and query your databases with enterprise-grade security and robust token efficiency. From rapid schema discovery to executing complex sandboxed operations, it optimizes how AI interacts with your data.
 
-## Enhance AI Autonomy
+## Scale AI Autonomy with Confidence
 
 Minimize token overhead, safely execute multi-step operations via sandboxed Code Mode, and lock down your infrastructure using OAuth authentication. This server modernizes database operations, giving AI agents the power to perform safely at scale.
 
@@ -32,7 +32,7 @@ Minimize token overhead, safely execute multi-step operations via sandboxed Code
 | [Code Mode](Code-Mode) | Sandboxed code execution (`mysql_execute_code`) (Substantial token savings) |
 | [Resources](Resources) | Database observability resources                |
 | [Observability & Telemetry](Observability) | System telemetry, Datadog, Prometheus, Grafana |
-| [Prompts](Prompts) | AI-powered workflows               |
+| [Prompts](Prompts) | AI-powered multi-step workflows with sandboxed Code Mode and OAuth authentication |
 | [Audit Trail](Audit-Trail) | JSONL forensic logging & token metrics          |
 
 ## Deploy Instantly
@@ -61,7 +61,7 @@ Minimize token overhead, safely execute multi-step operations via sandboxed Code
 - **Observability Resources** for database observability
 - **Prometheus Metrics Export (`/metrics`)** and Pre-configured Grafana Dashboard
 - **Shortcuts** for rapid tool filtering
-- **AI-Powered Prompts** for guided workflows
+- **AI-Powered Prompts** for guided multi-step workflows featuring sandboxed Code Mode and OAuth authentication
 - **Native Sandbox Isolation** — Code Mode executes within a native isolated-vm V8 instance. It features synchronous callbacks, enforced heap limits, and hard timeouts.
 - **Token-Optimized Payloads** — Tools with large responses offer `summary`, `limit`, and `compact` flags. These significantly reduce token usage.
 - **Distributed Redis-backed Rate Limiting** for both HTTP Transport and Code Mode, with automatic in-memory fallback for high-availability environments.

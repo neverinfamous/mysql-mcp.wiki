@@ -65,12 +65,11 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 | Scope | Operations | Allowed Tool Groups |
 |-------|------------|---------------------|
 | `full` | All operations | All tool groups |
-| `read` | Read-only operations | schema, data-read, stats, monitoring, router |
-| `write` | Data modification | data-write |
-| `admin` | Administrative operations | dba, users, shell |
-| `codemode` | Code execution | `mysql_execute_code` (Explicitly required) |
+| `read` | Read-only operations | schema, json, stats, monitoring, router |
+| `write` | Data modification | core, transactions, docstore |
+| `admin` | Administrative operations | admin, backup, roles, codemode |
 
-**Note:** The `codemode` scope explicitly grants access to the `mysql_execute_code` tool. The `mysqlsh_run_script` tool operates under standard execution boundaries and requires the `admin` scope.
+**Note:** Code Mode (`mysql_execute_code`) and the `mysqlsh_run_script` tool both operate under standard execution boundaries and require the `admin` scope.
 
 ### Pattern Scopes
 
@@ -120,7 +119,6 @@ Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8080`
 ../kcadm.sh create client-scopes -r mysql-mcp -s name=write -s protocol=openid-connect
 ../kcadm.sh create client-scopes -r mysql-mcp -s name=admin -s protocol=openid-connect
 ../kcadm.sh create client-scopes -r mysql-mcp -s name=full -s protocol=openid-connect
-../kcadm.sh create client-scopes -r mysql-mcp -s name=codemode -s protocol=openid-connect
 ```
 
 ### 4. Verify Token Endpoint

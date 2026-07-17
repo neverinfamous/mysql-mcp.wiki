@@ -3,7 +3,7 @@
 # Enterprise-Grade MySQL MCP
 
 > **Value Proposition**
-> Enable scalable, secure AI-database integrations. We enforce strict isolation boundaries while providing robust ecosystem tooling to supercharge your AI agents.
+> Empower your AI agents with scalable and secure MySQL integrations. We enforce strict isolation boundaries while providing robust ecosystem tooling to supercharge your AI agents.
 
 **[🏠 Home](Home)**
 

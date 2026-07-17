@@ -8,18 +8,19 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Streamline enterprise automation workflows. mysql-mcp provides context-aware, ready-to-use prompts. These standardize and execute complex database operations to empower your AI agents to operate with increased precision, reliability, and speed. [Read the full value proposition](Home).
+> Initialize enterprise automation workflows. mysql-mcp provides context-aware, ready-to-use prompts. These streamline and execute complex database operations to empower your AI agents to operate with increased precision, reliability, and speed. [Read the full value proposition](Home).
 
 ---
 
 ## ⚡ Instant Workflows: Available Prompts
 
-The server provides a comprehensive library of context-aware prompts designed to instantly bootstrap complex tasks, accelerating autonomous workflows and minimizing boilerplate. Query the server via the MCP protocol for the complete current list of prompts (Note: the `mysql_tool_index` prompt lists available tools and resources, not prompts).
+The server provides a comprehensive library of context-aware prompts designed to initialize complex tasks, streamline autonomous workflows, and minimize boilerplate. Query the server via the MCP protocol for the complete current list of prompts (Note: the `mysql_tool_index` prompt lists available tools and resources, not prompts).
 
 ### Prominent Categories
 
-- **Core Workflows**: Essential automation (e.g., `mysql_query_builder`, `mysql_schema_design`).
-- **Health & Ops**: Proactive diagnostics (e.g., `mysql_database_health_check`, `mysql_sysschema_guide`).
+- **Core Workflows**: Essential automation (e.g., `mysql_query_builder`, `mysql_schema_design`, `mysql_quick_query`, `mysql_quick_schema`).
+- **Health & Ops**: Proactive diagnostics (e.g., `mysql_database_health_check`, `mysql_sys_schema_guide`, `mysql_mcp_heal`, `mysql_performance_analysis`).
+- **Migrations**: Database migrations (e.g., `mysql_migration`).
 - **Setup Guides**: Expert configurations (e.g., `mysql_setup_replication`, `mysql_setup_proxysql`).
 
 ---
@@ -68,7 +69,7 @@ Index optimization workflow:
 - Detect duplicate indexes
 - EXPLAIN analysis for optimization
 
-### mysql_sysschema_guide
+### mysql_sys_schema_guide
 
 Diagnostics using the MySQL sysschema:
 - Analyze I/O usage

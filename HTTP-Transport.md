@@ -46,8 +46,25 @@
 npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 ### Docker
+
+**Quick Start**
 ```bash
 # Run with port mapping
+docker run -p 3001:3001 \
+  -e MYSQL_HOST=host.docker.internal \
+  -e MYSQL_USER=user \
+  -e MYSQL_PASSWORD=password \
+  -e MYSQL_DATABASE=database \
+  writenotenow/mysql-mcp:latest \
+  --transport http \
+  --server-host 0.0.0.0 \
+  --port 3001 \
+  --allowed-io-roots /data
+```
+
+**Production/Enterprise**
+```bash
+# Run with port mapping, Redis, and distributed rate limiting
 docker run -p 3001:3001 \
   -e MYSQL_HOST=host.docker.internal \
   -e MYSQL_USER=user \
@@ -258,7 +275,7 @@ MYSQL_DATABASE=production
 > [!NOTE]
 > The `--stateless` configuration lacks an environment variable equivalent.
 ---
-## Secure with OAuth
+## Enforce Enterprise Security with OAuth
 
 HTTP mode supports OAuth authentication for enterprise deployments:
 ```bash

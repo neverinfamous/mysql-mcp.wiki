@@ -11,7 +11,7 @@
 > **Value Proposition**
 > Gain visibility into your automated operations. mysql-mcp integrates with industry-leading telemetry platforms. We leverage Prometheus, Grafana, and Datadog to enable transparent and auditable AI-driven database management. [Read the full value proposition](Home).
 
-Achieve comprehensive operational clarity. The mysql-mcp server integrates natively with industry-leading observability platforms—empowering you with comprehensive, real-time monitoring of both your database and the MCP server itself.
+Achieve complete operational clarity. The mysql-mcp server integrates natively with industry-leading observability platforms—empowering you with comprehensive, real-time monitoring of both your database and the MCP server itself.
 
 ## ⚖️ Distinguish Telemetry Domains
 
@@ -33,9 +33,9 @@ Supported levels:
 > [!TIP]
 > **Forensic Audit Logging**: For complete forensic JSONL logging of all queries, mutations, and Code Mode executions, configure the Audit Subsystem. See [Audit Trail](Audit-Trail) for detailed setup instructions.
 
-## 💾 SystemDb Metrics Persistence
+## 💾 SQLite SystemDb Metrics Persistence
 
-`mysql-mcp` persists deep telemetry and agent activities directly to a local `SystemDb`. This provides comprehensive forensic audit trails, long-term token usage tracking, and AI efficiency metrics out-of-the-box. The local storage guarantees that critical operational data remains accessible to the agent even if external observability pipelines are temporarily unavailable.
+`mysql-mcp` persists deep telemetry and agent activities directly to a local `SQLite SystemDb`. This provides comprehensive forensic audit trails, long-term token usage tracking, and AI efficiency metrics out-of-the-box. The local storage guarantees that critical operational data remains accessible to the agent even if external observability pipelines are temporarily unavailable.
 
 ## 📈 Harness Prometheus Metrics
 
@@ -44,14 +44,14 @@ The server exports Prometheus metrics via the `/metrics` endpoint.
 > [!IMPORTANT]
 > **Transport Requirement**: The `/metrics` endpoint is only available when using the HTTP transport (`--transport http`). It is not available in `stdio` mode.
 
-To enable the metrics endpoint, pass the `--metrics-export` flag or set `MCP_METRICS_EXPORT=true`. 
+To enable the metrics endpoint, pass the `--metrics-export` flag or set `MCP_METRICS_EXPORT=prometheus`. 
 
 Metrics exposed include:
-- `mcp_queries_total`: Total number of queries executed.
-- `mcp_query_duration_seconds`: Histogram of query execution times.
-- `mcp_tool_calls_total`: Total number of MCP tool invocations.
-- `mcp_active_sessions`: Number of current HTTP/SSE sessions.
-- V8 Isolate metrics (heap size, execution count).
+- `mysql_mcp_tool_calls_total`: Total number of MCP tool invocations.
+- `mysql_mcp_tool_latency_ms_p50`: Median tool execution latency.
+- `mysql_mcp_pool_queries_total`: Total number of connection pool queries.
+- `mysql_mcp_resource_reads_total`: Total number of resource reads.
+- `mysql_mcp_uptime_seconds`: Server uptime.
 
 ## 📊 Visualize with Grafana
 
@@ -80,9 +80,3 @@ To easily view and search container logs in real-time without using the CLI, the
 ## 🖼️ Dashboard Previews
 
 Below are previews of the Grafana and Datadog dashboards provided in the project's source repository:
-
-![MySQL-MCP Token & Tool Metrics (Grafana)](assets/observability/grafana-dashboard.png)
-![MySQL-MCP AI Efficiency (Grafana)](assets/observability/ai-efficiency-dashboard.png)
-![MySQL-MCP AI Efficiency (Datadog)](assets/observability/datadog-ai-efficiency.png)
-![MySQL-MCP Token & Tool Metrics (Datadog)](assets/observability/datadog-token-metrics.png)
-![MySQL Laptop (Datadog)](assets/observability/datadog-mysql-laptop.png)

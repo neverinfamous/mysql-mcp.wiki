@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> Provide your AI agents with a schema-enforced suite of MySQL tools. Safely manage core CRUD operations and administrative tasks within secure isolation boundaries. [Read the full value proposition](Home).
+> Equip your AI agents with a comprehensive, schema-enforced MySQL toolset. Safely manage core CRUD operations and administrative tasks within secure isolation boundaries. [Read the full value proposition](Home).
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` parameters where applicable.
 
@@ -20,9 +20,9 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 | Preset | Tool Groups Unlocked |
 |---|---|
-| `starter` | `core`, `json`, `text`, `codemode` |
-| `dba-monitor` | `performance`, `monitoring`, `sysschema`, `optimization`, `codemode` |
-| `ai-search` | `text`, `fulltext`, `vector`, `codemode` |
+| `starter` | `core`, `transactions`, `json`, `text`, `codemode` |
+| `dba-monitor` | `core`, `performance`, `monitoring`, `sysschema`, `optimization`, `codemode` |
+| `ai-search` | `core`, `text`, `fulltext`, `vector`, `codemode` |
 
 ---
 

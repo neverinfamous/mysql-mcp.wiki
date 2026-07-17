@@ -19,7 +19,7 @@
 - **Redis (Optional)** - Required for distributed rate limiting.
 - **pnpm** - Package manager
 
-## 📦 Deployment Strategy
+## 📦 Flexible Deployment Strategies
 
 ### 🚀 Install via PNPM (Recommended)
 

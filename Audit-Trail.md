@@ -25,6 +25,6 @@ Configure by passing the following flags during server initialization:
 
 See the [Configuration](Configuration) guide for all audit options, including sizes and redaction rules.
 
-- **[Resources](Resources)** — `mysql://audit-log` resource details
+- **[Resources](Resources)** — `mysql://audit` resource details
 - **[Code Mode](Code-Mode)** — Native isolated-vm sandbox
 - **[Tools](Tools)** — Full tool list with scope groups

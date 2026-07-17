@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Maximize AI agent efficiency and minimize token overhead through intelligent, context-aware tool filtering. [Read the full value proposition](Home).
+> Maximize AI agent efficiency and drastically reduce token overhead through intelligent, context-aware tool filtering. [Read the full value proposition](Home).
 
 ---
 
@@ -112,7 +112,7 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
 > [!NOTE]
 > Exclusions (`-`) CAN be combined with whitelists/presets to exclude specific tools from a broader group.
 
-1. **Whitelist Mode (Recommended):** Simpler and safer. Start with `+group` or just `group`.
+1. **Whitelist Mode (Recommended):** Simpler and safer. Start with just a preset or standalone `group`.
    - `group` → If only a group is specified without a preset, only tools in that group are enabled.
    - `starter` → Enables ONLY starter tools.
    - `starter,+spatial` → Enables starter AND spatial tools.
@@ -157,9 +157,9 @@ This helps automated clients needing minimal capabilities. *Note: Filtering by g
 Use meta-groups to instantly load tailored tools for missions. Direct your agent to run the `mysql_tool_index` prompt or use `--help` for the full, current list of shortcuts.
 
 **Prominent Examples:**
-- **`starter`**: The recommended default (Core CRUD, JSON, text, and Code Mode).
-- **`dba-monitor`**: Tailored for operations (Performance, monitoring, sysschema, optimization, and Code Mode).
-- **`ai-search`**: Tailored for search agents (Text, fulltext, vector, and Code Mode).
+- **`starter`**: The recommended default (Core CRUD, transactions, JSON, text, and Code Mode).
+- **`dba-monitor`**: Tailored for operations (Core CRUD, performance, monitoring, sysschema, optimization, and Code Mode).
+- **`ai-search`**: Tailored for search agents (Core CRUD, text, fulltext, vector, and Code Mode).
 
 > [!NOTE]
 > **\* Note on `dba-monitor`:** While these tools are designed for active agentic troubleshooting, baseline continuous monitoring should be offloaded to the broader observability stack: Prometheus, Grafana, Datadog, and Dozzle. See [Observability & Telemetry](Observability).

@@ -8,13 +8,13 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Optimize throughput and reduce latency for your AI workloads. mysql-mcp empowers you to optimize agent performance. We provide highly optimized Code Mode token efficiency, intelligent connection pooling, and deep query diagnostics. [Read the full value proposition](Home).
+> Optimize Throughput and reduce latency for your AI workloads. mysql-mcp empowers you to optimize agent performance. We provide highly optimized Code Mode token efficiency, intelligent connection pooling, and deep query diagnostics. [Read the full value proposition](Home).
 
 ---
 
 ## Optimize Connection Pooling
 
-Maximize your throughput. The `mysql2` connection pool configuration is a critical lever that directly impacts concurrent tool execution.
+Optimize Throughput. The `mysql2` connection pool configuration is a critical lever that directly impacts concurrent tool execution.
 
 ### Key Parameters
 
@@ -56,7 +56,7 @@ npx -y @neverinfamous/mysql-mcp --tool-filter "starter"
 
 ## Maximize Token and Execution Efficiency
 
-Code Mode (`mysql_execute_code`) optimizes agent operations, delivering token savings over individual tool calls while accelerating complex data pipelines.
+Code Mode (`mysql_execute_code`) optimizes agent operations, delivering token savings by reducing token usage and batching pipelines.
 
 ### Decide When to Use Individual Tools
 

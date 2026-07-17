@@ -52,8 +52,8 @@ Tool names strip prefixes and convert to camelCase. Key exceptions exist:
 | Tool Name | API Call |
 |-----------|----------|
 | `mysql_read_query`        | `mysql.core.readQuery(sql)`      |
-| `mysql_server_health`     | `mysql.admin.serverHealth()`     |
-| `mysql_check_version`     | `mysql.admin.checkVersion()`     |
+| `mysql_server_health`     | `mysql.monitoring.serverHealth()`|
+| `mysql_check_version`     | `mysql.core.checkVersion()`      |
 | `mysqlsh_version`         | `mysql.shell.version()`          |
 
 ### Use Positional Shorthand

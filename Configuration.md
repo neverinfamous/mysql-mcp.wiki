@@ -11,7 +11,7 @@
 
 ---
 
-## 🔒 Secure Your Environment
+## 🔒 Secure Your Enterprise Environment
 
 The server environment supports external configuration via environment variables (e.g., `.env` files) and explicit configuration files (e.g., `--config config.json`). While `.env` is typically used for secrets and simple variables, `--config` allows for complex JSON or YAML structured settings. Review the repository root for working templates like `.env.example`.
 
@@ -93,7 +93,7 @@ The server environment supports external configuration via environment variables
 
 ---
 
-## ⚖️ Scale HTTP Transport
+## ⚖️ Maximize Throughput
 
 Run `mysql-mcp` as an HTTP server for remote deployments instead of using stdio:
 
@@ -134,7 +134,7 @@ docker run -p 3001:3001 \
 | `--config`, `-c`          | —                       | Configuration file path (.yaml or .json)            |
 | `--dump-config`           | —                       | Dump current configuration to stdout and exit       |
 
-| `--transport`, `-t`       | —                       | Transport type: stdio, http (unified modern HTTP/SSE), sse (legacy standalone SSE) |
+| `--transport`, `-t`       | —                       | Transport type: stdio, http (unified modern HTTP/SSE), sse (backward-compatibility alias for http) |
 | `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | HTTP port for http/sse transports                   |
 | `--server-host`           | `MCP_HOST`              | Host to bind HTTP transport to (default: localhost) |
 | `--mysql`, `-m`           | —                       | MySQL connection string                             |
@@ -167,30 +167,7 @@ docker run -p 3001:3001 \
 | `--oauth-audience`        | `OAUTH_AUDIENCE`        | OAuth audience (default: mysql-mcp-client)                         |
 | `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | JWKS URI (auto-discovered)                          |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | Clock tolerance in seconds                          |
-| —                         | `MYSQL_ROUTER_URL`      | MySQL Router URL                                    |
-| —                         | `MYSQL_ROUTER_USER`     | MySQL Router user                                   |
-| —                         | `MYSQL_ROUTER_PASSWORD` | MySQL Router password                               |
-| —                         | `MYSQL_ROUTER_INSECURE` | Bypass Router TLS verification                      |
-| —                         | `PROXYSQL_HOST`         | ProxySQL host                                       |
-| —                         | `PROXYSQL_PORT`         | ProxySQL port                                       |
-| —                         | `PROXYSQL_USER`         | ProxySQL user                                       |
-| —                         | `PROXYSQL_PASSWORD`     | ProxySQL password                                   |
-| —                         | `MYSQLSH_PATH`          | Path to MySQL Shell executable                      |
-| —                         | `MYSQL_XPORT`           | MySQL X Protocol port (default 33060)               |
-| —                         | `CODEMODE_ISOLATION`    | Code mode isolation level                           |
-| —                         | `CODEMODE_TIMEOUT_MS`   | Code mode execution timeout in ms                   |
-| —                         | `METADATA_CACHE_TTL_MS` | Cache TTL for schema metadata                       |
-| —                         | `CODEMODE_MAX_RESULT_SIZE` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
-| —                         | `REDIS_URL`             | Redis connection URL (used for rate limiting)       |
-| —                         | `MCP_RATE_LIMIT_MAX`    | HTTP request limit per IP per minute (default 100)   |
-| —                         | `CODEMODE_RATE_LIMIT_MAX`| Code Mode execution limit per IP address per minute (default 60) |
-| —                         | `MCP_MAX_BODY_SIZE`     | Maximum request body size in bytes (default 1048576) |
-| —                         | `MCP_REQUEST_TIMEOUT`   | Global request timeout in ms (default 120000)        |
-| —                         | `MCP_HEADERS_TIMEOUT`   | Global headers timeout in ms (default 66000)         |
-| —                         | `MCP_KEEPALIVE_TIMEOUT` | Keep-alive timeout in ms (default 65000)             |
-| —                         | `MCP_IDLE_TIMEOUT`      | Idle session timeout in ms (default 300000)          |
-| —                         | `MCP_ABSOLUTE_TIMEOUT`  | Absolute session timeout in ms (default 3600000)     |
-| —                         | `MCP_REAPER_INTERVAL`   | Session reaper interval in ms (default 60000)        |
+
 
 ---
 
@@ -261,7 +238,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQLSH_PATH`       | -           | Path to mysqlsh executable                                     |
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 | `ALLOWED_IO_ROOTS`   | _none_         | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
-| `CODEMODE_MAX_RESULT_SIZE` | `102400 (100KB)` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
+| `CODEMODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (100KB, up to 100MB limit) |
 | `MCP_MAX_BODY_SIZE`  | `1048576`   | Maximum request body size in bytes                             |
 | `MCP_REQUEST_TIMEOUT`| `120000`    | Global request timeout in ms                                   |
 | `MCP_HEADERS_TIMEOUT`| `66000`     | Global headers timeout in ms                                   |
