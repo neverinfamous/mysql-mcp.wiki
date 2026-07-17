@@ -125,7 +125,7 @@ Our benchmarks confirm sub-millisecond overhead on critical paths:
 | Schema validation | Sub-millisecond validation | Depends on schema complexity |
 | Token estimation | Sub-millisecond estimation | Content-type-aware |
 | Code Mode sandbox init | Optimized cold start | isolated-vm cold start |
-| Logger | High-throughput | Zero work when below `minLevel` |
+| Logger | High-throughput | Zero work when below `LOG_LEVEL` |
 
 Clone the source repository and run `pnpm run bench` locally for full results on your hardware.
 

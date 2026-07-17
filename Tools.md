@@ -97,11 +97,19 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 ---
 
+## ProxySQL Operations (CLI Group: `--tool-filter proxysql`)
+
+> Manage ProxySQL configuration, query routing rules, and connection pooling metrics dynamically. (Use the `mysql_tool_index` prompt to view the full list of available ProxySQL tools).
+
+---
+
 ## Explore Related Topics
 
 - [Tool Filtering](Tool-Filtering) - Reduce tool count for IDE limits
 - [Configuration](Configuration) - MCP client configuration
 - [Database Resources](Resources) - Monitor and query resources
+
+> **💡 Pro Tip:** Use the `mysql_tool_index` prompt for dynamic discoverability of the complete, up-to-date tools and schemas.
 
 ---
 

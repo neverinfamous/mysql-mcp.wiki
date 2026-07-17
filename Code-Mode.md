@@ -10,7 +10,7 @@
 > **Significantly optimize token efficiency and minimize network latency.** Code Mode consolidates complex, multi-step operations into a single, high-performance server-side execution context. [Read the full value proposition](Home).
 
 ---
-## Accelerate Agent Workflows with High-Performance Server-Side Execution
+## Empower Agents with Comprehensive API Access
 
 Leverage Code Mode for high-efficiency operations. These require sequential execution to reduce latency. It supports conditional branching. This enables autonomous, server-side decision making.
 ---

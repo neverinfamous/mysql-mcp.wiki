@@ -168,6 +168,8 @@ If you need fine-grained control, use individual groups. Run `--help` for the co
 
 **Prominent Categories:**
 - **Query & Data (`core`, `json`, `text`)**: Foundational read/write capabilities and formatting.
+- **Code Mode (`codemode`)**: V8 sandbox for server-side execution.
+- **ProxySQL (`proxysql`)**: Manage routing rules and connection pooling.
 
 ---
 

@@ -71,7 +71,7 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 > [!NOTE]
 > Administrators should use the pre-configured Grafana dashboard for ongoing capacity planning (visualizing buffer pool stats) to reduce the need for constant manual polling.
 
-## 5. 🪙 Manage Token Budgets
+## 5. 🪙 Drive Down Operational Costs & Maximize Token Efficiency
 
 - **Cost Optimization:** Transmitting raw query results to LLMs incurs scaling limits and cost bottlenecks. Code Mode mitigates this as a high-performance processing layer. It aggregates data server-side to optimize context bloat.
 - **Default limit:** mysql-mcp enforces default limits via tool arguments (e.g., enforcing sensible default row limits on read queries) rather than a configurable global server default.

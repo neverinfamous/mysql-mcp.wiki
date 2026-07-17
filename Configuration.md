@@ -128,7 +128,7 @@ docker run -p 3001:3001 \
 
 ---
 
-## 🚩 Master CLI Flags
+## 🚩 Command Infrastructure with Precision
 
 | Option                    | Environment Variable    | Description                                         |
 | ------------------------- | ----------------------- | --------------------------------------------------- |
@@ -239,7 +239,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQLSH_PATH`       | -           | Path to mysqlsh executable                                     |
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 | `ALLOWED_IO_ROOTS`   | `-`            | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
-| `CODEMODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (100KB, up to 100MB limit) |
+| `CODEMODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (a configurable upper bound) |
 | `MCP_MAX_BODY_SIZE`  | `1048576`   | Maximum request body size in bytes                             |
 | `MCP_REQUEST_TIMEOUT`| `120000`    | Global request timeout in ms                                   |
 | `MCP_HEADERS_TIMEOUT`| `66000`     | Global headers timeout in ms                                   |

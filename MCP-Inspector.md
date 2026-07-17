@@ -30,7 +30,7 @@ npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
 ```
 
 > [!NOTE]
-> Testing the SSE Transport exposes the `/metrics` endpoint. Prometheus can scrape this endpoint. The `--metrics-export` flag (`MCP_METRICS_EXPORT`) must be explicitly enabled. It defaults to `false`.
+> Testing the SSE Transport exposes the `/metrics` endpoint. Prometheus can scrape this endpoint. The `--metrics-export` flag (`MCP_METRICS_EXPORT`) defaults to disabled and must be provided a string provider (e.g., `prometheus`) to be explicitly enabled.
 
 ---
 

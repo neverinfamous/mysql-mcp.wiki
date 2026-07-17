@@ -7,10 +7,10 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-This guide details how to deploy, manage, and troubleshoot the MySQL test ecosystem. Deploy an integrated topology. Combine InnoDB Cluster, MySQL Router, and ProxySQL. Ensure reliable AI agent behavior in rigorous scenarios.
-
 > **Value Proposition**
 > Validate enterprise architectures within a comprehensive test ecosystem. Test scalable deployments. Enforce secure isolation. Maintain robust operational oversight. [Read the full value proposition](Home).
+
+This guide details how to deploy, manage, and troubleshoot the MySQL test ecosystem. Deploy an integrated topology. Combine InnoDB Cluster, MySQL Router, and ProxySQL. Ensure reliable AI agent behavior in rigorous scenarios.
 
 > [!NOTE]
 > **Note on Datadog:** This environment natively includes `datadog-unified` alongside Prometheus and Grafana for comprehensive metrics observability and APM.

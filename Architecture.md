@@ -24,6 +24,6 @@
 - **Strict Execution Boundaries:** Enforce zero-trust security by validating parameters and query aliases at the MCP layer prior to database execution.
 - **Optimized Payload Delivery:** Manage LLM token consumption efficiently by enforcing explicit filters for high-cardinality operations.
 
-## Enforce Zero-Trust Security and Robust Validation
-- **Dual-Schema Validation Pattern**: We leverage a robust dual-schema architecture for transparent visibility and rigorous parsing. It intercepts and rejects hallucinated AI payloads. This prevents them from compromising system integrity.
+## Fortify Operations with Zero-Trust Security
+- **Standard Schema Validation Pattern**: We leverage a robust validation architecture (via Zod `.safeParse()`) for transparent visibility and rigorous parsing. It intercepts and rejects hallucinated AI payloads, preventing them from compromising system integrity.
 

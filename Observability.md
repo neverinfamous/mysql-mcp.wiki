@@ -11,7 +11,7 @@
 > **Value Proposition**
 > Gain comprehensive visibility into your automated database operations. mysql-mcp integrates natively with leading telemetry platforms like Prometheus, Grafana, and Datadog. This ensures every AI-driven action is transparent, auditable, and measurable. [Read the full value proposition](Home)
 
-Achieve deep operational visibility. The mysql-mcp server integrates natively with leading observability platforms. This empowers you with comprehensive, real-time monitoring. You can monitor both your database and the MCP server.
+
 
 ## Distinguish Telemetry Domains
 
