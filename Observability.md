@@ -82,5 +82,5 @@ To easily view and search container logs in real-time without using the CLI, the
 Below are previews of the Grafana and Datadog dashboards provided in the project's source repository:
 
 ![MySQL-MCP AI Efficiency](assets/datadog-ai-efficiency.png)
-![MySQL-MCP Token & Tool Metrics](assets/dashboard-1.png)
+![MySQL-MCP Token & Tool Metrics](assets/datadog-token-metrics.png)
 ![MySQL Laptop](assets/datadog-mysql-laptop.png)
