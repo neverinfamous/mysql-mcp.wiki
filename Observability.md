@@ -9,7 +9,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Gain visibility into your automated operations. mysql-mcp integrates with industry-leading telemetry platforms. We leverage Prometheus, Grafana, and Datadog to enable transparent and auditable AI-driven database management.** [Read the full value proposition](Home).
+> **Gain visibility into your automated operations. mysql-mcp integrates with industry-leading telemetry platforms. We leverage Prometheus, Grafana, and Datadog to enable transparent and auditable AI-driven database management.** [Read the full value proposition](Home)
 
 Achieve complete operational clarity. The mysql-mcp server integrates natively with industry-leading observability platforms—empowering you with comprehensive, real-time monitoring of both your database and the MCP server itself.
 
@@ -33,7 +33,7 @@ Supported levels:
 > [!TIP]
 > **Forensic Audit Logging**: For complete forensic JSONL logging of all queries, mutations, and Code Mode executions, configure the Audit Subsystem. See [Audit Trail](Audit-Trail) for detailed setup instructions.
 
-## SQLite SystemDb Metrics Persistence
+## Persist Metrics with SQLite SystemDb
 
 `mysql-mcp` persists deep telemetry and agent activities directly to a local `SQLite SystemDb`. This provides comprehensive forensic audit trails, long-term token usage tracking, and AI efficiency metrics out-of-the-box. The local storage guarantees that critical operational data remains accessible to the agent even if external observability pipelines are temporarily unavailable.
 
@@ -72,11 +72,11 @@ For observability, the project's source repository integrates with Datadog. This
 
 *Configuration*: The `datadog-unified` agent is configured via `docker-compose.yml` and `config/datadog-integration-configs/` in the `test-server/infrastructure` directory.
 
-## Dozzle for Logs
+## Monitor Logs with Dozzle
 
 To easily view and search container logs in real-time without using the CLI, the ecosystem includes Dozzle.
 - **Access**: When running the test infrastructure, Dozzle is available at `http://localhost:8081`.
 
-## Dashboard Previews
+## Review Dashboard Previews
 
 Below are previews of the Grafana and Datadog dashboards provided in the project's source repository:

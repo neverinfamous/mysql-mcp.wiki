@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Establish strict zero-trust boundaries with standardized schema validation. [Read the full value proposition](Home).
+> Enforce strict execution boundaries with rigorous schema validation, ensuring secure isolation and predictable data operations at scale. [Read the full value proposition](Home).
 
 ## 🛡️ Robust Schema Validation
 

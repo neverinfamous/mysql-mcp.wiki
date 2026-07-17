@@ -38,6 +38,8 @@
 | `mysql_router_pool_status` | Connection pool statistics | `poolName` |
 
 ⚠️ = Requires InnoDB Cluster. Note: `mysql_router_pool_status` instead requires router connection pool configuration; it does not require an InnoDB Cluster.
+
+**Note:** All Router tools operate safely under the `read` OAuth scope.
 ---
 ## Enforce Secure Authentication
 
@@ -153,7 +155,7 @@ If you only want Router tools (e.g., for a dedicated monitoring agent):
 ```
 This exposes only the Router management tools.
 ---
-## Troubleshoot Issues
+## Troubleshoot Operational Issues
 
 ### Resolve "fetch failed" Error
 
@@ -193,6 +195,6 @@ mysqlsh --uri cluster_admin:password@localhost:3307 --js \
 ---
 ## Explore Related Topics
 
-* [Tools](Tools) - Complete tool list
-* [Tool Filtering](Tool-Filtering) - Custom tool filtering
-* [Configuration](Configuration) - General configuration
+- [Tools](Tools) - Complete tool list
+- [Tool Filtering](Tool-Filtering) - Custom tool filtering
+- [Configuration](Configuration) - General configuration

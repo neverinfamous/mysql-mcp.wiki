@@ -63,7 +63,7 @@ npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
 ```
 
 ---
-## Export Your Configuration
+## Streamline Configuration Export
 
 The Inspector UI provides buttons to export your server configuration:
 - **Server Entry** — Copy a single server config for your `mcp.json`
@@ -71,7 +71,7 @@ The Inspector UI provides buttons to export your server configuration:
 
 This makes configuring clients like Cursor or Claude Desktop easy.
 ---
-## Run with Docker
+## Deploy with Docker
 
 ```bash
 # Start Inspector in Docker
@@ -87,8 +87,8 @@ docker run --rm -p 5173:5173 ghcr.io/modelcontextprotocol/inspector:latest
 ---
 ## Explore Related Topics
 
-* [Tools](Tools) - Complete tool list
-* [Code Mode](Code-Mode) - Code Mode documentation
+- [Tools](Tools) - Complete tool list
+- [Code Mode](Code-Mode) - Code Mode documentation
 
 ### Build from Source (Advanced)
 

@@ -222,7 +222,8 @@ MYSQL_DATABASE=production
 |----------|----------------------|---------|-------------|
 | `--transport`, `-t` | `-` | `stdio` | Transport type (`stdio`, `http`, or `sse`) |
 | `--port`, `-p` | `MYSQLMCP_PORT`, `PORT` | `3001` | HTTP server port |
-| `--server-host` | `MCP_HOST` | `localhost` | Host to bind HTTP transport to |
+| `--server-host` | `MCP_HOST` | `localhost` | Host to bind HTTP transport to (Alias: HOST) |
+| `--mysql`, `-m` | `-` | `-` | MySQL connection string |
 | `--auth-token` | `MCP_AUTH_TOKEN` | `-` | Simple bearer token for HTTP auth |
 | `--stateless` | `-` | `false` | Stateless HTTP mode (no sessions, no SSE) |
 | `--trust-proxy` | `TRUST_PROXY` | `false` | Trust X-Forwarded-For for client IP |

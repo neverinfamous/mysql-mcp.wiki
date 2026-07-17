@@ -120,6 +120,7 @@ docker run -p 3001:3001 \
 - Multiple AI clients connecting to one database
 - Enabling OAuth authentication
 - Running as a standalone network service
+- Serverless/stateless deployments (--stateless)
 
 > [!TIP]
 > Most users should use stdio mode for local development. See [HTTP Transport](HTTP-Transport) for HTTP deployment details.
@@ -237,7 +238,7 @@ For security, use environment variables instead of connection strings:
 | `PROXYSQL_PASSWORD`  | -           | ProxySQL admin password                                        |
 | `MYSQLSH_PATH`       | -           | Path to mysqlsh executable                                     |
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
-| `ALLOWED_IO_ROOTS`   | _none_         | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
+| `ALLOWED_IO_ROOTS`   | `-`            | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
 | `CODEMODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (100KB, up to 100MB limit) |
 | `MCP_MAX_BODY_SIZE`  | `1048576`   | Maximum request body size in bytes                             |
 | `MCP_REQUEST_TIMEOUT`| `120000`    | Global request timeout in ms                                   |

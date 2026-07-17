@@ -163,7 +163,7 @@ Use presets to load relevant tools for specific tasks. Direct your agent to use 
 
 ## 🗂️ Available Tool Groups
 
-If you need fine-grained control, use individual groups. Run `--help` or the `mysql_tool_index` prompt for the complete current mapping.
+If you need fine-grained control, use individual groups. Run `--help` for the complete current mapping. Note that the `mysql_tool_index` prompt indexes *tools* only, not tool groups.
 
 **Prominent Categories:**
 - **Query & Data (`core`, `json`, `text`)**: Foundational read/write capabilities and formatting.

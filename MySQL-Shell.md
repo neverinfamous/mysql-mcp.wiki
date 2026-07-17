@@ -11,7 +11,7 @@
 > **Seamlessly orchestrate parallel imports, comprehensive instance dumps, and robust script execution at enterprise scale.** [Read the full value proposition](Home).
 
 ---
-## Enterprise Prerequisites
+## Verify Enterprise Prerequisites
 
 - MySQL Shell binary accessible (in PATH or via environment variable)
 - **Version Compatibility**: MySQL Shell version should match your MySQL Server version.
@@ -81,7 +81,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 > [!WARNING]
 > **MySQL Shell commands execute as subprocesses.** Ensure proper file permissions. Configure `--allowed-io-roots` to permit sandbox access.
 ---
-## Integrate the Server
+## Integrate Server Configuration
 ```json
 {
   "mcpServers": {
@@ -90,10 +90,14 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
       "args": [
         "-y",
         "@neverinfamous/mysql-mcp",
-        "--transport", "stdio",
-        "--mysql", "mysql://user:password@localhost:3306/database",
-        "--allowed-io-roots", "C:/temp",
-        "--allowed-io-roots", "/tmp"
+        "--transport",
+        "stdio",
+        "--mysql",
+        "mysql://user:password@localhost:3306/database",
+        "--allowed-io-roots",
+        "C:/temp",
+        "--allowed-io-roots",
+        "/tmp"
       ],
       "env": {
         "MYSQLSH_PATH": "mysqlsh"
@@ -110,8 +114,10 @@ If you only want MySQL Shell tools (e.g., for a dedicated migration agent):
 ```json
 {
   "args": [
-    "--transport", "stdio",
-    "--tool-filter", "shell"
+    "--transport",
+    "stdio",
+    "--tool-filter",
+    "shell"
   ]
 }
 ```
@@ -119,9 +125,9 @@ This exposes only the MySQL Shell management tools.
 ---
 ## Explore Related Topics
 
-* [Tools](Tools) - Complete tool list
-* [Tool Filtering](Tool-Filtering) - Custom tool filtering
-* [Configuration](Configuration) - MCP client configuration
+- [Tools](Tools) - Complete tool list
+- [Tool Filtering](Tool-Filtering) - Custom tool filtering
+- [Configuration](Configuration) - General configuration
 
 ## Ensure Safe Parsing
 

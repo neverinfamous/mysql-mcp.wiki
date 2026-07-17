@@ -8,11 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Optimize your database architecture with fleet-scale routing. The MCP natively integrates with ProxySQL, delivering dynamic traffic management, connection pooling, and analytical insights. Empower your AI agents to manage complex workloads efficiently. [Read the full value proposition](Home).
+> Optimize your database architecture with fleet-scale routing. The MCP natively integrates with ProxySQL, delivering dynamic traffic management, connection pooling, and analytical insights. Empower your AI agents to manage complex workloads efficiently. [Read the full value proposition](Home)
 
 ---
 
-## ✅ Check Prerequisites
+## Verify Prerequisites
 
 - **ProxySQL** with admin interface enabled
 - Admin interface credentials (default: admin/admin on port 6032)
@@ -20,7 +20,7 @@
 
 ---
 
-## 🛠️ Browse ProxySQL Tools
+## Browse ProxySQL Tools
 
 The server provides a suite of tools for ProxySQL management. Direct users to the CLI `--help` or the `mysql_tool_index` prompt for the complete current list.
 
@@ -32,9 +32,9 @@ The server provides a suite of tools for ProxySQL management. Direct users to th
 💡 **All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 ---
 
-## 🔒 Secure Admin Access
+## Secure Admin Access
 
-### ⚙️ Configure Default Admin Interface
+### Configure Default Admin Interface
 
 ProxySQL enables the admin interface by default on port 6032. Connect using:
 
@@ -46,7 +46,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ---
 
-## 📝 Configure Your Environment
+## Configure Your Environment
 
 | Variable            | Default     | Description                                      |
 | ------------------- | ----------- | ------------------------------------------------ |
@@ -60,7 +60,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ---
 
-## 🔗 Integrate MCP Configuration
+## Integrate MCP Configuration
 
 ```json
 {
@@ -91,7 +91,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ---
 
-## 🛡️ Isolate Your Workloads
+## Isolate Your Workloads
 
 If you only want ProxySQL tools:
 
@@ -110,7 +110,7 @@ This exposes only the ProxySQL tools.
 
 ---
 
-## 🌐 Explore Related Topics
+## Explore Related Topics
 
 - [Tools](Tools) - Complete tool list
 - [Tool Filtering](Tool-Filtering) - Custom tool filtering

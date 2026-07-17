@@ -48,6 +48,8 @@ export MYSQL_DATABASE=db
 npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots "/tmp"
 ```
 
+> **Note:** The `--mysql` URI string is supported in addition to environment variables.
+
 ---
 
 ## Configure Authorization Parameters
@@ -84,7 +86,7 @@ Fine-grained access with pattern scopes:
 
 ## Implement Keycloak Identity Brokering
 
-### Prerequisites
+### Verify Prerequisites
 
 Download Keycloak from [keycloak.org](https://www.keycloak.org/downloads) and extract it.
 
@@ -148,6 +150,6 @@ mysql-mcp implements:
 
 ## Explore Related Topics
 
-* [Configuration](Configuration) - General server configuration
-* [Tool Filtering](Tool-Filtering) - Control which tools are exposed
-* [Tools](Tools) - Complete tool documentation
+- [Tools](Tools) - Complete tool list
+- [Tool Filtering](Tool-Filtering) - Custom tool filtering
+- [Configuration](Configuration) - General configuration

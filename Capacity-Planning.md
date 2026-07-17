@@ -39,13 +39,13 @@ AI agents rapidly modify data. This causes InnoDB tables to accumulate fragmenta
 InnoDB does not automatically reclaim disk space from deleted rows. `OPTIMIZE TABLE` rebuilds tables and indexes. This defragments the data file.
 
 - **When to use:** After large bulk deletes, archival operations, or significant churn.
-- **How:** Use the `mysql_write_query` tool, or execute `mysql.admin.optimizeTable()` via Code Mode.
+- **How:** Use the `mysql_write_query` tool to execute `OPTIMIZE TABLE`.
 - **Note:** `OPTIMIZE TABLE` locks the table. It remains I/O-intensive. Schedule this during low-traffic windows.
 
 ### `ANALYZE TABLE`
 
 - **When to use:** After bulk loads that change data distribution significantly. Stale statistics cause the query optimizer to choose suboptimal indexes.
-- **How:** Use the `mysql_write_query` tool, or execute `mysql.admin.analyzeTable()` via Code Mode.
+- **How:** Use the `mysql_write_query` tool to execute `ANALYZE TABLE`.
 - **Note:** For MySQL, consider using histogram statistics (`ANALYZE TABLE ... UPDATE HISTOGRAM ON ...`) for columns with skewed distributions.
 
 ### Partitioned Tables
@@ -58,9 +58,9 @@ Consider range partitioning for exceptionally large tables or time-series segmen
 
 The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impacts query performance and supports enterprise-scale AI data operations.
 
-- **Monitoring:** Use `mysql_buffer_pool_stats` to inspect hit rates, dirty page ratios, and free buffer counts.
+- **Monitoring:** Use `mysql_read_query` to query performance metrics and inspect hit rates, dirty page ratios, and free buffer counts.
 - **Sizing rule of thumb:** Set `innodb_buffer_pool_size` to 70–80% of available RAM on a dedicated MySQL server.
-- **Hit rate target:** A hit rate below 99% indicates a pool too small for the working set. Use `mysql_buffer_pool_stats` to review this metric.
+- **Hit rate target:** A hit rate below 99% indicates a pool too small for the working set. Use `mysql_read_query` to review this metric.
 
 > [!NOTE]
 > Administrators should use the pre-configured Grafana dashboard for ongoing capacity planning (visualizing buffer pool stats) to reduce the need for constant manual polling.
