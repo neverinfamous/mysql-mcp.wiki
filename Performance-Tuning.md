@@ -21,7 +21,7 @@ Optimize Throughput. The `mysql2` connection pool configuration is a critical le
 | Parameter | Default | CLI | Environment Variable | Effect |
 | --- | --- | --- | --- | --- |
 | `connectionLimit` | 10 | `--pool-size` | `MYSQL_POOL_SIZE` | Max simultaneous connections |
-| `acquireTimeout` | configurable connection timeout | `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | How long to wait for a free connection |
+| `acquireTimeout` | 10000 | `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | How long to wait for a free connection |
 | `queueLimit` | 0 (∞) | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | Max requests waiting in queue |
 
 ### Guidance
@@ -91,7 +91,7 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 ### Follow the Workflow
 
 1. **Identify slow queries** via `mysql_slow_queries`.
-2. **Analyze the plan** with the `mysql_explain` tool for actual execution metrics.
+2. **Analyze the plan** with the `mysql_explain_analyze` tool for actual execution metrics.
 3. **Check for index usage** with `mysql_index_usage` and `mysql_table_stats`.
 4. **Verify improvements** by re-running `mysql_explain` after adding indexes.
 

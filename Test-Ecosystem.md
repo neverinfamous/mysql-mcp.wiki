@@ -63,10 +63,10 @@ This test ecosystem includes only the necessary components to validate the `mysq
 │            │   Port: 9090     │           │  Port: 3001  │  │  Port: 8081  │ │
 │            └──────────────────┘           └──────────────┘  └──────────────┘ │
 │                                                                              │
-│            ┌──────────────────┐                                              │
-│            │      Dozzle      │                                              │
-│            │    Port: 8080    │                                              │
-│            └──────────────────┘                                              │
+│            ┌──────────────────┐           ┌──────────────┐                   │
+│            │      Dozzle      │           │   Datadog    │                   │
+│            │    Port: 8080    │           │  Port: 8126  │                   │
+│            └──────────────────┘           └──────────────┘                   │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -117,6 +117,7 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 | Prometheus | `http://localhost:9090` |
 | Grafana | `http://localhost:3001` (admin/admin) |
 | Dozzle (Logs) | `http://localhost:8080` |
+| Datadog | `localhost:8126` |
 | Adminer (DB UI) | `http://localhost:8081` (Server: `mysql-node1` (uses internal Docker network port 3306), User: `root`, Pass: `root`) |
 | ProxySQL Admin | `localhost:6032` |
 | ProxySQL Data | `localhost:6033` |

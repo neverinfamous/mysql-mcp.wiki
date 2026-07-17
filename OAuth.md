@@ -69,7 +69,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 | `write` | Data modification | core, transactions, docstore |
 | `admin` | Administrative operations | admin, backup, roles, codemode |
 
-**Note:** Code Mode (`mysql_execute_code`) and the `mysqlsh_run_script` tool both operate under standard execution boundaries and require the `admin` scope.
+**Note:** The table mapping scopes to tool groups above is illustrative, as it omits major meta-groups (e.g., `vector`, `spatial`, `proxysql`, etc.). Code Mode (`mysql_execute_code`) and the `mysqlsh_run_script` tool both operate under standard execution boundaries and require the `admin` scope.
 
 ### Pattern Scopes
 

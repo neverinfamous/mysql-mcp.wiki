@@ -10,7 +10,7 @@
 > [!TIP]
 > Set `--pool-size` to 2× the expected concurrent AI tool calls. For a single-agent setup, the default of 10 provides ample headroom.
 
-## 3. ⚡ Cache Schemas Real-Time
+## 2. ⚡ Cache Schemas Real-Time
 
 The server caches schema metadata in memory. This reduces redundant `INFORMATION_SCHEMA` queries.
 
@@ -30,7 +30,7 @@ The server caches schema metadata in memory. This reduces redundant `INFORMATION
 export METADATA_CACHE_TTL_MS=300000
 ```
 
-## 4. 🏥 Automate Database Healing
+## 3. 🏥 Automate Database Healing
 
 AI agents rapidly modify data. This causes InnoDB tables to accumulate fragmentation. It also creates stale optimizer statistics.
 
@@ -54,7 +54,7 @@ Consider range partitioning for exceptionally large tables or time-series segmen
 - Partition pruning reduces scan scope for time-bounded queries.
 - `ALTER TABLE ... DROP PARTITION` is instant compared to `DELETE FROM ... WHERE date < X`.
 
-## 5. 🚀 Maximize Buffer Pool
+## 4. 🚀 Maximize Buffer Pool
 
 The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impacts query performance and supports enterprise-scale AI data operations.
 
@@ -65,7 +65,7 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 > [!NOTE]
 > Administrators should use the pre-configured Grafana dashboard for ongoing capacity planning (visualizing buffer pool stats) to reduce the need for constant manual polling.
 
-## 6. 🪙 Manage Token Budgets
+## 5. 🪙 Manage Token Budgets
 
 - **Cost Optimization and Context Efficiency:** Passing raw results directly to an LLM context window creates immediate scaling and cost bottlenecks. Code Mode acts as an intelligent processing layer, optimizing context bloat by aggregating data server-side.
 - **Default limit:** mysql-mcp enforces default limits via tool arguments (e.g., enforcing sensible default row limits on read queries) rather than a configurable global server default.

@@ -7,11 +7,11 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Ensure zero-compromise compliance and crystal-clear system visibility. Elevate your database operations with comprehensive, reliable audit trails. We meticulously capture every critical action.** [Read the full value proposition](Home).
+> **Maintain rigorous compliance and comprehensive system visibility. Secure your database operations with reliable audit trails that systematically capture critical actions.** [Read the full value proposition](Home).
 
 ## ⚙️ Configuration & Compliance Enforcement
 
-Support data governance and compliance. Activate monitoring to capture pre-mutation snapshots and maintain system visibility.
+Establish strong data governance and regulatory compliance. Enable detailed monitoring to capture pre-mutation snapshots and maintain complete operational visibility.
 
 Configure by passing the following flags during server initialization:
 

@@ -7,12 +7,12 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Improve token efficiency and reduce network latency.** Code Mode condenses complex, multi-step operations into a single, high-performance server-side execution context. [Read the full value proposition](Home).
+> **Optimize token efficiency and minimize network latency.** Code Mode consolidates complex, multi-step operations into a single, high-performance server-side execution context. [Read the full value proposition](Home).
 
 ---
 ## Accelerate Agent Workflows
 
-Prefer Code Mode for high-efficiency operations that demand: Sequential Execution (drastically reducing round-trip latency by batching tool calls), and Conditional Branching (enabling autonomous on-server decision making).
+Leverage Code Mode for high-efficiency operations requiring sequential execution (significantly reducing round-trip latency) and conditional branching (enabling autonomous, server-side decision making).
 ---
 
 ## ⚡ Minimize Network Latency & Accelerate Decisions

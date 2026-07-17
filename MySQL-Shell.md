@@ -24,18 +24,16 @@
 
 | Tool | Description | Parameters |
 |------|-------------|------------|
-| `mysqlsh_version` | Get MySQL Shell version and installation status | `summary`, `limit`, `compact` |
-| `mysqlsh_check_upgrade` | Check server upgrade compatibility | `targetVersion`, `summary`, `limit`, `compact` |
-| `mysqlsh_export_table` | Export table to file (CSV, TSV) | `schema`, `table`, `file`, `summary`, `limit`, `compact` |
-| `mysqlsh_import_table` | Parallel table import from file. | `file`, `schema`, `table`, `updateServerSettings`, `summary`, `limit`, `compact` |
-| `mysqlsh_import_json` | Import JSON documents to collection or table | `file`, `schema`, `collection`, `summary`, `limit`, `compact` |
-| `mysqlsh_dump_instance` | Dump entire MySQL instance | `outputDir`, `ddlOnly`, `summary`, `limit`, `compact` |
-| `mysqlsh_dump_schemas` | Dump selected schemas. `ddlOnly` dumps only DDL | `schemas`, `outputDir`, `ddlOnly`, `summary`, `limit`, `compact` |
-| `mysqlsh_dump_tables` | Dump specific tables. `all` controls trigger inclusion | `schema`, `tables`, `outputDir`, `all`, `summary`, `limit`, `compact` |
-| `mysqlsh_load_dump` | Load MySQL Shell dump. | `dumpDir`, `updateServerSettings`, `summary`, `limit`, `compact` |
-| `mysqlsh_run_script` | Execute JS/Python/SQL script via MySQL Shell | `code`, `language`, `summary`, `limit`, `compact` |
-
-💡 **All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
+| `mysqlsh_version` | Get MySQL Shell version and installation status | - |
+| `mysqlsh_check_upgrade` | Check server upgrade compatibility | `targetVersion` |
+| `mysqlsh_export_table` | Export table to file (CSV, TSV) | `schema`, `table`, `file` |
+| `mysqlsh_import_table` | Parallel table import from file. | `file`, `schema`, `table`, `updateServerSettings` |
+| `mysqlsh_import_json` | Import JSON documents to collection or table | `file`, `schema`, `collection` |
+| `mysqlsh_dump_instance` | Dump entire MySQL instance | `outputDir` |
+| `mysqlsh_dump_schemas` | Dump selected schemas. `ddlOnly` dumps only DDL | `schemas`, `outputDir`, `ddlOnly` |
+| `mysqlsh_dump_tables` | Dump specific tables. `all` controls trigger inclusion | `schema`, `tables`, `outputDir`, `all` |
+| `mysqlsh_load_dump` | Load MySQL Shell dump. | `dumpDir`, `updateServerSettings` |
+| `mysqlsh_run_script` | Execute JS/Python/SQL script via MySQL Shell | `code`, `language` |
 ---
 ## Validate Pre-flight Operational Requirements
 
@@ -129,4 +127,4 @@ This exposes only the MySQL Shell management tools.
 
 ## Ensure Safe Parsing
 
-The `mysqlsh_*` tools use Zod for robust input validation, which supports the Standard Schema specification. Using `.safeParse()` improves error handling for unexpected parameters. Semantic validation still depends on the database engine.
+The `mysqlsh_*` tools use Zod for robust input validation. You can use Zod's native `.safeParse()` method to safely handle unexpected parameters, or integrate using the Standard Schema specification via the `~standard` interface for broader interoperability. Semantic validation still depends on the database engine.

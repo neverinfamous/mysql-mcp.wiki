@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Establish unyielding zero-trust boundaries with standardized schema validation. [Read the full value proposition](Home).
+> Establish strict zero-trust boundaries with standardized schema validation. [Read the full value proposition](Home).
 
 ## 🛡️ Robust Schema Validation
 
@@ -24,7 +24,7 @@ These schemas are strictly enforced at the MCP boundary for secure integrations:
 3. **Sandboxed File Operations**: File interactions are bounded using `ALLOWED_IO_ROOTS`. This prevents directory traversal and ensures isolated, secure execution.
 4. **Safe Parsing & Interoperability**: Tools use strict standard schema validation libraries for safe parsing. This supports aliases and type coercion while preserving JSON Schema compatibility.
 5. **Static Schemas**: All schemas must be defined statically as constants at the module level.
-6. **Resilient Environment Validation**: Strictly validates all `process.env` configurations at startup using strict standard schema validation libraries to proactively prevent runtime misconfigurations and ensure consistent deployments.
+6. **Resilient Environment Validation**: Strictly validates all `process.env` configurations at startup using standard schema validation libraries to proactively prevent runtime misconfigurations and ensure consistent deployments.
 7. **Distributed Rate Limiting**: HTTP requests and Code Mode executions are strictly rate limited, with automatic Redis synchronization and in-memory fallbacks.
 
 ## 🔗 Seamless, Type-Safe Integrations
