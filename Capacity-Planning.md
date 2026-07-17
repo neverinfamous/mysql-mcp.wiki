@@ -1,7 +1,7 @@
 # Scale Enterprise Workloads
 
 > **Value Proposition**
-> **Achieve robust scale and reliable multi-agent concurrency with high-performance connection pooling, intelligent schema caching, and precision-optimized payloads.** [Read the full value proposition](Home).
+> **Achieve robust scale and reliable multi-agent concurrency. We provide high-performance connection pooling, intelligent schema caching, and precision-optimized payloads.** [Read the full value proposition](Home).
 
 ## 1. 🛜 Optimize High-Throughput Connection Pooling
 

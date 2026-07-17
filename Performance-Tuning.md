@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Maximize throughput and reduce latency for your AI workloads. mysql-mcp empowers you to optimize agent performance through aggressive Code Mode token efficiency, intelligent connection pooling, and deep query diagnostics.** [Read the full value proposition](Home).
+> **Maximize throughput and reduce latency for your AI workloads. mysql-mcp empowers you to optimize agent performance. We provide aggressive Code Mode token efficiency, intelligent connection pooling, and deep query diagnostics.** [Read the full value proposition](Home).
 
 ---
 

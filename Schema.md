@@ -22,7 +22,7 @@ These schemas are strictly enforced at the MCP boundary for secure integrations:
 1. **Strict Error Responses**: Failing tools return a structured `MySQLMcpError` object. This empowers autonomous workflows to recover gracefully from failures.
 2. **Deterministic Table Queries**: Table queries return `{ exists: false, table: string }` for missing tables. This enables graceful fallback handling in AI workflows.
 3. **Sandboxed File Operations**: File interactions are bounded using `ALLOWED_IO_ROOTS`. This prevents directory traversal and ensures isolated, secure execution.
-4. **Standard Schema Interoperability**: Tools use Zod's Standard Schema implementation. This supports aliases and type coercion while preserving JSON Schema compatibility.
+4. **Safe Parsing & Interoperability**: Tools use Zod's Standard Schema implementation for safe parsing. This supports aliases and type coercion while preserving JSON Schema compatibility.
 5. **Static Schemas**: All schemas must be defined statically as constants at the module level.
 6. **Resilient Environment Validation**: Strictly validates all `process.env` configurations at startup using Zod to proactively prevent runtime misconfigurations and ensure consistent deployments.
 7. **Distributed Rate Limiting**: HTTP requests and Code Mode executions are strictly rate limited, with automatic Redis synchronization and in-memory fallbacks.

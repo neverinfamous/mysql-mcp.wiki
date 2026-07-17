@@ -93,11 +93,11 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
 
 | Prefix | Target | Example | Effect |
 |--------|--------|---------|--------|
-| `+` (or none) | Preset | `starter` | **Whitelist Mode:** Enable ONLY this preset |
+| `+` (or none) | Preset | `starter` | **Base Preset:** Enable ONLY this preset as the foundation |
 | (none) | Tool | `mysql_read_query` | **Whitelist Mode:** Enable ONLY this tool |
 | `-` | Group | `-admin` | Disable tools in that specific group |
 | (none) | Group | `spatial` | **Strict Whitelist:** Enable ONLY tools in this group (when used in isolation) |
-| `+` | Group | `+spatial` | **Additive:** Add tools from this group to existing selection |
+| `+` | Group | `+spatial` | **Additive Inclusion:** Append tools from this group to the active selection |
 | `-` | Tool | `-mysql_drop_table` | Disable one specific tool |
 | `+` | Tool | `+mysql_explain` | Enable one specific tool |
 

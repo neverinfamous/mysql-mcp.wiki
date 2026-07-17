@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate-Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> Establish a secure, enterprise-grade foundation for your AI-driven data infrastructure. The `mysql-mcp` server delivers robust capabilities including native OAuth integration, high-performance sandboxed Code Mode execution, distributed rate limiting, and strict execution boundaries to safely scale your autonomous agent operations. [Read the full value proposition](Home).
+> Establish a secure, enterprise-grade foundation for your AI-driven data infrastructure. The `mysql-mcp` server delivers native OAuth integration and sandboxed Code Mode execution. We enforce distributed rate limiting and strict execution boundaries to safely scale your autonomous agent operations. [Read the full value proposition](Home).
 
 ---
 

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Accelerate complex enterprise data migrations. mysql-mcp deeply integrates MySQL Shell directly into your AI-driven workflow, enabling parallel imports, rapid instance dumps, and robust script execution.** [Read the full value proposition](Home).
+> **Accelerate complex enterprise data migrations. mysql-mcp deeply integrates MySQL Shell directly into your AI-driven workflow. We enable parallel imports, rapid instance dumps, and robust script execution.** [Read the full value proposition](Home).
 
 ---
 ## Enterprise Prerequisites

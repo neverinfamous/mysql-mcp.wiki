@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Accelerate workflow development and testing. mysql-mcp integrates flawlessly with the MCP Inspector, providing a powerful graphical interface to rapidly validate configurations, verify tool responses, and ensure total system reliability.** [Read the full value proposition](Home).
+> **Accelerate workflow development and testing. mysql-mcp integrates flawlessly with the MCP Inspector. Use this powerful graphical interface to rapidly validate configurations and verify tool responses. It ensures total system reliability.** [Read the full value proposition](Home).
 
 ---
 ## Accelerate Your Validation Workflow

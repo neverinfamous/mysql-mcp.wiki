@@ -12,11 +12,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Empower your enterprise architecture with highly scalable, secure remote deployments. The HTTP transport provides zero-trust OAuth authentication and high-throughput connection pooling, purposefully engineered to drive multi-agent concurrency and mission-critical workloads.** [Read the full value proposition](Home).
+> **Empower your enterprise architecture with highly scalable, secure remote deployments. The HTTP transport provides zero-trust OAuth authentication and high-throughput connection pooling. It is purposefully engineered to drive multi-agent concurrency and mission-critical workloads.** [Read the full value proposition](Home).
 
 
 ---
-## Architecting Your Deployment: Stdio vs. HTTP Transport
+## Architect Your Deployment: Stdio vs. HTTP Transport
 
 > [!NOTE]
 > `--transport http` and `--transport sse` are functionally identical in mysql-mcp. The `sse` alias is maintained for backwards compatibility with earlier MCP specifications.
