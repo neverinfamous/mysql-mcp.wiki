@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Instantly initialize enterprise automation workflows with a comprehensive library of context-aware prompts. Streamline complex database operations and empower your AI agents to execute tasks with enhanced precision, reliability, and unprecedented speed.
+> Initialize automation workflows with a library of context-aware prompts. Streamline database operations and empower your AI agents to execute tasks with precision and reliability.
 
 ---
 

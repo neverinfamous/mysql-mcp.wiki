@@ -72,7 +72,7 @@ Minimize token overhead, safely execute multi-step operations via sandboxed Code
 
 ## Understand the Architecture
 
-`mysql-mcp` is designed as a secure, enterprise-grade middleware layer bridging AI agents and MySQL infrastructure. It enforces strict data boundaries, provides distributed rate limiting, and supports high-throughput connection pooling. With multi-transport capabilities (STDIO, modern HTTP, and legacy SSE) and native OAuth support, it integrates seamlessly into both local development environments and complex cloud-native architectures, ensuring secure, autonomous database operations at scale.
+`mysql-mcp` is designed as a secure, enterprise-grade middleware layer bridging AI agents and MySQL infrastructure. It enforces strict data boundaries, provides distributed rate limiting, and supports high-throughput connection pooling. With multi-transport capabilities (STDIO, HTTP, and SSE) and native OAuth support, it integrates seamlessly into both local development environments and complex cloud-native architectures, ensuring secure, autonomous database operations at scale.
 
 ## Explore Tool Categories
 

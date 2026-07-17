@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Optimize AI agent efficiency and dramatically reduce token overhead through intelligent, context-aware tool filtering. [Read the full value proposition](Home).
+> Optimize AI agent efficiency and reduce token overhead through context-aware tool filtering. [Read the full value proposition](Home).
 
 ---
 
