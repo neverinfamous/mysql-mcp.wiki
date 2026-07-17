@@ -11,7 +11,7 @@
 
 ---
 
-## 🔒 Secure Your Enterprise Environment
+## 🔒 Secure Your Environment
 
 The server environment supports external configuration via environment variables (e.g., `.env` files) and explicit configuration files (e.g., `--config config.json`). While `.env` is typically used for secrets and simple variables, `--config` allows for complex JSON or YAML structured settings. Review the repository root for working templates like `.env.example`.
 
@@ -78,7 +78,7 @@ The server environment supports external configuration via environment variables
         "MYSQL_PASSWORD=password",
         "-e",
         "MYSQL_DATABASE=database",
-        "docker.io/writenotenow/mysql-mcp:latest",
+        "writenotenow/mysql-mcp:latest",
         "--transport",
         "stdio"
       ]
@@ -107,7 +107,7 @@ docker run -p 3001:3001 \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
-  docker.io/writenotenow/mysql-mcp:latest \
+  writenotenow/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3001 \
@@ -194,7 +194,7 @@ docker run -p 3001:3001 \
 
 ---
 
-## 🔐 Configure Secure Variables
+## 🔐 Secure Variables
 
 For security, use environment variables instead of connection strings:
 
@@ -293,7 +293,7 @@ For security, use environment variables instead of connection strings:
 
 
 
-### Optimize Core Performance Variables
+### Core Performance Variables
 
 Optimize your server by tuning these core parameters.
 
@@ -323,7 +323,7 @@ Many tools support optional parameters to reduce response size and token usage:
 
 ---
 
-## 🔌 Connect Databases Instantly
+## 🔌 Connect Databases
 
 ### 🖥️ Local MySQL (Installed on Your Machine)
 
@@ -415,7 +415,7 @@ When deploying via the repository's `docker-compose.yml`, Prometheus and Grafana
 
 ---
 
-## 🏊 Optimize Connection Pooling
+## 🏊 Connection Pooling
 
 MySQL benefits from connection pooling. Configure via environment variables:
 

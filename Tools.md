@@ -7,10 +7,22 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> Empower your AI agents with a schema-enforced suite of MySQL tools. Manage core CRUD operations and administrative tasks. Our toolset is secured with distributed rate limiting and isolation boundaries. [Read the full value proposition](Home).
+> Provide your AI agents with a schema-enforced suite of MySQL tools. Safely manage core CRUD operations and administrative tasks within secure isolation boundaries. [Read the full value proposition](Home).
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads via optional `summary`, `limit`, and `compact` parameters where applicable.
 
+
+---
+
+## Curated Presets
+
+Tool filters can use convenient presets to unlock specific groups of tools instantly. 
+
+| Preset | Tool Groups Unlocked |
+|---|---|
+| `starter` | `core`, `json`, `text`, `codemode` |
+| `dba-monitor` | `performance`, `monitoring`, `sysschema`, `optimization`, `codemode` |
+| `ai-search` | `text`, `fulltext`, `vector`, `codemode` |
 
 ---
 
@@ -477,7 +489,7 @@
 
 ## Code Mode Sandbox (CLI Group: `--tool-filter codemode`)
 
-> Execute JavaScript in a native isolated-vm V8 instance with access to all MySQL tools. Read [Code Mode](Code-Mode) for API documentation.
+> Execute JavaScript in a native isolated-vm V8 instance with access to MySQL tools. Note: Code Mode operations are securely bound by your outer `--tool-filter` rules, meaning it cannot execute tools that have been explicitly filtered out. Read [Code Mode](Code-Mode) for API documentation.
 
 | Tool                 | Description                                                                       |
 | -------------------- | --------------------------------------------------------------------------------- |

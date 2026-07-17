@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Secure your AI operations with strict boundary controls and standardized schema validation, improving overall security and data integrity. [Read the full value proposition](Home).
+> Enforce rigorous zero-trust boundary controls and standardized schema validation to ensure data integrity and maximize the security of your AI operations. [Read the full value proposition](Home).
 
 ## 🛡️ Robust Schema Validation
 

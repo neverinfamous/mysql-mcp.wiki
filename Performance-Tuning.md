@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Optimize throughput and reduce latency for your AI workloads. mysql-mcp empowers you to optimize agent performance. We provide aggressive Code Mode token efficiency, intelligent connection pooling, and deep query diagnostics. [Read the full value proposition](Home).
+> Optimize throughput and reduce latency for your AI workloads. mysql-mcp empowers you to optimize agent performance. We provide highly optimized Code Mode token efficiency, intelligent connection pooling, and deep query diagnostics. [Read the full value proposition](Home).
 
 ---
 
@@ -100,12 +100,12 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 | Setting | Recommendation | Tool to Monitor |
 | --- | --- | --- |
 | `innodb_buffer_pool_size` | 70–80% of available RAM on dedicated servers | `mysql_buffer_pool_stats` |
-| `innodb_flush_log_at_trx_commit` | `1` for durability, `2` for throughput (risk: 1s data loss on crash) | `mysql_read_query` |
-| `innodb_log_file_size` | Large enough to hold 1–2 hours of writes | `mysql_read_query` |
+| `innodb_flush_log_at_trx_commit` | `1` for durability, `2` for throughput (risk: 1s data loss on crash) | `mysql_show_variables` |
+| `innodb_log_file_size` | Large enough to hold 1–2 hours of writes | `mysql_show_variables` |
 | Buffer pool hit rate | Target ≥99% | `mysql_buffer_pool_stats` |
 
 > [!NOTE]
-> Tune these server-level settings in your MySQL configuration file or via `SET GLOBAL`. Use `mysql_read_query` to query system variables and status.
+> Tune these server-level settings in your MySQL configuration file or via `SET GLOBAL`. Use `mysql_show_variables` and `mysql_show_status` to query system variables and status.
 
 ## Monitor Telemetry Real-Time
 
@@ -130,7 +130,7 @@ Our benchmarks confirm microsecond-level overhead on critical paths:
 Clone the source repository and run `pnpm run bench` locally for full results on your hardware.
 
 > [!NOTE]
-> Zod schemas are defined statically for instant boot times.
+> Zod schemas are defined statically for near-instantaneous boot times.
 
 ---
 

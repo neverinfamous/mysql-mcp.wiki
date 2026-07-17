@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Secure your enterprise database workflows. mysql-mcp supports OAuth authorization. We enforce standards-compliant access control, granular scope-based tool execution, and zero-trust security. [Read the full value proposition](Home).
+> **Deliver rigorous, standards-compliant access control, granular scope-based tool execution, and secure operational foundations.** [Read the full value proposition](Home).
 
 ---
 
@@ -20,7 +20,7 @@
 Deploy securely in seconds. Enable OAuth with standard CLI arguments:
 
 ```bash
-npx -y @neverinfamous/mysql-mcp --mysql mysql://root:pass@localhost/db \
+npx -y @neverinfamous/mysql-mcp --mysql mysql://root:pass@localhost:3306/db \
           --transport http \
           --port 3001 \
           --server-host 0.0.0.0 \
@@ -65,7 +65,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 | Scope | Operations | Allowed Tool Groups |
 |-------|------------|---------------------|
 | `full` | All operations | All tool groups |
-| `read` | Read-only operations | schema, data-read, stats, monitoring |
+| `read` | Read-only operations | schema, data-read, stats, monitoring, router |
 | `write` | Data modification | data-write |
 | `admin` | Administrative operations | dba, users, shell |
 | `codemode` | Code execution | `mysql_execute_code` (Explicitly required) |

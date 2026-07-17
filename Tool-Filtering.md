@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Optimize AI agent efficiency and reduce token overhead through context-aware tool filtering. [Read the full value proposition](Home).
+> Maximize AI agent efficiency and minimize token overhead through intelligent, context-aware tool filtering. [Read the full value proposition](Home).
 
 ---
 
@@ -68,6 +68,38 @@ Filter easily using **whitelist mode** — specify the desired group to disable 
         "REDIS_URL": "redis://localhost:6379",
         "ALLOWED_IO_ROOTS": "/path/to/allowed/dir"
       }
+    }
+  }
+}
+```
+
+**Docker Default:**
+
+```json
+{
+  "mcpServers": {
+    "mysql-mcp": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "MYSQL_HOST=host.docker.internal",
+        "-e",
+        "MYSQL_USER=user",
+        "-e",
+        "MYSQL_PASSWORD=<YOUR_PASSWORD>",
+        "-e",
+        "MYSQL_DATABASE=database",
+        "-e",
+        "REDIS_URL=redis://host.docker.internal:6379",
+        "writenotenow/mysql-mcp:latest",
+        "--transport",
+        "stdio",
+        "--tool-filter",
+        "starter"
+      ]
     }
   }
 }

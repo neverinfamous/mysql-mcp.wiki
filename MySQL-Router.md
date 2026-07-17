@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Gain visibility into your database topology. mysql-mcp delivers MySQL Router integration. Empower your AI agents with visibility into connection pools and route health. Access cluster metadata for scalable orchestration. [Read the full value proposition](Home).
+> **Empower your AI agents with deep, real-time visibility into connection pools and route health.** [Read the full value proposition](Home).
 
 ---
 ## Verify Topology Prerequisites

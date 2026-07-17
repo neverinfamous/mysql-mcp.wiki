@@ -12,14 +12,14 @@
 
 ---
 
-## ✅ Verify Enterprise Prerequisites
+## ✅ Verify Prerequisites
 
 - **Current Node.js LTS version** - Required to run the MCP server and Inspector smoothly.
-- **A modern MySQL enterprise release (a recent major release is required for native vector embeddings)** - Connect to enterprise servers.
+- **A modern MySQL release (a recent major release is required for native vector embeddings)** - Connect to servers.
 - **Redis (Optional)** - Required for distributed rate limiting.
 - **pnpm** - Package manager
 
-## 📦 Select Your Deployment Strategy
+## 📦 Deployment Strategy
 
 ### 🚀 Install via PNPM (Recommended)
 

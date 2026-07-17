@@ -14,7 +14,7 @@
 
 ## ⚡ Instant Workflows: Available Prompts
 
-The server provides a comprehensive library of context-aware prompts designed to instantly bootstrap complex tasks, accelerating autonomous workflows and minimizing boilerplate. Direct your agent to run the `mysql_tool_index` prompt or query the server via the MCP protocol for the complete current list.
+The server provides a comprehensive library of context-aware prompts designed to instantly bootstrap complex tasks, accelerating autonomous workflows and minimizing boilerplate. Query the server via the MCP protocol for the complete current list of prompts (Note: the `mysql_tool_index` prompt lists available tools and resources, not prompts).
 
 ### Prominent Categories
 

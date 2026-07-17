@@ -220,7 +220,7 @@ MYSQL_DATABASE=production
 | Argument | Environment Variable | Default | Description |
 |----------|----------------------|---------|-------------|
 | `--transport`, `-t` | `-` | `stdio` | Transport type (`stdio`, `http`, or `sse`) |
-| `--port` | `MYSQLMCP_PORT`, `PORT` | `3001` | HTTP server port |
+| `--port`, `-p` | `MYSQLMCP_PORT`, `PORT` | `3001` | HTTP server port |
 | `--server-host` | `MCP_HOST` | `localhost` | Host to bind HTTP transport to |
 | `--auth-token` | `MCP_AUTH_TOKEN` | `-` | Simple bearer token for HTTP auth |
 | `--stateless` | `-` | `false` | Stateless HTTP mode (no sessions, no SSE) |
@@ -341,7 +341,7 @@ services:
     volumes:
       - mcp-data:/data
   mysql:
-    image: mysql:8
+    image: mysql:lts
     environment:
       MYSQL_ROOT_PASSWORD: password
       MYSQL_DATABASE: database

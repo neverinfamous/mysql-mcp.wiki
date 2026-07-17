@@ -10,26 +10,6 @@
 > [!TIP]
 > Set `--pool-size` to 2× the expected concurrent AI tool calls. For a single-agent setup, the default of 10 provides ample headroom.
 
-## 2. 🗄️ Optimize Vector Storage
-
-mysql-mcp's vector tools use MySQL's native `VECTOR` columns. They compute distances server-side via `DISTANCE()`. InnoDB stores vectors on disk, not in memory.
-
-### Storage Overhead
-
-MySQL VECTOR columns store embeddings as compact binary arrays (4 bytes per float32 dimension):
-
-| Embedding Profile        | Dimensions | Storage/Row | 100K Rows | 1M Rows |
-| ------------------------ | ---------- | ----------- | --------- | ------- |
-| Example Profile A        | 384        | ~1.5 KB     | ~150 MB   | ~1.5 GB |
-| Example Profile B        | 1536       | ~6 KB       | ~600 MB   | ~6 GB   |
-| Example Profile C        | 3072       | ~12 KB      | ~1.2 GB   | ~12 GB  |
-
-### Performance Considerations
-
-- **VECTOR INDEX**: Use `mysql_vector_create_index` for approximate nearest-neighbor searches on large datasets. Otherwise, `mysql_vector_search` performs full table scans. This computes distances for every row.
-- **Distance metrics:** MySQL computes COSINE (default), EUCLIDEAN, and DOT server-side. This eliminates V8 memory pressure.
-- **Pre-filter with `WHERE`:** Use the `filter` parameter on search tools. This narrows candidates before computing distance. It helps especially on unindexed tables.
-
 ## 3. ⚡ Cache Schemas Real-Time
 
 The server caches schema metadata in memory. This reduces redundant `INFORMATION_SCHEMA` queries.
@@ -59,18 +39,18 @@ AI agents rapidly modify data. This causes InnoDB tables to accumulate fragmenta
 InnoDB does not automatically reclaim disk space from deleted rows. `OPTIMIZE TABLE` rebuilds tables and indexes. This defragments the data file.
 
 - **When to use:** After large bulk deletes, archival operations, or significant churn.
-- **How:** Use the `mysql_optimize_table` tool, or execute `mysql.admin.optimizeTable()` via Code Mode.
+- **How:** Use the `mysql_write_query` tool, or execute `mysql.admin.optimizeTable()` via Code Mode.
 - **Note:** `OPTIMIZE TABLE` locks the table. It remains I/O-intensive. Schedule this during low-traffic windows.
 
 ### `ANALYZE TABLE`
 
 - **When to use:** After bulk loads that change data distribution significantly. Stale statistics cause the query optimizer to choose suboptimal indexes.
-- **How:** Use the `mysql_analyze_table` tool, or execute `mysql.admin.analyzeTable()` via Code Mode.
+- **How:** Use the `mysql_write_query` tool, or execute `mysql.admin.analyzeTable()` via Code Mode.
 - **Note:** For MySQL, consider using histogram statistics (`ANALYZE TABLE ... UPDATE HISTOGRAM ON ...`) for columns with skewed distributions.
 
 ### Partitioned Tables
 
-Consider range partitioning for exceptionally large tables or time-series segments. Use the `mysql_partition_info` tool to manage them. Benefits:
+Consider range partitioning for exceptionally large tables or time-series segments. Use the `mysql_read_query` tool to manage them. Benefits:
 - Partition pruning reduces scan scope for time-bounded queries.
 - `ALTER TABLE ... DROP PARTITION` is instant compared to `DELETE FROM ... WHERE date < X`.
 

@@ -10,7 +10,7 @@
 This guide details how to seamlessly deploy, manage, and troubleshoot our lightweight, purpose-built MySQL test ecosystem. Leverage a fully integrated InnoDB Cluster, MySQL Router, and ProxySQL topology to ensure reliable AI agent behavior in rigorous, production-like scenarios.
 
 > **Value Proposition**
-> Accelerate agent validation with a production-grade test ecosystem. Deploy an integrated InnoDB Cluster, MySQL Router, and ProxySQL topology. We validate agent behavior before hitting production. [Read the full value proposition](Home).
+> Validate agent behaviors securely within a comprehensive, production-grade test ecosystem. Deploy an integrated InnoDB Cluster, MySQL Router, and ProxySQL topology to ensure reliable operation before production deployment. [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Note on Datadog:** This environment includes native Prometheus and Grafana for metrics observability. If you require full Datadog tracing/APM, you will need to manually inject a Datadog Agent container; it is omitted here to keep the test infrastructure lightweight.
@@ -117,7 +117,7 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 | Prometheus | `http://localhost:9090` |
 | Grafana | `http://localhost:3001` (admin/admin) |
 | Dozzle (Logs) | `http://localhost:8080` |
-| Adminer (DB UI) | `http://localhost:8081` (Server: `mysql-node1`, User: `root`, Pass: `root`) |
+| Adminer (DB UI) | `http://localhost:8081` (Server: `mysql-node1` (uses internal Docker network port 3306), User: `root`, Pass: `root`) |
 | ProxySQL Admin | `localhost:6032` |
 | ProxySQL Data | `localhost:6033` |
 | Redis | `localhost:6379` |
@@ -143,7 +143,7 @@ If containers are cycling (green → red → green repeatedly):
 ### 📄 Key Config Files
 | File | Purpose |
 |---|---|
-| `C:\Users\chris\.wslconfig` | WSL2 VM config: memory, swap, `vmIdleTimeout=-1` |
+| `%USERPROFILE%\.wslconfig` | WSL2 VM config: memory, swap, `vmIdleTimeout=-1` |
 | `/etc/docker/daemon.json` | Docker storage driver, log rotation |
 | `/etc/systemd/system/wsl-keepalive.service` | Backup in-distro keepalive (defense-in-depth) |
 | `scripts/wsl-keepalive.vbs` | Hidden launcher for the Windows Scheduled Task |

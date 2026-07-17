@@ -11,7 +11,7 @@
 > **Value Proposition**
 > Gain visibility into your automated operations. mysql-mcp integrates with industry-leading telemetry platforms. We leverage Prometheus, Grafana, and Datadog to enable transparent and auditable AI-driven database management. [Read the full value proposition](Home).
 
-Achieve total operational clarity. The mysql-mcp server integrates natively with industry-leading observability platforms—empowering you with comprehensive, real-time monitoring of both your database and the MCP server itself.
+Achieve comprehensive operational clarity. The mysql-mcp server integrates natively with industry-leading observability platforms—empowering you with comprehensive, real-time monitoring of both your database and the MCP server itself.
 
 ## ⚖️ Distinguish Telemetry Domains
 
@@ -81,8 +81,8 @@ To easily view and search container logs in real-time without using the CLI, the
 
 Below are previews of the Grafana and Datadog dashboards provided in the project's source repository:
 
-![MySQL-MCP Token & Tool Metrics (Grafana)](assets/grafana-dashboard.png)
+![MySQL-MCP Token & Tool Metrics (Grafana)](assets/observability/grafana-dashboard.png)
 ![MySQL-MCP AI Efficiency (Grafana)](assets/observability/ai-efficiency-dashboard.png)
-![MySQL-MCP AI Efficiency (Datadog)](assets/datadog-ai-efficiency.png)
-![MySQL-MCP Token & Tool Metrics (Datadog)](assets/datadog-token-metrics.png)
-![MySQL Laptop (Datadog)](assets/datadog-mysql-laptop.png)
+![MySQL-MCP AI Efficiency (Datadog)](assets/observability/datadog-ai-efficiency.png)
+![MySQL-MCP Token & Tool Metrics (Datadog)](assets/observability/datadog-token-metrics.png)
+![MySQL Laptop (Datadog)](assets/observability/datadog-mysql-laptop.png)

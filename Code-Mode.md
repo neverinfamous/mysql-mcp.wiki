@@ -39,26 +39,21 @@ The `mysql` object exposes all other tool groups via the API. (Use `mysql.help()
 | Group | Methods | Example |
 |-------|---------|---------|
 | `mysql.core`         | `readQuery`, `writeQuery`, `listTables`, `describeTable`, `createTable`, `createIndex`   | `mysql.core.readQuery("SELECT 1")`        |
-| `mysql.transactions` | `begin`, `commit`, `rollback`, `savepoint`, `execute`                                    | `mysql.transactions.begin()`              |
-| `mysql.json`         | `extract`, `set`, `insert`, `remove`, `contains`, `keys`, `merge`, `diff`, `stats`       | `mysql.json.extract({...})`               |
 
 ### Follow Naming Conventions
 
 Tool names strip prefixes and convert to camelCase. Key exceptions exist:
 - Core tools map to `mysql.core`
 - Shell tools map to `mysql.shell`
-- JSON tools map to `mysql.json`
-- Transaction tools map to `mysql.transactions`
 - Stats tools map to `mysql.stats`
 - Admin tools map to `mysql.admin`
-- Vector tools map to `mysql.vector`
 
 
 | Tool Name | API Call |
 |-----------|----------|
 | `mysql_read_query`        | `mysql.core.readQuery(sql)`      |
-| `mysql_json_extract`      | `mysql.json.extract({...})`      |
-| `mysql_stats_descriptive` | `mysql.stats.descriptive({...})` |
+| `mysql_server_health`     | `mysql.admin.serverHealth()`     |
+| `mysql_check_version`     | `mysql.admin.checkVersion()`     |
 | `mysqlsh_version`         | `mysql.shell.version()`          |
 
 ### Use Positional Shorthand
@@ -77,7 +72,7 @@ await mysql.core.readQuery({ query: "SELECT * FROM users" });
 mysql.help();
 // Group-specific help with examples
 mysql.core.help();
-mysql.json.help();
+mysql.stats.help();
 ```
 
 > **Note:**
