@@ -79,7 +79,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 
 > [!WARNING]
 > If your shell operations are expected to exceed the default HTTP request timeout, increase `MCP_REQUEST_TIMEOUT` to prevent dropped connections. This applies specifically when using HTTP/SSE clients, not standard `stdio`. When running heavy HTTP migrations, explicitly align `MCP_REQUEST_TIMEOUT` with `MYSQLSH_TIMEOUT`.
->
+
 > [!WARNING]
 > **MySQL Shell commands execute as subprocesses.** Ensure proper file permissions. Configure `--allowed-io-roots` to permit sandbox access.
 ---
@@ -127,4 +127,4 @@ This exposes only the MySQL Shell management tools.
 
 ## Ensure Safe Parsing
 
-The `mysqlsh_*` tools use Zod for robust input validation. You can use Zod's native `.safeParse()` method to safely handle unexpected parameters, or integrate using the Standard Schema specification via the `~standard` interface for broader interoperability. Semantic validation still depends on the database engine.
+The MCP server automatically validates all tool parameters before execution, ensuring reliable operations and preventing invalid arguments from reaching MySQL Shell.

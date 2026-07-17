@@ -229,7 +229,7 @@ MYSQL_PASSWORD=secure_password
 MYSQL_DATABASE=production
 ```
 
-### CLI Arguments
+### Server Configurations
 
 > [!NOTE]
 > This table highlights HTTP-relevant arguments and general server configurations. See [Configuration](Configuration) for the complete list of CLI arguments.

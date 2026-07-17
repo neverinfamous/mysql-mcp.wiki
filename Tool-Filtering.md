@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Maximize AI agent efficiency and drastically reduce token overhead through intelligent, context-aware tool filtering. [Read the full value proposition](Home).
+> Improve AI agent efficiency and reduce token overhead through context-aware tool filtering. [Read the full value proposition](Home).
 
 ---
 
@@ -154,15 +154,10 @@ This helps automated clients needing minimal capabilities. *Note: Filtering by g
 
 ## 📦 Curated Tool Presets
 
-Use meta-groups to instantly load tailored tools for missions. Direct your agent to run the `mysql_tool_index` prompt or use `--help` for the full, current list of shortcuts.
+Use presets to load relevant tools for specific tasks. Direct your agent to use `--help` for the full, current list of presets.
 
 **Prominent Examples:**
-- **`starter`**: The recommended default (Core CRUD, transactions, JSON, text, and Code Mode).
-- **`dba-monitor`**: Tailored for operations (Core CRUD, performance, monitoring, sysschema, optimization, and Code Mode).
-- **`ai-search`**: Tailored for search agents (Core CRUD, text, fulltext, vector, and Code Mode).
-
-> [!NOTE]
-> **\* Note on `dba-monitor`:** While these tools are designed for active agentic troubleshooting, baseline continuous monitoring should be offloaded to the broader observability stack: Prometheus, Grafana, Datadog, and Dozzle. See [Observability & Telemetry](Observability).
+- **`starter`**: The recommended default (Core CRUD, JSON, text, and Code Mode).
 
 ---
 
@@ -172,11 +167,6 @@ If you need fine-grained control, use individual groups. Run `--help` or the `my
 
 **Prominent Categories:**
 - **Query & Data (`core`, `json`, `text`)**: Foundational read/write capabilities and formatting.
-- **Admin & Ops (`admin`, `performance`, `sysschema`)**: Advanced diagnostics and optimization.
-- **Ecosystem (`proxysql`, `router`, `cluster`)**: Fleet management and routing capabilities.
-
-> [!NOTE]
-> `sysschema` and `cluster` are both tool groups for active diagnosis and resource URIs for passive telemetry. Ensure you are using the correct context (tool vs. resource) in your workflows.
 
 ---
 
