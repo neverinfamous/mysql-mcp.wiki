@@ -8,13 +8,13 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Streamline enterprise automation workflows.** mysql-mcp provides context-aware, ready-to-use prompts. These standardize and execute complex database operations. Empower your agents to operate with high precision and reliability. [Read the full value proposition](Home).
+> Streamline enterprise automation workflows. mysql-mcp provides context-aware, ready-to-use prompts. These standardize and execute complex database operations to empower your AI agents to operate with increased precision, reliability, and speed. [Read the full value proposition](Home).
 
 ---
 
 ## ⚡ Instant Workflows: Available Prompts
 
-The server provides a comprehensive library of context-aware prompts designed to instantly bootstrap complex tasks, accelerating autonomous workflows and minimizing boilerplate. Direct your agent to run the `mysql_prompt_index` prompt or query the server via the MCP protocol for the complete current list.
+The server provides a comprehensive library of context-aware prompts designed to instantly bootstrap complex tasks, accelerating autonomous workflows and minimizing boilerplate. Direct your agent to run the `mysql_tool_index` prompt or query the server via the MCP protocol for the complete current list.
 
 ### Prominent Categories
 

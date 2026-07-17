@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Equip your AI agents with real-time, autonomous database telemetry. We help you proactively diagnose performance bottlenecks and respond to schema changes. [Read the full value proposition](Home).
+> Equip your AI agents with real-time database telemetry. We help you diagnose performance bottlenecks and respond to schema changes. [Read the full value proposition](Home).
 
 ## ⏱️ Real-Time Autonomous Telemetry
 

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Secure your enterprise database workflows. mysql-mcp guarantees robust OAuth authorization. We enforce standards-compliant access control, granular scope-based tool execution, and zero-trust enterprise-grade security.** [Read the full value proposition](Home).
+> Secure your enterprise database workflows. mysql-mcp supports OAuth authorization. We enforce standards-compliant access control, granular scope-based tool execution, and zero-trust security. [Read the full value proposition](Home).
 
 ---
 

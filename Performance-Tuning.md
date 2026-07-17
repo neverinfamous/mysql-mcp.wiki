@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Maximize throughput and reduce latency for your AI workloads. mysql-mcp empowers you to optimize agent performance. We provide aggressive Code Mode token efficiency, intelligent connection pooling, and deep query diagnostics.** [Read the full value proposition](Home).
+> Optimize throughput and reduce latency for your AI workloads. mysql-mcp empowers you to optimize agent performance. We provide aggressive Code Mode token efficiency, intelligent connection pooling, and deep query diagnostics. [Read the full value proposition](Home).
 
 ---
 
@@ -27,13 +27,13 @@ Maximize your throughput. The `mysql2` connection pool configuration is a critic
 ### Guidance
 
 - **stdio (single agent):** Default 10 works well. AI agents usually issue queries sequentially.
-- **SSE Transport (--transport sse) (multiple agents):** Increase to 20–50. Each tool call needs a connection. Monitor for `acquireTimeout` errors.
+- **HTTP Transport (--transport http) (multiple agents):** Increase to 20–50. Each tool call needs a connection. Monitor for `acquireTimeout` errors.
 - **Short-lived queries:** If your workload is mostly reads, a pool of 10–15 handles high throughput because connections are returned quickly.
 - **Long-running analytics:** Increase the pool for complex aggregations holding connections. Consider using Code Mode. It batches work into a single connection.
 
 ## Enforce Distributed Rate Limiting
 
-Configuring `REDIS_URL` synchronizes rate limits across both the SSE Transport layer (governed by `MCP_RATE_LIMIT_MAX`) and Code Mode (governed by `CODEMODE_RATE_LIMIT_MAX`). Crucially, the system features a graceful fallback to in-memory rate limiting if the Redis instance becomes unavailable.
+Configuring `REDIS_URL` synchronizes rate limits across both the HTTP Transport layer (governed by `MCP_RATE_LIMIT_MAX`) and Code Mode (governed by `CODEMODE_RATE_LIMIT_MAX`). Crucially, the system features a graceful fallback to in-memory rate limiting if the Redis instance becomes unavailable.
 
 This distributed rate limiting is an essential safeguard for database resources, ensuring equitable access and uncompromised stability in high-concurrency, multi-agent enterprise environments.
 
@@ -49,7 +49,7 @@ Avoid mounting all tools, as it incurs high latency and token costs. Use presets
 
 ```bash
 # Mount only the tools your agent needs
-npx -y @neverinfamous/mysql-mcp --tool-filter starter
+npx -y @neverinfamous/mysql-mcp --tool-filter "starter"
 ```
 
 *See [Tool Filtering](Tool-Filtering) for the complete list of groups and shortcuts.*
@@ -111,7 +111,7 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 
 System latency and active sessions can be monitored in real-time via the Prometheus `/metrics` endpoint and visualized in the Grafana dashboard.
 > [!IMPORTANT]
-> The `/metrics` endpoint requires the SSE transport (`--transport sse`).
+> The `/metrics` endpoint requires the HTTP transport (`--transport http`).
 
 For full setup instructions, see [Observability & Telemetry](Observability).
 

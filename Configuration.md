@@ -231,10 +231,6 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_POOL_TIMEOUT` | `30000`     | Connection timeout (ms)                                        |
 | `MYSQL_POOL_QUEUE_LIMIT` | `0`         | Queue limit for waiting requests                               |
 
-#### GitHub
-| Variable             | Default     | Description                                                    |
-| -------------------- | ----------- | -------------------------------------------------------------- |
-| `GITHUB_TOKEN`       | -           | GitHub API Token                                               |
 
 #### Tool Filtering
 | Variable             | Default     | Description                                                    |
