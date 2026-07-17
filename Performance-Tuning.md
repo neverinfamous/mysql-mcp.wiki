@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Maximize throughput and minimize latency for high-demand AI workloads.** mysql-mcp is designed for scale. It equips your agents with intelligent connection pooling. It includes token-optimized Code Mode and deep query diagnostics. This guarantees consistently reliable performance across diverse, concurrent multi-agent workloads. [Read the full value proposition](Home)
+> **Maximize throughput and minimize latency for high-demand AI workloads.** Designed for scale, mysql-mcp equips your agents with intelligent connection pooling, token-optimized Code Mode, and deep query diagnostics. This guarantees consistently reliable performance across diverse, concurrent multi-agent workloads. [Read the full value proposition](Home)
 
 ---
 
@@ -111,7 +111,7 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 
 System latency and active sessions can be monitored in real-time. Do this via the Prometheus `/metrics` endpoint. Visualize them in the Grafana dashboard.
 > [!IMPORTANT]
-> The `/metrics` endpoint requires the HTTP transport (`--transport http`).
+> The `/metrics` endpoint requires the HTTP transport (`--transport http`) and the metrics export flag (`--metrics-export prometheus`).
 
 For full setup instructions, see [Observability & Telemetry](Observability).
 

@@ -9,7 +9,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Gain comprehensive, real-time visibility into your automated database operations.** mysql-mcp is designed for enterprise scale. It integrates natively with industry-leading telemetry platforms. Examples include Prometheus, Grafana, and Datadog. This ensures every AI-driven action remains transparent, auditable, and highly measurable. [Read the full value proposition](Home)
+> **Gain comprehensive, real-time visibility into your automated database operations.** Designed for enterprise scale, mysql-mcp integrates natively with industry-leading telemetry platforms such as Prometheus, Grafana, and Datadog. This ensures every AI-driven action remains transparent, auditable, and highly measurable. [Read the full value proposition](Home)
 
 
 
@@ -22,7 +22,7 @@ Establish a clear operational baseline. Differentiate between the two pillars of
 
 ## Calibrate Enterprise Server Logging
 
-The server outputs structured internal logs. These are based on your configured log level. Set this seamlessly via the `--log-level` flag. You can also use the `LOG_LEVEL` environment variable.
+The server outputs structured internal logs based on your configured log level. Set this seamlessly via the `--log-level` flag or by using the `LOG_LEVEL` environment variable.
 
 Supported levels:
 - `debug`: Verbose output, including payload serialization sizes and internal function traces.
@@ -58,7 +58,7 @@ Metrics exposed include:
 The project's source repository includes a pre-configured Grafana dashboard that visualizes the Prometheus metrics.
 
 - **Location**: The JSON definitions for the dashboards are located in the `test-server/infrastructure/config/grafana/dashboards` directory.
-- **Access**: Run the full ecosystem via `docker-compose up -d`. Grafana is then available at `http://localhost:3001`. The dashboard is pre-loaded.
+- **Access**: Run the full ecosystem via `docker compose up -d`. Grafana is then available at `http://localhost:3001`. The dashboard is pre-loaded.
 
 ## Enable Datadog Telemetry
 

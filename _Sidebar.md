@@ -3,7 +3,7 @@
 # Enterprise-Grade MySQL MCP
 
 > **Value Proposition**
-> Empower your AI agents with secure, scalable enterprise MySQL integrations. Our robust architecture enforces strict execution boundaries. This ensures absolute isolation and native security across all your critical data.
+> Empower your AI agents with secure, scalable enterprise MySQL integrations. Our robust architecture enforces strict execution boundaries. This ensures isolation and native security across all your critical data.
 
 **[🏠 Home](Home)**
 
@@ -14,12 +14,12 @@
 - [Installation](Installation)
 - [Configuration](Configuration)
 - [Architecture](Architecture)
-- [HTTP & SSE Transports](HTTP-Transport)
+- [HTTP Transport](HTTP-Transport)
 - [Tool Filtering](Tool-Filtering)
 - [Code Mode](Code-Mode)
-- [Tool Reference](Tools)
+- [Tools](Tools)
 - [Prompts](Prompts)
-- [Database Resources](Resources)
+- [Resources](Resources)
 - [Observability & Telemetry](Observability)
 
 ---
@@ -36,7 +36,7 @@
 
 ### Security & Compliance
 
-- [Strict Schema Boundaries](Schema)
+- [Schema](Schema)
 - [OAuth](OAuth)
 - [Audit Trail](Audit-Trail)
 
@@ -45,7 +45,7 @@
 ### Scale Your Operations
 
 - [Capacity Planning](Capacity-Planning)
-- [Performance Tuning & Rate Limiting](Performance-Tuning)
+- [Performance Tuning](Performance-Tuning)
 
 ---
 

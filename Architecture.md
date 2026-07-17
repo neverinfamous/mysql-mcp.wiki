@@ -25,5 +25,5 @@
 - **Optimized Payload Delivery:** Manage LLM token consumption efficiently by enforcing explicit filters for high-cardinality operations.
 
 ## Fortify Operations with Zero-Trust Security
-- **Standard Schema Validation Pattern**: We leverage a robust validation architecture via Zod `.safeParse()`. This provides transparent visibility and rigorous parsing. It intercepts and rejects hallucinated AI payloads, preventing them from compromising system integrity.
+- **Dual-Schema Pattern**: We leverage a robust validation architecture via Zod `.safeParse()`. This provides transparent visibility and rigorous parsing. It intercepts and rejects hallucinated AI payloads, protecting system stability.
 

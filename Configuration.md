@@ -228,7 +228,7 @@ For security, use environment variables instead of connection strings:
 | `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
 | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |
-| `MCP_METRICS_EXPORT` | `false`     | Enable Prometheus format metrics endpoint `/metrics`                  |
+| `MCP_METRICS_EXPORT` | `disabled`     | Enable Prometheus format metrics endpoint `/metrics`                  |
 | `MYSQL_ROUTER_URL`   | -           | URL for MySQL Router REST API                                  |
 | `MYSQL_ROUTER_USER`  | -           | Username for MySQL Router REST API                             |
 | `MYSQL_ROUTER_PASSWORD` | -        | Password for MySQL Router REST API                             |
@@ -240,7 +240,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQLSH_PATH`       | -           | Path to mysqlsh executable                                     |
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
 | `ALLOWED_IO_ROOTS`   | `-`            | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
-| `CODE_MODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (a configurable upper bound) |
+| `CODE_MODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 | `MCP_MAX_BODY_SIZE`  | `1048576`   | Maximum request body size in bytes                             |
 | `MCP_REQUEST_TIMEOUT`| `120000`    | Global request timeout in ms                                   |
 | `MCP_HEADERS_TIMEOUT`| `66000`     | Global headers timeout in ms                                   |
@@ -379,12 +379,12 @@ docker inspect mysql-container | grep IPAddress
 
 ## 📊 Configure Observability & Telemetry
 
-Enable native Prometheus format metrics export via the `/metrics` endpoint. This is available exclusively on the HTTP transport. Use the `--metrics-export` CLI flag or the `MCP_METRICS_EXPORT=true` environment variable.
+Enable native Prometheus format metrics export via the `/metrics` endpoint. This is available exclusively on the HTTP transport. Use the `--metrics-export` CLI flag or the `MCP_METRICS_EXPORT=prometheus` environment variable.
 
 ```json
 {
   "env": {
-    "MCP_METRICS_EXPORT": "true"
+    "MCP_METRICS_EXPORT": "prometheus"
   }
 }
 ```

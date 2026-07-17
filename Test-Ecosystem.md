@@ -19,7 +19,7 @@ This guide details how to deploy, manage, and troubleshoot the MySQL test ecosys
 
 ## 1. 🚀 Accelerate with Quick Start: Recreate the Cluster
 
-Accelerate your testing lifecycle. The teardown and deployment process is fully automated. The scripts bootstrap Group Replication idempotently. Get a production-grade environment in minutes.
+Accelerate your testing lifecycle with a fully automated teardown and deployment process. The scripts bootstrap Group Replication idempotently, allowing you to get a production-grade environment in minutes.
 
 ```powershell
 cd test-server/infrastructure

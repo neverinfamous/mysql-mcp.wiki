@@ -246,6 +246,8 @@ MYSQL_DATABASE=production
 | `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | `10000` | Connection pool timeout in ms |
 | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | `0` | Connection pool queue limit |
 | `-` | `CODE_MODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
+| `-` | `CODEMODE_ISOLATION` | `isolate` | Sandbox mode (only native `isolate` is supported) |
+| `-` | `CODEMODE_TIMEOUT_MS` | `30000` | Code mode execution timeout in ms |
 | `-` | `REDIS_URL` | `-` | Redis connection URL (used for rate limiting) |
 | `-` | `MCP_RATE_LIMIT_MAX` | `100` | Custom HTTP request rate limit |
 | `-` | `CODEMODE_RATE_LIMIT_MAX` | `60` | Custom Code Mode execution rate limit |

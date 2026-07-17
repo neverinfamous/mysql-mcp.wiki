@@ -1,4 +1,4 @@
-# Enterprise ProxySQL Management: Fleet-Scale Routing & Analytics
+# ProxySQL
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Optimize your database architecture with intelligent, fleet-scale routing.** The MCP integrates natively with ProxySQL. It delivers dynamic traffic management and sophisticated connection pooling. It also provides deep analytical insights. Empower your AI agents. They can autonomously govern complex, high-throughput enterprise workloads with unparalleled efficiency. [Read the full value proposition](Home)
+> **Optimize your database architecture with intelligent routing.** The MCP integrates natively with ProxySQL. It delivers dynamic traffic management and sophisticated connection pooling. It also provides deep analytical insights. Empower your AI agents to autonomously govern complex, high-throughput enterprise workloads. [Read the full value proposition](Home)
 
 ---
 
@@ -103,7 +103,7 @@ Streamline your agent's operational context by isolating ProxySQL capabilities. 
     "--transport",
     "stdio",
     "--tool-filter",
-    "proxysql,-codemode"
+    "proxysql"
   ]
 }
 ```

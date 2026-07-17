@@ -96,7 +96,7 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
         "REDIS_URL=redis://host.docker.internal:6379",
         "-e",
         "ALLOWED_IO_ROOTS=/tmp/sandbox",
-        "writenotenow/mysql-mcp:latest",
+        "neverinfamous/mysql-mcp:latest",
         "--transport",
         "stdio",
         "--tool-filter",

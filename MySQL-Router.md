@@ -23,19 +23,12 @@
 ---
 ## Browse Available Tools
 
-*Includes, but is not limited to:*
+The server provides a comprehensive suite of tools engineered for advanced MySQL Router management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of capabilities.
 
-| Tool | Description | Parameters |
-|------|-------------|------------|
-| `mysql_router_status` | Get Router process status and version | - |
-| `mysql_router_routes` | List all configured routes | - |
-| `mysql_router_route_status` | Get status of a specific route | `routeName` |
-| `mysql_router_route_health` | Check health/liveness of a route | `routeName` |
-| `mysql_router_route_connections` | List active connections on route | `routeName` |
-| `mysql_router_route_destinations` | List backend MySQL server destinations | `routeName` |
-| `mysql_router_route_blocked_hosts` | List blocked IP addresses for a route | `routeName` |
-| `mysql_router_metadata_status` | InnoDB Cluster metadata cache status ⚠️ | `metadataName` |
-| `mysql_router_pool_status` | Connection pool statistics | `poolName` |
+**Prominent Examples:**
+- `mysql_router_status`: Get Router process status and version.
+- `mysql_router_routes`: List all configured routes.
+- `mysql_router_pool_status`: Connection pool statistics.
 
 ⚠️ = Requires InnoDB Cluster. Note: The `mysql_router_pool_status` tool does not require an InnoDB Cluster. It only relies on the router's active connection pool configuration.
 

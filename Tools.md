@@ -116,7 +116,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 - [Configuration](Configuration) - MCP client configuration
 - [Database Resources](Resources) - Monitor and query resources
 
-> **💡 Pro Tip:** Use the `mysql_tool_index` prompt. It enables dynamic discoverability of the complete, up-to-date tools and schemas.
+> **💡 Pro Tip:** Use the `mysql_tool_index` prompt. It enables dynamic discoverability of the complete, up-to-date tools.
 
 ---
 

@@ -21,6 +21,8 @@
 
 ## 📦 Choose Deployment Strategies
 
+> **Note:** Connection configuration is supported both via the CLI flag (`--mysql`) and Environment Variables.
+
 ### 🚀 Install via PNPM (Recommended)
 
 ```bash

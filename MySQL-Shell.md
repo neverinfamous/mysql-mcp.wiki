@@ -18,20 +18,12 @@
 ---
 ## Browse Available Tools
 
-*Includes, but is not limited to:*
+The server provides a comprehensive suite of tools engineered for advanced MySQL Shell management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of capabilities.
 
-| Tool | Description | Parameters |
-|------|-------------|------------|
-| `mysqlsh_version` | Get MySQL Shell version and installation status | - |
-| `mysqlsh_check_upgrade` | Check server upgrade compatibility | `targetVersion` |
-| `mysqlsh_export_table` | Export table to file (CSV, TSV) | `schema`, `table`, `file` |
-| `mysqlsh_import_table` | Parallel table import from file. | `file`, `schema`, `table`, `updateServerSettings` |
-| `mysqlsh_import_json` | Import JSON documents to collection or table | `file`, `schema`, `collection` |
-| `mysqlsh_dump_instance` | Dump entire MySQL instance | `outputDir` |
-| `mysqlsh_dump_schemas` | Dump selected schemas. `ddlOnly` dumps only DDL | `schemas`, `outputDir`, `ddlOnly` |
-| `mysqlsh_dump_tables` | Dump specific tables. `all` controls trigger inclusion | `schema`, `tables`, `outputDir`, `all` |
-| `mysqlsh_load_dump` | Load MySQL Shell dump. | `dumpDir`, `updateServerSettings` |
-| `mysqlsh_run_script` | Execute JS/Python/SQL script via MySQL Shell | `code`, `language` |
+**Prominent Examples:**
+- `mysqlsh_version`: Get MySQL Shell version and installation status.
+- `mysqlsh_dump_instance`: Dump entire MySQL instance.
+- `mysqlsh_load_dump`: Load MySQL Shell dump.
 ---
 ## Validate Pre-flight Operational Requirements
 
@@ -133,4 +125,4 @@ This exposes only the MySQL Shell management tools.
 
 ## Ensure Safe Parsing
 
-The MCP server automatically validates all tool parameters before execution. This ensures reliable operations. It prevents invalid arguments from reaching MySQL Shell.
+The MCP server automatically validates all tool parameters before execution using Zod's safe parsing approach. This ensures reliable operations and prevents invalid arguments from reaching MySQL Shell by gracefully rejecting hallucinated payloads.
