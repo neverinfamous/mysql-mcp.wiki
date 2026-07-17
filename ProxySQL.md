@@ -36,7 +36,7 @@ The server provides a suite of tools for ProxySQL management. Direct users to th
 
 ### Configure Default Admin Interface
 
-ProxySQL enables the admin interface by default on port 6032. Connect using:
+Securely manage your routing layer. ProxySQL exposes a robust admin interface enabled by default on port 6032. Connect using:
 
 ```bash
 mysql -h127.0.0.1 -P6032 -uadmin -padmin
@@ -93,7 +93,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ## Isolate Your Workloads
 
-If you only want ProxySQL tools:
+Streamline agent context by isolating ProxySQL capabilities for focused administrative workflows:
 
 ```json
 {

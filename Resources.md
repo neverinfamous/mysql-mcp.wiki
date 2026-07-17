@@ -38,8 +38,7 @@ The server seamlessly integrates with the MCP `resources/subscribe` feature, ens
 - `mysql://schema`: Any DDL change across the database.
 - `mysql://health`: Periodic health status updates.
 
-> [!NOTE]
-> Tool executions detect changes. External changes bypassing the MCP server delay notifications.
+> **Tip:** The MCP server automatically synchronizes state changes triggered by tool executions. Note that external modifications bypassing the MCP layer may experience notification delays until the next polling cycle.
 
 ---
 
@@ -65,4 +64,4 @@ The server exposes detailed telemetry through standard MCP resources. Use `--hel
 ## 🌐 Explore Related Topics
 
 - [Tools](Tools) - Complete list of all tools
-- [Tool Filtering](Tool-Filtering) - Reduce tool count for IDE limits
+- [Tool Filtering](Tool-Filtering) - Optimize toolsets to accommodate IDE context limits

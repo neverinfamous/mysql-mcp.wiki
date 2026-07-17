@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Improve AI agent efficiency and reduce token overhead through context-aware tool filtering. [Read the full value proposition](Home).
+> Optimize AI agent efficiency and dramatically reduce token overhead through intelligent, context-aware tool filtering. [Read the full value proposition](Home).
 
 ---
 
@@ -45,7 +45,7 @@ Filter easily using **whitelist mode** — specify the desired preset or group t
 }
 ```
 
-**Starter + Spatial/GIS:**
+**Starter + Text:**
 ```json
 {
   "mcpServers": {
@@ -57,7 +57,7 @@ Filter easily using **whitelist mode** — specify the desired preset or group t
         "--transport",
         "stdio",
         "--tool-filter",
-        "starter,+spatial"
+        "starter,+text"
       ],
       "env": {
         "MYSQL_HOST": "localhost",
@@ -115,10 +115,10 @@ Filter easily using **whitelist mode** — specify the desired preset or group t
 1. **Whitelist Mode (Recommended):** Simpler and safer. Start with just a preset or standalone `group`.
    - `group` → If only a group is specified without a preset, only tools in that group are enabled.
    - `starter` → Enables ONLY starter tools.
-   - `starter,+spatial` → Enables starter AND spatial tools.
+   - `starter,+text` → Enables starter AND text tools.
 
 2. **Legacy/Exclusion Mode:** Start with `-group`.
-   - `-schema` → Enables ALL tools, then removes schema tools.
+   - `-core` → Enables ALL tools, then removes core tools.
    - **Warning:** This will exceed tool limits in most IDEs.
 
 **Syntax Reference:**
@@ -127,11 +127,11 @@ Filter easily using **whitelist mode** — specify the desired preset or group t
 |--------|--------|---------|--------|
 | `+` (or none) | Preset | `starter` | **Base Preset:** Enable ONLY this preset as the foundation |
 | (none) | Tool | `mysql_read_query` | **Whitelist Mode:** Enable ONLY this tool |
-| `-` | Group | `-admin` | Disable tools in that specific group |
-| (none) | Group | `spatial` | **Strict Whitelist:** Enable ONLY tools in this group (when used in isolation) |
-| `+` | Group | `+spatial` | **Additive Inclusion:** Append tools from this group to the active selection |
+| `-` | Group | `-json` | Disable tools in that specific group |
+| (none) | Group | `text` | **Strict Whitelist:** Enable ONLY tools in this group (when used in isolation) |
+| `+` | Group | `+text` | **Additive Inclusion:** Append tools from this group to the active selection |
 | `-` | Tool | `-mysql_drop_table` | Disable one specific tool |
-| `+` | Tool | `+mysql_explain` | Enable one specific tool |
+| `+` | Tool | `+mysql_create_index` | Enable one specific tool |
 
 ### 🛠️ Select Custom Tools
 
@@ -142,13 +142,13 @@ List individual tool names (without `+` prefix) to create a fully custom whiteli
 --tool-filter "mysql_read_query,mysql_write_query,mysql_list_tables"
 
 # Mix tools from different groups
---tool-filter "mysql_read_query,mysql_explain,mysql_json_extract"
+--tool-filter "mysql_read_query,mysql_create_index,mysql_json_extract"
 
 # Combine with a preset or group
---tool-filter "starter,+mysql_explain_analyze,+mysql_slow_queries"
+--tool-filter "starter,+mysql_like_search,+mysql_json_stats"
 ```
 
-This helps automated clients needing minimal capabilities. *Note: Filtering by group auto-injects `codemode` unless explicitly excluded.*
+This helps automated clients needing minimal capabilities. *Note: Filtering by group no longer auto-injects `codemode`.*
 
 ---
 

@@ -19,7 +19,7 @@ This guide details how to deploy, manage, and troubleshoot the MySQL test ecosys
 
 ## 1. 🚀 Quick Start: Recreating the Cluster
 
-The entire process of tearing down, spinning up the containers, and bootstrapping Group Replication is automated and idempotent.
+Accelerate your testing lifecycle. The entire process of tearing down, spinning up containers, and bootstrapping Group Replication is fully automated and strictly idempotent, providing a consistent, production-grade environment in minutes.
 
 ```powershell
 cd test-server/infrastructure
@@ -75,7 +75,7 @@ This test ecosystem includes only the necessary components to validate the `mysq
 ## 3. 🚑 Disaster Recovery & Operations
 
 ### 🔄 Data Reset (Re-seed E2E Test DB)
-If you need to re-seed the `testdb` for the E2E tests without tearing down the entire cluster:
+Rapidly restore a pristine state. If you need to re-seed the testdb for E2E validation without the overhead of tearing down the entire cluster:
 ```powershell
 node scripts/reset-database.mjs
 ```

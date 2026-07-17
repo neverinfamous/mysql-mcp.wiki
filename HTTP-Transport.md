@@ -343,6 +343,11 @@ services:
       - CODEMODE_RATE_LIMIT_MAX=60
     depends_on:
       - mysql
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
     volumes:
       - mcp-data:/data
   mysql:

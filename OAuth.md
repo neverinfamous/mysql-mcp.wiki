@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Deliver rigorous, standards-compliant access control, granular scope-based tool execution, and secure operational foundations.** [Read the full value proposition](Home).
+> Fortify your AI database operations with rigorous, standards-compliant access control. Deliver granular, scope-based tool execution and establish a secure, enterprise-grade operational foundation. [Read the full value proposition](Home).
 
 ---
 
@@ -71,7 +71,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 | `write` | Data modification | core, transactions, docstore |
 | `admin` | Administrative operations | admin, backup, roles, codemode |
 
-**Note:** The table mapping scopes to tool groups above is illustrative, as it omits major meta-groups (e.g., `vector`, `spatial`, `proxysql`, etc.). Code Mode (`mysql_execute_code`) and the `mysqlsh_run_script` tool both operate under standard execution boundaries and require the `admin` scope.
+**Note:** The table mapping scopes to tool groups above is illustrative, as it omits major meta-groups (e.g., `vector`, `spatial`, `proxysql`, etc.). Code Mode (`mysql_execute_code`) and the `mysqlsh_run_script` tool both operate under standard execution boundaries and require the `admin` scope **only when OAuth is enabled**.
 
 ### Pattern Scopes
 

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Initialize enterprise automation workflows. mysql-mcp provides context-aware, ready-to-use prompts. These streamline and execute complex database operations to empower your AI agents to operate with increased precision, reliability, and speed. [Read the full value proposition](Home)
+> Instantly initialize enterprise automation workflows with a comprehensive library of context-aware prompts. Streamline complex database operations and empower your AI agents to execute tasks with enhanced precision, reliability, and unprecedented speed.
 
 ---
 

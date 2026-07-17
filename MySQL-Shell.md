@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Seamlessly orchestrate parallel imports, comprehensive instance dumps, and robust script execution at enterprise scale.** [Read the full value proposition](Home).
+> Empower your AI agents to seamlessly orchestrate high-performance parallel imports, comprehensive instance dumps, and robust script execution at enterprise scale. [Read the full value proposition](Home).
 
 ---
 ## Verify Enterprise Prerequisites
@@ -42,7 +42,7 @@
 | `mysqlsh_load_dump` / `mysqlsh_import_table` | Requires `local_infile=ON` in MySQL Server config. Use `updateServerSettings` to auto-enable it. |
 | `mysqlsh_check_upgrade` | User needs RELOAD, PROCESS, SELECT privileges |
 | `mysqlsh_dump_*` / `mysqlsh_load_dump` | Shell version should match server version |
-| `mysqlsh_run_script` | Operates under standard execution boundaries but explicitly requires the OAuth `admin` scope |
+| `mysqlsh_run_script` | Operates under standard execution boundaries but explicitly requires the OAuth `admin` scope **only when OAuth is enabled** |
 ---
 ## Optimize Operational Readiness
 
