@@ -9,7 +9,7 @@
 > **Value Proposition**
 > **Enforce rigorous compliance and comprehensive system visibility. Secure your database operations with structured audit trails that systematically capture critical actions.** [Read the full value proposition](Home).
 
-## ⚙️ Automated Compliance & Comprehensive Governance
+## ⚙️ Automate Compliance & Maintain Governance
 
 Empower your enterprise with automated compliance and robust data governance. Enable detailed monitoring to capture pre-mutation snapshots and maintain complete operational visibility.
 
@@ -19,7 +19,7 @@ Configure by passing the following flags during server initialization:
 - `--audit-backup`: Enables pre-mutation snapshots for DDL/DML changes.
 - `--audit-reads`: Includes read-scope tool calls (like SELECTs) in the audit log.
 - `--audit-redact`: Automatically redacts sensitive parameters from the JSONL output.
-- `--audit-log-max-size`: Maximum size for the audit log file (reaching this maximum triggers automatic log rotation).
+- `--audit-log-max-size`: Maximum size for the audit log file. Reaching this maximum triggers automatic log rotation.
 - `--audit-backup-data`: Includes sample data in pre-mutation snapshots.
 - `--audit-backup-max-size`: Maximum table size in bytes for data capture.
 

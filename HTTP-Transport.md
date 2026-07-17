@@ -75,14 +75,14 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 ---
 ## Understand Transport Protocols
 
-The HTTP transport supports two protocol versions, letting modern and legacy clients connect simultaneously.
+The HTTP transport supports two protocol versions. This lets modern and legacy clients connect simultaneously.
 
-- **`/mcp` (Streamable HTTP):** The modern protocol using a single endpoint for all communication.
-- **`/sse` (Legacy SSE):** The backward-compatible protocol establishing a long-lived Server-Sent Events connection.
+- **`/mcp` (Streamable HTTP):** This modern protocol uses a single endpoint for all communication.
+- **`/sse` (Legacy SSE):** This backward-compatible protocol establishes a long-lived Server-Sent Events connection.
 
 ### Streamable HTTP (Recommended)
 
-Modern protocol — single endpoint, session-based:
+The modern protocol uses a single, session-based endpoint:
 
 | Method   | Endpoint | Purpose                                          |
 |----------|----------|--------------------------------------------------|
@@ -96,7 +96,7 @@ In **stateless mode** (`--stateless`): `GET /mcp` returns 405 (Method Not Allowe
 > [!WARNING]
 > **Stateless Limitations:** `--stateless` disables resource subscriptions and progress notifications. It entirely disables Server-Sent Events. Do not use this mode if your AI needs long-running task updates.
 
-The `Mcp-Session-Id` header manages sessions. The server returns a session ID during `initialize`. Clients must include it in subsequent requests. (Note: The `Mcp-Session-Id` header may be structurally required by strict MCP clients even though `--stateless` mode ignores it internally.)
+The `Mcp-Session-Id` header manages sessions. The server returns a session ID during `initialize`. Clients must include it in subsequent requests. (Note: Strict MCP clients might structurally require the `Mcp-Session-Id` header. The `--stateless` mode ignores it internally.)
 
 **Example — Initialize a session:**
 ```bash
@@ -119,7 +119,7 @@ curl -X POST http://localhost:3001/mcp \
 
 ### Legacy SSE (Backward Compatibility)
 
-Legacy protocol — for older MCP clients:
+The legacy protocol supports older MCP clients:
 
 | Method | Endpoint                   | Purpose                                                       |
 |--------|----------------------------|---------------------------------------------------------------|
@@ -171,7 +171,7 @@ The HTTP transport enforces strict session lifecycle management to prevent memor
 
 ### Configure CORS
 
-We hardcode CORS to allow all origins (`*`). This permissiveness defaults to internal routing for seamless orchestrator integration. In production, CORS should be secured at the reverse proxy. We do not yet support restricting origins via CLI flags.
+We hardcode CORS to allow all origins (`*`). This permissiveness defaults to internal routing for seamless orchestrator integration. Secure CORS at the reverse proxy in production. We do not yet support restricting origins via CLI flags.
 
 ### Enable Trust Proxy
 
@@ -190,7 +190,7 @@ Two layers enforce request body size:
 1. **Content-Length header check** — fast rejection for well-behaved clients
 2. **Streaming byte tracking** — catches missing headers and chunked encoding
 
-Default maximum body size is 1MB. Configurable via `MCP_MAX_BODY_SIZE` environment variable.
+The default maximum body size is 1MB. Configure this via the `MCP_MAX_BODY_SIZE` environment variable.
 ---
 ## Configure Your Server
 

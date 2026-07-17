@@ -7,19 +7,19 @@ _Enterprise-grade MySQL MCP Server with OAuth, Extensive Specialized Tool Librar
 ---
 
 > **Value Proposition**
-> - **Architected for Scale**: Engineered to handle demanding multi-agent concurrency through robust connection pooling and distributed rate limiting.
-> - **Strict Execution Boundaries**: Securely integrate AI workflows with rigorously validated schemas and isolated data operations.
-> - **Native Security**: Protect enterprise infrastructure using seamless OAuth integration and granular operational controls.
-> - **Sandboxed Isolation**: Execute advanced operations safely within hardened V8 environments designed for mission-critical reliability.
-> - **Enterprise Observability**: Maintain complete operational oversight with comprehensive telemetry and standard observability stacks.
+> - **Architected for Scale**: Engineered for demanding multi-agent concurrency. It uses robust connection pooling and distributed rate limiting.
+> - **Strict Execution Boundaries**: Securely integrate AI workflows. We enforce rigorously validated schemas and isolated data operations.
+> - **Native Security**: Protect enterprise infrastructure. We use seamless OAuth integration and granular operational controls.
+> - **Sandboxed Isolation**: Execute advanced operations safely. We use hardened V8 environments for mission-critical reliability.
+> - **Enterprise Observability**: Maintain complete operational oversight. We provide comprehensive telemetry and standard observability stacks.
 
 ## Optimize Database Operations with Context-Aware AI
 
-**mysql-mcp** empowers AI agents to autonomously manage and query your databases with enterprise-grade security and robust token efficiency. From rapid schema discovery to executing complex sandboxed operations, it optimizes how AI interacts with your data.
+**mysql-mcp** empowers AI agents to autonomously manage and query databases. We provide enterprise-grade security and robust token efficiency. Support ranges from rapid schema discovery to sandboxed operations. It optimizes how AI interacts with your data.
 
 ## Scale AI Autonomy with Confidence
 
-Minimize token overhead, safely execute multi-step operations via sandboxed Code Mode, and lock down your infrastructure using OAuth authentication. This server modernizes database operations, giving AI agents the power to perform safely at scale.
+Minimize token overhead. Safely execute multi-step operations via sandboxed Code Mode. Lock down your infrastructure using OAuth authentication. This server modernizes database operations. It empowers AI agents to perform safely at scale.
 
 ## Access Quick Links
 
@@ -53,8 +53,8 @@ Minimize token overhead, safely execute multi-step operations via sandboxed Code
 
 - **Extensive Specialized Tool Library** across categories (including Code Mode)
 - **Ecosystem Integrations** for MySQL Router, ProxySQL, and MySQL Shell
-- **Deterministic Error Handling** — All system errors are rigorously managed, returning enriched, actionable ErrorResponse payloads. This guarantees resilient execution.
-- **Adaptive Instruction Architecture** — The system intelligently loads targeted help content based exclusively on the active toolset, seamlessly preserving valuable token bandwidth.
+- **Deterministic Error Handling** — All system errors are rigorously managed. We return enriched, actionable ErrorResponse payloads. This guarantees resilient execution.
+- **Adaptive Instruction Architecture** — The system intelligently loads targeted help content based on the active toolset. This preserves valuable token bandwidth.
 - **Resource Subscriptions** — Native MCP subscriptions deliver real-time schema and status update notifications.
 - **Progress Tracking** — The system emits real-time progress notifications for long-running administrative operations.
 - **Audit Trail** — JSONL forensic logging with pre-mutation snapshots
@@ -62,9 +62,9 @@ Minimize token overhead, safely execute multi-step operations via sandboxed Code
 - **Prometheus Metrics Export (`/metrics`)** and Pre-configured Grafana Dashboard
 - **Shortcuts** for rapid tool filtering
 - **AI-Powered Prompts** for guided multi-step workflows featuring sandboxed Code Mode and OAuth authentication
-- **Native Sandbox Isolation** — Code Mode executes within a native isolated-vm V8 instance. It features synchronous callbacks, enforced heap limits, and hard timeouts.
-- **Token-Optimized Payloads** — Tools with large responses offer `summary`, `limit`, and `compact` flags. These significantly reduce token usage.
-- **Distributed Redis-backed Rate Limiting** for both HTTP Transport and Code Mode, with automatic in-memory fallback for high-availability environments.
+- **Native Sandbox Isolation** — Code Mode executes within a native isolated-vm V8 instance. Features include synchronous callbacks, enforced heap limits, and hard timeouts.
+- **Token-Optimized Payloads** — Tools with large responses offer `summary`, `limit`, and `compact` flags. These flags significantly reduce token usage.
+- **Distributed Rate Limiting** — Redis backs both HTTP Transport and Code Mode. Automatic in-memory fallback supports high-availability environments.
 - **Connection Pooling** via mysql2
 - **OAuth** enterprise authentication support
 - **Advanced Encryption** (TLS/SSL, masking, compliance tools)

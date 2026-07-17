@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Maximize throughput and minimize latency for high-demand AI workloads. mysql-mcp equips your agents with intelligent connection pooling, token-optimized Code Mode execution, and deep query diagnostics—ensuring reliable performance across diverse multi-agent workloads. [Read the full value proposition](Home)
+> Maximize throughput and minimize latency for high-demand AI workloads. mysql-mcp equips your agents with intelligent connection pooling and token-optimized Code Mode. It also provides deep query diagnostics. This ensures reliable performance across diverse multi-agent workloads. [Read the full value proposition](Home)
 
 ---
 
@@ -33,9 +33,9 @@ Optimizing the `mysql2` connection pool configuration is a critical lever that d
 
 ## Enforce Distributed Rate Limiting
 
-Configuring `REDIS_URL` synchronizes rate limits across both the HTTP Transport layer (governed by `MCP_RATE_LIMIT_MAX`) and Code Mode (governed by `CODEMODE_RATE_LIMIT_MAX`). Crucially, the system features a graceful fallback to in-memory rate limiting if the Redis instance becomes unavailable.
+Configuring `REDIS_URL` synchronizes rate limits across the HTTP Transport layer and Code Mode. These are governed by `MCP_RATE_LIMIT_MAX` and `CODEMODE_RATE_LIMIT_MAX`. The system features a graceful fallback to in-memory rate limiting. This activates if the Redis instance becomes unavailable.
 
-This distributed rate limiting is an essential safeguard for database resources, ensuring equitable access and uncompromised stability in high-concurrency, multi-agent enterprise environments.
+This distributed rate limiting is an essential safeguard for database resources. It ensures equitable access and uncompromised stability in multi-agent environments.
 
 ## Strategize Contextual Tool Filtering
 

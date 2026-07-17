@@ -22,7 +22,7 @@
 
 ## Browse ProxySQL Tools
 
-The server provides a suite of tools for ProxySQL management. Direct users to the CLI `--help` or the `mysql_tool_index` prompt for the complete current list.
+The server provides a suite of tools for ProxySQL management. Direct users to MCP discovery or the `mysql_tool_index` prompt for the complete current list.
 
 **Prominent Examples:**
 - `proxysql_status`: Get ProxySQL version, uptime, and runtime stats.

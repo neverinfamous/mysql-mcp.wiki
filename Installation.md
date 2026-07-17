@@ -8,18 +8,18 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate-Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> **Deploy a secure, enterprise-grade foundation for AI-driven data infrastructure.** Our architecture natively delivers comprehensive security, distributed rate limiting, and strict execution boundaries to safely isolate and scale autonomous agent operations. [Read the full value proposition](Home).
+> **Deploy a secure, enterprise-grade foundation for AI-driven data infrastructure.** Our architecture natively delivers comprehensive security. Distributed rate limiting and strict boundaries safely isolate and scale autonomous agent operations. [Read the full value proposition](Home).
 
 ---
 
 ## ✅ Verify Prerequisites
 
 - **Current Node.js LTS version** - Required to run the MCP server and Inspector smoothly.
-- **A modern MySQL release** - Required for database connections (a recent major release is required for native vector embeddings).
+- **A modern MySQL release** - Required for database connections. A recent major release is required for native vector embeddings.
 - **Redis (Optional)** - Required for distributed rate limiting.
 - **pnpm** - Package manager
 
-## 📦 Flexible Deployment Strategies
+## 📦 Choose Deployment Strategies
 
 ### 🚀 Install via PNPM (Recommended)
 
@@ -65,7 +65,7 @@ docker run -i --rm \
 
 ### 🐋 Install via Docker Compose
 
-Run `docker compose up -d` from the root repository to quickly spin up the `mysql-mcp` server alongside a basic observability stack containing Prometheus and Grafana dashboards. Alternatively, run it from the `test-server/infrastructure` directory for the full Datadog ecosystem.
+Run `docker compose up -d` from the root repository. This quickly spins up the `mysql-mcp` server. It includes a basic observability stack containing Prometheus and Grafana dashboards. Alternatively, run it from the `test-server/infrastructure` directory for the full Datadog ecosystem.
 
 > [!NOTE]
 > The Docker image uses the `writenotenow` namespace, whereas the GitHub repo and NPM package use `neverinfamous`.

@@ -7,10 +7,10 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-This guide details how to deploy, manage, and troubleshoot the MySQL test ecosystem. Leverage a fully integrated InnoDB Cluster, MySQL Router, and ProxySQL topology to ensure reliable AI agent behavior in rigorous, production-like scenarios.
+This guide details how to deploy, manage, and troubleshoot the MySQL test ecosystem. Deploy an integrated topology. Combine InnoDB Cluster, MySQL Router, and ProxySQL. Ensure reliable AI agent behavior in rigorous scenarios.
 
 > **Value Proposition**
-> Validate enterprise architectures within a comprehensive test ecosystem designed for scalable deployment testing, secure isolation, and robust operational oversight. [Read the full value proposition](Home).
+> Validate enterprise architectures within a comprehensive test ecosystem. Test scalable deployments. Enforce secure isolation. Maintain robust operational oversight. [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Note on Datadog:** This environment natively includes `datadog-unified` alongside Prometheus and Grafana for comprehensive metrics observability and APM.
@@ -19,7 +19,7 @@ This guide details how to deploy, manage, and troubleshoot the MySQL test ecosys
 
 ## 1. 🚀 Quick Start: Recreating the Cluster
 
-Accelerate your testing lifecycle. The entire process of tearing down, spinning up containers, and bootstrapping Group Replication is fully automated and strictly idempotent, providing a consistent, production-grade environment in minutes.
+Accelerate your testing lifecycle. The teardown and deployment process is fully automated. The scripts bootstrap Group Replication idempotently. Get a production-grade environment in minutes.
 
 ```powershell
 cd test-server/infrastructure
@@ -72,7 +72,7 @@ This test ecosystem includes only the necessary components to validate the `mysq
 
 ---
 
-## 3. 🚑 Disaster Recovery & Operations
+## 3. 🚑 Execute Disaster Recovery Operations
 
 ### 🔄 Data Reset (Re-seed E2E Test DB)
 Rapidly restore a pristine state. If you need to re-seed the testdb for E2E validation without the overhead of tearing down the entire cluster:
@@ -125,9 +125,9 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 
 ---
 
-## 5. ⚠️ WSL2 Stability (Critical)
+## 5. ⚠️ Ensure WSL2 Stability (Critical)
 
-This environment runs on **native `docker-ce` inside WSL2 Ubuntu** (no Docker Desktop). WSL2 has a known failure mode where the distro instance is terminated when no Windows-side WSL client sessions are holding it open, which kills Docker and all containers.
+This environment runs on **native `docker-ce` inside WSL2 Ubuntu** (no Docker Desktop). WSL2 has a known failure mode. The distro terminates without active Windows-side client sessions. This kills Docker and all containers.
 
 ### 🛡️ Keepalive Mechanism
 A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It executes `scripts/wsl-keepalive.vbs`, which launches `wsl.exe -d <Distro-Name> --exec sleep infinity` with a hidden window. This holds the distro alive indefinitely.

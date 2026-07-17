@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Provide AI agents with reliable, real-time visibility into connection pools and route health.** Seamlessly monitor InnoDB clusters and optimize database traffic routing to ensure high availability and resilient agent operations. [Read the full value proposition](Home).
+> **Provide AI agents with reliable, real-time visibility into connection pools and route health.** Seamlessly monitor InnoDB clusters. Optimize database traffic routing. This ensures high availability and resilient agent operations. [Read the full value proposition](Home).
 
 ---
 ## Verify Topology Prerequisites
@@ -37,7 +37,7 @@
 | `mysql_router_metadata_status` | InnoDB Cluster metadata cache status ⚠️ | `metadataName` |
 | `mysql_router_pool_status` | Connection pool statistics | `poolName` |
 
-⚠️ = Requires InnoDB Cluster. Note: The `mysql_router_pool_status` tool does not require an InnoDB Cluster; it only relies on the router's connection pool configuration being active.
+⚠️ = Requires InnoDB Cluster. Note: The `mysql_router_pool_status` tool does not require an InnoDB Cluster. It only relies on the router's active connection pool configuration.
 
 **Note:** All Router tools operate safely under the `read` OAuth scope.
 ---

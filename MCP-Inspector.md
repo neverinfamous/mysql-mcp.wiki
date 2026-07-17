@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Validate system reliability and establish predictable testing workflows.** Rapidly prototype, debug, and securely audit your tool configurations in an isolated environment before deploying AI agents to production. [Read the full value proposition](Home).
+> **Validate system reliability and establish predictable testing workflows.** Prototype and debug rapidly. Securely audit tool configurations in an isolated environment. Do this before deploying AI agents. [Read the full value proposition](Home).
 
 ---
 ## Accelerate Your Validation Workflow
@@ -23,14 +23,14 @@ Open **http://localhost:5173** in your browser.
 ### Test SSE Transport
 ```bash
 # Start the HTTP server in one terminal:
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --mysql mysql://user:password@localhost:3306/database
 
 # In a separate terminal, launch the Inspector pointing to the SSE endpoint:
 npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
 ```
 
 > [!NOTE]
-> When testing the SSE Transport, the `/metrics` endpoint also becomes available on the server for Prometheus scraping, provided the `--metrics-export` flag (`MCP_METRICS_EXPORT`) is explicitly enabled (it defaults to `false`).
+> Testing the SSE Transport exposes the `/metrics` endpoint. Prometheus can scrape this endpoint. The `--metrics-export` flag (`MCP_METRICS_EXPORT`) must be explicitly enabled. It defaults to `false`.
 
 ---
 
@@ -52,13 +52,13 @@ Test with specific tool subsets (e.g., starter or dba-monitor):
 # Example: Test with starter tools only
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
-  --mysql mysql://user:pass@localhost:3306/db \
+  --mysql mysql://user:password@localhost:3306/database \
   --tool-filter "starter"
 
 # Example: Test with DBA Monitoring tools
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
-  --mysql mysql://user:pass@localhost:3306/db \
+  --mysql mysql://user:password@localhost:3306/database \
   --tool-filter "dba-monitor"
 ```
 
@@ -92,7 +92,7 @@ docker run --rm -p 5173:5173 ghcr.io/modelcontextprotocol/inspector:latest
 
 ### Build from Source (Advanced)
 
-If you are developing the server locally, you can run the inspector directly against your build:
+If you are developing the server locally, run the inspector directly against your build:
 ```bash
 cd /path/to/mysql-mcp
 pnpm run build
@@ -101,7 +101,7 @@ npx -y @modelcontextprotocol/inspector node dist/cli.js \
   --mysql mysql://user:password@localhost:3306/database
 ```
 
-### External Resources
+### Access External Resources
 
 - [MCP Inspector GitHub](https://github.com/modelcontextprotocol/inspector)
 - [MCP Inspector Documentation](https://modelcontextprotocol.io/docs/tools/inspector)

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Enable AI agents to execute high-performance parallel imports, comprehensive instance dumps, and secure script execution across your database environments. [Read the full value proposition](Home).
+> Enable AI agents to execute high-performance parallel imports. Perform comprehensive instance dumps. Run secure script execution across your database environments. [Read the full value proposition](Home).
 
 ---
 ## Verify Enterprise Prerequisites
@@ -42,7 +42,7 @@
 | `mysqlsh_load_dump` / `mysqlsh_import_table` | Requires `local_infile=ON` in MySQL Server config. Use `updateServerSettings` to auto-enable it. |
 | `mysqlsh_check_upgrade` | User needs RELOAD, PROCESS, SELECT privileges |
 | `mysqlsh_dump_*` / `mysqlsh_load_dump` | Shell version should match server version |
-| `mysqlsh_run_script` | Operates under standard execution boundaries but explicitly requires the OAuth `admin` scope **only when OAuth is enabled** |
+| `mysqlsh_run_script` | Operates under standard execution boundaries. It requires the OAuth `admin` scope **when OAuth is enabled**. |
 ---
 ## Optimize Operational Readiness
 
@@ -76,7 +76,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 | `MYSQL_XPORT` | `33060` | X Protocol port (for `mysqlsh_import_json`) |
 
 > [!WARNING]
-> If your shell operations are expected to exceed the default HTTP request timeout, increase `MCP_REQUEST_TIMEOUT` to prevent dropped connections. This applies specifically when using HTTP/SSE clients, not standard `stdio`. When running heavy HTTP migrations, explicitly align `MCP_REQUEST_TIMEOUT` with `MYSQLSH_TIMEOUT`.
+> Shell operations may exceed default HTTP timeouts. Increase `MCP_REQUEST_TIMEOUT` to prevent dropped connections. This applies specifically to HTTP/SSE clients, not standard `stdio`. When running heavy HTTP migrations, explicitly align `MCP_REQUEST_TIMEOUT` with `MYSQLSH_TIMEOUT`.
 
 > [!WARNING]
 > **MySQL Shell commands execute as subprocesses.** Ensure proper file permissions. Configure `--allowed-io-roots` to permit sandbox access.

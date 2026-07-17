@@ -8,15 +8,15 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Initialize automation workflows with a library of context-aware prompts. Streamline database operations and empower your AI agents to execute tasks with precision and reliability. [Read the full value proposition](Home)
+> Initialize automation workflows with a library of context-aware prompts. Streamline database operations and empower your AI agents to execute tasks reliably. [Read the full value proposition](Home)
 
 ---
 
-## Instant Workflows: Available Prompts
+## Discover Instant Workflows
 
-The server provides a comprehensive library of context-aware prompts designed to initialize complex tasks, streamline autonomous workflows, and minimize boilerplate. Query the server via the MCP protocol for the complete current list of prompts (Note: the `mysql_tool_index` prompt lists *only* available tools, not resources or prompts).
+The server provides a comprehensive library of context-aware prompts. These prompts initialize complex tasks and streamline autonomous workflows. They also minimize boilerplate code. Query the server via the MCP protocol for the current list of prompts. Note that `mysql_tool_index` lists only available tools. It does not list resources or prompts.
 
-### Prominent Categories
+### Explore Prominent Categories
 
 - **Core Workflows**: Essential automation (e.g., `mysql_query_builder`, `mysql_schema_design`, `mysql_quick_query`, `mysql_quick_schema`).
 - **Health & Ops**: Proactive diagnostics (e.g., `mysql_database_health_check`, `mysql_sys_schema_guide`, `mysql_mcp_heal`, `mysql_performance_analysis`).
@@ -25,7 +25,7 @@ The server provides a comprehensive library of context-aware prompts designed to
 
 ---
 
-## Accelerate Workflows: Using Prompts
+## Accelerate Workflows
 
 In Claude Desktop or Cursor, you can invoke prompts directly:
 
@@ -42,7 +42,7 @@ Help me setup replication
 
 ---
 
-## Deep Dive: Prompt Features
+## Review Prompt Features
 
 ### mysql_database_health_check
 
@@ -77,7 +77,7 @@ Diagnostics using the MySQL sysschema:
 - Check for full table scans
 - Investigate excessive locking
 
-### Setup Prompts
+### Configure Setup Prompts
 
 The setup prompts provide step-by-step guides for advanced MySQL features. Examples include, but are not limited to:
 - **Router (`mysql_setup_router`)**: Configure MySQL Router REST API endpoints and integrate with InnoDB Cluster.

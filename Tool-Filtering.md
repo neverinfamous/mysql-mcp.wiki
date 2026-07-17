@@ -14,7 +14,7 @@
 
 ## ⚡ Streamlined Provisioning: Recommended Configurations
 
-Filter easily using **whitelist mode** — specify the desired preset or group to disable everything else automatically.
+Filter easily using **whitelist mode**. Specify the desired preset or group. This automatically disables everything else.
 
 **Recommended Default:**
 
@@ -115,7 +115,7 @@ Filter easily using **whitelist mode** — specify the desired preset or group t
 > Exclusions (`-`) CAN be combined with whitelists/presets to exclude specific tools from a broader group.
 
 1. **Whitelist Mode (Recommended):** Simpler and safer. Start with just a preset or standalone `group`.
-   - `group` → If only a group is specified without a preset, only tools in that group are enabled.
+   - `group` → Specify a group without a preset. Only tools in that group are enabled.
    - `starter` → Enables ONLY starter tools.
    - `core,+text` → Enables core AND text tools.
 

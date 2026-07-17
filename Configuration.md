@@ -13,7 +13,7 @@
 
 ## 🔒 Secure Your Enterprise Environment
 
-The server environment supports external configuration via environment variables (e.g., `.env` files) and explicit configuration files (e.g., `--config config.json`). While `.env` is typically used for secrets and simple variables, `--config` allows for complex JSON or YAML structured settings. Review the repository root for working templates like `.env.example`.
+Configure the server externally via environment variables like `.env` files. You can also use explicit files like `--config config.json`. Store secrets and simple variables in `.env` files. Define complex JSON or YAML settings using `--config`. Review the repository root for working templates like `.env.example`.
 
 ## 🤖 Seamless AI Agent Integration
 

@@ -12,7 +12,7 @@
 ---
 ## Accelerate Agent Workflows with High-Performance Server-Side Execution
 
-Leverage Code Mode for high-efficiency operations requiring sequential execution (significantly reducing round-trip latency) and conditional branching (enabling autonomous, server-side decision making).
+Leverage Code Mode for high-efficiency operations. These require sequential execution to reduce latency. It supports conditional branching. This enables autonomous, server-side decision making.
 ---
 
 ## ⚡ Minimize Network Latency & Accelerate Decisions
@@ -34,7 +34,7 @@ return results;
 
 ## Browse API Reference
 
-The `mysql` object exposes all other tool groups via the API. (Use `mysql.help()` in Code Mode to list all available tools and categories):
+The `mysql` object exposes all other tool groups via the API. Use `mysql.help()` in Code Mode. This lists all available tools and categories:
 
 | Group | Methods | Example |
 |-------|---------|---------|
@@ -69,7 +69,7 @@ mysql.core.help();
 ```
 
 > **Note:**
-> The complete Code Mode API reference, gotchas, and tool parameter aliases are also available to agents dynamically via the `mysql://help` and `mysql://help/[group]` resources.
+> The complete Code Mode API reference is available to agents dynamically. Gotchas and tool parameter aliases are also included. Access these via the `mysql://help` and `mysql://help/[group]` resources.
 
 ### Leverage TypeScript Types
 
@@ -77,7 +77,7 @@ The server automatically injects TypeScript definitions. This enables rich Intel
 
 ### Introspect Runtime Schemas
 
-Agents can dynamically introspect the database schema during Code Mode execution. Use this to discover tables, columns, and relationships before constructing complex queries:
+Agents can dynamically introspect the database schema during Code Mode execution. Use this to discover tables, columns, and relationships. Do this before constructing complex queries:
 
 ```javascript
 // Discover schema dynamically
@@ -109,13 +109,13 @@ Code Mode replaces multiple sequential tool calls with one execution:
 >
 > For maximum savings, use `--tool-filter codemode` to run Code Mode exclusively. See configuration details below.
 >
-> MCP clients automatically receive server instructions during initialization. However, if your client lacks native MCP instruction support, point your agents to the [Tools](Tools) wiki page for optimal Code Mode usage.
+> MCP clients automatically receive server instructions during initialization. Your client might lack native MCP instruction support. If so, point your agents to the [Tools](Tools) wiki page. This ensures optimal Code Mode usage.
 
-> **Telemetry Note:** Token usage, Code Mode execution times, and sandbox telemetry are continuously exported via the Prometheus `/metrics` endpoint.
+> **Telemetry Note:** Metrics are continuously exported via the Prometheus `/metrics` endpoint. This includes token usage, execution times, and sandbox telemetry.
 ---
 ## Use Built-in Shortcuts
 
-The system automatically includes Code Mode in all curated shortcuts (meta-groups). When filtering by individual tool groups, it must be added explicitly.
+The system automatically includes Code Mode in all curated shortcuts (meta-groups). You can filter by individual tool groups. If so, it must be added explicitly.
 ---
 ## Deploy Code Mode Only
 
@@ -144,7 +144,7 @@ You can run with only Code Mode enabled. This single tool provides access to an 
   }
 }
 ```
-This exposes only `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK, composing queries and chaining operations across all tool groups. By returning exactly the required data in one execution, this mirrors standard serverless edge execution patterns, neutralizing token bloat and fixing costs regardless of the underlying operational complexity.
+This exposes only `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK. It composes queries and chains operations across all tool groups. It returns exactly the required data in one execution. This mirrors standard serverless edge execution patterns. It neutralizes token bloat. It fixes costs regardless of operational complexity.
 ---
 ## Explore Related Topics
 

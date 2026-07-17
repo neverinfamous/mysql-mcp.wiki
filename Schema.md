@@ -8,30 +8,30 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Enforce execution boundaries with rigorous schema validation, ensuring secure isolation and predictable data operations at scale. [Read the full value proposition](Home).
+> Enforce execution boundaries with rigorous schema validation. Ensure secure isolation and predictable operations at scale. [Read the full value proposition](Home).
 
 ---
 
 ## 🛡️ Robust Schema Validation
 
-Schema validation acts as a strict boundary. Every input parameter is rigorously verified, ensuring data integrity and reliable agent workflows.
+Schema validation acts as a strict boundary. The server rigorously verifies every input parameter. This ensures data integrity and reliable agent workflows.
 
 
 ## 🚧 Strict Zero-Trust Boundary Controls
 
-These schemas are strictly enforced at the MCP boundary for secure integrations:
+The server strictly enforces these schemas at the MCP boundary for secure integrations:
 
 1. **Strict Error Responses**: Failing tools return a structured `MySQLMcpError` object. This empowers autonomous workflows to recover gracefully from failures.
 2. **Deterministic Table Queries**: Table queries return `{ exists: boolean, table: string }` for missing tables. This enables graceful fallback handling in AI workflows.
-3. **Sandboxed File Operations**: File interactions are bounded using `ALLOWED_IO_ROOTS`. This prevents directory traversal and ensures isolated, secure execution.
-4. **Safe Parsing & Interoperability**: Tools use strict standard schema validation libraries for safe parsing. This supports aliases and type coercion while preserving JSON Schema compatibility.
-5. **Static Schemas**: All schemas must be defined statically as constants at the module level.
-6. **Resilient Environment Validation**: Ensures high-availability deployments by rigorously validating all environment variables at startup, instantly catching misconfigurations before they reach production.
-7. **Distributed Rate Limiting**: HTTP requests and Code Mode executions are strictly rate limited, with automatic Redis synchronization and in-memory fallbacks.
+3. **Sandboxed File Operations**: `ALLOWED_IO_ROOTS` bounds file interactions. This prevents directory traversal and ensures isolated, secure execution.
+4. **Safe Parsing & Interoperability**: Tools use strict validation libraries for safe parsing. This supports aliases and type coercion. It preserves JSON Schema compatibility.
+5. **Static Schemas**: Developers must define all schemas statically as constants at the module level.
+6. **Resilient Environment Validation**: The server validates environment variables at startup. This catches misconfigurations before reaching production.
+7. **Distributed Rate Limiting**: The server strictly limits HTTP requests and Code Mode executions. It uses Redis synchronization and in-memory fallbacks.
 
 ## 🔗 Seamless, Type-Safe Integrations
 
-See the repository source for schema definitions. It is recommended to use the Standard Schema interface (`schema['~standard'].validate(input)`) to handle validation errors gracefully without exceptions.
+See the repository source for schema definitions. Use the Standard Schema interface (`schema['~standard'].validate(input)`) to handle validation errors gracefully without exceptions.
 
 For runtime schema introspection, see the [Code Mode](Code-Mode) documentation. It lets you discover API parameters programmatically using the `.schema()` introspection method.
 

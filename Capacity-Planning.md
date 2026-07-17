@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Achieve robust scale and reliable multi-agent concurrency. We provide high-performance connection pooling, efficient schema caching, and optimized payloads to maximize throughput.** [Read the full value proposition](Home).
+> **Achieve robust scale and reliable multi-agent concurrency. We provide high-performance connection pooling. Efficient schema caching and optimized payloads maximize throughput.** [Read the full value proposition](Home).
 
 ## 1. 🛜 Optimize High-Throughput Connection Pooling
 
@@ -38,7 +38,7 @@ export METADATA_CACHE_TTL_MS=300000
 
 ## 3. 🏥 Automate Database Healing for Peak Performance
 
-As AI agents continuously modify data at scale, InnoDB tables naturally accumulate fragmentation and stale optimizer statistics. Proactively maintain peak throughput by automating our database healing workflows.
+AI agents continuously modify data at scale. InnoDB tables accumulate fragmentation and stale statistics. Automate database healing workflows to maintain peak throughput.
 
 ### `OPTIMIZE TABLE`
 
@@ -64,7 +64,7 @@ Consider range partitioning for exceptionally large tables or time-series segmen
 
 The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impacts query performance and supports enterprise-scale AI data operations.
 
-- **Monitoring:** Use `mysql_read_query` to query performance metrics and inspect hit rates, dirty page ratios, and free buffer counts.
+- **Monitoring:** Use `mysql_read_query` to query performance metrics. Inspect hit rates, dirty page ratios, and free buffers.
 - **Sizing rule of thumb:** Set `innodb_buffer_pool_size` to 70–80% of available RAM on a dedicated MySQL server.
 - **Hit rate target:** A hit rate below 99% indicates a pool too small for the working set. Use `mysql_read_query` to review this metric.
 
@@ -73,7 +73,7 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 
 ## 5. 🪙 Manage Token Budgets
 
-- **Cost Optimization and Context Efficiency:** Transmitting raw query results directly to an LLM context window rapidly incurs scaling limits and cost bottlenecks. Code Mode strategically mitigates this by functioning as a high-performance, server-side processing layer, optimizing context bloat by aggregating data server-side.
+- **Cost Optimization:** Transmitting raw query results to LLMs incurs scaling limits and cost bottlenecks. Code Mode mitigates this as a high-performance processing layer. It aggregates data server-side to optimize context bloat.
 - **Default limit:** mysql-mcp enforces default limits via tool arguments (e.g., enforcing sensible default row limits on read queries) rather than a configurable global server default.
 - **Cursor pagination:** Use the `cursor` parameter for scanning large tables instead of `OFFSET`. `OFFSET 100000` forces MySQL to scan and discard 100,000 rows. Cursor pagination uses keyset ordering. This executes in O(1) time on indexed columns.
 - **Token-saving flags:** Many tools support `compact`, `summary`, and `limit` flags. These provide a significant reduction in token overhead. Truncating tools return `limited` and `totalAvailable` flags. This informs agents about capped results.
