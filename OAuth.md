@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Secure your AI database operations with standards-compliant access control. Deliver granular, scope-based permissions to establish a secure and reliable operational foundation. [Read the full value proposition](Home)
+> **Secure your AI database operations with standards-compliant access control.** Deliver granular, scope-based permissions to establish a secure and reliable operational foundation. [Read the full value proposition](Home)
 
 ---
 
@@ -92,7 +92,7 @@ Download Keycloak from [keycloak.org](https://www.keycloak.org/downloads) and ex
 
 ### 1. Start Keycloak
 
-```powershell
+```bash
 cd keycloak-<version>/bin
 ./kc.sh start-dev
 ```
@@ -108,7 +108,7 @@ Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8080`
 
 Open a new terminal and navigate to the `keycloak-<version>/bin` directory.
 
-```powershell
+```bash
 # Login to admin CLI
 ./kcadm.sh config credentials --server http://localhost:8080 --realm master --user admin --password YOUR_PASSWORD
 

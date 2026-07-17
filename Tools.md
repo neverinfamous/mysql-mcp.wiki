@@ -97,6 +97,12 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 ---
 
+## Performance Tuning (CLI Group: `--tool-filter performance`)
+
+> Analyze and optimize query execution plans and database performance. (Use the `mysql_tool_index` prompt to view the full list of available performance tools, such as `mysql_explain`).
+
+---
+
 ## ProxySQL Operations (CLI Group: `--tool-filter proxysql`)
 
 > Manage ProxySQL configuration, query routing rules, and connection pooling metrics dynamically. (Use the `mysql_tool_index` prompt to view the full list of available ProxySQL tools).

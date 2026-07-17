@@ -38,7 +38,7 @@ The `mysql` object exposes all other tool groups via the API. Use `mysql.help()`
 
 | Group | Methods | Example |
 |-------|---------|---------|
-| `mysql.core`         | `readQuery`, `writeQuery`, `listTables`, `describeTable`, `createTable`, `createIndex`   | `mysql.core.readQuery("SELECT 1")`        |
+| `mysql.core`         | includes methods like `readQuery`, `writeQuery`, `listTables`, etc.   | `mysql.core.readQuery("SELECT 1")`        |
 
 ### Follow Naming Conventions
 

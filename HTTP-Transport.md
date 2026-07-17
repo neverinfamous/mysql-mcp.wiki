@@ -243,7 +243,7 @@ MYSQL_DATABASE=production
 | `--audit-backup-data` | `AUDIT_BACKUP_DATA` | `false` | Include sample data in pre-mutation snaps |
 | `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | `-` | Max table size in bytes for data capture |
 | `--pool-size` | `MYSQL_POOL_SIZE` | `10` | Maximum connection pool size |
-| `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | `30000` | Connection pool timeout in ms |
+| `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | `10000` | Connection pool timeout in ms |
 | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | `0` | Connection pool queue limit |
 | `-` | `CODEMODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 | `-` | `REDIS_URL` | `-` | Redis connection URL (used for rate limiting) |
@@ -382,7 +382,7 @@ gcloud run deploy mysql-mcp \
   --image gcr.io/PROJECT_ID/mysql-mcp \
   --port 3001 \
   --set-env-vars MYSQL_HOST=...,MYSQL_USER=...,MYSQL_PASSWORD=... \
-  --args="--transport","http","--port","3001","--allowed-io-roots","/data","--stateless"
+  --args="--transport","http","--server-host","0.0.0.0","--port","3001","--allowed-io-roots","/data","--stateless"
 ```
 ### Azure Container Instances
 ```bash

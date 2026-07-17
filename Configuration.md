@@ -153,7 +153,7 @@ docker run -p 3001:3001 \
 | `--stateless`             | —                       | Enable stateless HTTP mode (no sessions, no SSE)    |
 | `--trust-proxy`           | `TRUST_PROXY`           | Trust X-Forwarded-For for client IP                 |
 | `--enable-hsts`           | `MCP_ENABLE_HSTS`       | Enable HTTP Strict Transport Security               |
-| `--metrics-export`        | `MCP_METRICS_EXPORT`    | Enable prometheus metrics endpoint                  |
+| `--metrics-export`        | `MCP_METRICS_EXPORT`    | Enable Prometheus format metrics endpoint                  |
 | `--log-level`             | `LOG_LEVEL`             | Log level: debug, info, warn, error                 |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
 | `--audit-log`             | `AUDIT_LOG`             | Path to the audit log file                          |
@@ -206,7 +206,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_PASSWORD`     | -           | MySQL password                                                 |
 | `MYSQL_DATABASE`     | -           | Default database                                               |
 | `MYSQL_POOL_SIZE`    | `10`        | Max connections in pool                                        |
-| `MYSQL_POOL_TIMEOUT` | `30000`     | Connection timeout (ms)                                        |
+| `MYSQL_POOL_TIMEOUT` | `10000`     | Connection timeout (ms)                                        |
 | `MYSQL_POOL_QUEUE_LIMIT` | `0`         | Queue limit for waiting requests                               |
 
 
@@ -227,15 +227,15 @@ For security, use environment variables instead of connection strings:
 | `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
 | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |
-| `MCP_METRICS_EXPORT` | `false`     | Enable prometheus metrics endpoint `/metrics`                  |
+| `MCP_METRICS_EXPORT` | `false`     | Enable Prometheus format metrics endpoint `/metrics`                  |
 | `MYSQL_ROUTER_URL`   | -           | URL for MySQL Router REST API                                  |
 | `MYSQL_ROUTER_USER`  | -           | Username for MySQL Router REST API                             |
 | `MYSQL_ROUTER_PASSWORD` | -        | Password for MySQL Router REST API                             |
 | `MYSQL_ROUTER_INSECURE` | `false`  | Allow insecure connections to MySQL Router                     |
-| `PROXYSQL_HOST`      | -           | ProxySQL admin interface hostname                              |
+| `PROXYSQL_HOST`      | `localhost` | ProxySQL admin interface hostname                              |
 | `PROXYSQL_PORT`      | `6032`      | ProxySQL admin interface port                                  |
-| `PROXYSQL_USER`      | -           | ProxySQL admin username                                        |
-| `PROXYSQL_PASSWORD`  | -           | ProxySQL admin password                                        |
+| `PROXYSQL_USER`      | `admin`     | ProxySQL admin username                                        |
+| `PROXYSQL_PASSWORD`  | `admin`     | ProxySQL admin password                                        |
 | `MYSQLSH_PATH`       | -           | Path to mysqlsh executable                                     |
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools) |
 | `ALLOWED_IO_ROOTS`   | `-`            | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
@@ -379,7 +379,7 @@ docker inspect mysql-container | grep IPAddress
 
 ## 📊 Configure Observability & Telemetry
 
-Enable native Prometheus metrics export via the `/metrics` endpoint using the `--metrics-export` CLI flag or the `MCP_METRICS_EXPORT=true` environment variable.
+Enable native Prometheus format metrics export via the `/metrics` endpoint using the `--metrics-export` CLI flag or the `MCP_METRICS_EXPORT=true` environment variable.
 
 ```json
 {
@@ -406,7 +406,7 @@ MySQL benefits from connection pooling. Configure via environment variables:
     "MYSQL_PASSWORD": "secure_password",
     "MYSQL_DATABASE": "production",
     "MYSQL_POOL_SIZE": "20",
-    "MYSQL_POOL_TIMEOUT": "30000"
+    "MYSQL_POOL_TIMEOUT": "10000"
   }
 }
 ```

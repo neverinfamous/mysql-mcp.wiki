@@ -58,7 +58,7 @@ Metrics exposed include:
 The project's source repository includes a pre-configured Grafana dashboard that visualizes the Prometheus metrics.
 
 - **Location**: The JSON definitions for the dashboards are located in the `test-server/infrastructure/config/grafana/dashboards` directory.
-- **Access**: When running the full ecosystem via `docker-compose up -d`, Grafana is available at `http://localhost:3000` with the dashboard pre-loaded.
+- **Access**: When running the full ecosystem via `docker-compose up -d`, Grafana is available at `http://localhost:3001` with the dashboard pre-loaded.
 
 ## Enable Datadog Telemetry
 
@@ -75,7 +75,7 @@ For observability, the project's source repository integrates with Datadog. This
 ## Monitor Logs with Dozzle
 
 To easily view and search container logs in real-time without using the CLI, the ecosystem includes Dozzle.
-- **Access**: When running the test infrastructure, Dozzle is available at `http://localhost:8081`.
+- **Access**: When running the test infrastructure, Dozzle is available at `http://localhost:8080`.
 
 ## Review Dashboard Previews
 
