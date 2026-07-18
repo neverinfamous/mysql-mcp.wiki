@@ -4,11 +4,10 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Elevate passive observability into active, autonomous intelligence. By equipping AI agents with direct, real-time access to database telemetry, you unlock frictionless, enterprise-grade autonomy—empowering your agents to instantly diagnose performance bottlenecks and proactively orchestrate responses to structural changes.** [Read the full value proposition](Home).
+> **Elevate passive observability into active, autonomous intelligence. By equipping AI agents with direct, real-time access to database telemetry, you unlock seamless autonomy—empowering your agents to instantly diagnose performance bottlenecks and proactively orchestrate responses to structural changes.** [Read the full value proposition](Home).
 
 ## ⚡ Orchestrate Real-Time Autonomous Telemetry
 

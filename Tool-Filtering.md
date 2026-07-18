@@ -7,11 +7,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Maximize context window efficiency and reduce LLM inference costs. Unlock seamless autonomy with robust capabilities tailored to specific workflows by systematically filtering irrelevant tools.** [Read the full value proposition](Home)
+> **Maximize context window efficiency and reduce LLM inference costs. Streamline agent workflows with robust capabilities tailored to specific workflows by systematically filtering irrelevant tools.** [Read the full value proposition](Home)
 
 ---
 
-## ⚡ Proactively Streamline Enterprise Provisioning
+## ⚡ Streamline Enterprise Provisioning
 
 Filter easily using **whitelist mode**. Specify the desired preset or group. This automatically disables everything else.
 
@@ -108,7 +108,7 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
 
 ---
 
-## 🔒 Enforce Zero-Trust Access Control
+## 🔒 Manage Access Control
 
 > [!NOTE]
 > Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group.
@@ -133,7 +133,7 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
 | `-` | Tool | `-mysql_drop_table` | Disable one specific tool |
 | `+` | Tool | `+mysql_create_index` | Enable one specific tool |
 
-### 🛠️ Engineer Bespoke Toolchains
+### 🛠️ Create Custom Toolchains
 
 List individual tool names (without `+` prefix) to create a fully custom whitelist. This enables only your specified tools:
 
@@ -151,7 +151,7 @@ This helps automated clients needing minimal capabilities. *Note: Filtering by g
 
 ---
 
-## 📦 Utilize Curated Presets
+## 📦 Use Curated Presets
 
 Use presets to load relevant tools for specific tasks. Direct your agent to use `--help` for the full, current list of presets.
 
@@ -160,7 +160,7 @@ Use presets to load relevant tools for specific tasks. Direct your agent to use 
 
 ---
 
-## 🗂️ Orchestrate Available Tool Groups
+## 🗂️ Manage Tool Groups
 
 If you need fine-grained control, use individual groups. Run `--help` for the complete current mapping. Note that the `mysql_tool_index` prompt indexes *tools* only, not tool groups.
 

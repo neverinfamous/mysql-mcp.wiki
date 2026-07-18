@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Securely orchestrate your infrastructure's routing layer with enterprise-grade precision. Native ProxySQL integration unlocks frictionless enterprise-grade autonomy to manage traffic, pool connections, and gain deep analytical insights across complex topologies.** [Read the full value proposition](Home)
+> **Securely orchestrate your infrastructure's routing layer. Native ProxySQL integration enables robust autonomy to manage traffic, pool connections, and gain deep analytical insights across complex topologies.** [Read the full value proposition](Home)
 
 ---
 

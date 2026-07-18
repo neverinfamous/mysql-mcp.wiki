@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Execute complex data manipulations securely within a native V8 isolate directly on the server. Code Mode provides a robust runtime sandbox that minimizes network round trips, reducing latency and operational overhead while maintaining strict execution boundaries.**
+> **Engineered for enterprise scale, this architecture provides high-performance data operations with integrated telemetry, scalable rate limiting, and flexible security boundaries to support resilient deployments.**
 
 ## 🏢 Core System Capabilities
 - **Comprehensive Database Operations:** Execute fundamental CRUD tasks and advanced system health monitoring. This maintains strict reliability and optimal token efficiency.
@@ -15,10 +15,10 @@
 - **Observability Resources and AI-Powered Prompts:** Accelerate agent workflows with deep diagnostic insights.
 
 ## Scale Infrastructure for High-Demand Environments
-- **Code Mode (`mysql_execute_code`):** Securely execute complex data manipulations within a native V8 isolate directly on the MCP server. This minimizes network round trips, reducing latency and operational costs. It features configurable payload thresholds and robust Redis-backed rate limiting with reliable in-memory fallbacks.
+- **Code Mode (`mysql_execute_code`):** Securely execute complex data manipulations within a native V8 isolate directly on the MCP server. This minimizes network round trips, reducing latency and operational costs. It features configurable payload thresholds and Redis-backed rate limiting with in-memory fallbacks.
 - **Supported Transports:** Switch smoothly between standard `stdio` and `http` transports per the MCP spec. Both `/mcp` and `/sse` endpoints are served concurrently on the HTTP transport.
 - **Observability & Telemetry:** Native Prometheus `/metrics` export on the HTTP transport, enabling pre-configured Grafana dashboards.
-- **Authentication:** Secure deployments with lightweight Simple Bearer Tokens, or enforce strict security using full OAuth 2.0 / OIDC authentication seamlessly integrated with standard Identity Providers.
+- **Authentication:** Secure deployments with Simple Bearer Tokens, or utilize OAuth 2.0 / OIDC authentication integrated with standard Identity Providers.
 
 ## Engineered for Resilience
 - **Strict Execution Boundaries:** Enforce zero-trust security by validating all parameters and query shapes at the MCP layer strictly prior to database execution.

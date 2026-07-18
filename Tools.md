@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Unlock seamless autonomy with a comprehensive MySQL tool suite. Execute secure, context-aware data operations to enable task completion and maximize context window efficiency.** [Read the full value proposition](Home).
+> **Streamline agent workflows with a comprehensive MySQL tool suite. Execute secure, context-aware data operations to enable task completion and maximize context window efficiency.** [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads. They use optional `summary`, `limit`, and `compact` parameters where applicable.
@@ -15,7 +15,7 @@
 
 ---
 
-## Orchestrate Curated Enterprise Presets
+## Use Curated Enterprise Presets
 
 Tool filters can use convenient presets to unlock specific groups of tools instantly. 
 
@@ -25,7 +25,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 ---
 
-## Proactively Execute Core Database Operations (CLI Group: `--tool-filter core`)
+## Execute Core Database Operations (CLI Group: `--tool-filter core`)
 
 > Safely execute foundational data manipulation and schema queries. These feature built-in parameterization and rigorous security controls. The tools below are foundational examples rather than an exhaustive list.
 
