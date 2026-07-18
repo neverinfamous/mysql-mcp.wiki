@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Leverage hyper-optimized execution pathways for zero-latency AI database interactions.** Designed for scale, mysql-mcp equips your agents with intelligent connection pooling, token-optimized Code Mode, and deep query diagnostics to provide guaranteed maximum throughput for concurrent agent swarms. [Read the full value proposition](Home)
+> **Leverage optimized execution pathways for low-latency database interactions.** Designed for scale, mysql-mcp equips your agents with intelligent connection pooling, token-optimized Code Mode, and deep query diagnostics to provide high throughput for concurrent agent swarms. [Read the full value proposition](Home)
 
 ---
 
@@ -35,11 +35,11 @@ Fine-tune the underlying `mysql2` connection pool configuration. This is a criti
 
 Configuring `REDIS_URL` synchronizes rate limits across the HTTP Transport layer and Code Mode sandboxes, governed by `MCP_RATE_LIMIT_MAX` and `CODEMODE_RATE_LIMIT_MAX`. The architecture includes a graceful fallback to in-memory rate limiting if the Redis instance becomes unavailable.
 
-This distributed rate limiting strategy acts as an essential safeguard for critical database resources, guaranteeing equitable compute access and ensuring platform stability in multi-agent environments.
+This distributed rate limiting strategy acts as an essential safeguard for critical database resources, ensuring balanced compute access and ensuring platform stability in multi-agent environments.
 
 ## Strategize Contextual Tool Filtering
 
-Indiscriminately exposing the full tool library to an LLM is a problem. It expands the system prompt payload unnecessarily. This introduces steep token costs and artificially inflates response latency.
+Exposing the full tool library simultaneously can unnecessarily increase token overhead.
 
 ### Understand the Impact of Filters
 

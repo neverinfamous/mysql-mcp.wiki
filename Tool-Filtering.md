@@ -4,11 +4,10 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Maximize token-efficiency and agent reasoning context through precision tool filtering. Position tool filtering as a strategic capability to eliminate noise, focus context, and reduce LLM inference costs for enterprise-scale deployments. [Read the full value proposition](Home).
+> Optimize context window utilization and reduce LLM inference costs by filtering out irrelevant tools. [Read the full value proposition](Home).
 
 ---
 

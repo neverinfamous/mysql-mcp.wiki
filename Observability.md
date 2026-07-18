@@ -9,7 +9,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Transforming black-box LLM operations into transparent, trackable enterprise assets with unprecedented, real-time actionable insights.** Designed for enterprise scale, mysql-mcp integrates natively with industry-leading telemetry platforms such as Prometheus, Grafana, and Datadog. This ensures every AI-driven action remains transparent, auditable, and highly measurable. [Read the full value proposition](Home)
+> **Transforming black-box LLM operations into transparent, trackable enterprise assets with comprehensive, real-time actionable insights.** Designed for enterprise scale, mysql-mcp integrates natively with industry-leading telemetry platforms such as Prometheus, Grafana, and Datadog. This ensures every AI-driven action remains transparent, auditable, and highly measurable. [Read the full value proposition](Home)
 
 
 
@@ -77,6 +77,3 @@ For observability, the project's source repository integrates with Datadog. This
 To easily view and search container logs in real-time, the ecosystem includes Dozzle. You can do this without the CLI.
 - **Access**: When running the test infrastructure, Dozzle is available at `http://localhost:8080`.
 
-## Review Dashboard Previews
-
-Below are previews of the Grafana and Datadog dashboards. These are in the project's source repository:

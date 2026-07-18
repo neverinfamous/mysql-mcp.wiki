@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Validate system reliability and establish rock-solid testing workflows. Empower your team to rapidly prototype, debug, and securely audit tool configurations in a fully isolated environment—ensuring your AI agents perform flawlessly before reaching production.
+> Validate system reliability and establish robust testing workflows. Empower your team to rapidly prototype, debug, and securely audit tool configurations in a fully isolated environment, ensuring your AI agents perform reliably before reaching production.
 
 ---
 ## Accelerate Your Validation Workflow
@@ -23,7 +23,7 @@ Open **http://localhost:5173** in your browser.
 ### Test SSE Transport
 ```bash
 # Start the HTTP server in one terminal:
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --allowed-io-roots /data --server-host 0.0.0.0 --port 3001 --mysql mysql://user:password@localhost:3306/database
 
 # In a separate terminal, launch the Inspector pointing to the SSE endpoint:
 npx -y @modelcontextprotocol/inspector http://localhost:3001/sse

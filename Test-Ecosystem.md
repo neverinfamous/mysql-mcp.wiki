@@ -4,11 +4,10 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Validate complex enterprise architectures within a comprehensive test ecosystem. Safely test scalable deployments, rigorously enforce secure isolation, and maintain robust operational oversight for AI agents. [Read the full value proposition](Home).
+> Validate agent interactions within a reliable local integration testing ecosystem. Safely test scalable deployments, rigorously enforce secure isolation, and maintain robust operational oversight for AI agents. [Read the full value proposition](Home).
 
 This guide details how to deploy, manage, and troubleshoot the MySQL test ecosystem. Deploy an integrated topology. Combine InnoDB Cluster, MySQL Router, and ProxySQL. Ensure reliable AI agent behavior in rigorous scenarios.
 

@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Deploy a resilient, enterprise-grade foundation engineered for robust scalability and reliable AI agent integration, backed by comprehensive telemetry and secure orchestration.** [Read the full value proposition](Home).
+> Code Mode (`mysql_execute_code`) provides a runtime sandbox that securely executes data manipulations within a native V8 isolate on the MCP server. This eliminates network round trips, reducing latency and operational costs.
 
 ## 🏢 Deliver Core Enterprise Capabilities
 - **Comprehensive Database Operations:** Execute fundamental CRUD tasks and advanced system health monitoring. This maintains strict reliability and optimal token efficiency.

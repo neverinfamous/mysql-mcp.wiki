@@ -12,7 +12,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Enhance your enterprise architecture with scalable, secure remote deployments.** The HTTP transport provides secure OAuth authentication and high-throughput connection pooling, designed to support multi-agent concurrency and demanding workloads. [Read the full value proposition](Home).
+> Enhance your enterprise architecture with scalable and secure remote deployments. The HTTP transport offers native OAuth authentication and high-throughput connection pooling, designed to reliably support multi-agent concurrency and demanding workloads.
 
 
 ---
@@ -251,8 +251,8 @@ MYSQL_DATABASE=production
 | `-` | `REDIS_URL` | `-` | Redis connection URL (used for rate limiting) |
 | `-` | `MCP_RATE_LIMIT_MAX` | `100` | Custom HTTP request rate limit |
 | `-` | `CODEMODE_RATE_LIMIT_MAX` | `60` | Custom Code Mode execution rate limit |
-| `-` | `MCP_MAX_BODY_SIZE` | 1048576 | Maximum request body size in bytes |
-| `-` | `MCP_REQUEST_TIMEOUT` | 120000 | Global request timeout in ms |
+| `-` | `MCP_MAX_BODY_SIZE` | `1048576` | Maximum request body size in bytes |
+| `-` | `MCP_REQUEST_TIMEOUT` | `120000` | Global request timeout in ms |
 | `-` | `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
 | `-` | `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms |
 | `-` | `MCP_IDLE_TIMEOUT` | `300000` | Idle session timeout in ms |

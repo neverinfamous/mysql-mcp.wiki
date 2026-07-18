@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Unlock comprehensive deployment flexibility for your AI architecture. Adapt seamlessly to any environment with versatile transport modes and robust connection pooling. Advanced optimizations deliver high-performance, secure integrations at scale.** [Read the full value proposition](Home).
+> Achieve deployment flexibility for your AI architecture. Adapt to diverse environments using versatile transport modes and robust connection pooling, while advanced optimizations ensure high-performance, secure integrations at scale.
 
 ---
 
@@ -133,13 +133,13 @@ docker run -p 3001:3001 \
 
 | Option                    | Environment Variable    | Default | Description                                         |
 | ------------------------- | ----------------------- | ------- | --------------------------------------------------- |
-| `--config`, `-c`          | —                       | -       | Configuration file path (.yaml or .json)            |
-| `--dump-config`           | —                       | -       | Dump current configuration to stdout and exit       |
+| `--config`, `-c`          | -                       | -       | Configuration file path (.yaml or .json)            |
+| `--dump-config`           | -                       | -       | Dump current configuration to stdout and exit       |
 
-| `--transport`, `-t`       | —                       | `stdio` | Transport type: stdio, http (unified modern HTTP/SSE), sse (backward-compatibility alias for http) |
+| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio, http (unified modern HTTP/SSE), sse (backward-compatibility alias for http) |
 | `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3001`  | HTTP port for http/sse transports (fallback alias: `PORT`) |
 | `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
-| `--mysql`, `-m`           | —                       | -       | MySQL connection string                             |
+| `--mysql`, `-m`           | -                       | -       | MySQL connection string                             |
 | `--mysql-host`            | `MYSQL_HOST`            | -       | MySQL host                                          |
 | `--mysql-port`            | `MYSQL_PORT`            | `3306`  | MySQL port                                          |
 | `--mysql-user`            | `MYSQL_USER`            | -       | MySQL username                                      |
@@ -151,7 +151,7 @@ docker run -p 3001:3001 \
 | `--tool-filter`, `-f`     | `TOOL_FILTER`           | -       | Tool filter string                                  |
 | `--name`                  | `MCP_SERVER_NAME`       | -       | Server name                                         |
 | `--auth-token`            | `MCP_AUTH_TOKEN`        | -       | Simple bearer token for HTTP authentication         |
-| `--stateless`             | —                       | `false` | Enable stateless HTTP mode (no sessions, no SSE)    |
+| `--stateless`             | -                       | `false` | Enable stateless HTTP mode (no sessions, no SSE)    |
 | `--trust-proxy`           | `TRUST_PROXY`           | `false` | Trust X-Forwarded-For for client IP                 |
 | `--enable-hsts`           | `MCP_ENABLE_HSTS`       | `false` | Enable HTTP Strict Transport Security               |
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | `disabled` | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus') |

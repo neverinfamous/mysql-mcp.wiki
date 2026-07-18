@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> The MCP integrates natively with ProxySQL to deliver dynamic traffic management, connection pooling, and analytical insights. This autonomous routing empowers AI agents to seamlessly self-heal and dynamically redirect database traffic without manual human intervention. [Read the full value proposition](Home).
+> **The MCP integrates natively with ProxySQL to deliver dynamic traffic management, connection pooling, and analytical insights.** This autonomous routing empowers AI agents to dynamically manage and redirect database traffic. [Read the full value proposition](Home).
 
 ---
 
@@ -29,20 +29,22 @@ The server provides a comprehensive suite of tools engineered for advanced Proxy
 - `proxysql_query_rules`: List query routing rules.
 - `proxysql_process_list`: Get active sessions.
 
-💡 **Data retrieval tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
+> [!TIP]
+> **Data retrieval tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 ---
 
 ## Secure Administrative Access
 
 ### Configure the Default Admin Interface
 
-Securely command your infrastructure's routing layer. ProxySQL natively exposes a robust administrative interface, enabled by default on port 6032. Establish a secure connection using:
+Manage your infrastructure's routing layer securely. ProxySQL natively exposes a robust administrative interface, enabled by default on port 6032. Establish a secure connection using:
 
 ```bash
 mysql -h127.0.0.1 -P6032 -uadmin -padmin
 ```
 
-> **Tip:** We use `127.0.0.1` intentionally in the bash example. This forces a TCP connection. This differentiates it from the `localhost` environment variable default.
+> [!TIP]
+> We use `127.0.0.1` intentionally in the bash example. This forces a TCP connection. This differentiates it from the `localhost` environment variable default.
 
 ---
 
@@ -58,7 +60,8 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 > [!CAUTION]
 > **Change default ProxySQL admin credentials in production.** Use environment variables or secure secrets management.
 
-> **💡 Pro Tip:** Use the `mysql_setup_proxysql` prompt as an integrated way to initialize configurations.
+> [!TIP]
+> Use the `mysql_setup_proxysql` prompt as an integrated way to initialize configurations.
 
 ---
 

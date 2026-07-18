@@ -36,9 +36,9 @@ The server caches schema metadata in memory. This reduces redundant `INFORMATION
 export METADATA_CACHE_TTL_MS=300000
 ```
 
-## 3. 🏥 Automate Database Healing for Peak Performance
+## 3. 🏥 Database Maintenance for Consistent Performance
 
-AI agents continuously modify data at scale. InnoDB tables accumulate fragmentation and stale statistics. Automate database healing workflows to maintain peak throughput.
+As AI agents modify data, InnoDB tables may accumulate fragmentation. Regular maintenance workflows help preserve throughput.
 
 ### `OPTIMIZE TABLE`
 
@@ -73,9 +73,9 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 
 ## 5. 🪙 Drive Down Operational Costs & Maximize Token Efficiency
 
-- **Cost Optimization:** Transmitting raw query results to LLMs incurs scaling limits and cost bottlenecks. Code Mode mitigates this as a high-performance processing layer. It aggregates data server-side to optimize context bloat.
+- **Cost Optimization:** Transmitting raw query results to LLMs incurs scaling limits and cost bottlenecks. Code Mode addresses this by aggregating data server-side to reduce context size and token consumption.
 - **Default limit:** Standard limits utilize tool-level arguments to efficiently enforce row limits on read queries, avoiding restrictive global server defaults. Code Mode strictly enforces a global payload boundary (`CODE_MODE_MAX_RESULT_SIZE`).
-- **Cursor pagination:** Leverage keyset-based cursor pagination for scanning large tables instead of traditional OFFSET, which inefficiently forces MySQL to scan and discard rows. Cursor pagination executes in optimal O(1) time on indexed columns, guaranteeing consistently high performance regardless of table size.
+- **Cursor pagination:** Leverage keyset-based cursor pagination for scanning large tables instead of traditional OFFSET, which inefficiently forces MySQL to scan and discard rows. Cursor pagination executes in optimal O(1) time on indexed columns, ensuring consistent performance regardless of table size.
 - **Token-saving flags:** Many tools support `compact`, `summary`, and `limit` flags. These provide a significant reduction in token overhead. Truncating tools return `limited` and `totalAvailable` flags. This informs agents about capped results.
 
 ---

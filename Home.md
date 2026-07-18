@@ -7,7 +7,7 @@ _Enterprise-grade MySQL MCP Server with OAuth, Extensive Specialized Tool Librar
 ---
 
 > **Value Proposition**
-> **This server is architected for scale. It is engineered for multi-agent concurrency. It empowers AI workflows with strict execution boundaries. It features native OAuth security and secure V8 sandboxed isolation. It also provides comprehensive enterprise observability.**
+> **Built for scale and multi-agent concurrency, this server empowers AI workflows with strict execution boundaries. It features native OAuth authentication, secure V8 sandboxed isolation, and comprehensive enterprise observability for robust database operations.**
 
 ## Optimize Database Operations with Context-Aware AI
 

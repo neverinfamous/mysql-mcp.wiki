@@ -1,4 +1,4 @@
-# 📡 Enterprise Database Telemetry: Autonomous Resources
+# Enterprise Database Telemetry: Autonomous Resources
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Empower agents with instant, zero-friction access to telemetry to accelerate autonomous root-cause analysis.** Autonomously diagnose performance bottlenecks and orchestrate immediate, secure responses to critical schema changes across your entire database infrastructure. [Read the full value proposition](Home).
+> **Empower agents with direct, efficient access to telemetry to accelerate autonomous root-cause analysis.** Autonomously diagnose performance bottlenecks and facilitate secure responses to critical schema changes across your entire database infrastructure. [Read the full value proposition](Home).
 
 ## Access Real-Time Autonomous Telemetry
 
@@ -38,7 +38,8 @@ The server integrates natively with the core MCP `resources/subscribe` protocol.
 - `mysql://schema`: Instantaneous awareness of any DDL change across the database.
 - `mysql://health`: Periodic, high-fidelity health status updates.
 
-> **Tip:** The MCP server automatically and deterministically synchronizes state changes triggered by local tool executions. External architectural modifications may experience minor notification delays. These delays are bounded by the configured polling cycle.
+> [!TIP]
+> The MCP server automatically and deterministically synchronizes state changes triggered by local tool executions. External architectural modifications may experience minor notification delays. These delays are bounded by the configured polling cycle.
 
 ---
 
@@ -61,7 +62,7 @@ The server securely exposes detailed telemetry through standard MCP resources. Q
 
 ---
 
-## 🌐 Explore Related Topics
+## Explore Related Topics
 
 - [Tools](Tools) - Complete list of all tools
 - [Tool Filtering](Tool-Filtering) - Optimize toolsets to accommodate IDE context limits

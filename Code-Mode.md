@@ -138,13 +138,14 @@ You can run with only Code Mode enabled. This single tool provides access to an 
         "MYSQL_PORT": "3306",
         "MYSQL_USER": "your_user",
         "MYSQL_PASSWORD": "your_password",
-        "MYSQL_DATABASE": "your_database"
+        "MYSQL_DATABASE": "your_database",
+        "CODE_MODE_MAX_RESULT_SIZE": "1000"
       }
     }
   }
 }
 ```
-This exposes only `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK. It composes queries and chains operations across all tool groups. By mirroring standard serverless edge execution patterns, Code Mode neutralizes token bloat and stabilizes operational costs, delivering exactly the required data in a single, highly efficient execution.
+This exposes only `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK. It composes queries and chains operations across all tool groups. By executing operations server-side, Code Mode reduces token usage and limits network round trips, returning only the required data in a single execution.
 ---
 ## Explore Related Topics
 

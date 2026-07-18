@@ -1,14 +1,13 @@
-# Enterprise-Grade MySQL Tool Arsenal
+# Comprehensive MySQL Tool Suite
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Equip your AI agents with an **Enterprise-Grade MySQL Tool Arsenal**. Execute secure, scalable data operations emphasizing unparalleled autonomous execution within safe boundaries. [Read the full value proposition](Home).
+> Equip your AI agents with a **Comprehensive MySQL Tool Suite**. Execute secure, scalable data operations emphasizing autonomous execution within defined boundaries. [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads. They use optional `summary`, `limit`, and `compact` parameters where applicable.

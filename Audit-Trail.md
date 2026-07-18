@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Enforce rigorous compliance and comprehensive system visibility by securing your database operations with structured audit trails that systematically capture critical actions.** [Read the full value proposition](Home).
+> Maintain data governance and compliance with structured audit tracking. Monitor operations to capture pre-mutation snapshots and track database interactions.
 
 ## ⚙️ Automate Compliance & Maintain Governance
 
