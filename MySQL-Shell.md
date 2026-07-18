@@ -4,9 +4,9 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
+![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-
+![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
 > **Enable your AI agents to perform efficient parallel imports and instance dumps. Securely orchestrate script executions across your database ecosystem with robust administrative control and rigorous execution boundaries.** [Read the full value proposition](Home)
 
@@ -123,6 +123,9 @@ If you only want MySQL Shell tools (e.g., for a dedicated migration agent):
 }
 ```
 This exposes only the MySQL Shell management tools.
+
+> [!NOTE]
+> OAuth requires the `http` transport. See [OAuth Configuration](OAuth.md) for details.
 ---
 ## Enforce Operational Safeguards
 

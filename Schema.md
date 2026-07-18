@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Establish a robust security perimeter powered by rigorous schema validation. By validating every operation at the boundary, you guarantee secure, predictable agent behavior and safeguard your enterprise data against unintended actions and malformed requests.** [Read the full value proposition](Home).
+> **Establish a security perimeter using schema validation. Validating operations at the boundary ensures predictable agent behavior and protects data against malformed requests.** [Read the full value proposition](Home).
 
 ---
 

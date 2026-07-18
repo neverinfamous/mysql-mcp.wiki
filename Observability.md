@@ -5,7 +5,7 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
+![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
@@ -70,7 +70,7 @@ For observability, the project's source repository integrates with Datadog. This
 - **eBPF System Probe**: Captures deep kernel-level network performance metrics.
 - **APM Tracing**: Enabled for application containers to trace requests across boundaries.
 - **Live Processes**: Tracks host and container processes.
-- **Custom Dashboards**: It includes `datadog-token-metrics.json` for Token and Tool Metrics. This includes the live **MySQL-MCP Audit Log** stream. It also includes `datadog-ai-efficiency.json` for AI Efficiency (cost, caches, and pooling) and deep database insights, as well as `datadog-redis-telemetry.json` for monitoring Redis rate-limiting, cache hits, memory usage, and command rates. These dashboard JSON files reside in `test-server/infrastructure/config/`.
+- **Custom Dashboards**: It includes `datadog-dashboard.json` for Token and Tool Metrics. This includes the live **MySQL-MCP Audit Log** stream. It also includes `datadog-ai-dashboard.json` for AI Efficiency (cost, caches, and pooling) and deep database insights, as well as `datadog-redis-laptop.json` for monitoring Redis rate-limiting, cache hits, memory usage, and command rates. These dashboard JSON files reside in `test-server/infrastructure/config/`.
 
 > [!NOTE]
 > **Audit Log Configuration**: The Audit Log widget queries `source:mysql_mcp log_type:mcp_audit` to capture agent activity. By default, `mysql-mcp` omits `read` scope tool payloads (like `mysql_read_query`) to protect sensitive enterprise data and optimize bandwidth. To stream read queries into Datadog, add the `--audit-reads` argument to your server's `args` array in `mcp_config.json`.

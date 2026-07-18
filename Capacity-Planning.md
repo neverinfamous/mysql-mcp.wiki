@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Achieve reliable multi-agent concurrency and maximize token efficiency through optimized connection pooling, efficient in-memory schema caching, and finely-tuned data payloads that support high-throughput enterprise operations.** [Read the full value proposition](Home).
+> **Achieve multi-agent concurrency and improve token efficiency through connection pooling, in-memory schema caching, and configurable data payloads that support steady operations.** [Read the full value proposition](Home).
 
 ## 1. 🛜 Connection Pooling
 

@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Maximize context window efficiency and reduce LLM inference costs. Streamline agent workflows with robust capabilities tailored to specific workflows by systematically filtering irrelevant tools.** [Read the full value proposition](Home)
+> **Conserve context window space and reduce LLM inference costs. Streamline agent workflows with robust capabilities tailored to specific workflows by systematically filtering irrelevant tools.** [Read the full value proposition](Home)
 
 ---
 
@@ -153,7 +153,7 @@ This helps automated clients needing minimal capabilities. *Note: Filtering by g
 
 ## 📦 Use Curated Presets
 
-Use presets to load relevant tools for specific tasks. Direct your agent to use `--help` for the full, current list of presets.
+Use presets to load relevant tools for specific tasks. Run the server executable with `--help` for the full, current list of presets.
 
 **Prominent Examples:**
 - **`starter`**: The recommended default (a preset containing multiple groups: core, json, text, and codemode).
@@ -162,7 +162,7 @@ Use presets to load relevant tools for specific tasks. Direct your agent to use 
 
 ## 🗂️ Manage Tool Groups
 
-If you need fine-grained control, use individual groups. Run `--help` for the complete current mapping. Note that the `mysql_tool_index` prompt indexes *tools* only, not tool groups.
+If you need fine-grained control, use individual groups. Run the server executable with `--help` for the complete current mapping. Note that the `mysql_tool_index` prompt indexes *tools* only, not tool groups.
 
 **Prominent Categories:**
 - **Query & Data (`core`, `json`, `text`)**: Foundational read/write capabilities and formatting.

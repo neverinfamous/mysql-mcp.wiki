@@ -26,7 +26,7 @@ Open **http://localhost:5173** in your browser.
 ### Test SSE Transport
 ```bash
 # Start the HTTP server in one terminal:
-npx -y @neverinfamous/mysql-mcp --transport http --allowed-io-roots "C:/temp,/tmp" --server-host 0.0.0.0 --port 3001 --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --mysql mysql://user:password@localhost:3306/database
 
 # In a separate terminal, launch the Inspector pointing to the SSE endpoint:
 npx -y @modelcontextprotocol/inspector http://localhost:3001/sse

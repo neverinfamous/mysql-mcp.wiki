@@ -7,7 +7,7 @@
 
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
+![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
@@ -342,10 +342,12 @@ services:
       - mysql://user:password@mysql:3306/database
     environment:
       - MYSQL_POOL_SIZE=20
+      - REDIS_URL=redis://redis:6379
       - MCP_RATE_LIMIT_MAX=100
       - CODEMODE_RATE_LIMIT_MAX=60
     depends_on:
       - mysql
+      - redis
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
       interval: 30s
@@ -360,6 +362,10 @@ services:
       MYSQL_DATABASE: database
     volumes:
       - mysql-data:/var/lib/mysql
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
 volumes:
   mysql-data:
   mcp-data:

@@ -162,6 +162,9 @@ If you only want Router tools (e.g., for a dedicated monitoring agent):
 }
 ```
 This exposes only the Router management tools.
+
+> [!NOTE]
+> OAuth requires the `http` transport. See [OAuth Configuration](OAuth.md) for details.
 ---
 ## Ensure Mission-Critical Reliability and Uptime
 

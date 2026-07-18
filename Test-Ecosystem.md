@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Certify complex agent interactions within a secure, fully isolated integration ecosystem. Safely simulate high-scale deployments, rigorously validate security boundaries, and maintain comprehensive operational oversight—ensuring your AI workflows are rigorously validated and production-ready before deployment.** [Read the full value proposition](Home)
+> **Certify complex agent interactions within a secure, fully isolated integration ecosystem. Safely simulate high-scale deployments, rigorously validate security boundaries, and maintain comprehensive operational oversight—ensuring your AI workflows are thoroughly tested and production-ready before deployment.** [Read the full value proposition](Home)
 
 **This guide provides the blueprint to seamlessly deploy, manage, and troubleshoot a fully integrated, production-grade test ecosystem featuring InnoDB Cluster, MySQL Router, and ProxySQL. Empower your teams to rigorously validate AI agents in a safe, isolated environment, guaranteeing stability and performance before entering production.**
 
@@ -37,7 +37,7 @@ This master script will:
 
 ## 2. 🏛️ Architect the Testing Topology
 
-This test ecosystem includes only the necessary components to validate the `mysql-mcp` server:
+This test ecosystem includes the core database architecture alongside a comprehensive observability stack to validate the `mysql-mcp` server:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -118,7 +118,7 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 ### 📊 Observability & Tools
 | Property | URL |
 |---|---|
-| Datadog | Internal to Docker Network (`8126`). Use `pup` to sync JSON dashboards like AI Efficiency and Token & Tool Metrics (including the `MySQL-MCP Audit Log` widget). |
+| Datadog | Internal to Docker Network (`8126`). Use the included `pup` script to sync JSON dashboards like AI Efficiency and Token & Tool Metrics (including the `MySQL-MCP Audit Log` widget). |
 | Prometheus | `http://localhost:9090` |
 | Loki | `http://localhost:3100` |
 | Promtail | `(network-internal only)` |

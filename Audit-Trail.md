@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Automate compliance workflows. Maintain data governance with low-overhead audit tracking. Capture precise pre-mutation snapshots. Ensure clear visibility into agent actions. Bridge AI autonomy with strict enterprise requirements.**
+> **Automate compliance workflows and maintain data governance with audit tracking. Capture pre-mutation snapshots to ensure visibility into agent actions, bridging AI autonomy with organizational requirements.**
 
 ## ⚙️ Automate Compliance & Governance
 

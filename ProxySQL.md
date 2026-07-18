@@ -1,14 +1,14 @@
-# ProxySQL
+# 🚦 ProxySQL: Autonomous Traffic Orchestration
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
+![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Securely orchestrate your infrastructure's routing layer. Native ProxySQL integration enables robust autonomy to manage traffic, pool connections, and gain deep analytical insights across complex topologies.** [Read the full value proposition](Home)
+> **Securely orchestrate your infrastructure's routing layer. Native ProxySQL integration enables robust autonomy to manage traffic, pool connections, and gain deep analytical insights across complex topologies.** [Read the full value proposition](Home).
 
 ---
 
@@ -31,20 +31,21 @@ The server provides a comprehensive suite of tools engineered for advanced Proxy
 
 > [!TIP]
 > **Data retrieval tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
+
 ---
 
 ## Secure Administrative Access
 
 ### Configure the Default Admin Interface
 
-Manage your infrastructure's routing layer securely. ProxySQL natively exposes a robust administrative interface, enabled by default on port 6032. Establish a secure connection using:
+Securely integrate and manage your database routing layer. ProxySQL's native administrative interface empowers AI agents to autonomously optimize connection pools and query routing with enterprise-grade reliability. Establish a secure connection using:
 
 ```bash
 mysql -h127.0.0.1 -P6032 -uadmin -padmin
 ```
 
 > [!TIP]
-> We use `127.0.0.1` intentionally in the bash example. This forces a TCP connection. This differentiates it from the `localhost` environment variable default.
+> We use `127.0.0.1` intentionally in the bash example. This forces a TCP connection. This differentiates it from `MYSQL_HOST` or the standard mysql client socket default, rather than implying it defaults to `localhost`.
 
 ---
 
