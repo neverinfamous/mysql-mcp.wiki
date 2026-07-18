@@ -9,7 +9,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Monitor AI operations with real-time telemetry. The system integrates with observability platforms like Prometheus, Grafana, and Datadog to help track and measure actions.** [Read the full value proposition](Home)
+> **Achieve complete visibility into AI operations with real-time, comprehensive telemetry. Seamlessly integrate with industry-leading observability platforms like Prometheus, Grafana, and Datadog to continuously monitor, measure, and optimize agent actions.** [Read the full value proposition](Home)
 
 
 
@@ -23,6 +23,9 @@ Establish a clear operational baseline. Differentiate between the two pillars of
 ## Configure Server Logging
 
 The server outputs structured internal logs based on your configured log level. Set this seamlessly via the `--log-level` flag or by using the `LOG_LEVEL` environment variable.
+
+> [!NOTE]
+> The `LOG_LEVEL` environment variable does not use the `MCP_` prefix.
 
 Supported levels:
 - `debug`: Verbose output, including payload serialization sizes and internal function traces.
@@ -59,7 +62,7 @@ The project's source repository includes pre-configured Grafana dashboards for b
 
 - **Metrics**: Visualizes Prometheus metrics exposing `mysql-mcp` tool usage, latencies, and resource reads.
 - **Logs**: The **MySQL-MCP Logs (Loki)** dashboard visualizes structured `mcp-audit.jsonl` and `agent-issues.jsonl` streams, aggregated natively by Promtail.
-- **Location**: The JSON definitions for the dashboards are located in the `test-server/infrastructure/config/grafana/dashboards` directory.
+- **Location**: The JSON definitions for the dashboards are located in the `infrastructure/config` directory.
 - **Access**: Run the full ecosystem via `docker compose up -d` from the `test-server/infrastructure` directory. Grafana is then available at `http://localhost:3001` (login: `admin` / `admin`). The dashboards are pre-loaded.
 
 ### Token & Tool Metrics

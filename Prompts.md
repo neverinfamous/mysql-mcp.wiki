@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Use our library of context-aware automation prompts to minimize boilerplate and help your AI agents orchestrate database operations.** [Read the full value proposition](Home).
+> **Accelerate workflows with our comprehensive library of context-aware automation prompts. Minimize boilerplate, preserve token budgets, and empower your AI agents to intuitively orchestrate complex database operations.** [Read the full value proposition](Home).
 
 ---
 

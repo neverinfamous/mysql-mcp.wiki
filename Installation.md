@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> **Deploy a resilient foundation for autonomous database operations. Implement comprehensive security measures. Utilize distributed rate limiting and strict boundaries. Safely isolate and scale AI agents.** [Read the full value proposition](Home)
+> **Establish a robust foundation for enterprise AI integrations in minutes. Deploy securely across any environment with flexible installation options, distributed rate limiting, and zero-trust operational boundaries.**
 
 ---
 
@@ -23,14 +23,11 @@
 
 > **Note:** Connection configuration is supported both via the CLI flag (`--mysql`) and Environment Variables.
 
-### 🚀 Install via PNPM (Recommended)
+### 🚀 Quick Start via NPX (Recommended)
 
 ```bash
-# Install globally
-pnpm add -g @neverinfamous/mysql-mcp
-
-# Run
-mysql-mcp --transport stdio --mysql mysql://user:password@localhost:3306/database
+# Run directly without installation
+npx -y @neverinfamous/mysql-mcp --transport stdio --mysql mysql://user:password@localhost:3306/database
 
 ```
 
@@ -61,7 +58,7 @@ docker run -i --rm \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
-  writenotenow/mysql-mcp:<version> \
+  writenotenow/mysql-mcp:latest \
   --transport stdio
 ```
 
@@ -78,9 +75,9 @@ For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/wri
 
 Test the server responds to MCP initialization:
 
-**Global Installation (`mysql-mcp`):**
+**Using NPX (`npx -y @neverinfamous/mysql-mcp`):**
 ```bash
-echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"<client-version>"}}}' | mysql-mcp --transport stdio --mysql mysql://user:password@localhost:3306/database
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"<client-version>"}}}' | npx -y @neverinfamous/mysql-mcp --transport stdio --mysql mysql://user:password@localhost:3306/database
 ```
 
 **Local Installation (`node dist/cli.js`):**

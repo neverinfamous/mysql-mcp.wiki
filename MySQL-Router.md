@@ -9,7 +9,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Gain real-time visibility into connection pools and route health. Monitor InnoDB clusters and dynamically optimize database traffic routing to ensure high availability and resilience across critical operations.** [Read the full value proposition](Home)
+> **Ensure mission-critical database reliability with advanced MySQL Router integrations. Gain real-time observability into InnoDB clusters, connection pools, and traffic routing to dynamically optimize performance and guarantee high availability.** [Read the full value proposition](Home)
 
 ---
 ## Establish Enterprise High-Availability Prerequisites

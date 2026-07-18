@@ -7,7 +7,7 @@ _Production-Ready MySQL MCP Server with OAuth 2.0 / OIDC, Extensive Specialized 
 ---
 
 > **Value Proposition**
-> **Gain reliable autonomy with isolated Code Mode execution. Leverage a secure, highly concurrent database interface. Enforce strict boundaries. Provide native OAuth 2.0 / OIDC authentication. Ensure resilient database operations at scale.**
+> **Accelerate autonomous AI operations with our production-ready MySQL MCP server. Leverage isolated Code Mode execution for safe scripting, enforce strict schema boundaries, and deploy with confidence using native OAuth 2.0 / OIDC authentication. Designed for enterprise resilience and high-concurrency workloads.**
 
 ## Streamline Database Operations with Context-Aware AI
 

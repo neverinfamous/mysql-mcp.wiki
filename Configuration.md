@@ -14,7 +14,7 @@
 
 ## 🔒 Secure Your Enterprise Environment
 
-Securely manage your enterprise deployments using flexible external configurations. Utilize environment variables or `.env` files for secrets, and leverage `--config` for comprehensive JSON/YAML settings.
+Safeguard and streamline your enterprise deployments with our highly flexible configuration architecture. Confidently manage secrets via environment variables or .env files, and leverage the --config flag to inject comprehensive, easily maintainable JSON/YAML deployment settings.
 
 ## 🤖 Integrate AI Agents Seamlessly
 

@@ -12,7 +12,7 @@
 
 ---
 
-## Certify Environment Prerequisites
+## Establish Enterprise Routing Prerequisites
 
 - **ProxySQL** with admin interface enabled
 - Admin interface credentials (default: admin/admin on port 6032)
@@ -30,7 +30,7 @@ The server provides a comprehensive suite of tools engineered for advanced Proxy
 - `proxysql_process_list`: Get active sessions.
 
 > [!TIP]
-> **Data retrieval tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
+> **See [Tools](Tools) for global token optimization parameters.**
 
 ---
 
@@ -100,9 +100,9 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ---
 
-## Isolate Administrative Workloads
+## Enforce Operational Security
 
-Streamline your agent's operational context by isolating ProxySQL capabilities. This allows for highly focused, context-efficient administrative workflows:
+Isolate administrative capabilities to securely streamline the agent's context window and ensure strictly bounded workflows:
 
 ```json
 {

@@ -11,7 +11,7 @@
 
 ---
 
-## ⚡ Streamline Provisioning
+## ⚡ Optimize Agent Performance with Context-Aware Tooling
 
 Filter easily using **whitelist mode**. Specify the desired preset or group. This automatically disables everything else.
 
@@ -108,7 +108,7 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
 
 ---
 
-## 🔒 Manage Access Control
+## 🔒 Secure Context Windows via Granular Access Controls
 
 > [!NOTE]
 > Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group.
@@ -126,10 +126,10 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
 | Prefix | Target | Example | Effect |
 |--------|--------|---------|--------|
 | `+` (or none) | Preset | `starter` | **Base Preset:** Enable ONLY this preset as the foundation |
-| (none) | Tool | `mysql_read_query` | **Whitelist Mode:** Enable ONLY this tool |
+| (none) | Tool | `mysql_read_query` | **Exclusive Whitelist:** Enable ONLY this tool |
 | `-` | Group | `-json` | Disable tools in that specific group |
-| (none) | Group | `text` | **Strict Whitelist:** Enable ONLY tools in this group (when used in isolation) |
-| `+` | Group | `+text` | **Additive Inclusion:** Append tools from this group to the active selection |
+| (none) | Group | `text` | **Exclusive Whitelist:** Enable ONLY tools in this group (when used in isolation) |
+| `+` | Group | `+text` | **Context-Aware Modifier:** Append tools from this group to the active selection |
 | `-` | Tool | `-mysql_drop_table` | Disable one specific tool |
 | `+` | Tool | `+mysql_create_index` | Enable one specific tool |
 

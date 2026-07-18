@@ -14,7 +14,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Support enterprise scaling with a resilient HTTP transport architecture. Deploy to remote environments with support for OAuth 2.0 / OIDC authentication and connection pooling. Manage multi-agent concurrency and varied workloads.**
+> **Scale your AI integrations confidently with our enterprise-grade HTTP transport. Engineered for cloud-native and remote deployments, it features seamless OAuth 2.0 / OIDC security, robust connection pooling, and multi-agent concurrency to effortlessly manage intensive workloads.**
 
 
 ---
@@ -40,7 +40,7 @@
 ## Get Started Quickly
 
 > [!IMPORTANT]
-> You must set `--allowed-io-roots` in HTTP Transport to explicitly authorize filesystem access. The server will fail to start without it. This ensures safe bounds for I/O operations.
+> You must set `--allowed-io-roots` to explicitly authorize filesystem access for Code Mode across all transports. The server will fail to start without it. This ensures safe bounds for I/O operations.
 
 ### Local Installation
 ```bash

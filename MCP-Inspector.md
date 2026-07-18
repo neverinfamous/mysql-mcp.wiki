@@ -9,19 +9,17 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Streamline system validation and establish robust testing workflows. Accelerate prototyping, debugging, and the auditing of tool configurations within a fully isolated environment to ensure AI workflows perform reliably prior to production deployment.** [Read the full value proposition](Home)
+> **Accelerate AI prototyping and validate operational safety with absolute confidence. The MCP Inspector provides a powerful, isolated environment to visually audit tool boundaries, debug complex workflows, and guarantee reliable agent performance prior to production rollout.**
 
 ---
 ## Accelerate Enterprise Validation Workflows
 ```bash
-# Launch Inspector with mysql-mcp
+# Launch Inspector
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
   --allowed-io-roots /data \
   --mysql mysql://user:password@localhost:3306/database
 ```
-> [!NOTE]
-> Global install users can substitute `npx -y @neverinfamous/mysql-mcp` with `mysql-mcp`.
 Open **http://localhost:5173** in your browser.
 
 ### Test SSE Transport

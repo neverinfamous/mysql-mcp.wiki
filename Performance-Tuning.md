@@ -6,9 +6,10 @@
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Optimize execution pathways for database interactions. This integration equips agents with connection pooling, Code Mode, and query diagnostics to support multi-agent systems.** [Read the full value proposition](Home).
+> **Maximize throughput and minimize latency across database interactions. Equip your agents with advanced connection pooling, V8-isolated Code Mode, and deep query diagnostics to effortlessly scale and support demanding multi-agent ecosystems.** [Read the full value proposition](Home).
 
 ---
 
@@ -18,11 +19,11 @@ Fine-tune the underlying `mysql2` connection pool configuration. This is a criti
 
 ### Key Parameters
 
-| Parameter | Default | CLI | Environment Variable | Effect |
+| Configuration | CLI Flag | Environment Variable | Default | Description |
 | --- | --- | --- | --- | --- |
-| `connectionLimit` | 10 | `--pool-size` | `MYSQL_POOL_SIZE` | Max simultaneous connections |
-| `acquireTimeout` | 10000 | `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | How long to wait for a free connection |
-| `queueLimit` | 0 (∞) | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | Max requests waiting in queue |
+| `connectionLimit` | `--pool-size` | `MYSQL_POOL_SIZE` | 10 | Max simultaneous connections |
+| `acquireTimeout` | `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | 10000 | How long to wait for a free connection |
+| `queueLimit` | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | 0 (∞) | Max requests waiting in queue |
 
 ### Guidance
 

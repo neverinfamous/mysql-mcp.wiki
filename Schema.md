@@ -12,12 +12,12 @@
 
 ---
 
-## Schema Enforcement
+## Guarantee Predictability with Strict Schema Enforcement
 
 **Schema validation serves as your first line of defense. By rigorously verifying every input parameter at the boundary, the server ensures strong data integrity and ensures that autonomous workflows operate with high reliability.**
 
 
-## Input Validation & Security
+## Fortify Workflows through Boundary Validation
 
 The server strictly enforces these schemas at the MCP boundary for secure integrations:
 
@@ -30,7 +30,7 @@ The server strictly enforces these schemas at the MCP boundary for secure integr
 
 ## Enable Seamless, Type-Safe Integrations
 
-See the repository source for schema definitions. Use Standard Schema-compliant validation methods (such as `~standard.validate()`, or Zod's `.safeParse()`). This handles validation errors gracefully without exceptions, ensuring deterministic behavior and enterprise-grade resilience.
+See the repository source for schema definitions. Use Standard Schema-compliant validation methods (such as `schema['~standard'].validate()`, or Zod's `.safeParse()`). This handles validation errors gracefully without exceptions, ensuring deterministic behavior and enterprise-grade resilience.
 
 For runtime schema introspection, see the [Code Mode](Code-Mode) documentation. It lets you discover API parameters programmatically using the `.help()` introspection method.
 

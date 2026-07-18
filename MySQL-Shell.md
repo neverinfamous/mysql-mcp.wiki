@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> **Enable your AI agents to perform efficient parallel imports and instance dumps. Securely orchestrate script executions across your database ecosystem with robust administrative control and rigorous execution boundaries.** [Read the full value proposition](Home)
+> **Empower your AI agents to perform high-speed parallel imports and full instance dumps. Establish robust administrative boundaries and seamlessly orchestrate complex database scripts with enterprise-grade security.** [Read the full value proposition](Home)
 
 ---
 ## Verify Enterprise Prerequisites
@@ -62,8 +62,8 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 ---
 ## Configure Your Environment
 
-| Variable | Default | Description |
-|----------|---------|-------------|
+| Configuration | CLI Flag | Environment Variable | Default | Description |
+|---------------|----------|----------------------|---------|-------------|
 | `MYSQLSH_PATH` | `mysqlsh` | Path to MySQL Shell binary |
 | `MYSQLSH_WORK_DIR` | Current directory | Working directory for dump/load operations |
 | `MYSQLSH_TIMEOUT` | `300000` | Command timeout in milliseconds (5 min) |

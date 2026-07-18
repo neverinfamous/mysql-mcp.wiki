@@ -10,7 +10,7 @@
 > **Value Proposition**
 > **Equip AI agents with direct access to database telemetry to support autonomous diagnostics. Agents can evaluate performance metrics and respond to structural changes programmatically.** [Read the full value proposition](Home).
 
-## Accessing Real-Time Telemetry
+## Empower Agents with Real-Time Diagnostics
 
 **MCP clients instantly and securely access critical database resources. Within enterprise IDE environments like Claude Desktop or Cursor, agents can seamlessly reference live telemetry without breaking workflow context, unlocking immediate and actionable insights:**
 
@@ -30,7 +30,7 @@ Show me any locking issues
 
 ---
 
-## Event-Driven Architecture Subscriptions
+## React Instantly via Event-Driven Subscriptions
 
 The server integrates natively with the core MCP `resources/subscribe` protocol. Agents receive highly reliable, timely push notifications. These cover critical schema mutations and state changes.
 
@@ -65,5 +65,5 @@ The server securely exposes detailed telemetry through standard MCP resources. Q
 ## Explore Related Topics
 
 - [Tools](Tools) - Complete tool list
-- [Tool-Filtering](Tool-Filtering) - Custom tool filtering
+- [Tool Filtering](Tool-Filtering) - Custom tool filtering
 - [Configuration](Configuration) - General configuration
