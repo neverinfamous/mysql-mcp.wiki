@@ -19,11 +19,11 @@
 Streamline your secure deployments and enforce strict access boundaries. Enable enterprise OAuth effortlessly via standard CLI arguments:
 
 ```bash
-npx -y @neverinfamous/mysql-mcp --mysql mysql://root:pass@localhost:3306/db \
+npx -y @neverinfamous/mysql-mcp --mysql mysql://user:password@localhost:3306/database \
           --transport http \
-          --port 3002 \
+          --port 3001 \
           --server-host 0.0.0.0 \
-          --allowed-io-roots "/tmp" \
+          --allowed-io-roots "C:/temp,/tmp" \
           --oauth-enabled \
           --oauth-issuer http://localhost:8081/realms/mysql-mcp \
           --oauth-audience mysql-mcp-client
@@ -40,11 +40,11 @@ export OAUTH_AUDIENCE=mysql-mcp-client
 # Database
 export MYSQL_HOST=localhost
 export MYSQL_PORT=3306
-export MYSQL_USER=root
-export MYSQL_PASSWORD=pass
-export MYSQL_DATABASE=db
+export MYSQL_USER=user
+export MYSQL_PASSWORD=password
+export MYSQL_DATABASE=database
 
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3002 --allowed-io-roots "/tmp"
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots "C:/temp,/tmp"
 ```
 
 > **Note:** The `--mysql` URI string is supported in addition to environment variables.

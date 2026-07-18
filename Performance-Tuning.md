@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Leverage optimized execution pathways for low-latency database interactions. Designed for scale, this integration equips agents with intelligent connection pooling, token-optimized Code Mode, and deep query diagnostics to drive high throughput across concurrent AI swarms. [Read the full value proposition](Home)
+> Leverage optimized execution pathways for low-latency database interactions. Designed for scale, this integration equips agents with intelligent connection pooling, token-optimized Code Mode, and deep query diagnostics to drive high throughput across multi-agent systems. [Read the full value proposition](Home)
 
 ---
 
@@ -33,7 +33,7 @@ Fine-tune the underlying `mysql2` connection pool configuration. This is a criti
 
 ## Enforce Distributed Rate Limiting
 
-Configuring `REDIS_URL` synchronizes rate limits across the HTTP Transport layer and Code Mode sandboxes, governed by `MCP_RATE_LIMIT_MAX` and `CODEMODE_RATE_LIMIT_MAX`. The architecture includes a graceful fallback to in-memory rate limiting if the Redis instance becomes unavailable.
+Configuring `REDIS_URL` synchronizes rate limits across the HTTP Transport layer and Code Mode sandboxes, governed by `MCP_RATE_LIMIT_MAX` and `CODEMODE_RATE_LIMIT_MAX`. Note that the standard `stdio` transport is local and NOT subject to HTTP rate limits. The architecture includes a graceful fallback to in-memory rate limiting if the Redis instance becomes unavailable.
 
 This distributed rate limiting strategy acts as an essential safeguard for critical database resources, ensuring balanced compute access and ensuring platform stability in multi-agent environments.
 

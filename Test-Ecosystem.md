@@ -108,7 +108,7 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 | REST API User | `rest_api` |
 | REST API Password | `router_api` |
 | RW Routing Port | `6446` (→ PRIMARY) |
-| RO Routing Port | `6447` (→ SECONDARY) |
+| RO Routing Port | `6447`, `6448` (→ SECONDARY) |
 
 ### 📊 Observability & Tools
 | Property | URL |

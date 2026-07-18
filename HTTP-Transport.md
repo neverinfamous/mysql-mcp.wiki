@@ -11,8 +11,10 @@
 
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
+![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
+
 > **Value Proposition**
-> Support remote deployments using the HTTP transport. It provides native OAuth authentication and connection pooling to support multi-agent concurrency and varied workloads.
+> **Accelerate enterprise scaling with our resilient HTTP transport architecture. Designed for global deployments, it delivers native OAuth authentication and advanced connection pooling to securely manage multi-agent concurrency and demanding workloads.**
 
 
 ---

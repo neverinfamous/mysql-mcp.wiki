@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Execute dynamic traffic management, enterprise-grade connection pooling, and deep analytical insights through native ProxySQL integration. This autonomous routing layer empowers AI agents to intelligently manage and seamlessly redirect database traffic across complex topologies. [Read the full value proposition](Home).
+> Execute dynamic traffic management, enterprise-grade connection pooling, and deep analytical insights through native ProxySQL integration. This autonomous routing layer empowers AI agents to manage and redirect database traffic across complex topologies. [Read the full value proposition](Home).
 
 ---
 
@@ -83,7 +83,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
       ],
       "env": {
         "MYSQL_HOST": "localhost",
-        "MYSQL_PORT": "3306",
+        "MYSQL_PORT": "6033",
         "MYSQL_USER": "user",
         "MYSQL_PASSWORD": "<YOUR_PASSWORD>",
         "MYSQL_DATABASE": "database",

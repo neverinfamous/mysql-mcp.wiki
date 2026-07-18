@@ -9,7 +9,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Transform opaque AI operations into transparent, trackable assets using real-time telemetry. Built for scale, the system natively integrates with observability platforms like Prometheus, Grafana, and Datadog to ensure every autonomous action remains fully auditable and measurable.** [Read the full value proposition](Home)
+> **Enhance the visibility of AI operations into transparent, trackable assets using real-time telemetry. Built for scale, the system natively integrates with observability platforms like Prometheus, Grafana, and Datadog to ensure every autonomous action remains fully auditable and measurable.** [Read the full value proposition](Home)
 
 
 

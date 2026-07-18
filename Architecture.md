@@ -16,7 +16,7 @@
 
 ## Scale Infrastructure Seamlessly for Enterprise Demands
 - **Code Mode (`mysql_execute_code`):** Experience an advanced runtime sandbox that securely executes complex data manipulations within a native V8 isolate directly on the MCP server. This innovative architecture eliminates network round trips, significantly reducing latency and operational costs while minimizing error vectors. It also features configurable payload thresholds and robust Redis-backed rate limiting with reliable in-memory fallbacks.
-- **Supported Transports:** Switch smoothly between standard `stdio` and `http` transports. The `http` transport provides modern HTTP-based communication with backward compatibility for `sse`.
+- **Supported Transports:** Switch smoothly between standard `stdio` and `sse` transports per the MCP spec, where `sse` provides HTTP-based communication.
 - **Observability & Telemetry:** Native Prometheus `/metrics` export on the HTTP transport, enabling pre-configured Grafana dashboards.
 - **Authentication:** Secure deployments with lightweight Simple Bearer Tokens, or enforce strict security using full OAuth 2.0 / OIDC authentication seamlessly integrated with standard Enterprise Identity Providers.
 

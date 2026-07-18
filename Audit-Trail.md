@@ -16,7 +16,7 @@ Achieve uncompromised data governance and automate compliance workflows with rob
 Configure by passing the following flags during server initialization:
 
 - `--audit-log <path>`: Enables the audit log and specifies the file path (e.g., `--audit-log /var/log/mcp-audit.jsonl`).
-- `--audit-backup`: Enables pre-mutation snapshots for DDL changes.
+- `--audit-backup`: Enables pre-mutation snapshots for DML changes.
 - `--audit-reads`: Includes read-scope tool calls (like SELECTs) in the audit log.
 - `--audit-redact`: Automatically redacts sensitive parameters from the JSONL output.
 - `--audit-log-max-size`: Maximum size for the audit log file. Reaching this maximum triggers automatic log rotation.

@@ -4,10 +4,11 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
+![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> Support flexible deployments across various environments. Use versatile transports and connection pooling, alongside comprehensive configuration options, to integrate securely and efficiently.
+> **Empower your architecture with flexible deployment options. Securely integrate across diverse environments utilizing versatile transport protocols, robust connection pooling, and comprehensive configuration management to ensure seamless and resilient operations.**
 
 ---
 
@@ -239,6 +240,14 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
 | `ALLOWED_IO_ROOTS`   | `-`            | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
 | `CODE_MODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
+| `CODEMODE_TIMEOUT_MS` | `30000` | Code mode execution timeout in ms |
+| `MCP_MAX_BODY_SIZE` | `1048576` | Maximum request body size in bytes |
+| `MCP_REQUEST_TIMEOUT` | `120000` | Global request timeout in ms |
+| `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
+| `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms |
+| `MCP_IDLE_TIMEOUT` | `300000` | Idle session timeout in ms |
+| `MCP_ABSOLUTE_TIMEOUT` | `3600000` | Absolute session timeout in ms |
+| `MCP_REAPER_INTERVAL` | `60000` | Session reaper interval in ms |
 
 #### Audit Trail
 | Variable             | Default     | Description                                                    |
