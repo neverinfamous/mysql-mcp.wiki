@@ -77,10 +77,10 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 ---
 ## Understand Transport Protocols
 
-The HTTP transport supports two protocol versions. This lets modern and legacy clients connect simultaneously.
+The unified HTTP transport layer concurrently serves both modern and legacy protocol endpoints on the same port. This allows both modern and legacy clients to connect simultaneously without requiring separate deployments.
 
-- **`/mcp` (Streamable HTTP):** This modern protocol uses a single endpoint for all communication.
-- **`/sse` (Legacy SSE):** This backward-compatible protocol establishes a long-lived Server-Sent Events connection.
+- **`/mcp` (Streamable HTTP):** The modern protocol uses a single, session-based endpoint for all communication.
+- **`/sse` (Legacy SSE):** The backward-compatible protocol establishes a long-lived Server-Sent Events connection.
 
 ### Streamable HTTP (Recommended)
 
