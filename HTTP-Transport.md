@@ -12,7 +12,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Optimize your architecture with scalable and secure remote deployments. The HTTP transport offers native OAuth authentication and high-throughput connection pooling, designed to reliably support multi-agent concurrency and demanding workloads.
+> Support remote deployments using the HTTP transport. It provides native OAuth authentication and connection pooling to support multi-agent concurrency and varied workloads.
 
 
 ---

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Secure your AI-driven database operations with industry-standard access controls.** Our OAuth integration provides an enterprise-ready zero-trust architecture. It delivers granular, scope-based permissions. This establishes strict security boundaries for AI agents. [Read the full value proposition](Home)
+> **Secure your autonomous database operations with industry-standard access controls. Our OAuth integration delivers an enterprise-ready zero-trust architecture, providing granular, scope-based permissions to establish strict security boundaries for AI agents.** [Read the full value proposition](Home)
 
 ---
 ## Accelerate Secure Deployments

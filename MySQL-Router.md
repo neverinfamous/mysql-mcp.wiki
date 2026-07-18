@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Provide AI agents with real-time visibility into connection pools and route health. Monitor InnoDB clusters and optimize database traffic routing to ensure high availability and resilience for critical operations.
+> Equip AI agents with real-time visibility into connection pools and route health. Monitor InnoDB clusters and dynamically optimize database traffic routing to ensure high availability and resilience across critical operations.
 
 ---
 ## Verify Topology Prerequisites
@@ -103,7 +103,7 @@ Secure MySQL Router operations using OAuth validation. See the [OAuth](OAuth) pa
 | `MYSQL_ROUTER_URL` | `https://localhost:8443` | Router REST API base URL |
 | `MYSQL_ROUTER_USER` | - | Router API username |
 | `MYSQL_ROUTER_PASSWORD` | - | Router API password |
-| `MYSQL_ROUTER_API_VERSION` | `/api/<version>` | API version path |
+| `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | API version path |
 | `MYSQL_ROUTER_INSECURE` | `false` | Skip TLS verification (for self-signed certs) |
 
 > [!WARNING]
@@ -161,7 +161,7 @@ This exposes only the Router management tools.
 **Solutions:**
 1. Verify Router is running: `docker ps | grep router`
 2. Check Router logs: `docker logs mysql-router`
-3. Test API manually: `curl -k -u router_admin:router_password https://localhost:8443/api/<version>/router/status`
+3. Test API manually: `curl -k -u router_admin:router_password https://localhost:8443/api/20190715/router/status`
 4. Ensure `MYSQL_ROUTER_INSECURE=true` is set for self-signed certificates
 
 ### Resolve 401 Unauthorized Error

@@ -139,7 +139,7 @@ You can run with only Code Mode enabled. This single tool provides access to an 
         "MYSQL_USER": "your_user",
         "MYSQL_PASSWORD": "your_password",
         "MYSQL_DATABASE": "your_database",
-        "CODE_MODE_MAX_RESULT_SIZE": "1000"
+        "CODE_MODE_MAX_RESULT_SIZE": "102400"
       }
     }
   }

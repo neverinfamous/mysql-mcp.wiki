@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Maximize context window efficiency and minimize LLM inference costs by intelligently filtering irrelevant tools. Deliver hyper-focused, token-optimized capabilities explicitly tailored to your specific agent workflows.
+> Improve context window efficiency and reduce LLM inference costs by filtering irrelevant tools. Provide focused capabilities tailored to specific agent workflows.
 
 ---
 

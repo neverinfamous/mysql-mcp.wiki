@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Equip your AI agents with a **Comprehensive MySQL Tool Suite**. Seamlessly execute secure, scalable data operations designed to empower autonomous execution within tightly defined, enterprise-grade boundaries. [Read the full value proposition](Home).
+> Provide your AI agents with a **Comprehensive MySQL Tool Suite**. Execute secure data operations to enable autonomous task completion within defined boundaries. [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads. They use optional `summary`, `limit`, and `compact` parameters where applicable.
@@ -43,6 +43,18 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 | `mysql_disable_versioning` | Disable OCC on a table                     |
 | `mysql_check_version`      | Get current _version of a row              |
 | `mysql_conditional_update` | Update row conditionally based on version  |
+
+---
+
+## Execute Transaction Operations (CLI Group: `--tool-filter transactions`)
+
+> Manage database transactions to ensure data integrity during multi-step operations.
+
+| Tool                       | Description                                |
+| -------------------------- | ------------------------------------------ |
+| `mysql_transaction_begin`  | Start a new database transaction           |
+| `mysql_transaction_commit` | Commit the current transaction             |
+| `mysql_transaction_rollback`| Rollback the current transaction          |
 
 ---
 

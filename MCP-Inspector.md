@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Validate system reliability and establish robust testing workflows. Accelerate prototyping, debugging, and the auditing of tool configurations within a fully isolated environment to ensure AI agents perform reliably before production deployment.
+> Empower AI agents to validate system reliability and establish robust testing workflows. Accelerate prototyping, debugging, and the auditing of tool configurations within a fully isolated environment, ensuring AI workflows perform reliably prior to production deployment.
 
 ---
 ## Accelerate Your Validation Workflow
@@ -28,6 +28,9 @@ npx -y @neverinfamous/mysql-mcp --transport http --allowed-io-roots /data --serv
 # In a separate terminal, launch the Inspector pointing to the SSE endpoint:
 npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
 ```
+
+> [!WARNING]
+> Do not use the `--stateless` flag when testing SSE Transport. This flag explicitly disables the `/sse` endpoint and will cause immediate connection failures.
 
 > [!NOTE]
 > Testing the SSE Transport exposes the `/metrics` endpoint. Prometheus can scrape this endpoint. The `--metrics-export` flag (`MCP_METRICS_EXPORT`) defaults to disabled. It must be provided a string provider (e.g., `prometheus`). This explicitly enables it.

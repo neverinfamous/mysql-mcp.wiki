@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Leverage optimized execution pathways for low-latency database interactions.** Designed for scale, mysql-mcp equips your agents with intelligent connection pooling, token-optimized Code Mode, and deep query diagnostics to provide high throughput for concurrent agent swarms. [Read the full value proposition](Home)
+> Leverage optimized execution pathways for low-latency database interactions. Designed for scale, this integration equips agents with intelligent connection pooling, token-optimized Code Mode, and deep query diagnostics to drive high throughput across concurrent AI swarms. [Read the full value proposition](Home)
 
 ---
 
@@ -67,19 +67,17 @@ Code Mode (`mysql_execute_code`) optimizes agent operations, reducing token over
 ### Decide When to Use Code Mode
 
 - **Multi-step data pipelines:** Query tables and process results in JavaScript.
-- **Token efficiency:** The script returns only the final answer, saving tokens.
-- **Performance:** Eliminates network latency of multi-step reasoning loops. The script runs in a V8 isolate.
-- **High Efficiency:** Batching complex data pipelines reduces token usage and overhead.
+- **Maximize Token and Execution Efficiency:** Batching complex data pipelines reduces token usage, eliminates network latency of multi-step reasoning loops, and returns only the final answer from a V8 isolate.
 
 > *Rule of Thumb: Use Code Mode if a question requires more than two sequential queries.*
 
 ## Diagnose Query Performance
 
-We include dedicated tools for diagnosing slow queries and optimizing execution plans.
+Diagnose slow queries and optimize execution plans using standard queries (e.g., `mysql_read_query`) or guided Prompts. These diagnostic operations are not standalone tools.
 
-### Review Key Tools
+### Review Key Diagnostic Prompts
 
-| Tool | Purpose |
+| Prompt | Purpose |
 | --- | --- |
 | `mysql_explain` | Analyze query execution plans (EXPLAIN) |
 | `mysql_explain_analyze` | Analyze query execution plans (EXPLAIN ANALYZE) |
@@ -90,8 +88,8 @@ We include dedicated tools for diagnosing slow queries and optimizing execution 
 
 ### Follow the Workflow
 
-1. **Identify slow queries** via `mysql_slow_queries`.
-2. **Analyze the plan** with the `mysql_explain_analyze` tool for actual execution metrics.
+1. **Identify slow queries** via the `mysql_slow_queries` prompt.
+2. **Analyze the plan** with the `mysql_explain_analyze` prompt for actual execution metrics.
 3. **Check for index usage** with `mysql_index_usage` and `mysql_table_stats`.
 4. **Verify improvements** by re-running `mysql_explain` after adding indexes.
 

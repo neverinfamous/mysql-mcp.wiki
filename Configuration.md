@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> Empower your AI architecture with unparalleled deployment flexibility. Seamlessly adapt to any environment using versatile transports and robust connection pooling, while advanced configuration surfaces ensure zero-friction, secure integrations at maximum enterprise scale.
+> Support flexible deployments across various environments. Use versatile transports and connection pooling, alongside comprehensive configuration options, to integrate securely and efficiently.
 
 ---
 
@@ -283,8 +283,9 @@ Many tools support optional parameters to reduce response size and token usage:
 
 | Flag | Effect | Tool Groups |
 | --- | --- | --- |
+| `summary` | Return a concise summary instead of full detailed results | Applicable to tools returning large datasets |
 | `limit` | Cap the number of returned rows/items (up to a configured maximum) | such as stats, spatial, and monitoring tools |
-| `compact: true` | Omit verbose fields from results | Applicable to tools that return large metadata objects |
+| `compact` | Omit verbose fields from results | Applicable to tools that return large metadata objects |
 
 > [!TIP]
 > Tools supporting `limit` return `limited` and `totalAvailable` flags. This informs you about truncated results.

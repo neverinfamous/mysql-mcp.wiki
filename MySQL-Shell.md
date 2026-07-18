@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Empower your AI agents to execute efficient parallel imports and instance dumps.** Securely orchestrate script executions across your database ecosystem with robust control. [Read the full value proposition](Home)
+> **Enable your AI agents to perform efficient parallel imports and instance dumps. Securely orchestrate script executions across your database ecosystem with robust administrative control and rigorous execution boundaries.** [Read the full value proposition](Home)
 
 ---
 ## Verify Enterprise Prerequisites

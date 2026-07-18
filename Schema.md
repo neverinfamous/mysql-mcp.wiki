@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Deploy strict, zero-trust boundary validation as a critical defense mechanism. By rigorously validating all operations at the perimeter, you prevent unintended actions and ensure secure, robust, and highly predictable agent behavior. [Read the full value proposition](Home).
+> Deploy strict, zero-trust boundary validation as a critical defense mechanism. Rigorously validate all operations at the perimeter to prevent unintended actions and ensure secure, robust, and highly predictable agent behavior. [Read the full value proposition](Home).
 
 ---
 

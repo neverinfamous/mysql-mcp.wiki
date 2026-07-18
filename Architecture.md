@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> Code Mode (`mysql_execute_code`) provides a runtime sandbox that securely executes data manipulations within a native V8 isolate on the MCP server. This eliminates network round trips, reducing latency and operational costs.
+> **Execute complex data manipulations securely within a native V8 isolate directly on the server. Code Mode provides a robust runtime sandbox that eliminates unnecessary network round trips, significantly reducing latency and operational overhead while maintaining strict execution boundaries.**
 
 ## 🏢 Accelerate Core Enterprise Capabilities
 - **Comprehensive Database Operations:** Execute fundamental CRUD tasks and advanced system health monitoring. This maintains strict reliability and optimal token efficiency.
