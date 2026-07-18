@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Validate agent interactions within a reliable local integration testing ecosystem. Safely test scalable deployments, rigorously enforce secure isolation, and maintain robust operational oversight for AI agents. [Read the full value proposition](Home).
+> Validate complex agent interactions within a highly reliable, fully isolated integration testing ecosystem. Safely simulate scalable deployments, rigorously enforce secure boundaries, and maintain comprehensive operational oversight before transitioning AI agents to production.
 
 This guide details how to deploy, manage, and troubleshoot the MySQL test ecosystem. Deploy an integrated topology. Combine InnoDB Cluster, MySQL Router, and ProxySQL. Ensure reliable AI agent behavior in rigorous scenarios.
 
@@ -113,6 +113,7 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 ### 📊 Observability & Tools
 | Property | URL |
 |---|---|
+| Datadog | `http://localhost:8126` |
 | Prometheus | `http://localhost:9090` |
 | Grafana | `http://localhost:3001` (admin/admin) |
 | Dozzle (Logs) | `http://localhost:8080` |

@@ -1,4 +1,4 @@
-# Code Mode: Advanced Multi-Step Execution
+# Code Mode: Advanced Multi-Step Autonomous Execution
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -12,7 +12,7 @@
 ---
 ## Empower Agents with Comprehensive API Access
 
-Leverage Code Mode to execute high-efficiency, sequential operations with conditional branching. This significantly reduces network latency while empowering AI agents with autonomous, server-side decision-making capabilities.
+Leverage Code Mode to execute high-efficiency, sequential operations with conditional branching within a tailored server-side sandbox. This bypasses traditional API round-trips, slashing network latency while empowering AI agents with autonomous, real-time decision-making.
 ---
 
 ## ⚡ Minimize Network Latency & Accelerate Decisions

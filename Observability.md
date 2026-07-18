@@ -9,7 +9,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Transforming black-box LLM operations into transparent, trackable enterprise assets with comprehensive, real-time actionable insights.** Designed for enterprise scale, mysql-mcp integrates natively with industry-leading telemetry platforms such as Prometheus, Grafana, and Datadog. This ensures every AI-driven action remains transparent, auditable, and highly measurable. [Read the full value proposition](Home)
+> **Transform black-box LLM operations into transparent, trackable assets with real-time insights.** Designed for scale, mysql-mcp integrates natively with telemetry platforms such as Prometheus, Grafana, and Datadog to ensure every AI-driven action remains auditable and measurable. [Read the full value proposition](Home)
 
 
 

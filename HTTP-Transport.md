@@ -12,7 +12,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Enhance your enterprise architecture with scalable and secure remote deployments. The HTTP transport offers native OAuth authentication and high-throughput connection pooling, designed to reliably support multi-agent concurrency and demanding workloads.
+> Optimize your architecture with scalable and secure remote deployments. The HTTP transport offers native OAuth authentication and high-throughput connection pooling, designed to reliably support multi-agent concurrency and demanding workloads.
 
 
 ---
@@ -318,7 +318,7 @@ docker run -d \
 ```
 ### Docker Compose
 
-The root repository includes a minimal `docker-compose.yml`. This deploys the `mysql-mcp` HTTP transport. It includes a basic observability stack with Prometheus and Grafana services. See the [Observability & Telemetry](Observability) page for the full Datadog test ecosystem. It is located in `test-server/infrastructure`.
+The following is a *minimal excerpt* for deploying the HTTP transport via `docker-compose.yml`. See the [Observability & Telemetry](Observability) page for the full Datadog test ecosystem. It is located in `test-server/infrastructure`.
 
 ```yaml
 # Note: Always include a healthcheck when deploying HTTP transport
@@ -340,7 +340,6 @@ services:
       - mysql://user:password@mysql:3306/database
     environment:
       - MYSQL_POOL_SIZE=20
-      - REDIS_URL=redis://redis:6379
       - MCP_RATE_LIMIT_MAX=100
       - CODEMODE_RATE_LIMIT_MAX=60
     depends_on:

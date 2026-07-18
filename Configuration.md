@@ -4,10 +4,10 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
+![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> Achieve deployment flexibility for your AI architecture. Adapt to diverse environments using versatile transport modes and robust connection pooling, while advanced optimizations ensure high-performance, secure integrations at scale.
+> Empower your AI architecture with unparalleled deployment flexibility. Seamlessly adapt to any environment using versatile transports and robust connection pooling, while advanced configuration surfaces ensure zero-friction, secure integrations at maximum enterprise scale.
 
 ---
 

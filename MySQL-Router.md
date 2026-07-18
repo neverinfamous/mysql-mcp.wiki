@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Equip your AI agents with real-time, comprehensive visibility into connection pools and route health. Seamlessly monitor InnoDB clusters and dynamically optimize database traffic routing, ensuring high availability and robust resilience for your most critical agent operations.
+> Provide AI agents with real-time visibility into connection pools and route health. Monitor InnoDB clusters and optimize database traffic routing to ensure high availability and resilience for critical operations.
 
 ---
 ## Verify Topology Prerequisites

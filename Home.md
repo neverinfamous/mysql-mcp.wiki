@@ -7,13 +7,13 @@ _Enterprise-grade MySQL MCP Server with OAuth, Extensive Specialized Tool Librar
 ---
 
 > **Value Proposition**
-> **Built for scale and multi-agent concurrency, this server empowers AI workflows with strict execution boundaries. It features native OAuth authentication, secure V8 sandboxed isolation, and comprehensive enterprise observability for robust database operations.**
+> **Engineered for scale and multi-agent concurrency, this server provides AI workflows with strict execution boundaries. It integrates native OAuth authentication, secure V8 sandboxed isolation, and comprehensive observability for reliable database operations.**
 
-## Optimize Database Operations with Context-Aware AI
+## Streamline Database Operations with Context-Aware AI
 
 mysql-mcp seamlessly optimizes AI-data interactions by empowering agents to autonomously manage and query databases. It provides comprehensive capabilities—from rapid schema discovery to secure, sandboxed operations—while delivering enterprise-grade security and robust token efficiency.
 
-## Scale AI Autonomy with Confidence
+## Scale Autonomous Database Operations
 
 Minimize token overhead and safely execute complex, multi-step operations via the sandboxed Code Mode. Lock down your infrastructure with robust OAuth authentication. This server modernizes database operations, empowering AI agents to perform securely at any scale.
 
@@ -31,7 +31,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 | [Prompts](Prompts) | AI-powered multi-step workflows with sandboxed Code Mode and OAuth authentication |
 | [Audit Trail](Audit-Trail) | JSONL forensic logging & token metrics          |
 
-## Deploy Instantly
+## Deployment Options
 
 - **PNPM**: `pnpm add -g @neverinfamous/mysql-mcp` (recommended)
 - **Docker**:
@@ -45,7 +45,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
     --transport stdio
   ```
 
-## Leverage Core Features
+## Core Capabilities
 
 - **Extensive Specialized Tool Library** across categories (including Code Mode)
 - **Ecosystem Integrations** for MySQL Router, ProxySQL, and MySQL Shell

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Empower your AI agents to execute highly optimized, high-performance parallel imports and comprehensive instance dumps. Seamlessly and securely orchestrate script executions across your entire enterprise database ecosystem with exceptional efficiency and control.
+> **Empower your AI agents to execute efficient parallel imports and instance dumps.** Securely orchestrate script executions across your database ecosystem with robust control. [Read the full value proposition](Home)
 
 ---
 ## Verify Enterprise Prerequisites
@@ -31,7 +31,7 @@ The server provides a comprehensive suite of tools engineered for advanced MySQL
 |------|--------------|
 | `mysqlsh_import_json` | Requires X Protocol (typically port 33060) for collection imports. NDJSON format only |
 | `mysqlsh_import_table` | Requires target tables to have a PRIMARY KEY when importing to InnoDB Cluster |
-| `mysqlsh_load_dump` / `mysqlsh_import_table` | Requires `local_infile=ON` in MySQL Server config. Use `updateServerSettings` to auto-enable it. |
+| `mysqlsh_load_dump` / `mysqlsh_import_table` | Requires `local_infile=ON` in MySQL Server config. Use `SET GLOBAL local_infile = 1;` or configure it in `my.cnf`. |
 | `mysqlsh_check_upgrade` | User needs RELOAD, PROCESS, SELECT privileges |
 | `mysqlsh_dump_*` / `mysqlsh_load_dump` | Shell version should match server version |
 | `mysqlsh_run_script` | Operates under standard execution boundaries. It requires the OAuth `admin` scope **when OAuth is enabled**. |

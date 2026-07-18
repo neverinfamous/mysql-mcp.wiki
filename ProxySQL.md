@@ -1,4 +1,4 @@
-# ProxySQL
+# 🚦 ProxySQL
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -8,11 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **The MCP integrates natively with ProxySQL to deliver dynamic traffic management, connection pooling, and analytical insights.** This autonomous routing empowers AI agents to dynamically manage and redirect database traffic. [Read the full value proposition](Home).
+> Deliver dynamic traffic management, enterprise-grade connection pooling, and deep analytical insights through native ProxySQL integration. This autonomous routing layer empowers AI agents to intelligently manage and seamlessly redirect database traffic across complex topologies. [Read the full value proposition](Home).
 
 ---
 
-## Verify Prerequisites
+## ✅ Verify Prerequisites
 
 - **ProxySQL** with admin interface enabled
 - Admin interface credentials (default: admin/admin on port 6032)
@@ -20,7 +20,7 @@
 
 ---
 
-## Browse ProxySQL Tools
+## 🧰 Browse ProxySQL Tools
 
 The server provides a comprehensive suite of tools engineered for advanced ProxySQL management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete, dynamic list of ProxySQL tools.
 
@@ -33,7 +33,7 @@ The server provides a comprehensive suite of tools engineered for advanced Proxy
 > **Data retrieval tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 ---
 
-## Secure Administrative Access
+## 🔐 Secure Administrative Access
 
 ### Configure the Default Admin Interface
 
@@ -48,7 +48,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ---
 
-## Configure Your Environment
+## ⚙️ Configure Your Environment
 
 | Variable            | Default     | Description                                      |
 | ------------------- | ----------- | ------------------------------------------------ |
@@ -63,9 +63,12 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 > [!TIP]
 > Use the `mysql_setup_proxysql` prompt as an integrated way to initialize configurations.
 
+> [!NOTE]
+> **Agent Routing:** To dynamically route data traffic, agents should configure the `MYSQL_PORT` to use the ProxySQL data port (typically `6033`).
+
 ---
 
-## Integrate MCP Configuration
+## 🔗 Integrate MCP Configuration
 
 ```json
 {
@@ -96,7 +99,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ---
 
-## Isolate Administrative Workloads
+## 📦 Isolate Administrative Workloads
 
 Streamline your agent's operational context by isolating ProxySQL capabilities. This allows for highly focused, context-efficient administrative workflows:
 
@@ -117,7 +120,7 @@ This exposes only the ProxySQL tools.
 
 ---
 
-## Explore Related Topics
+## 🌐 Explore Related Topics
 
 - [Tools](Tools) - Complete tool list
 - [Tool Filtering](Tool-Filtering) - Custom tool filtering

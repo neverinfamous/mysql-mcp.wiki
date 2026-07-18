@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate-Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> **Deploy a secure, resilient, enterprise-grade foundation for AI-driven database operations. Built with native comprehensive security—including distributed rate limiting and strict execution boundaries—our architecture safely isolates and scales your autonomous agents with complete peace of mind.** [Read the full value proposition](Home).
+> **Deploy a secure, resilient foundation for AI-driven database operations. Built with comprehensive security—including distributed rate limiting and strict execution boundaries—the architecture safely isolates and scales autonomous agents without compromising infrastructure stability.**
 
 ---
 

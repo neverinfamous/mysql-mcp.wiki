@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Secure your AI-driven database operations with industry-standard access controls.** Our OAuth integration provides an enterprise-ready zero-trust architecture. It delivers granular, scope-based permissions. This establishes strict security boundaries for AI agents. [Read the full value proposition](Home).
+> **Secure your AI-driven database operations with industry-standard access controls.** Our OAuth integration provides an enterprise-ready zero-trust architecture. It delivers granular, scope-based permissions. This establishes strict security boundaries for AI agents. [Read the full value proposition](Home)
 
 ---
 ## Accelerate Secure Deployments
@@ -25,7 +25,7 @@ npx -y @neverinfamous/mysql-mcp --mysql mysql://root:pass@localhost:3306/db \
           --server-host 0.0.0.0 \
           --allowed-io-roots "/tmp" \
           --oauth-enabled \
-          --oauth-issuer http://localhost:8080/realms/mysql-mcp \
+          --oauth-issuer http://localhost:8081/realms/mysql-mcp \
           --oauth-audience mysql-mcp-client
 ```
 
@@ -34,7 +34,7 @@ Or with environment variables:
 ```bash
 # OAuth
 export OAUTH_ENABLED=true
-export OAUTH_ISSUER=http://localhost:8080/realms/mysql-mcp
+export OAUTH_ISSUER=http://localhost:8081/realms/mysql-mcp
 export OAUTH_AUDIENCE=mysql-mcp-client
 
 # Database
@@ -93,14 +93,14 @@ Download Keycloak from [keycloak.org](https://www.keycloak.org/downloads) and ex
 
 ```bash
 cd keycloak-<version>/bin
-./kc.sh start-dev
+./kc.sh start-dev --http-port 8081
 ```
 
-Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8080`
+Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8081`
 
 ### 2. Create Admin Account
 
-1. Open http://localhost:8080
+1. Open http://localhost:8081
 2. Create an admin user on first access
 
 ### 3. Create Realm and Client (CLI)
@@ -109,7 +109,7 @@ Open a new terminal and navigate to the `keycloak-<version>/bin` directory.
 
 ```bash
 # Login to admin CLI
-./kcadm.sh config credentials --server http://localhost:8080 --realm master --user admin --password YOUR_PASSWORD
+./kcadm.sh config credentials --server http://localhost:8081 --realm master --user admin --password YOUR_PASSWORD
 
 # Create mysql-mcp realm
 ./kcadm.sh create realms -s realm=mysql-mcp -s enabled=true
@@ -127,7 +127,7 @@ Open a new terminal and navigate to the `keycloak-<version>/bin` directory.
 ### 4. Verify Token Endpoint
 
 ```bash
-curl -X POST http://localhost:8080/realms/mysql-mcp/protocol/openid-connect/token \
+curl -X POST http://localhost:8081/realms/mysql-mcp/protocol/openid-connect/token \
   -d "client_id=mysql-mcp-client" \
   -d "client_secret=test-secret" \
   -d "grant_type=client_credentials"
@@ -135,7 +135,7 @@ curl -X POST http://localhost:8080/realms/mysql-mcp/protocol/openid-connect/toke
 
 ### 5. Issuer URL
 
-Your issuer URL is: `http://localhost:8080/realms/mysql-mcp`
+Your issuer URL is: `http://localhost:8081/realms/mysql-mcp`
 
 ---
 
