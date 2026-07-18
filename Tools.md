@@ -25,7 +25,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 ---
 
-## Execute Core Database Operations (CLI Group: `--tool-filter core`)
+## Accelerate Core Database Operations (CLI Group: `--tool-filter core`)
 
 > Safely execute foundational data manipulation and schema queries. These feature built-in parameterization and rigorous security controls. The tools below are foundational examples rather than an exhaustive list.
 
@@ -46,7 +46,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 
 
-## Perform JSON Operations (CLI Group: `--tool-filter json`)
+## Master Complex JSON Operations (CLI Group: `--tool-filter json`)
 
 > Deep integration with MySQL's native JSON capabilities. Read, mutate, and validate JSON documents securely. The tools below are foundational examples rather than an exhaustive list.
 
@@ -89,7 +89,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 ## Run Code Mode Sandbox (CLI Group: `--tool-filter codemode`)
 
-> Execute JavaScript in a native isolated-vm V8 instance with access to MySQL tools. Note: Code Mode is bound by `--tool-filter` rules. It cannot execute explicitly filtered tools. Read [Code Mode](Code-Mode) for API documentation.
+> Execute JavaScript in a native isolated-vm V8 instance with access to MySQL tools. Note: Code Mode is strictly bound by your `--tool-filter` rules. It cannot execute explicitly filtered tools. Read [Code Mode](Code-Mode) for API documentation.
 
 | Tool                 | Description                                                                       |
 | -------------------- | --------------------------------------------------------------------------------- |
@@ -111,9 +111,9 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 ## Explore Related Topics
 
-- [Tool Filtering](Tool-Filtering) - Reduce tool count to optimize context window limits
-- [Configuration](Configuration) - MCP client configuration
-- [Database Resources](Resources) - Monitor and query resources
+- [Tool Filtering](Tool-Filtering) - Custom tool filtering
+- [Configuration](Configuration) - General configuration
+- [Database Resources](Resources) - Database telemetry resources (MCP)
 
 > **💡 Pro Tip:** Use the `mysql_tool_index` prompt. It enables dynamic discoverability of the complete, up-to-date tools.
 

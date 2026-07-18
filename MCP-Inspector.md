@@ -17,6 +17,7 @@
 # Launch Inspector with mysql-mcp
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
+  --allowed-io-roots /data \
   --mysql mysql://user:password@localhost:3306/database
 ```
 > [!NOTE]
@@ -58,12 +59,14 @@ Test with specific tool subsets (e.g., starter or dba-monitor):
 # Example: Test with starter tools only
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
+  --allowed-io-roots /data \
   --mysql mysql://user:password@localhost:3306/database \
   --tool-filter "starter"
 
 # Example: Test with DBA Monitoring tools
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
+  --allowed-io-roots /data \
   --mysql mysql://user:password@localhost:3306/database \
   --tool-filter "dba-monitor"
 ```
@@ -104,6 +107,7 @@ cd /path/to/mysql-mcp
 pnpm run build
 npx -y @modelcontextprotocol/inspector node dist/cli.js \
   --transport stdio \
+  --allowed-io-roots /data \
   --mysql mysql://user:password@localhost:3306/database
 ```
 

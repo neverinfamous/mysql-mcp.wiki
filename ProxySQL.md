@@ -1,4 +1,4 @@
-# 🚦 ProxySQL: Autonomous Traffic Orchestration
+# ProxySQL: Autonomous Traffic Orchestration
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -123,6 +123,6 @@ This exposes only the ProxySQL tools.
 
 ## Explore Related Topics
 
-- [Tools](Tools) - Complete tool list
+- [Tools](Tools) - Complete list of all tools
 - [Tool Filtering](Tool-Filtering) - Custom tool filtering
 - [Configuration](Configuration) - General configuration

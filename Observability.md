@@ -79,10 +79,10 @@ For observability, the project's source repository integrates with Datadog. This
 - **eBPF System Probe**: Captures deep kernel-level network performance metrics.
 - **APM Tracing**: Enabled for application containers to trace requests across boundaries.
 - **Live Processes**: Tracks host and container processes.
-- **Custom Dashboards**: It includes `datadog-dashboard.json` for Token and Tool Metrics. This includes the live **MySQL-MCP Audit Log** stream. It also includes `datadog-ai-dashboard.json` for AI Efficiency (cost, caches, and pooling) and deep database insights, as well as `datadog-redis-laptop.json` for monitoring Redis rate-limiting, cache hits, memory usage, and command rates. These dashboard JSON files reside in `test-server/infrastructure/config/`.
+- **Custom Dashboards**: It includes `datadog-dashboard.json` for Token and Tool Metrics. This includes the live **MySQL-MCP Audit Log** stream. It also includes `datadog-ai-dashboard.json` for AI Efficiency (cost, caches, and pooling) and deep database insights, `datadog-redis-laptop.json` for monitoring Redis rate-limiting, cache hits, memory usage, and command rates, as well as `datadog-mysql-laptop.json` for MySQL Cluster Telemetry. These dashboard JSON files reside in `test-server/infrastructure/config/`.
 
 > [!NOTE]
-> **Audit Log Configuration**: The Audit Log widget queries `source:mysql_mcp log_type:mcp_audit` to capture agent activity. By default, `mysql-mcp` omits `read` scope tool payloads (like `mysql_read_query`) to protect sensitive enterprise data and optimize bandwidth. To stream read queries into Datadog, add the `--audit-reads` argument to your server's `args` array in `mcp_config.json`.
+> **Audit Log Configuration**: The Audit Log widget queries `source:mysql_mcp log_type:mcp_audit` to capture agent activity. By default, `mysql-mcp` omits `read` scope tool payloads (like `mysql_read_query`) to protect sensitive enterprise data and optimize bandwidth. To stream read queries into Datadog, add the `--audit-reads` argument to your server's args array in your MCP client configuration file.
 
 ### Token & Tool Metrics
 ![Datadog Core Dashboard](assets/datadog-dashboard.png)
@@ -100,7 +100,7 @@ For observability, the project's source repository integrates with Datadog. This
 
 ## Monitor Logs with Dozzle
 
-To easily view and search container logs in real-time, the ecosystem includes Dozzle. You can do this without the CLI.
+Streamline container log analysis and easily view and search container logs in real-time using Dozzle, included in the ecosystem. You can do this without the CLI.
 - **Access**: When running the test infrastructure, Dozzle is available at `http://localhost:8080`.
 
 ## Explore Related Topics

@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Achieve multi-agent concurrency and improve token efficiency through connection pooling, in-memory schema caching, and configurable data payloads that support steady operations.** [Read the full value proposition](Home).
+> **Achieve seamless multi-agent concurrency and maximize token efficiency through intelligent connection pooling, high-performance in-memory schema caching, and configurable data payloads designed to sustain optimal enterprise operations.**
 
 ## 1. 🛜 Connection Pooling
 
@@ -74,7 +74,7 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 ## 5. 🪙 Token Efficiency
 
 - **Cost Optimization:** Transmitting raw query results to LLMs incurs scaling limits and cost bottlenecks. Code Mode addresses this by aggregating data server-side to reduce context size and token consumption.
-- **Default limit:** Granular tool-level arguments efficiently enforce row limits on read queries, delivering precise control over context windows without relying on restrictive global server defaults. Code Mode strictly enforces a global payload boundary (`CODEMODE_MAX_RESULT_SIZE`).
+- **Granular limits:** Granular tool-level arguments efficiently enforce row limits on read queries, delivering precise control over context windows without relying on restrictive global server defaults. Code Mode strictly enforces a global payload boundary (`CODEMODE_MAX_RESULT_SIZE`).
 - **Cursor pagination:** Leverage keyset-based cursor pagination for scanning large tables instead of traditional OFFSET, which inefficiently forces MySQL to scan and discard rows. Cursor pagination executes in optimal O(1) time on indexed columns, ensuring consistent performance regardless of table size.
 - **Token-saving flags:** Many tools support `compact`, `summary`, and `limit` flags. These provide a significant reduction in token overhead. Truncating tools return `limited` and `totalAvailable` flags. This informs agents about capped results.
 

@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Maximize token efficiency and minimize network latency. Consolidate multi-step database operations into a single, secure server-side execution context. Code Mode provides AI agents with enhanced autonomy and fast execution speed.** [Read the full value proposition](Home).
+> **Maximize token efficiency and minimize network latency by consolidating multi-step database operations into a single, secure server-side execution context. Code Mode empowers AI agents with unprecedented autonomy and accelerated execution speeds.** [Read the full value proposition](Home).
 
 ---
 ## Comprehensive API Access
@@ -45,7 +45,7 @@ The `mysql` object exposes all other tool groups via the API. Use `mysql.help()`
 
 Tool names strip prefixes and convert to camelCase. A key exception exists:
 - Core tools map to `mysql.core`
-- Non-core tool groups map to their respective namespace and also support camelCase aliases directly on the namespace
+- Non-core tool groups map to their respective namespace and also support camelCase aliases directly on the mysql root object
 
 | Tool Name | API Call | Alias |
 |-----------|----------|-------|

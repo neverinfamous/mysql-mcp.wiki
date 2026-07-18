@@ -32,7 +32,7 @@ The server provides a comprehensive suite of tools engineered for advanced MySQL
 - `mysql_router_pool_status`: Connection pool statistics.
 
 > [!NOTE]
-> ⚠️ = Requires InnoDB Cluster. Note: The `mysql_router_pool_status` tool does not require an InnoDB Cluster. It only relies on the router's active connection pool configuration.
+> ⚠️ = Requires InnoDB Cluster. The `mysql_router_pool_status` tool requires no cluster and operates independently.
 
 **Note:** All Router tools operate safely under the `read` OAuth scope.
 ---
@@ -116,10 +116,8 @@ Secure MySQL Router operations using OAuth validation. See the [OAuth](OAuth) pa
 {
   "mcpServers": {
     "mysql-mcp": {
-      "command": "npx",
+      "command": "mysql-mcp",
       "args": [
-        "-y",
-        "@neverinfamous/mysql-mcp",
         "--transport",
         "stdio",
         "--mysql",
@@ -141,15 +139,13 @@ Secure MySQL Router operations using OAuth validation. See the [OAuth](OAuth) pa
 ---
 ## Proactively Segment and Isolate Workloads
 
-If you only want Router tools (e.g., for a dedicated monitoring agent):
+For environments requiring strict operational boundaries:
 ```json
 {
   "mcpServers": {
     "mysql-mcp": {
-      "command": "npx",
+      "command": "mysql-mcp",
       "args": [
-        "-y",
-        "@neverinfamous/mysql-mcp",
         "--transport",
         "stdio",
         "--mysql",

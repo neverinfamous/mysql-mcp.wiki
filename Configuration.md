@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> **Streamline enterprise database integrations. Use flexible deployment options. Securely integrate across diverse environments. Utilize versatile transport protocols and robust connection pooling. Ensure seamless and resilient operations.**
+> **Streamline enterprise database integrations with highly flexible deployment options. Securely connect across diverse environments utilizing versatile transport protocols and robust connection pooling to ensure seamless, resilient, and scalable operations.**
 
 ---
 
@@ -163,6 +163,17 @@ docker run -p 3001:3001 \
 | `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | `-`       | Max file size before rotation (bytes)               |
 | `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | `false` | Include sample data in pre-mutation snapshots       |
 | `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | `-`       | Max table size in bytes for data capture            |
+| `--mysql-router-url`      | `MYSQL_ROUTER_URL`      | `https://localhost:8443` | URL for MySQL Router REST API                       |
+| `--mysql-router-api-version` | `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | MySQL Router REST API version                       |
+| `--mysql-router-user`     | `MYSQL_ROUTER_USER`     | `-`       | Username for MySQL Router REST API                  |
+| `--mysql-router-password` | `MYSQL_ROUTER_PASSWORD` | `-`       | Password for MySQL Router REST API                  |
+| `--mysql-router-insecure` | `MYSQL_ROUTER_INSECURE` | `false` | Allow insecure connections to MySQL Router          |
+| `--proxysql-host`         | `PROXYSQL_HOST`         | `localhost` | ProxySQL admin interface hostname                   |
+| `--proxysql-port`         | `PROXYSQL_PORT`         | `6032`  | ProxySQL admin interface port                       |
+| `--proxysql-user`         | `PROXYSQL_USER`         | `admin` | ProxySQL admin username                             |
+| `--proxysql-password`     | `PROXYSQL_PASSWORD`     | `admin` | ProxySQL admin password                             |
+| `--mysqlsh-path`          | `MYSQLSH_PATH`          | `-`       | Path to mysqlsh executable                          |
+| `--mysql-xport`           | `MYSQL_XPORT`           | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
 | `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | `false` | Enable OAuth 2.0 / OIDC authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `--oauth-issuer`          | `OAUTH_ISSUER`          | `-`       | OAuth issuer URL |
 | `--oauth-audience`        | `OAUTH_AUDIENCE`        | `mysql-mcp-client` | OAuth audience                                      |

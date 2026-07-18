@@ -8,11 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Accelerate time-to-value with a powerful library of context-aware automation prompts. Minimize boilerplate and empower your AI agents to seamlessly orchestrate complex, reliable, and highly autonomous database operations at scale.** [Read the full value proposition](Home)
+> **Accelerate time-to-value with a powerful library of context-aware automation prompts. Minimize boilerplate and empower your AI agents to seamlessly orchestrate complex, reliable, and highly autonomous database operations at scale.** [Read the full value proposition](Home).
 
 ---
 
-## ⚡ Orchestrate Instant Enterprise Workflows
+## Automating Enterprise Workflows
 
 The server provides a comprehensive library of context-aware prompts designed for context window efficiency. These prompts initialize complex tasks and streamline autonomous workflows, minimizing boilerplate code and preserving token budgets. Query the server via the MCP protocol for the current list of prompts. Note that the `mysql_tool_index` prompt lists only available tools. It does not list resources or prompts.
 
@@ -25,7 +25,7 @@ The server provides a comprehensive library of context-aware prompts designed fo
 
 ---
 
-## 🚀 Proactively Accelerate Workflows
+## Executing Prompt Workflows
 
 In Claude Desktop or Cursor, you can invoke prompts directly:
 
@@ -42,7 +42,7 @@ Help me setup replication
 
 ---
 
-## 🔍 Review Prompt Features
+## Review Prompt Features
 
 ### `mysql_database_health_check`
 

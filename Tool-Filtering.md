@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Conserve context window space and reduce LLM inference costs. Streamline agent workflows with robust capabilities tailored to specific workflows by systematically filtering irrelevant tools.** [Read the full value proposition](Home)
+> **Conserve context window space and reduce LLM inference costs. Streamline agent workflows with robust capabilities tailored to specific workflows by systematically filtering irrelevant tools.** [Read the full value proposition](Home).
 
 ---
 
@@ -115,7 +115,7 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
 
 1. **Whitelist Mode (Recommended):** Simpler and safer. Start with just a preset or standalone `group`.
    - `group` → Specify a group without a preset. Only tools in that group are enabled.
-   - `starter` → Enables ONLY starter tools.
+   - `starter` → Enables core, json, text, and codemode tools.
    - `core,+text` → Enables core AND text tools.
 
 2. **Legacy/Exclusion Mode:** Start with `-group`.
@@ -147,7 +147,7 @@ List individual tool names (without `+` prefix) to create a fully custom whiteli
 # Combine with a preset or group
 --tool-filter "core,+mysql_like_search,+mysql_json_stats"
 ```
-This helps automated clients needing minimal capabilities. *Note: Filtering by group still auto-injects `codemode` in whitelist mode.*
+This helps automated clients needing minimal capabilities. *Note: `codemode` is auto-injected by default unless explicitly excluded.*
 
 ---
 
@@ -160,7 +160,7 @@ Use presets to load relevant tools for specific tasks. Run the server executable
 
 ---
 
-## 🗂️ Manage Tool Groups
+## Orchestrate Granular Tool Groups
 
 If you need fine-grained control, use individual groups. Run the server executable with `--help` for the complete current mapping. Note that the `mysql_tool_index` prompt indexes *tools* only, not tool groups.
 
@@ -172,7 +172,7 @@ If you need fine-grained control, use individual groups. Run the server executab
 
 ---
 
-## 🌐 Explore Related Topics
+## Explore Related Topics
 
 - [Tools](Tools) - Complete list of all tools
 - [Code Mode](Code-Mode) - Code Mode API documentation

@@ -4,12 +4,13 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
+![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
 > **Equip AI agents with direct access to database telemetry to support autonomous diagnostics. Agents can evaluate performance metrics and respond to structural changes programmatically.** [Read the full value proposition](Home).
 
-## ⚡ Orchestrate Real-Time Autonomous Telemetry
+## Accessing Real-Time Telemetry
 
 **MCP clients instantly and securely access critical database resources. Within enterprise IDE environments like Claude Desktop or Cursor, agents can seamlessly reference live telemetry without breaking workflow context, unlocking immediate and actionable insights:**
 
@@ -29,7 +30,7 @@ Show me any locking issues
 
 ---
 
-## 🔔 Proactively Subscribe to Event-Driven Architecture
+## Event-Driven Architecture Subscriptions
 
 The server integrates natively with the core MCP `resources/subscribe` protocol. Agents receive highly reliable, timely push notifications. These cover critical schema mutations and state changes.
 
@@ -42,7 +43,7 @@ The server integrates natively with the core MCP `resources/subscribe` protocol.
 
 ---
 
-## ⚖️ Contrast Active Intelligence with Passive Telemetry
+## Contrast Active Intelligence with Passive Telemetry
 
 - **Passive Telemetry:** System-level observability infrastructure aggregates large datasets in the background silently and continuously (e.g., Prometheus, Grafana, Datadog). See [Observability & Telemetry](Observability).
 - **Active Root Cause Analysis:** Empowers AI agents to autonomously query specialized MCP Resources, dynamically surfacing actionable insights to resolve complex bottlenecks faster.
@@ -50,18 +51,19 @@ The server integrates natively with the core MCP `resources/subscribe` protocol.
 
 ---
 
-## 📚 Reference Enterprise Resource Metrics
+## Reference Enterprise Resource Metrics
 
 The server securely exposes detailed telemetry through standard MCP resources. Query the native MCP protocol to instantly discover all available resources.
 
 **Prominent Categories:**
 - **Database & Schema**: Overview of structures and tables (e.g., `mysql://schema`, `mysql://tables`).
 - **Performance & Health**: Active diagnostics and query insights (e.g., `mysql://health`, `mysql://insights`, `mysql://sysschema`, `mysql://locks`).
-- **Replication & Topology**: Cluster and slave telemetry (e.g., `mysql://replication`, `mysql://cluster`).
+- **Replication & Topology**: Cluster and replica telemetry (e.g., `mysql://replication`, `mysql://cluster`).
 
 ---
 
-## 🌐 Explore Related Topics
+## Explore Related Topics
 
-- [Tools](Tools) - Complete list of all tools
-- [Tool Filtering](Tool-Filtering) - Optimize toolsets to accommodate IDE context limits
+- [Tools](Tools) - Complete tool list
+- [Tool Filtering](Tool-Filtering) - Custom tool filtering
+- [Configuration](Configuration) - General configuration

@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Automate compliance workflows and maintain data governance with audit tracking. Capture pre-mutation snapshots to ensure visibility into agent actions, bridging AI autonomy with organizational requirements.**
+> **Automate compliance workflows and enforce strict data governance with comprehensive audit tracking. Capture pre-mutation snapshots to guarantee absolute visibility into agent actions, seamlessly bridging AI autonomy with rigorous organizational security requirements.**
 
 ## ⚙️ Automate Compliance & Governance
 
@@ -23,7 +23,7 @@ Configure by passing the following flags during server initialization:
 - `--audit-backup-data`: Includes the original row data in pre-mutation snapshots.
 - `--audit-backup-max-size`: Maximum table size in bytes for data capture.
 
-See the [Configuration](Configuration) guide for all audit options, including sizes and redaction rules.
+See the [Configuration](Configuration) guide for all audit options, including size limits and the redaction toggle.
 
 - **[Resources](Resources)** — `mysql://audit` resource details
 - **[Code Mode](Code-Mode)** — Native isolated-vm sandbox

@@ -38,6 +38,8 @@ The server provides a comprehensive suite of tools engineered for advanced MySQL
 ---
 ## Proactively Streamline Enterprise Operations
 
+Ensure seamless execution of complex database migrations by rapidly verifying your environment against these critical operational baselines:
+
 ### 1. Verify Installation
 ```bash
 mysqlsh --version
@@ -100,7 +102,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 ---
 ## Enforce Zero-Trust Workload Isolation
 
-If you only want MySQL Shell tools (e.g., for a dedicated migration agent):
+For environments demanding strict workload segregation:
 ```json
 {
   "mcpServers": {
