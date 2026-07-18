@@ -11,7 +11,7 @@
 
 ## ⚙️ Automate Compliance & Governance
 
-Deliver strict data governance and streamline compliance workflows with our robust, automated audit tracking. Ensure complete operational visibility across all AI database interactions by capturing granular pre-mutation snapshots—empowering autonomous agents without sacrificing enterprise security.
+Deliver strict data governance and streamline compliance workflows with our robust, automated audit tracking. Ensure complete operational visibility across all AI database interactions by capturing granular pre-mutation snapshots—empowering autonomous agents without sacrificing security.
 
 Configure by passing the following flags during server initialization:
 

@@ -7,12 +7,12 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Improve token efficiency and reduce network latency by combining multi-step database operations into a single server-side execution context. Code Mode significantly reduces network latency and enhances AI autonomy.** [Read the full value proposition](Home).
+> **Improve token efficiency and reduce network latency by combining multi-step database operations into a single server-side execution context.** [Read the full value proposition](Home).
 
 ---
 ## Comprehensive API Access
 
-Enhance performance by combining sequential API round-trips into a single, unified server-side execution context. By localizing advanced conditional logic and data aggregation within a secure, high-performance sandbox, Code Mode significantly reduces network latency and enhances AI autonomy.
+Execute database operations within a secure, high-performance sandbox.
 ---
 
 ## ⚡ Minimize Network Latency
@@ -45,13 +45,13 @@ The `mysql` object exposes all other tool groups via the API. Use `mysql.help()`
 
 Tool names strip prefixes and convert to camelCase. A key exception exists:
 - Core tools map to `mysql.core`
-- Non-core tool groups map to their respective namespace and also support camelCase aliases directly on the mysql root object
+- Non-core tool groups map to their respective namespace.
 
 | Tool Name | API Call | Alias |
 |-----------|----------|-------|
 | `mysql_read_query`        | `mysql.core.readQuery(query)`      | - |
 | `mysql_check_version`     | `mysql.core.checkVersion()`      | - |
-| `mysql_json_extract`      | `mysql.json.extract(args)`       | `mysql.jsonExtract(args)` |
+| `mysql_json_extract`      | `mysql.json.extract(args)`       | - |
 
 ### Positional Shorthand
 

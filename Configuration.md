@@ -100,10 +100,10 @@ Support enterprise scalability by deploying `mysql-mcp` as an HTTP server for re
 
 ```bash
 # Local installation
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 
 # Docker with port mapping
-docker run -p 3001:3001 \
+docker run -p 3000:3000 \
   -e MYSQL_HOST=host.docker.internal \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
@@ -111,7 +111,7 @@ docker run -p 3001:3001 \
   writenotenow/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
-  --port 3001 \
+  --port 3000 \
   --allowed-io-roots /data
 ```
 
@@ -126,7 +126,7 @@ docker run -p 3001:3001 \
 
 > [!TIP]
 > Most users should use stdio mode for local development. See [HTTP Transport](HTTP-Transport) for HTTP deployment details.
-> The CLI and ecosystem environments both default to port `3001` for frictionless out-of-the-box scaling.
+> The CLI and ecosystem environments both default to port `3000` for frictionless out-of-the-box scaling.
 
 ---
 
@@ -137,7 +137,7 @@ docker run -p 3001:3001 \
 | `--config`, `-c`          | -                       | `-`       | Configuration file path (.yaml or .json)            |
 | `--dump-config`           | -                       | `-`       | Dump current configuration to stdout and exit       |
 | `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio, http (starts both `/mcp` and `/sse` endpoints), sse (alias for http). |
-| `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3001`  | HTTP port for http/sse transports (fallback alias: `PORT`) |
+| `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3000`  | HTTP port for http/sse transports (fallback alias: `PORT`) |
 | `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
 | `--mysql`, `-m`           | -                       | `-`       | MySQL connection string                             |
 | `--mysql-host`            | `MYSQL_HOST`            | `-`       | MySQL host                                          |
@@ -231,7 +231,7 @@ For security, use environment variables instead of connection strings:
 | Parameter            | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to (Alias: `HOST`)                 |
-| `MYSQLMCP_PORT`      | `3001`      | HTTP port for http/sse transports (fallback alias: `PORT`)     |
+| `MYSQLMCP_PORT`      | `3000`      | HTTP port for http/sse transports (fallback alias: `PORT`)     |
 | `MCP_AUTH_TOKEN`     | `-`           | Simple bearer token for HTTP authentication                    |
 | `MCP_RATE_LIMIT_MAX` | `100`       | Max HTTP requests per minute per IP address. Requires REDIS_URL for distributed tracking. Falls back to in-memory. |
 | `CODEMODE_RATE_LIMIT_MAX` | `60`       | Code Mode executions per minute per IP address. Requires REDIS_URL for distributed tracking. Falls back to in-memory. |

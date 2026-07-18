@@ -21,7 +21,7 @@ The server provides context-aware prompts designed for context window efficiency
 - **Core Workflows**: Essential automation (e.g., `mysql_query_builder`, `mysql_schema_design`, `mysql_quick_query`, `mysql_quick_schema`).
 - **Health & Ops**: Proactive diagnostics (e.g., `mysql_database_health_check`, `mysql_sys_schema_guide`, `mysql_performance_analysis`).
 - **Migrations**: Database migrations (e.g., `mysql_migration`).
-- **Setup Guides**: Expert configurations (e.g., `mysql_setup_replication`, `mysql_setup_proxysql`).
+- **Setup Guides**: Advanced configurations (e.g., `mysql_setup_replication`, `mysql_setup_proxysql`).
 
 ---
 
@@ -83,7 +83,7 @@ The setup prompts provide step-by-step guides for advanced MySQL features. Examp
 - **Router (`mysql_setup_router`)**: Configure MySQL Router REST API endpoints and integrate with InnoDB Cluster.
 - **ProxySQL (`mysql_setup_proxysql`)**: Deploy query routing rules, digest stats, and connection pooling.
 - **Replication (`mysql_setup_replication`)**: Initialize source/replica architectures, measure lag, and handle failover.
-- **Shell (`mysql_setup_shell`)**: Leverage MySQL Shell utilities for robust schema dumps and parallel imports.
+- **Shell (`mysql_setup_shell`)**: Leverage MySQL Shell utilities for reliable schema dumps and parallel imports.
 - **Cluster (`mysql_setup_cluster`)**: InnoDB Cluster and Group Replication setup
 - **Spatial (`mysql_setup_spatial`)**: Enabling GIS features and creating spatial indexes
 - **DocStore (`mysql_setup_docstore`)**: Using MySQL as a NoSQL document store

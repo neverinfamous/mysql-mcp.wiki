@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Provide AI agents with secure, real-time access to database telemetry. Exposing structured resource endpoints enables autonomous diagnostics, allowing agents to instantly evaluate performance metrics and respond to structural changes without breaking context.** [Read the full value proposition](Home).
+> **Provide AI agents with secure, real-time access to database telemetry. Exposing structured resource endpoints enables autonomous diagnostics, allowing agents to quickly evaluate performance metrics and respond to structural changes without breaking context.** [Read the full value proposition](Home).
 
 ## Empower Agents with Timely Diagnostics
 
@@ -45,7 +45,7 @@ The server integrates natively with the core MCP `resources/subscribe` protocol.
 
 ## Active Diagnostics
 
-- **Passive Telemetry:** System-level observability infrastructure aggregates large datasets in the background silently and continuously (e.g., Prometheus, Grafana, Datadog). See [Observability & Telemetry](Observability).
+- **Passive Telemetry:** System-level observability infrastructure aggregates large datasets in the background continuously (e.g., Prometheus, Grafana, Datadog). See [Observability & Telemetry](Observability).
 - **Active Root Cause Analysis:** Empowers AI agents to autonomously query specialized MCP Resources, dynamically surfacing actionable insights to resolve complex bottlenecks faster.
 
 

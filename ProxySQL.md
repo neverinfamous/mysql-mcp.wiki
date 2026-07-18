@@ -12,7 +12,7 @@
 
 ---
 
-## Establish Enterprise Routing Prerequisites
+## Establish Routing Prerequisites
 
 - **ProxySQL** with admin interface enabled
 - Admin interface credentials (default: admin/admin on port 6032)
@@ -22,7 +22,7 @@
 
 ## Browse ProxySQL Tools
 
-The server provides a suite of tools engineered for advanced ProxySQL management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete, dynamic list of ProxySQL tools.
+The server provides a suite of tools for ProxySQL management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the dynamic list of ProxySQL tools.
 
 **Prominent Examples:**
 - `proxysql_status`: Get ProxySQL version, uptime, and runtime stats.
@@ -102,7 +102,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ## Isolate Administrative Tools
 
-Isolate administrative capabilities to securely streamline the agent's context window and ensure strictly bounded workflows:
+Isolate administrative capabilities to streamline the agent's context window and ensure bounded workflows:
 
 ```json
 {

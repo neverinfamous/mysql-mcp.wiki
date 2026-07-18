@@ -15,7 +15,7 @@
 
 ## Optimizing Connection Pooling
 
-Fine-tune the underlying `mysql2` connection pool configuration. This is a critical lever. It directly dictates the ceiling of concurrent tool execution. It impacts overall agent responsiveness.
+Fine-tune the underlying `mysql2` connection pool configuration. This is a key setting. It directly dictates the ceiling of concurrent tool execution. It impacts overall agent responsiveness.
 
 ### Key Parameters
 
@@ -71,7 +71,7 @@ Code Mode (`mysql_execute_code`) optimizes agent operations, reducing token over
 ### Decide When to Use Code Mode
 
 - **Multi-step data pipelines:** Query tables and process results in JavaScript.
-- **Maximize Token and Execution Efficiency:** Batching complex data pipelines reduces token usage, eliminates network latency of multi-step reasoning loops, and returns only the final answer from a V8 isolate.
+- **Maximize Token and Execution Efficiency:** Batching complex data pipelines reduces token usage, minimizes network latency of multi-step reasoning loops, and returns only the final answer from a V8 isolate.
 
 > *Rule of Thumb: Use Code Mode if a question requires more than two sequential queries.*
 
@@ -130,7 +130,7 @@ Our benchmarks confirm sub-millisecond overhead on critical paths:
 Clone the source repository and run `pnpm run bench` locally for full results on your hardware.
 
 > [!NOTE]
-> Standard Schemas are defined statically for near-instantaneous boot times.
+> Standard Schemas are defined statically for fast boot times.
 
 ---
 
