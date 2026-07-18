@@ -148,7 +148,7 @@ You can run with only Code Mode enabled. This single tool provides access to an 
   }
 }
 ```
-This streamlines the interface by exposing exclusively the mysql_execute_code capability. Agents seamlessly write JavaScript against our strictly typed mysql.* SDKAgents seamlessly write JavaScript against our strictly typed mysql.* SDK, delivering exactly the required data in a single execution.
+This streamlines the interface by exposing exclusively the mysql_execute_code capability. Agents seamlessly write JavaScript against our strictly typed mysql.* SDK, delivering exactly the required data in a single execution.
 ---
 ## Explore Related Topics
 

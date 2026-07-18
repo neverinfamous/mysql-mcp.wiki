@@ -31,6 +31,7 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
         "starter"
       ],
       "env": {
+        // Local testing requires port 3307 and root/root
         "MYSQL_HOST": "localhost",
         "MYSQL_PORT": "3306",
         "MYSQL_USER": "user",

@@ -4,6 +4,7 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
+![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
@@ -35,7 +36,7 @@ This master script will:
 
 ---
 
-## 2. 🏛️ Replicate Production Scenarios with High-Fidelity Topologies
+## 2. 🏛️ Replicate Production Scenarios with Realistic Topologies
 
 This test ecosystem includes the core database architecture alongside a comprehensive observability stack to validate the `mysql-mcp` server:
 

@@ -155,7 +155,7 @@ docker run -p 3001:3001 \
 | `--enable-hsts`           | `MCP_ENABLE_HSTS`       | `false` | Enable HTTP Strict Transport Security               |
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | `disabled` | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus'). *(Requires HTTP transport)* |
 | `--log-level`             | `LOG_LEVEL`             | `info`  | Log level: debug, info, warn, error                 |
-| `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | `-`       | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
+| `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | `-`       | Explicitly authorize filesystem boundaries *(Required when using HTTP transport; emits warning for stdio)* |
 | `--audit-log`             | `AUDIT_LOG`             | `-`       | Path to the audit log file                          |
 | `--audit-backup`          | `AUDIT_BACKUP`          | `false` | Enable pre-mutation snapshots for DML changes       |
 | `--audit-reads`           | `AUDIT_READS`           | `false` | Include read-scope tool calls in the audit log      |
@@ -179,6 +179,8 @@ docker run -p 3001:3001 \
 | `--oauth-audience`        | `OAUTH_AUDIENCE`        | `mysql-mcp-client` | OAuth audience                                      |
 | `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | `-`       | JWKS URI (auto-discovered)                          |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | `60`    | Clock tolerance in seconds                          |
+| `-`                       | `CODEMODE_ISOLATION`    | `isolate` | Sandbox mode (only native `isolate` is supported)   |
+| `-`                       | `METADATA_CACHE_TTL_MS` | `30000` | Cache TTL for schema metadata (ms)                  |
 
 
 ---
@@ -208,7 +210,7 @@ For security, use environment variables instead of connection strings:
 ### Review Available Variables
 
 #### Database
-| Variable             | Default     | Description                                                    |
+| Parameter            | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `MYSQL_HOST`         | `-`           | MySQL server hostname                                          |
 | `MYSQL_PORT`         | `3306`      | MySQL server port                                              |
@@ -221,12 +223,12 @@ For security, use environment variables instead of connection strings:
 
 
 #### Tool Filtering
-| Variable             | Default     | Description                                                    |
+| Parameter            | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `TOOL_FILTER`        | `-`           | Filter tools by group or exact name                            |
 
 #### Server
-| Variable             | Default     | Description                                                    |
+| Parameter            | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to (Alias: `HOST`)                 |
 | `MYSQLMCP_PORT`      | `3001`      | HTTP port for http/sse transports (fallback alias: `PORT`)     |
@@ -260,7 +262,7 @@ For security, use environment variables instead of connection strings:
 | `MCP_REAPER_INTERVAL` | `60000` | Session reaper interval in ms |
 
 #### Audit Trail
-| Variable             | Default     | Description                                                    |
+| Parameter            | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `AUDIT_LOG`          | `-`           | Path to the audit log file                                     |
 | `AUDIT_BACKUP`       | `false`     | Enable pre-mutation snapshots for DML changes                  |
@@ -272,7 +274,7 @@ For security, use environment variables instead of connection strings:
 
 
 #### OAuth
-| Variable             | Default     | Description                                                    |
+| Parameter            | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.0 / OIDC authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `OAUTH_ISSUER`       | `-` | OAuth issuer URL                   |
@@ -286,7 +288,7 @@ For security, use environment variables instead of connection strings:
 
 Fine-tune your deployment for peak performance by configuring these enterprise-grade core parameters.
 
-| Variable                    | Default  | Description                                                               |
+| Parameter                   | Default  | Description                                                               |
 | --------------------------- | -------- | ------------------------------------------------------------------------- |
 | `METADATA_CACHE_TTL_MS`     | `30000`  | Cache TTL for schema metadata (ms)                                        |
 | `LOG_LEVEL`                 | `info`   | Log verbosity: `debug`, `info`, `warn`, `error`                        |
@@ -416,7 +418,7 @@ MySQL benefits from connection pooling. Configure via environment variables:
     "MYSQL_USER": "app_user",
     "MYSQL_PASSWORD": "secure_password",
     "MYSQL_DATABASE": "production",
-    "MYSQL_POOL_SIZE": "20",
+    "MYSQL_POOL_SIZE": "20", // 20 is an increase from default 10
     "MYSQL_POOL_TIMEOUT": "10000"
   }
 }

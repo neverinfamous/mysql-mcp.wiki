@@ -13,6 +13,8 @@
 
 
 
+---
+
 ## Establish Visibility
 
 Establish a clear operational baseline. Differentiate between the two pillars of our observability architecture:
@@ -20,12 +22,14 @@ Establish a clear operational baseline. Differentiate between the two pillars of
 - **MCP Resources:** These are database-specific endpoints. They are exposed to your AI agent. Examples include `mysql://schema`, `mysql://insights`, and `mysql://metrics/performance`. They also include `mysql://sys/*` for wait events and I/O summaries. They allow the AI to proactively read database state, performance metrics, and schema definitions. See [Resources](Resources) for more details.
 - **System Telemetry:** This refers to passive metrics and logs. The server exports these to external monitoring tools. Examples include Prometheus, Grafana, and Datadog. This page focuses on setting up and using System Telemetry.
 
+---
+
 ## Configure Server Logging
 
 The server outputs structured internal logs based on your configured log level. Set this via the `--log-level` flag or by using the `LOG_LEVEL` environment variable.
 
 > [!NOTE]
-> The `LOG_LEVEL` environment variable does not use the `MCP_` prefix.
+> The `LOG_LEVEL` environment variable does not use the `MCP_` prefix. This is also true for other database configuration variables like `MYSQL_POOL_SIZE` and `PROXYSQL_HOST`.
 
 Supported levels:
 - `debug`: Verbose output, including payload serialization sizes and internal function traces.
@@ -36,9 +40,13 @@ Supported levels:
 > [!TIP]
 > **Forensic Audit Logging**: You may want complete forensic JSONL logging. This includes all queries, mutations, and Code Mode executions. If so, configure the Audit Subsystem. See [Audit Trail](Audit-Trail) for detailed setup instructions.
 
+---
+
 ## Telemetry Persistence with Local Storage
 
 `mysql-mcp` persists telemetry and agent activities to a local SQLite SystemDb. This provides audit trails, token usage tracking, and AI efficiency metrics out-of-the-box.
+
+---
 
 ## Export Prometheus Metrics
 
@@ -55,6 +63,8 @@ Metrics exposed include:
 - `mysql_mcp_pool_queries_total`: Total number of connection pool queries.
 - `mysql_mcp_resource_reads_total`: Total number of resource reads.
 - `mysql_mcp_uptime_seconds`: Server uptime.
+
+---
 
 ## Visualize with Grafana
 
@@ -73,6 +83,8 @@ The project's source repository includes pre-configured Grafana dashboards for b
 
 ### MySQL-MCP Logs (Loki)
 ![Grafana Logs Dashboard](assets/grafana-logs.png)
+
+---
 
 ## Enable Datadog Telemetry
 
@@ -101,10 +113,14 @@ For observability, the project's source repository integrates with Datadog. This
 
 *Configuration*: The `datadog-unified` agent is configured via `docker-compose.yml` in the `test-server/infrastructure` directory, whereas the agent configuration is in `test-server/infrastructure/datadog-integration-configs/`.
 
+---
+
 ## Monitor Logs with Dozzle
 
 Streamline container log analysis and easily view and search container logs in real-time using Dozzle, included in the ecosystem. You can do this without the CLI.
 - **Access**: When running the test infrastructure, Dozzle is available at `http://localhost:8080`.
+
+---
 
 ## Explore Related Topics
 

@@ -12,7 +12,7 @@
 > **Maintain database reliability with advanced MySQL Router integrations. Gain real-time observability into InnoDB clusters, connection pools, and traffic routing to dynamically optimize performance.** [Read the full value proposition](Home)
 
 ---
-## Establish Enterprise High-Availability Prerequisites
+## High-Availability Prerequisites
 
 - **A recent version of MySQL Router with REST API enabled.**
 - Router REST API credentials (username/password)
@@ -22,9 +22,9 @@
 > [!IMPORTANT]
 > Router REST API typically authenticates against the InnoDB Cluster. Authentication fails with 401 errors if the cluster is down.
 ---
-## Orchestrate Advanced Router Management
+## Router Management Capabilities
 
-The server provides a comprehensive suite of tools engineered for advanced MySQL Router management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of capabilities.
+The server provides tools for MySQL Router management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of capabilities.
 
 **Prominent Examples:**
 - `mysql_router_status`: Get Router process status and version. ⚠️
@@ -36,7 +36,7 @@ The server provides a comprehensive suite of tools engineered for advanced MySQL
 
 **Note:** All Router tools operate safely under the `read` OAuth scope.
 ---
-## Enforce Zero-Trust Authentication
+## Authentication Configuration
 
 ### Authenticate via InnoDB Cluster (Recommended)
 
@@ -111,7 +111,7 @@ Secure MySQL Router operations using OAuth validation. See the [OAuth](OAuth) pa
 > [!WARNING]
 > Never commit Router credentials to version control. Use environment variables or secure secrets management.
 ---
-## Deploy Server Integration
+## Server Integration
 ```json
 {
   "mcpServers": {
@@ -141,9 +141,9 @@ Secure MySQL Router operations using OAuth validation. See the [OAuth](OAuth) pa
 > Global install users can substitute `npx -y @neverinfamous/mysql-mcp` with `mysql-mcp`.
 
 ---
-## Proactively Segment and Isolate Workloads
+## Workload Isolation
 
-For environments requiring strict operational boundaries:
+For environments requiring workload isolation:
 ```json
 {
   "mcpServers": {
@@ -166,9 +166,9 @@ For environments requiring strict operational boundaries:
 This exposes only the Router management tools.
 
 > [!NOTE]
-> OAuth requires the `http` transport. See [OAuth Configuration](OAuth) for details.
+> OAuth requires the `http` transport. Desktop clients (such as Claude Desktop and Cursor) using `mcp.json` and `stdio` cannot natively use OAuth. See [OAuth Configuration](OAuth) for details.
 ---
-## Ensure Mission-Critical Reliability and Uptime
+## Troubleshooting
 
 ### Resolve "fetch failed" Error
 

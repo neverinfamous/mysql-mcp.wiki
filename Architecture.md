@@ -21,9 +21,9 @@
 - **Authentication:** Secure deployments with Simple Bearer Tokens, or utilize OAuth 2.0 / OIDC authentication integrated with standard Identity Providers.
 
 ## Engineered for Resilience
-- **Strict Execution Boundaries:** Enforce zero-trust security by validating all parameters and query shapes at the MCP layer strictly prior to database execution.
+- **Strict Execution Boundaries:** Enforce execution boundaries by validating all parameters and query shapes at the MCP layer strictly prior to database execution.
 - **Optimized Payload Delivery:** Manage LLM token consumption efficiently by enforcing explicit filters for high-cardinality operations.
 
-## Zero-Trust Security
-- **Robust Validation Architecture**: We leverage Standard Schema-compatible validation (such as Zod). This provides transparent visibility and rigorous parsing. It intercepts and rejects hallucinated AI payloads, protecting system stability.
+## Robust Security Boundaries
+- **Robust Validation Architecture**: We leverage Standard Schema-compatible validation (such as Zod). This provides transparent visibility and rigorous parsing. It intercepts and rejects invalid or unexpected AI payloads, protecting system stability.
 

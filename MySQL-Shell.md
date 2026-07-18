@@ -11,21 +11,21 @@
 > **Enable AI agents to perform parallel imports and full instance dumps. Establish clear administrative boundaries and securely orchestrate complex database scripts.** [Read the full value proposition](Home)
 
 ---
-## Verify Enterprise Prerequisites
+## Prerequisites
 
 - MySQL Shell binary accessible (in PATH or via environment variable)
 - **Version Compatibility**: MySQL Shell version should match your MySQL Server version.
 ---
-## Orchestrate Enterprise Shell Capabilities
+## Shell Management Capabilities
 
-The server provides a comprehensive suite of tools engineered for advanced MySQL Shell management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of available tools. Ecosystem tools (Router, Shell) are conditionally loaded only when their respective binaries and credentials are detected.
+The server provides tools for MySQL Shell management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of available tools. Ecosystem tools (Router, Shell) are conditionally loaded only when their respective binaries and credentials are detected.
 
 **Prominent Examples:**
 - `mysqlsh_version`: Get MySQL Shell version and installation status.
 - `mysqlsh_dump_instance`: Dump entire MySQL instance.
 - `mysqlsh_load_dump`: Load MySQL Shell dump.
 ---
-## Proactively Enforce Pre-Flight Readiness
+## Tool Requirements
 
 | Tool | Requirements |
 |------|--------------|
@@ -36,9 +36,9 @@ The server provides a comprehensive suite of tools engineered for advanced MySQL
 | `mysqlsh_dump_*` / `mysqlsh_load_dump` | Shell version should match server version |
 | `mysqlsh_*` | Operates under standard execution boundaries. When OAuth is enabled, the shell tools require the `admin` scope. |
 ---
-## Proactively Streamline Enterprise Operations
+## Operational Baselines
 
-Ensure seamless execution of complex database migrations by rapidly verifying your environment against these critical operational baselines:
+Ensure execution of database migrations by verifying your environment against these operational baselines:
 
 ### 1. Verify Installation
 ```bash
@@ -103,9 +103,9 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 > Global install users can substitute `npx -y @neverinfamous/mysql-mcp` with `mysql-mcp`.
 
 ---
-## Enforce Zero-Trust Workload Isolation
+## Workload Isolation
 
-For environments demanding strict workload segregation:
+For environments requiring workload isolation:
 ```json
 {
   "mcpServers": {
@@ -130,9 +130,9 @@ For environments demanding strict workload segregation:
 This exposes only the MySQL Shell management tools.
 
 > [!NOTE]
-> OAuth requires the `http` transport. See [OAuth Configuration](OAuth) for details.
+> OAuth requires the `http` transport. Desktop clients (such as Claude Desktop and Cursor) using `mcp.json` and `stdio` cannot natively use OAuth. See [OAuth Configuration](OAuth) for details.
 ---
-## Enforce Operational Safeguards
+## Validation & Safeguards
 
 The MCP server automatically validates all tool parameters before execution using Zod for Standard Schema validation and safe parsing best practices. This ensures reliable operations and prevents invalid arguments from reaching MySQL Shell by gracefully rejecting hallucinated payloads.
 

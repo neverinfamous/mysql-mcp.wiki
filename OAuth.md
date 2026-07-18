@@ -49,6 +49,9 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 
 > **Note:** The `--mysql <uri>` argument is supported in addition to environment variables.
 
+> [!NOTE]
+> Global install users can substitute `npx -y @neverinfamous/mysql-mcp` with `mysql-mcp`.
+
 ---
 
 ## Configure Authorization Parameters
