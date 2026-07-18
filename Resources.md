@@ -35,7 +35,7 @@ Show me any locking issues
 The server integrates natively with the core MCP `resources/subscribe` protocol. Agents receive highly reliable, timely push notifications. These cover critical schema mutations and state changes.
 
 **Prominent Subscribable URIs:**
-- `mysql://schema`: Instantaneous awareness of any DDL change across the database.
+- `mysql://schema`: Real-time awareness of any DDL change across the database.
 - `mysql://health`: Periodic, high-fidelity health status updates.
 
 > [!TIP]

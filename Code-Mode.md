@@ -12,7 +12,7 @@
 ---
 ## Comprehensive API Access
 
-Leverage Code Mode to execute high-efficiency, sequential operations with conditional branching within a tailored server-side sandbox. This bypasses traditional API round-trips, slashing network latency while empowering AI agents with autonomous, real-time decision-making.
+Leverage Code Mode to execute high-efficiency, sequential operations with conditional branching within a tailored server-side sandbox. This bypasses traditional API round-trips, significantly reducing network latency while enabling autonomous decision-making.
 ---
 
 ## ⚡ Minimize Network Latency

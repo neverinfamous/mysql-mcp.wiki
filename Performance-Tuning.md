@@ -33,7 +33,7 @@ Fine-tune the underlying `mysql2` connection pool configuration. This is a criti
 
 ## Enforce Distributed Rate Limiting
 
-Configuring `REDIS_URL` synchronizes rate limits across the HTTP Transport layer and Code Mode sandboxes, governed by `MCP_RATE_LIMIT_MAX` and `CODEMODE_RATE_LIMIT_MAX`. Note that the standard `stdio` transport is local and NOT subject to HTTP rate limits. The architecture includes a graceful fallback to in-memory rate limiting if the Redis instance becomes unavailable.
+Configuring `REDIS_URL` synchronizes rate limits across the HTTP Transport layer and Code Mode sandboxes, governed by `MCP_RATE_LIMIT_MAX` and `CODEMODE_RATE_LIMIT_MAX`. Note that the standard `stdio` transport is local and NOT subject to HTTP rate limits, but Code Mode within `stdio` still enforces rate limits locally. The architecture includes a graceful fallback to in-memory rate limiting if the Redis instance becomes unavailable.
 
 This distributed rate limiting strategy acts as an essential safeguard for critical database resources, ensuring balanced compute access and ensuring platform stability in multi-agent environments.
 
@@ -95,7 +95,7 @@ Diagnose slow queries and optimize execution plans using standard queries (e.g.,
 
 ## Review InnoDB Tuning Quick Reference
 
-| Setting | Recommendation | Tool to Monitor |
+| Setting | Recommendation | Prompt / Query to Monitor |
 | --- | --- | --- |
 | `innodb_buffer_pool_size` | 70–80% of available RAM on dedicated servers | `mysql_buffer_pool_stats` |
 | `innodb_flush_log_at_trx_commit` | `1` for durability, `2` for throughput (risk: 1s data loss on crash) | `mysql_show_variables` |
@@ -103,7 +103,7 @@ Diagnose slow queries and optimize execution plans using standard queries (e.g.,
 | Buffer pool hit rate | Target ≥99% | `mysql_buffer_pool_stats` |
 
 > [!NOTE]
-> Tune these server-level settings in your MySQL configuration file or via `SET GLOBAL`. Use `mysql_show_variables` and `mysql_show_status` to query system variables and status.
+> Tune these server-level settings in your MySQL configuration file or via `SET GLOBAL`. Use `mysql_show_variables` and `mysql_show_status` (which are standard SQL queries / prompts, not standalone tools) to query system variables and status.
 
 ## Monitor Telemetry Real-Time
 

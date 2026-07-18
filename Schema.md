@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Deploy uncompromising security perimeters with rigorous schema validation. Validate all operations at the boundary to prevent unintended actions and ensure secure, predictable agent behavior.** [Read the full value proposition](Home).
+> **Deploy robust security perimeters with rigorous schema validation. Validate all operations at the boundary to prevent unintended actions and ensure secure, predictable agent behavior.** [Read the full value proposition](Home).
 
 ---
 
@@ -30,7 +30,7 @@ The server strictly enforces these schemas at the MCP boundary for secure integr
 
 ## 🔗 Enable Seamless, Type-Safe Integrations
 
-See the repository source for schema definitions. Use standard Schema-compliant validation methods. This handles validation errors gracefully without exceptions, ensuring deterministic behavior.
+See the repository source for schema definitions. Use Standard Schema-compliant validation methods. This handles validation errors gracefully without exceptions, ensuring deterministic behavior.
 
 For runtime schema introspection, see the [Code Mode](Code-Mode) documentation. It lets you discover API parameters programmatically using the `.help()` introspection method.
 

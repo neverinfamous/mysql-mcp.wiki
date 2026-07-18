@@ -1,4 +1,4 @@
-# 🚦 ProxySQL
+# ProxySQL
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -8,11 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Securely orchestrate your infrastructure's routing layer with enterprise-grade precision. Native ProxySQL integration empowers AI agents to manage traffic, pool connections, and gain deep analytical insights across complex topologies.** [Read the full value proposition](Home).
+> **Securely orchestrate your infrastructure's routing layer with enterprise-grade precision. Native ProxySQL integration empowers AI agents to manage traffic, pool connections, and gain deep analytical insights across complex topologies.** [Read the full value proposition](Home)
 
 ---
 
-## ✅ Verify Prerequisites
+## Verify Prerequisites
 
 - **ProxySQL** with admin interface enabled
 - Admin interface credentials (default: admin/admin on port 6032)
@@ -20,7 +20,7 @@
 
 ---
 
-## 🧰 Browse ProxySQL Tools
+## Browse ProxySQL Tools
 
 The server provides a comprehensive suite of tools engineered for advanced ProxySQL management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete, dynamic list of ProxySQL tools.
 
@@ -33,7 +33,7 @@ The server provides a comprehensive suite of tools engineered for advanced Proxy
 > **Data retrieval tools support token-optimized payloads via optional `summary` and `limit` flags.**
 ---
 
-## 🔐 Secure Administrative Access
+## Secure Administrative Access
 
 ### Configure the Default Admin Interface
 
@@ -48,7 +48,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ---
 
-## ⚙️ Configure Your Environment
+## Configure Your Environment
 
 | Variable            | Default     | Description                                      |
 | ------------------- | ----------- | ------------------------------------------------ |
@@ -68,7 +68,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ---
 
-## 🔗 Integrate MCP Configuration
+## Integrate MCP Configuration
 
 ```json
 {
@@ -99,7 +99,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ---
 
-## 📦 Isolate Administrative Workloads
+## Isolate Administrative Workloads
 
 Streamline your agent's operational context by isolating ProxySQL capabilities. This allows for highly focused, context-efficient administrative workflows:
 
@@ -120,7 +120,7 @@ This exposes only the ProxySQL tools.
 
 ---
 
-## 🌐 Explore Related Topics
+## Explore Related Topics
 
 - [Tools](Tools) - Complete tool list
 - [Tool Filtering](Tool-Filtering) - Custom tool filtering

@@ -18,7 +18,7 @@
 ---
 ## Deploy Enterprise Shell Capabilities
 
-The server provides a comprehensive suite of tools engineered for advanced MySQL Shell management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of capabilities.
+The server provides a comprehensive suite of tools engineered for advanced MySQL Shell management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of capabilities. Ecosystem tools (Router, Shell) are conditionally loaded only when their respective binaries and credentials are detected.
 
 **Prominent Examples:**
 - `mysqlsh_version`: Get MySQL Shell version and installation status.
@@ -65,7 +65,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 | `MYSQLSH_PATH` | `mysqlsh` | Path to MySQL Shell binary |
 | `MYSQLSH_WORK_DIR` | Current directory | Working directory for dump/load operations |
 | `MYSQLSH_TIMEOUT` | `300000` | Command timeout in milliseconds (5 min) |
-| `MYSQL_XPORT` | `33060` | X Protocol port (for `mysqlsh_import_json`) |
+| `MYSQL_XPORT` | `33060` | X Protocol port (for `mysqlsh_import_json`). Intentionally used instead of the standard `MYSQLX_PORT`. |
 
 > [!WARNING]
 > Shell operations may exceed default HTTP timeouts. Increase `MCP_REQUEST_TIMEOUT` to prevent dropped connections. This applies specifically to HTTP/SSE clients, not standard `stdio`. When running heavy HTTP migrations, explicitly align `MCP_REQUEST_TIMEOUT` with `MYSQLSH_TIMEOUT`.

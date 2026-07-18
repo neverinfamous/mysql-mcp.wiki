@@ -136,38 +136,37 @@ docker run -p 3001:3001 \
 | ------------------------- | ----------------------- | ------- | --------------------------------------------------- |
 | `--config`, `-c`          | -                       | `-`       | Configuration file path (.yaml or .json)            |
 | `--dump-config`           | -                       | `-`       | Dump current configuration to stdout and exit       |
-
 | `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio, http (unified modern HTTP/SSE), sse (backward-compatibility alias for http) |
 | `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3001`  | HTTP port for http/sse transports (fallback alias: `PORT`) |
 | `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
-| `--mysql`, `-m`           | -                       | -       | MySQL connection string                             |
-| `--mysql-host`            | `MYSQL_HOST`            | -       | MySQL host                                          |
+| `--mysql`, `-m`           | -                       | `-`       | MySQL connection string                             |
+| `--mysql-host`            | `MYSQL_HOST`            | `-`       | MySQL host                                          |
 | `--mysql-port`            | `MYSQL_PORT`            | `3306`  | MySQL port                                          |
-| `--mysql-user`            | `MYSQL_USER`            | -       | MySQL username                                      |
-| `--mysql-password`        | `MYSQL_PASSWORD`        | -       | MySQL password                                      |
-| `--mysql-database`        | `MYSQL_DATABASE`        | -       | MySQL database name                                 |
+| `--mysql-user`            | `MYSQL_USER`            | `-`       | MySQL username                                      |
+| `--mysql-password`        | `MYSQL_PASSWORD`        | `-`       | MySQL password                                      |
+| `--mysql-database`        | `MYSQL_DATABASE`        | `-`       | MySQL database name                                 |
 | `--pool-size`             | `MYSQL_POOL_SIZE`       | `10`    | Connection pool size                                |
 | `--pool-timeout`          | `MYSQL_POOL_TIMEOUT`    | `10000` | Connection acquire timeout in ms                    |
 | `--pool-queue-limit`      | `MYSQL_POOL_QUEUE_LIMIT`| `0`     | Queue limit for waiting requests                    |
-| `--tool-filter`, `-f`     | `TOOL_FILTER`           | -       | Tool filter string                                  |
-| `--auth-token`            | `MCP_AUTH_TOKEN`        | -       | Simple bearer token for HTTP authentication         |
+| `--tool-filter`, `-f`     | `TOOL_FILTER`           | `-`       | Tool filter string                                  |
+| `--auth-token`            | `MCP_AUTH_TOKEN`        | `-`       | Simple bearer token for HTTP authentication         |
 | `--stateless`             | -                       | `false` | Enable stateless HTTP mode (no sessions, no SSE)    |
 | `--trust-proxy`           | `TRUST_PROXY`           | `false` | Trust X-Forwarded-For for client IP                 |
 | `--enable-hsts`           | `MCP_ENABLE_HSTS`       | `false` | Enable HTTP Strict Transport Security               |
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | `disabled` | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus') |
 | `--log-level`             | `LOG_LEVEL`             | `info`  | Log level: debug, info, warn, error                 |
-| `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | -       | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
-| `--audit-log`             | `AUDIT_LOG`             | -       | Path to the audit log file                          |
+| `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | `-`       | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
+| `--audit-log`             | `AUDIT_LOG`             | `-`       | Path to the audit log file                          |
 | `--audit-backup`          | `AUDIT_BACKUP`          | `false` | Enable pre-mutation snapshots for DDL changes       |
 | `--audit-reads`           | `AUDIT_READS`           | `false` | Include read-scope tool calls in the audit log      |
 | `--audit-redact`          | `AUDIT_REDACT`          | `false` | Redact sensitive arguments in the audit log         |
-| `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | -       | Max file size before rotation (bytes)               |
+| `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | `-`       | Max file size before rotation (bytes)               |
 | `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | `false` | Include sample data in pre-mutation snapshots       |
-| `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | -       | Max table size in bytes for data capture            |
+| `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | `-`       | Max table size in bytes for data capture            |
 | `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | `false` | Enable OAuth authentication                     |
-| `--oauth-issuer`          | `OAUTH_ISSUER`          | -       | OAuth issuer URL |
+| `--oauth-issuer`          | `OAUTH_ISSUER`          | `-`       | OAuth issuer URL |
 | `--oauth-audience`        | `OAUTH_AUDIENCE`        | `mysql-mcp-client` | OAuth audience                                      |
-| `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | -       | JWKS URI (auto-discovered)                          |
+| `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | `-`       | JWKS URI (auto-discovered)                          |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | `60`    | Clock tolerance in seconds                          |
 
 
