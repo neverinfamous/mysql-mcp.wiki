@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> **Unlock frictionless enterprise-grade autonomy with flexible deployment options. Securely integrate across diverse environments utilizing versatile transport protocols, robust connection pooling, and comprehensive configuration management to ensure seamless and resilient operations.**
+> **Streamline enterprise database integrations with flexible deployment options. Securely integrate across diverse environments utilizing versatile transport protocols, robust connection pooling, and comprehensive configuration management to ensure seamless and resilient operations.**
 
 ---
 
@@ -136,7 +136,7 @@ docker run -p 3001:3001 \
 | ------------------------- | ----------------------- | ------- | --------------------------------------------------- |
 | `--config`, `-c`          | -                       | `-`       | Configuration file path (.yaml or .json)            |
 | `--dump-config`           | -                       | `-`       | Dump current configuration to stdout and exit       |
-| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio, http (unified modern HTTP/SSE), sse (backward-compatibility alias for http) |
+| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio, http (starts both modern streamable HTTP and legacy SSE endpoints), sse (backward-compatibility alias for http). |
 | `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3001`  | HTTP port for http/sse transports (fallback alias: `PORT`) |
 | `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
 | `--mysql`, `-m`           | -                       | `-`       | MySQL connection string                             |
@@ -150,7 +150,7 @@ docker run -p 3001:3001 \
 | `--pool-queue-limit`      | `MYSQL_POOL_QUEUE_LIMIT`| `0`     | Queue limit for waiting requests                    |
 | `--tool-filter`, `-f`     | `TOOL_FILTER`           | `-`       | Tool filter string                                  |
 | `--auth-token`            | `MCP_AUTH_TOKEN`        | `-`       | Simple bearer token for HTTP authentication         |
-| `--stateless`             | -                       | `false` | Enable strictly stateless HTTP transport (disables sessions and SSE to support serverless scaling)    |
+| `--stateless`             | -                       | `false` | Enable strictly stateless HTTP transport (disables sessions and SSE to support serverless scaling). (Warning: Entirely disables resource subscriptions and progress notifications).    |
 | `--trust-proxy`           | `TRUST_PROXY`           | `false` | Trust X-Forwarded-For for client IP                 |
 | `--enable-hsts`           | `MCP_ENABLE_HSTS`       | `false` | Enable HTTP Strict Transport Security               |
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | `disabled` | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus') |
@@ -389,7 +389,7 @@ Enable native Prometheus format metrics export via the `/metrics` endpoint. This
 }
 ```
 
-Deploy via the repository's `docker-compose.yml`. Prometheus and Grafana are pre-configured. They scrape this endpoint and display metrics instantly.
+Deploy via `test-server/infrastructure`. Prometheus and Grafana are pre-configured. They scrape this endpoint and display metrics instantly.
 
 ---
 

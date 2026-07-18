@@ -34,7 +34,7 @@ The server provides a comprehensive suite of tools engineered for advanced MySQL
 | `mysqlsh_load_dump` / `mysqlsh_import_table` | Requires `local_infile=ON` in MySQL Server config. Use `SET GLOBAL local_infile = 1;` or configure it in `my.cnf`. |
 | `mysqlsh_check_upgrade` | User needs RELOAD, PROCESS, SELECT privileges |
 | `mysqlsh_dump_*` / `mysqlsh_load_dump` | Shell version should match server version |
-| `mysqlsh_run_script` | Operates under standard execution boundaries. It requires the OAuth `admin` scope **when OAuth is enabled**. |
+| `mysqlsh_*` | Operates under standard execution boundaries. When OAuth is enabled, the shell tools require varying scopes: read (e.g., version), write (e.g., dump/load), and admin (e.g., run_script). |
 ---
 ## Streamline Enterprise Operations
 

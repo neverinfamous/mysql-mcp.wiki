@@ -7,9 +7,9 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Validate complex agent interactions within a highly reliable, fully isolated integration testing ecosystem. Safely simulate scalable deployments, rigorously enforce secure boundaries, and maintain comprehensive operational oversight prior to transitioning AI workflows to production.** [Read the full value proposition](Home)
+> **Certify complex agent interactions within a secure, fully isolated integration ecosystem. Safely simulate high-scale deployments, rigorously validate security boundaries, and maintain comprehensive operational oversight—ensuring your AI workflows are battle-tested and production-ready before deployment.** [Read the full value proposition](Home)
 
-This guide details how to seamlessly deploy, manage, and troubleshoot a fully integrated, production-grade test ecosystem combining InnoDB Cluster, MySQL Router, and ProxySQL. This ensures AI agents can be rigorously validated in safe, isolated scenarios before production deployment.
+**This guide provides the blueprint to seamlessly deploy, manage, and troubleshoot a fully integrated, production-grade test ecosystem featuring InnoDB Cluster, MySQL Router, and ProxySQL. Empower your teams to rigorously validate AI agents in a safe, isolated environment, guaranteeing stability and performance before entering production.**
 
 > [!NOTE]
 > **Note on Datadog:** This environment natively includes `datadog-unified`. It runs alongside Prometheus and Grafana. This enables comprehensive metrics observability and APM.
@@ -53,7 +53,7 @@ This test ecosystem includes only the necessary components to validate the `mysq
 │                      ▼                                                       │
 │            ┌──────────────────┐           ┌──────────────┐  ┌──────────────┐ │
 │            │   MySQL Router   │           │   ProxySQL   │  │    Redis     │ │
-│            │ RW: 6446 RO: 6447, 6448 │           │ Admin: 6032  │  │  Port: 6379  │ │
+│            │ RW: 6446 RO: 6447, 6449 │           │ Admin: 6032  │  │  Port: 6379  │ │
 │            │ REST API: 8443   │           │ Data:  6033  │  │              │ │
 │            └──────────────────┴───────────┴──────────────┘  └──────────────┘ │
 │                                                                              │
@@ -108,12 +108,12 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 | REST API User | `rest_api` |
 | REST API Password | `router_api` |
 | RW Routing Port | `6446` (→ PRIMARY) |
-| RO Routing Port | `6447`, `6448` (→ SECONDARY) |
+| RO Routing Port | `6447` (Classic), `6449` (X-Protocol) (→ SECONDARY) |
 
 ### 📊 Observability & Tools
 | Property | URL |
 |---|---|
-| Datadog | Internal to Docker Network (`8126`) |
+| Datadog | Internal to Docker Network (`8126`). Use `pup` to sync JSON dashboards like AI Efficiency and Token & Tool Metrics (including the `MySQL-MCP Audit Log` widget). |
 | Prometheus | `http://localhost:9090` |
 | Grafana | `http://localhost:3001` (admin/admin) |
 | Dozzle (Logs) | `http://localhost:8080` |

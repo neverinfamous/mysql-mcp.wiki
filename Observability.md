@@ -9,7 +9,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Enhance the visibility of AI operations into transparent, trackable assets using real-time telemetry. Built for scale, the system natively integrates with observability platforms like Prometheus, Grafana, and Datadog to ensure every autonomous action remains fully auditable and measurable.** [Read the full value proposition](Home)
+> **Transform opaque AI operations into transparent, trackable assets using real-time telemetry. Built for enterprise scale, the system natively integrates with premier observability platforms like Prometheus, Grafana, and Datadog to guarantee every autonomous action remains fully auditable and measurable.** [Read the full value proposition](Home)
 
 
 
@@ -68,7 +68,16 @@ For observability, the project's source repository integrates with Datadog. This
 - **eBPF System Probe**: Captures deep kernel-level network performance metrics.
 - **APM Tracing**: Enabled for application containers to trace requests across boundaries.
 - **Live Processes**: Tracks host and container processes.
-- **Custom Dashboards**: It includes `datadog-ai-dashboard.json` for Token and Tool Metrics. This also covers AI Efficiency. It includes `datadog-dashboard.json` for deep database insights. These dashboard JSON files reside in `test-server/infrastructure/config/`.
+- **Custom Dashboards**: It includes `datadog-token-metrics.json` for Token and Tool Metrics. This includes the live **MySQL-MCP Audit Log** stream. It also includes `datadog-ai-efficiency.json` for AI Efficiency (cost, caches, and pooling) and deep database insights. These dashboard JSON files reside in `test-server/infrastructure/config/`.
+
+> [!NOTE]
+> **Audit Log Configuration**: The Audit Log widget queries `source:mysql_mcp log_type:mcp_audit` to capture agent activity. By default, `mysql-mcp` omits `read` scope tool payloads (like `mysql_read_query`) to protect sensitive data and save bandwidth. To stream read queries into Datadog, start the server with the `--audit-reads` flag configured in your `mcp_config.json`.
+
+### Token & Tool Metrics
+![Datadog Token & Tool Metrics dashboard](assets/datadog-token-metrics.png)
+
+### AI Efficiency
+![Datadog AI Efficiency dashboard](assets/datadog-ai-efficiency.png)
 
 *Configuration*: The `datadog-unified` agent is configured via `docker-compose.yml` in the `test-server/infrastructure` directory, whereas the agent configuration is in `datadog-integration-configs/`.
 

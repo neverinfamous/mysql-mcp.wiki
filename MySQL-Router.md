@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Unlock frictionless enterprise-grade autonomy with real-time visibility into connection pools and route health. Monitor InnoDB clusters and dynamically optimize database traffic routing to ensure high availability and resilience across critical operations.** [Read the full value proposition](Home)
+> **Gain real-time visibility into connection pools and route health. Monitor InnoDB clusters and dynamically optimize database traffic routing to ensure high availability and resilience across critical operations.** [Read the full value proposition](Home)
 
 ---
 ## Establish High-Availability Prerequisites

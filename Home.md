@@ -2,20 +2,20 @@
 
 [![npm version](https://img.shields.io/npm/v/@neverinfamous/mysql-mcp.svg)](https://npmjs.org/package/@neverinfamous/mysql-mcp) [![GitHub Release](https://img.shields.io/github/v/release/neverinfamous/mysql-mcp?color=green&label=version)](https://github.com/neverinfamous/mysql-mcp/releases/latest) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/) [![Model Context Protocol](https://img.shields.io/badge/MCP-Protocol-purple.svg)](https://modelcontextprotocol.io/) [![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/mysql-mcp)](https://hub.docker.com/r/writenotenow/mysql-mcp) [![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp)
 
-_Enterprise-grade MySQL MCP Server with OAuth, Extensive Specialized Tool Library, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
+_Production-Ready MySQL MCP Server with OAuth 2.1, Extensive Specialized Tool Library, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
 
 ---
 
 > **Value Proposition**
-> **Unlock frictionless enterprise-grade autonomy with isolated Code Mode execution and a secure, highly concurrent database interface. Enforce strict boundaries, provide native OAuth authentication, and ensure resilient database operations at scale.**
+> **Unlock frictionless, reliable autonomy with isolated Code Mode execution and a secure, highly concurrent database interface. Enforce strict boundaries, provide native OAuth 2.1 authentication, and ensure resilient database operations at scale.**
 
 ## Streamline Database Operations with Context-Aware AI
 
-mysql-mcp seamlessly optimizes AI-data interactions by empowering agents to autonomously manage and query databases. It provides comprehensive capabilities—from rapid schema discovery to secure, sandboxed operations—while delivering enterprise-grade security and robust token efficiency.
+mysql-mcp seamlessly optimizes AI-data interactions by empowering agents to autonomously manage and query databases. It provides comprehensive capabilities—from rapid schema discovery to secure, sandboxed operations—while delivering strict security and robust token efficiency.
 
 ## Scale Autonomous Database Operations
 
-Minimize token overhead and safely execute complex, multi-step operations via the sandboxed Code Mode. Lock down your infrastructure with robust OAuth authentication. This server modernizes database operations, empowering AI agents to perform securely at any scale.
+Minimize token overhead and safely execute complex, multi-step operations via the sandboxed Code Mode. Lock down your infrastructure with robust OAuth 2.1 authentication. This server modernizes database operations, empowering AI agents to perform securely at any scale.
 
 ## Access Quick Links
 
@@ -28,7 +28,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 | [Code Mode](Code-Mode) | Sandboxed code execution (`mysql_execute_code`) (Substantial token savings) |
 | [Resources](Resources) | Database observability resources                |
 | [Observability & Telemetry](Observability) | System telemetry, Datadog, Prometheus, Grafana |
-| [Prompts](Prompts) | AI-powered multi-step workflows with sandboxed Code Mode and OAuth authentication |
+| [Prompts](Prompts) | AI-powered multi-step workflows with sandboxed Code Mode and OAuth 2.1 authentication |
 | [Audit Trail](Audit-Trail) | JSONL forensic logging & token metrics          |
 
 ## Deployment Options
@@ -57,18 +57,18 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 - **Observability Resources** for database observability
 - **Prometheus Metrics Export (`/metrics`)** and Pre-configured Grafana Dashboard
 - **Shortcuts** for rapid tool filtering
-- **AI-Powered Prompts** for guided multi-step workflows featuring sandboxed Code Mode and OAuth authentication
+- **AI-Powered Prompts** for guided multi-step workflows featuring sandboxed Code Mode and OAuth 2.1 authentication
 - **Native Sandbox Isolation** — Code Mode executes within a native isolated-vm V8 instance. Features include synchronous callbacks, enforced heap limits, and hard timeouts.
 - **Token-Optimized Payloads** — Tools with large responses offer `summary`, `limit`, and `compact` flags. These flags significantly reduce token usage.
 - **Distributed Rate Limiting** — Redis backs both HTTP Transport and Code Mode. Automatic in-memory fallback supports high-availability environments.
 - **Connection Pooling** via mysql2
-- **OAuth** enterprise authentication support
+- **OAuth 2.1** standard authentication support
 - **Advanced Encryption** (TLS/SSL, masking, compliance tools)
 - **Docker Deployment** with multi-arch images
 
 ## Understand the Architecture
 
-`mysql-mcp` is designed as a secure, enterprise-grade middleware layer. It bridges AI agents and MySQL infrastructure. It enforces strict data boundaries, provides distributed rate limiting, and supports high-throughput connection pooling. It offers multi-transport capabilities (STDIO and unified HTTP/SSE) and native OAuth support. It integrates seamlessly into local development environments. It also supports complex cloud-native architectures. This ensures secure, autonomous database operations at scale.
+`mysql-mcp` is designed as a secure, production-ready middleware layer. It bridges AI agents and MySQL infrastructure. It enforces strict data boundaries, provides distributed rate limiting, and supports high-throughput connection pooling. It offers multi-transport capabilities (STDIO and unified HTTP/SSE) and native OAuth 2.1 support. It integrates seamlessly into local development environments. It also supports complex cloud-native architectures. This ensures secure, autonomous database operations at scale.
 
 ## Explore Tool Categories
 
@@ -84,7 +84,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 
 | Topic              | Description                          |
 | ------------------ | ------------------------------------ |
-| [OAuth](OAuth) | OAuth enterprise authentication  |
+| [OAuth](OAuth) | OAuth 2.1 authentication  |
 | [HTTP Transport](HTTP-Transport) | Dual HTTP transport deployment guide |
 | [Test Ecosystem](Test-Ecosystem) | Validate and test external integrations |
 | [Schema](Schema) | Strict schema boundaries and introspection |
@@ -95,7 +95,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 ## Track Innovations
 
 ### Security Features
-- **Enterprise Security**: Implements OAuth validator middleware for secure integrations.
+- **Strict Security Standards**: Implements OAuth 2.1 validator middleware for secure integrations.
 
 ### Core Architecture Capabilities
 - **Native Standard Schema**: Tools leverage Zod's Standard Schema implementation. This supports sophisticated aliases and type coercion. It preserves standard JSON Schema generation. It accelerates agent integrations.

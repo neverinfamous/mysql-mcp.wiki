@@ -3,7 +3,7 @@
 # Enterprise-Grade MySQL MCP
 
 > **Value Proposition**
-> **Unlock frictionless enterprise-grade autonomy with robust, enterprise-grade MySQL integrations. Maximize context window efficiency and enforce strict execution boundaries to isolate and secure your database interactions.**
+> **Unlock seamless autonomy with robust MySQL integrations. Maximize context window efficiency and enforce strict execution boundaries to isolate and secure your database interactions.**
 
 **[🏠 Home](Home)**
 

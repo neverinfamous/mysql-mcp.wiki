@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Achieve reliable multi-agent concurrency through optimized connection pooling, efficient schema caching, and tailored payloads that support high throughput.** [Read the full value proposition](Home).
+> **Achieve reliable multi-agent concurrency and maximize token efficiency through optimized connection pooling, efficient in-memory schema caching, and finely-tuned data payloads that support high-throughput enterprise operations.** [Read the full value proposition](Home).
 
 ## 1. 🛜 Connection Pooling
 
@@ -45,18 +45,18 @@ As AI agents repeatedly modify data, InnoDB tables may accumulate fragmentation.
 Because InnoDB does not automatically reclaim disk space from deleted rows, optimize your storage footprint by using OPTIMIZE TABLE to seamlessly rebuild tables and indexes, effectively defragmenting your data files.
 
 - **When to use:** After large bulk deletes, archival operations, or significant churn.
-- **How:** Use the `mysql_write_query` tool to execute `OPTIMIZE TABLE`.
+- **How:** Use the `mysql_optimize_table` tool.
 - **Note:** `OPTIMIZE TABLE` locks the table. It remains I/O-intensive. Schedule this during low-traffic windows.
 
 ### `ANALYZE TABLE`
 
 - **When to use:** After bulk loads that change data distribution significantly. Stale statistics cause the query optimizer to choose suboptimal indexes.
-- **How:** Use the `mysql_write_query` tool to execute `ANALYZE TABLE`.
+- **How:** Use the `mysql_analyze_table` tool.
 - **Note:** For MySQL, consider using histogram statistics. Use `ANALYZE TABLE ... UPDATE HISTOGRAM ON ...`. Do this for columns with skewed distributions.
 
 ### Partitioned Tables
 
-Consider range partitioning for exceptionally large tables or time-series segments. Use the `mysql_write_query` tool to manage them. Benefits:
+Consider range partitioning for exceptionally large tables or time-series segments. Use the `mysql_add_partition` and other `partitioning` group tools to manage them. Benefits:
 - Partition pruning reduces scan scope for time-bounded queries.
 - `ALTER TABLE ... DROP PARTITION` is instant. This is compared to `DELETE FROM ... WHERE date < X`.
 
@@ -64,9 +64,9 @@ Consider range partitioning for exceptionally large tables or time-series segmen
 
 The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impacts query performance and supports enterprise-scale AI data operations.
 
-- **Monitoring:** Use `mysql_read_query` to query performance metrics. Inspect hit rates, dirty page ratios, and free buffers.
+- **Monitoring:** Use `mysql_buffer_pool_stats` to query performance metrics. Inspect hit rates, dirty page ratios, and free buffers.
 - **Sizing rule of thumb:** Set `innodb_buffer_pool_size` to 70–80% of available RAM on a dedicated MySQL server.
-- **Hit rate target:** A hit rate below 99% indicates a pool too small for the working set. Use `mysql_read_query` to review this metric.
+- **Hit rate target:** A hit rate below 99% indicates a pool too small for the working set. Use `mysql_buffer_pool_stats` to review this metric.
 
 > [!NOTE]
 > Administrators should use the pre-configured Grafana dashboard. This aids ongoing capacity planning. It visualizes buffer pool stats. This reduces constant manual polling.

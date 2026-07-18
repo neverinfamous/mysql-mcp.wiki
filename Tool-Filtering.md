@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Maximize context window efficiency and reduce LLM inference costs. Unlock frictionless enterprise-grade autonomy with focused, enterprise-grade capabilities tailored to specific workflows by systematically filtering irrelevant tools.** [Read the full value proposition](Home)
+> **Maximize context window efficiency and reduce LLM inference costs. Unlock seamless autonomy with robust capabilities tailored to specific workflows by systematically filtering irrelevant tools.** [Read the full value proposition](Home)
 
 ---
 
@@ -156,7 +156,7 @@ This helps automated clients needing minimal capabilities. *Note: Filtering by g
 Use presets to load relevant tools for specific tasks. Direct your agent to use `--help` for the full, current list of presets.
 
 **Prominent Examples:**
-- **`starter`**: The recommended default (a preset containing multiple groups: core, json, text, transactions, and codemode).
+- **`starter`**: The recommended default (a preset containing multiple groups: core, json, text, and codemode).
 
 ---
 
@@ -167,7 +167,6 @@ If you need fine-grained control, use individual groups. Run `--help` for the co
 **Prominent Categories:**
 - **Query & Data (`core`, `json`, `text`)**: Foundational read/write capabilities and formatting.
 - **Code Mode (`codemode`)**: V8 sandbox for server-side execution.
-- **Transactions (`transactions`)**: Transaction management and rollback capabilities.
 - **Performance (`performance`)**: Query execution plans and optimization tools.
 - **ProxySQL (`proxysql`)**: Manage routing rules and connection pooling.
 

@@ -8,11 +8,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Transform passive observability into active intelligence. Equip agents with direct access to database telemetry, unlocking frictionless enterprise-grade autonomy to diagnose performance bottlenecks and orchestrate responses to schema changes.** [Read the full value proposition](Home).
+> **Elevate passive observability into active, autonomous intelligence. By equipping AI agents with direct, real-time access to database telemetry, you unlock frictionless, enterprise-grade autonomy—empowering your agents to instantly diagnose performance bottlenecks and proactively orchestrate responses to structural changes.** [Read the full value proposition](Home).
 
 ## ⚡ Access Real-Time Autonomous Telemetry
 
-MCP clients seamlessly access critical resources automatically. In enterprise IDEs like Claude Desktop or Cursor, agents can reference them directly. This unlocks instant insights:
+**MCP clients instantly and securely access critical database resources. Within enterprise IDE environments like Claude Desktop or Cursor, agents can seamlessly reference live telemetry without breaking workflow context, unlocking immediate and actionable insights:**
 
 ```
 Show me the database health status
@@ -53,7 +53,7 @@ The server integrates natively with the core MCP `resources/subscribe` protocol.
 
 ## 📚 Reference Enterprise Resource Metrics
 
-The server securely exposes detailed telemetry through standard MCP resources. Query the native MCP protocol to instantly discover all available resources. Note that the `mysql_tool_index` prompt selectively indexes only actionable tools. This preserves valuable token context.
+The server securely exposes detailed telemetry through standard MCP resources. Query the native MCP protocol to instantly discover all available resources.
 
 **Prominent Categories:**
 - **Database & Schema**: Overview of structures and tables (e.g., `mysql://schema`, `mysql://tables`).

@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Unlock frictionless enterprise-grade autonomy with a comprehensive, enterprise-grade MySQL tool suite. Execute secure, context-aware data operations to enable autonomous task completion and maximize context window efficiency.** [Read the full value proposition](Home).
+> **Unlock seamless autonomy with a comprehensive MySQL tool suite. Execute secure, context-aware data operations to enable task completion and maximize context window efficiency.** [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads. They use optional `summary`, `limit`, and `compact` parameters where applicable.
@@ -21,7 +21,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 | Preset | Tool Groups Unlocked |
 |---|---|
-| `starter` | `core`, `json`, `text`, `transactions`, `codemode` |
+| `starter` | `core`, `json`, `text`, `codemode` |
 
 ---
 
@@ -44,19 +44,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 | `mysql_check_version`      | Get current _version of a row              |
 | `mysql_conditional_update` | Update row conditionally based on version  |
 
----
 
-## Execute Transaction Operations (CLI Group: `--tool-filter transactions`)
-
-> Manage database transactions to ensure data integrity during multi-step operations.
-
-| Tool                       | Description                                |
-| -------------------------- | ------------------------------------------ |
-| `mysql_transaction_begin`  | Start a new database transaction           |
-| `mysql_transaction_commit` | Commit the current transaction             |
-| `mysql_transaction_rollback`| Rollback the current transaction          |
-
----
 
 ## Perform JSON Operations (CLI Group: `--tool-filter json`)
 

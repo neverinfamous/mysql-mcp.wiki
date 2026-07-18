@@ -73,11 +73,9 @@ Code Mode (`mysql_execute_code`) optimizes agent operations, reducing token over
 
 ## Proactively Diagnose Execution Bottlenecks
 
-Diagnose slow queries and optimize execution plans using standard queries (e.g., `mysql_read_query`) or guided Prompts. These diagnostic operations are not standalone tools.
+Diagnose slow queries and optimize execution plans using standard queries (e.g., `mysql_read_query`) or standalone tools. These diagnostic operations are exposed as dedicated tools.
 
-### Review Key Diagnostic Prompts
-
-| Prompt | Purpose |
+| Tool | Purpose |
 | --- | --- |
 | `mysql_explain` | Analyze query execution plans (EXPLAIN) |
 | `mysql_explain_analyze` | Analyze query execution plans (EXPLAIN ANALYZE) |
@@ -88,8 +86,8 @@ Diagnose slow queries and optimize execution plans using standard queries (e.g.,
 
 ### Follow the Workflow
 
-1. **Identify slow queries** via the `mysql_slow_queries` prompt.
-2. **Analyze the plan** with the `mysql_explain_analyze` prompt for actual execution metrics.
+1. **Identify slow queries** via the `mysql_slow_queries` tool.
+2. **Analyze the plan** with the `mysql_explain_analyze` tool for actual execution metrics.
 3. **Check for index usage** with `mysql_index_usage` and `mysql_table_stats`.
 4. **Verify improvements** by re-running `mysql_explain` after adding indexes.
 
@@ -103,7 +101,7 @@ Diagnose slow queries and optimize execution plans using standard queries (e.g.,
 | Buffer pool hit rate | Target ≥99% | `mysql_buffer_pool_stats` |
 
 > [!NOTE]
-> Tune these server-level settings in your MySQL configuration file or via `SET GLOBAL`. Use `mysql_show_variables` and `mysql_show_status` (which are prompts that execute standard SQL queries, not standalone tools) to query system variables and status.
+> Tune these server-level settings in your MySQL configuration file or via `SET GLOBAL`. Use the `mysql_show_variables` and `mysql_show_status` tools to query system variables and status.
 
 ## Monitor Telemetry Real-Time
 
