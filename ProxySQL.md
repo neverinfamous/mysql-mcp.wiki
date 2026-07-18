@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> The MCP integrates natively with ProxySQL to deliver dynamic traffic management, connection pooling, and analytical insights. [Read the full value proposition](Home).
+> The MCP integrates natively with ProxySQL to deliver dynamic traffic management, connection pooling, and analytical insights. This autonomous routing empowers AI agents to seamlessly self-heal and dynamically redirect database traffic without manual human intervention. [Read the full value proposition](Home).
 
 ---
 

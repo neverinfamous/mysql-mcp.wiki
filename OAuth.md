@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Secure your AI-driven database operations with industry-standard access controls.** Our OAuth integration is architected for zero-trust environments. It delivers granular, scope-based permissions. This establishes a highly secure operational foundation for your enterprise. [Read the full value proposition](Home).
+> **Secure your AI-driven database operations with industry-standard access controls.** Our OAuth integration provides an enterprise-ready zero-trust architecture. It delivers granular, scope-based permissions. This establishes bulletproof security boundaries for AI agents. [Read the full value proposition](Home).
 
 ---
 ## Accelerate Secure Deployments
@@ -21,7 +21,7 @@ Streamline your secure deployments and enforce strict access boundaries. Enable 
 ```bash
 npx -y @neverinfamous/mysql-mcp --mysql mysql://root:pass@localhost:3306/db \
           --transport http \
-          --port 3001 \
+          --port 3002 \
           --server-host 0.0.0.0 \
           --allowed-io-roots "/tmp" \
           --oauth-enabled \
@@ -44,7 +44,7 @@ export MYSQL_USER=root
 export MYSQL_PASSWORD=pass
 export MYSQL_DATABASE=db
 
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots "/tmp"
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3002 --allowed-io-roots "/tmp"
 ```
 
 > **Note:** The `--mysql` URI string is supported in addition to environment variables.

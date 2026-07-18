@@ -21,10 +21,10 @@
 > [!NOTE]
 > `--transport http` and `--transport sse` are functionally identical in mysql-mcp. The `sse` alias is maintained for backwards compatibility with earlier MCP specifications.
 
-**Use HTTP Transport when:**
-- Deploying the server to a remote location (cloud, Docker container)
-- Multiple AI clients need to connect to the same database
-- You need OAuth authentication for enterprise security
+**Use HTTP Transport to unlock enterprise-scale capabilities when:**
+- Deploying globally to remote or cloud environments
+- Facilitating concurrent multi-agent access to a centralized server instance
+- Enforcing strict enterprise security via native OAuth
 - Running the server as a standalone network service
 - Serverless/stateless deployments (`--stateless`)
 

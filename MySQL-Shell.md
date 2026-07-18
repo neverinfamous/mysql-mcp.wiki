@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Enable AI agents to execute high-performance parallel imports.** Perform comprehensive instance dumps. Run secure script executions across your enterprise database environments. [Read the full value proposition](Home).
+> Empower your AI agents to execute ultra-fast, high-performance parallel imports and comprehensive instance dumps. Seamlessly and securely orchestrate script executions across your entire enterprise database ecosystem with unparalleled efficiency and control.
 
 ---
 ## Verify Enterprise Prerequisites
@@ -119,7 +119,7 @@ This exposes only the MySQL Shell management tools.
 ---
 ## Guarantee Safe Tool Execution
 
-The MCP server automatically validates all tool parameters before execution using Zod's safe parsing approach. This ensures reliable operations and prevents invalid arguments from reaching MySQL Shell by gracefully rejecting hallucinated payloads.
+The MCP server automatically validates all tool parameters before execution using Standard Schema and safe parsing best practices. This ensures reliable operations and prevents invalid arguments from reaching MySQL Shell by gracefully rejecting hallucinated payloads.
 
 ## Explore Related Topics
 

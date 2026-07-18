@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Optimize AI agent efficiency and strictly minimize context window overhead through precision, context-aware tool filtering designed for enterprise-scale deployments. [Read the full value proposition](Home).
+> Maximize token-efficiency and agent reasoning context through precision tool filtering. Position tool filtering as a strategic capability to eliminate noise, focus context, and reduce LLM inference costs for enterprise-scale deployments. [Read the full value proposition](Home).
 
 ---
 

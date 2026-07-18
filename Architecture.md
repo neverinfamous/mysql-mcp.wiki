@@ -15,8 +15,8 @@
 - **Observability Resources and AI-Powered Prompts:** Accelerate agent workflows with deep diagnostic insights.
 
 ## Scale Infrastructure Seamlessly for Enterprise Demands
-- **Code Mode (`mysql_execute_code`):** This advanced runtime sandbox executes complex data manipulations. It runs securely within a native V8 isolate on the MCP server. This eliminates network round trips. It reduces latency and operational costs while minimizing error vectors. Features include configurable payload thresholds. It also includes Redis-backed rate limiting with in-memory fallbacks.
-- **Supported Transports:** Switch smoothly between `stdio`, `http`, and `sse`. The `http` mode provides modern HTTP/SSE. The `sse` mode provides backward compatibility.
+- **Code Mode (`mysql_execute_code`):** Experience an advanced runtime sandbox that securely executes complex data manipulations within a native V8 isolate directly on the MCP server. This innovative architecture eliminates network round trips, significantly reducing latency and operational costs while minimizing error vectors. It also features configurable payload thresholds and robust Redis-backed rate limiting with reliable in-memory fallbacks.
+- **Supported Transports:** Switch smoothly between standard `stdio` and `sse` transports. The `sse` transport provides modern HTTP-based communication.
 - **Observability & Telemetry:** Native Prometheus `/metrics` export on the HTTP transport, enabling pre-configured Grafana dashboards.
 - **Authentication:** Secure deployments with Simple Bearer Tokens. You can also use full OAuth 2.0 / OIDC authentication. This uses standard Enterprise Identity Providers.
 

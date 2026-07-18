@@ -13,7 +13,7 @@
 
 ## 🔒 Secure Your Enterprise Environment
 
-Configure the server externally via environment variables like `.env` files. You can also use explicit files like `--config config.json`. Store secrets and simple variables in `.env` files. Define complex JSON or YAML settings using `--config`. Review the repository root for working templates like `.env.example`.
+Securely manage your enterprise deployments using flexible external configurations. Utilize environment variables or `.env` files for secrets, and leverage `--config` for comprehensive JSON/YAML settings.
 
 ## 🤖 Integrate AI Agents Seamlessly
 
@@ -131,44 +131,44 @@ docker run -p 3001:3001 \
 
 ## 🚩 Command Infrastructure with Precision
 
-| Option                    | Environment Variable    | Description                                         |
-| ------------------------- | ----------------------- | --------------------------------------------------- |
-| `--config`, `-c`          | —                       | Configuration file path (.yaml or .json)            |
-| `--dump-config`           | —                       | Dump current configuration to stdout and exit       |
+| Option                    | Environment Variable    | Default | Description                                         |
+| ------------------------- | ----------------------- | ------- | --------------------------------------------------- |
+| `--config`, `-c`          | —                       | -       | Configuration file path (.yaml or .json)            |
+| `--dump-config`           | —                       | -       | Dump current configuration to stdout and exit       |
 
-| `--transport`, `-t`       | —                       | Transport type: stdio, http (unified modern HTTP/SSE), sse (backward-compatibility alias for http) |
-| `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | HTTP port for http/sse transports (fallback alias: `PORT`) |
-| `--server-host`           | `MCP_HOST`              | Host to bind HTTP transport to (Alias: HOST)        |
-| `--mysql`, `-m`           | —                       | MySQL connection string                             |
-| `--mysql-host`            | `MYSQL_HOST`            | MySQL host                                          |
-| `--mysql-port`            | `MYSQL_PORT`            | MySQL port                                          |
-| `--mysql-user`            | `MYSQL_USER`            | MySQL username                                      |
-| `--mysql-password`        | `MYSQL_PASSWORD`        | MySQL password                                      |
-| `--mysql-database`        | `MYSQL_DATABASE`        | MySQL database name                                 |
-| `--pool-size`             | `MYSQL_POOL_SIZE`       | Connection pool size                                |
-| `--pool-timeout`          | `MYSQL_POOL_TIMEOUT`    | Connection acquire timeout in ms                    |
-| `--pool-queue-limit`      | `MYSQL_POOL_QUEUE_LIMIT`| Queue limit for waiting requests                    |
-| `--tool-filter`, `-f`     | `TOOL_FILTER`           | Tool filter string                                  |
-| `--name`                  | `MCP_SERVER_NAME`       | Server name                                         |
-| `--auth-token`            | `MCP_AUTH_TOKEN`        | Simple bearer token for HTTP authentication         |
-| `--stateless`             | —                       | Enable stateless HTTP mode (no sessions, no SSE)    |
-| `--trust-proxy`           | `TRUST_PROXY`           | Trust X-Forwarded-For for client IP                 |
-| `--enable-hsts`           | `MCP_ENABLE_HSTS`       | Enable HTTP Strict Transport Security               |
-| `--metrics-export`        | `MCP_METRICS_EXPORT`    | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus') |
-| `--log-level`             | `LOG_LEVEL`             | Log level: debug, info, warn, error                 |
-| `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
-| `--audit-log`             | `AUDIT_LOG`             | Path to the audit log file                          |
-| `--audit-backup`          | `AUDIT_BACKUP`          | Enable pre-mutation snapshots for DDL changes       |
-| `--audit-reads`           | `AUDIT_READS`           | Include read-scope tool calls in the audit log      |
-| `--audit-redact`          | `AUDIT_REDACT`          | Redact sensitive arguments in the audit log         |
-| `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | Max file size before rotation (bytes)               |
-| `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | Include sample data in pre-mutation snapshots       |
-| `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | Max table size in bytes for data capture            |
-| `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | Enable OAuth authentication                     |
-| `--oauth-issuer`          | `OAUTH_ISSUER`          | OAuth issuer URL |
-| `--oauth-audience`        | `OAUTH_AUDIENCE`        | OAuth audience                                      |
-| `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | JWKS URI (auto-discovered)                          |
-| `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | Clock tolerance in seconds                          |
+| `--transport`, `-t`       | —                       | `stdio` | Transport type: stdio, http (unified modern HTTP/SSE), sse (backward-compatibility alias for http) |
+| `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3001`  | HTTP port for http/sse transports (fallback alias: `PORT`) |
+| `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
+| `--mysql`, `-m`           | —                       | -       | MySQL connection string                             |
+| `--mysql-host`            | `MYSQL_HOST`            | -       | MySQL host                                          |
+| `--mysql-port`            | `MYSQL_PORT`            | `3306`  | MySQL port                                          |
+| `--mysql-user`            | `MYSQL_USER`            | -       | MySQL username                                      |
+| `--mysql-password`        | `MYSQL_PASSWORD`        | -       | MySQL password                                      |
+| `--mysql-database`        | `MYSQL_DATABASE`        | -       | MySQL database name                                 |
+| `--pool-size`             | `MYSQL_POOL_SIZE`       | `10`    | Connection pool size                                |
+| `--pool-timeout`          | `MYSQL_POOL_TIMEOUT`    | `10000` | Connection acquire timeout in ms                    |
+| `--pool-queue-limit`      | `MYSQL_POOL_QUEUE_LIMIT`| `0`     | Queue limit for waiting requests                    |
+| `--tool-filter`, `-f`     | `TOOL_FILTER`           | -       | Tool filter string                                  |
+| `--name`                  | `MCP_SERVER_NAME`       | -       | Server name                                         |
+| `--auth-token`            | `MCP_AUTH_TOKEN`        | -       | Simple bearer token for HTTP authentication         |
+| `--stateless`             | —                       | `false` | Enable stateless HTTP mode (no sessions, no SSE)    |
+| `--trust-proxy`           | `TRUST_PROXY`           | `false` | Trust X-Forwarded-For for client IP                 |
+| `--enable-hsts`           | `MCP_ENABLE_HSTS`       | `false` | Enable HTTP Strict Transport Security               |
+| `--metrics-export`        | `MCP_METRICS_EXPORT`    | `disabled` | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus') |
+| `--log-level`             | `LOG_LEVEL`             | `info`  | Log level: debug, info, warn, error                 |
+| `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | -       | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
+| `--audit-log`             | `AUDIT_LOG`             | -       | Path to the audit log file                          |
+| `--audit-backup`          | `AUDIT_BACKUP`          | `false` | Enable pre-mutation snapshots for DDL changes       |
+| `--audit-reads`           | `AUDIT_READS`           | `false` | Include read-scope tool calls in the audit log      |
+| `--audit-redact`          | `AUDIT_REDACT`          | `false` | Redact sensitive arguments in the audit log         |
+| `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | -       | Max file size before rotation (bytes)               |
+| `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | `false` | Include sample data in pre-mutation snapshots       |
+| `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | -       | Max table size in bytes for data capture            |
+| `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | `false` | Enable OAuth authentication                     |
+| `--oauth-issuer`          | `OAUTH_ISSUER`          | -       | OAuth issuer URL |
+| `--oauth-audience`        | `OAUTH_AUDIENCE`        | `mysql-mcp-client` | OAuth audience                                      |
+| `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | -       | JWKS URI (auto-discovered)                          |
+| `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | `60`    | Clock tolerance in seconds                          |
 
 
 ---
@@ -274,7 +274,7 @@ For security, use environment variables instead of connection strings:
 
 ### Optimize Core Performance Parameters
 
-Optimize your server by tuning these core parameters.
+Fine-tune your deployment for peak performance by configuring these enterprise-grade core parameters.
 
 | Variable                    | Default  | Description                                                               |
 | --------------------------- | -------- | ------------------------------------------------------------------------- |

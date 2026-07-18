@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Initialize enterprise automation workflows with a comprehensive library of context-aware prompts. Streamline database operations. Empower your AI agents to execute complex tasks reliably at scale. [Read the full value proposition](Home)
+> **Accelerate time-to-value with our curated library of battle-tested automation prompts, turning raw AI potential into immediate operational excellence.** Streamline database operations and empower your AI agents to execute complex tasks reliably at scale. [Read the full value proposition](Home)
 
 ---
 

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Provide AI agents with reliable, real-time visibility into connection pools and route health.** Seamlessly monitor InnoDB clusters. Optimize database traffic routing. This ensures high availability and resilient agent operations. [Read the full value proposition](Home).
+> Equip your AI agents with real-time, crystal-clear visibility into connection pools and route health. Seamlessly monitor InnoDB clusters and dynamically optimize database traffic routing, guaranteeing high availability and bulletproof resilience for your most critical agent operations.
 
 ---
 ## Verify Topology Prerequisites

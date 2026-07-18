@@ -11,7 +11,7 @@ _Enterprise-grade MySQL MCP Server with OAuth, Extensive Specialized Tool Librar
 
 ## Optimize Database Operations with Context-Aware AI
 
-**mysql-mcp** empowers AI agents to autonomously manage and query databases. It delivers enterprise-grade security and robust token efficiency. Providing comprehensive support from rapid schema discovery to sandboxed operations, it seamlessly optimizes how AI interacts with your data.
+mysql-mcp seamlessly optimizes AI-data interactions by empowering agents to autonomously manage and query databases. It provides comprehensive capabilities—from rapid schema discovery to secure, sandboxed operations—while delivering enterprise-grade security and robust token efficiency.
 
 ## Scale AI Autonomy with Confidence
 
@@ -53,7 +53,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 - **Adaptive Instruction Architecture** — The system intelligently loads targeted help content based on the active toolset. This preserves valuable token bandwidth.
 - **Resource Subscriptions** — Native MCP subscriptions deliver real-time schema and status update notifications.
 - **Progress Tracking** — The system emits real-time progress notifications for long-running administrative operations.
-- **Audit Trail** — JSONL forensic logging with pre-mutation snapshots
+- **Audit Trail** — JSONL forensic logging with pre-mutation snapshots and token metrics
 - **Observability Resources** for database observability
 - **Prometheus Metrics Export (`/metrics`)** and Pre-configured Grafana Dashboard
 - **Shortcuts** for rapid tool filtering

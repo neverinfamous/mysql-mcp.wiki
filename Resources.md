@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Empower your AI agents with real-time, high-fidelity database telemetry.** Autonomously diagnose performance bottlenecks and orchestrate immediate, secure responses to critical schema changes across your entire database infrastructure. [Read the full value proposition](Home).
+> **Empower agents with instant, zero-friction access to telemetry to accelerate autonomous root-cause analysis.** Autonomously diagnose performance bottlenecks and orchestrate immediate, secure responses to critical schema changes across your entire database infrastructure. [Read the full value proposition](Home).
 
 ## Access Real-Time Autonomous Telemetry
 

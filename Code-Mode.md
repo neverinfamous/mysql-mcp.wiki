@@ -12,7 +12,7 @@
 ---
 ## Empower Agents with Comprehensive API Access
 
-Leverage Code Mode for high-efficiency operations. These require sequential execution to reduce latency. It supports conditional branching. This enables autonomous, server-side decision making.
+Leverage Code Mode to execute high-efficiency, sequential operations with conditional branching. This significantly reduces network latency while empowering AI agents with autonomous, server-side decision-making capabilities.
 ---
 
 ## ⚡ Minimize Network Latency & Accelerate Decisions
@@ -144,7 +144,7 @@ You can run with only Code Mode enabled. This single tool provides access to an 
   }
 }
 ```
-This exposes only `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK. It composes queries and chains operations across all tool groups. It returns exactly the required data in one execution. This mirrors standard serverless edge execution patterns. It neutralizes token bloat. It fixes costs regardless of operational complexity.
+This exposes only `mysql_execute_code`. The agent writes JavaScript against the typed `mysql.*` SDK. It composes queries and chains operations across all tool groups. By mirroring standard serverless edge execution patterns, Code Mode neutralizes token bloat and stabilizes operational costs, delivering exactly the required data in a single, highly efficient execution.
 ---
 ## Explore Related Topics
 
