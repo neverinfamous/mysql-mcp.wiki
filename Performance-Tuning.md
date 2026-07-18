@@ -9,7 +9,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Supercharge throughput and minimize latency across all database interactions. Empower your AI agents with enterprise-grade connection pooling, secure sandboxed execution, and comprehensive query diagnostics to seamlessly scale your multi-agent ecosystems.** [Read the full value proposition](Home).
+> **Optimize throughput and reduce latency across all database interactions. Empower your AI agents with enterprise-grade connection pooling, secure sandboxed execution, and comprehensive query diagnostics to support multi-agent ecosystems.** [Read the full value proposition](Home).
 
 ---
 
@@ -58,9 +58,9 @@ npx -y @neverinfamous/mysql-mcp --tool-filter "starter"
 
 *See [Tool Filtering](Tool-Filtering) for the complete list of groups and shortcuts.*
 
-## Drive Token and Execution Efficiency
+## Improve Token and Execution Efficiency
 
-Code Mode (`mysql_execute_code`) dramatically accelerates agent operations, slashing token overhead by intelligently batching complex data pipelines.
+Code Mode (`mysql_execute_code`) accelerates agent operations, reducing token overhead by intelligently batching complex data pipelines.
 
 ### Decide When to Use Individual Tools
 

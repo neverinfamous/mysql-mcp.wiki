@@ -33,7 +33,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 
 ## Deployment Options
 
-- **PNPM**: `pnpm add -g @neverinfamous/mysql-mcp` (recommended)
+- **PNPM**: `pnpm add -g @neverinfamous/mysql-mcp`
 - **Docker**:
   ```bash
   docker run -i --rm \
@@ -41,6 +41,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
     -e MYSQL_USER=user \
     -e MYSQL_PASSWORD=password \
     -e MYSQL_DATABASE=database \
+    -e ALLOWED_IO_ROOTS=/data \
     writenotenow/mysql-mcp:latest \
     --transport stdio
   ```

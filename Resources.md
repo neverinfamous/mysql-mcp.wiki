@@ -12,7 +12,7 @@
 
 ## Empower Agents with Timely Diagnostics
 
-**Transform your workflow with seamless IDE integration! Within powerful environments like Claude Desktop or Cursor, MCP clients securely access critical database resources in real time. Agents effortlessly reference live telemetry without ever breaking context—instantly unlocking actionable insights and driving unparalleled productivity:**
+**Transform your workflow with seamless client integration. Within environments like Claude Desktop or Cursor, MCP clients securely access critical database resources in real time. Agents effortlessly reference live telemetry without ever breaking context—instantly unlocking actionable insights and driving productivity:**
 
 ```
 Show me the database health status

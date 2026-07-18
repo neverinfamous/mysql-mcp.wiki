@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Certify complex AI interactions within a secure, isolated integration environment. Safely simulate production-scale deployments, verify security boundaries, and ensure your autonomous workflows are highly resilient and reliable before reaching production.** [Read the full value proposition](Home)
+> **Certify AI interactions within a secure, isolated integration environment. Simulate production-scale deployments, verify security boundaries, and ensure your autonomous workflows are reliable before reaching production.** [Read the full value proposition](Home)
 
 **This guide provides the blueprint to seamlessly deploy, manage, and troubleshoot a fully integrated, production-grade test ecosystem featuring InnoDB Cluster, MySQL Router, and ProxySQL. Empower your teams to rigorously validate AI agents in a safe, isolated environment, ensuring stability and performance before entering production. The stack is pre-configured with out-of-the-box Datadog integrations, running alongside Prometheus and Grafana, to provide seamless, comprehensive metrics observability and APM.**
 

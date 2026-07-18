@@ -157,6 +157,8 @@ For environments requiring workload isolation:
         "@neverinfamous/mysql-mcp",
         "--transport",
         "stdio",
+        "--allowed-io-roots",
+        "C:/temp,/tmp",
         "--mysql",
         "mysql://user:password@localhost:3306/database",
         "--tool-filter",

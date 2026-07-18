@@ -136,7 +136,7 @@ docker run -p 3000:3000 \
 | ------------------------- | ----------------------- | ------- | --------------------------------------------------- |
 | `--config`, `-c`          | -                       | `-`       | Configuration file path (.yaml or .json)            |
 | `--dump-config`           | -                       | `-`       | Dump current configuration to stdout and exit       |
-| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio, http (starts both `/mcp` and `/sse` endpoints), sse (alias for http). |
+| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio, http (starts `/mcp`, `/sse`, and `/messages` endpoints), sse (alias for http). |
 | `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3000`  | HTTP port for http/sse transports (fallback alias: `PORT`) |
 | `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
 | `--mysql`, `-m`           | -                       | `-`       | MySQL connection string                             |
@@ -181,6 +181,10 @@ docker run -p 3000:3000 \
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | `60`    | Clock tolerance in seconds                          |
 | `-`                       | `CODEMODE_ISOLATION`    | `isolate` | Sandbox mode (only native `isolate` is supported)   |
 | `-`                       | `METADATA_CACHE_TTL_MS` | `30000` | Cache TTL for schema metadata (ms)                  |
+| `-`                       | `CODEMODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes               |
+| `-`                       | `MCP_RATE_LIMIT_MAX`    | `100`   | Max HTTP requests per minute per IP                 |
+| `-`                       | `CODEMODE_RATE_LIMIT_MAX`| `60`    | Max Code Mode executions per minute per IP          |
+| `-`                       | `REDIS_URL`             | `-`     | Redis URL for distributed rate limiting             |
 
 
 ---

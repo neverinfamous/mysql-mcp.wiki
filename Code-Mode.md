@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Unleash autonomous agent capabilities by orchestrating complex, multi-step database operations within a unified, high-performance execution context. Dramatically reduce network latency and maximize token efficiency.** [Read the full value proposition](Home).
+> **Empower autonomous agent capabilities by orchestrating complex, multi-step database operations within a unified, high-performance execution context. Significantly reduce network latency and maximize token efficiency.** [Read the full value proposition](Home).
 
 ---
 ## Comprehensive API Access
