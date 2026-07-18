@@ -150,20 +150,20 @@ docker run -p 3001:3001 \
 | `--pool-queue-limit`      | `MYSQL_POOL_QUEUE_LIMIT`| `0`     | Queue limit for waiting requests                    |
 | `--tool-filter`, `-f`     | `TOOL_FILTER`           | `-`       | Tool filter string                                  |
 | `--auth-token`            | `MCP_AUTH_TOKEN`        | `-`       | Simple bearer token for HTTP authentication         |
-| `--stateless`             | -                       | `false` | Enable stateless HTTP mode (no sessions, no SSE)    |
+| `--stateless`             | -                       | `false` | Enable strictly stateless HTTP transport (disables sessions and SSE to support serverless scaling)    |
 | `--trust-proxy`           | `TRUST_PROXY`           | `false` | Trust X-Forwarded-For for client IP                 |
 | `--enable-hsts`           | `MCP_ENABLE_HSTS`       | `false` | Enable HTTP Strict Transport Security               |
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | `disabled` | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus') |
 | `--log-level`             | `LOG_LEVEL`             | `info`  | Log level: debug, info, warn, error                 |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | `-`       | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
 | `--audit-log`             | `AUDIT_LOG`             | `-`       | Path to the audit log file                          |
-| `--audit-backup`          | `AUDIT_BACKUP`          | `false` | Enable pre-mutation snapshots for DDL changes       |
+| `--audit-backup`          | `AUDIT_BACKUP`          | `false` | Enable pre-mutation snapshots for DML changes       |
 | `--audit-reads`           | `AUDIT_READS`           | `false` | Include read-scope tool calls in the audit log      |
 | `--audit-redact`          | `AUDIT_REDACT`          | `false` | Redact sensitive arguments in the audit log         |
 | `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | `-`       | Max file size before rotation (bytes)               |
 | `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | `false` | Include sample data in pre-mutation snapshots       |
 | `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | `-`       | Max table size in bytes for data capture            |
-| `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | `false` | Enable OAuth authentication                     |
+| `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | `false` | Enable OAuth 2.0 / OIDC authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `--oauth-issuer`          | `OAUTH_ISSUER`          | `-`       | OAuth issuer URL |
 | `--oauth-audience`        | `OAUTH_AUDIENCE`        | `mysql-mcp-client` | OAuth audience                                      |
 | `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | `-`       | JWKS URI (auto-discovered)                          |
@@ -253,7 +253,7 @@ For security, use environment variables instead of connection strings:
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `AUDIT_LOG`          | `-`           | Path to the audit log file                                     |
-| `AUDIT_BACKUP`       | `false`     | Enable pre-mutation snapshots for DDL changes                  |
+| `AUDIT_BACKUP`       | `false`     | Enable pre-mutation snapshots for DML changes                  |
 | `AUDIT_READS`        | `false`     | Include read-scope tool calls in the audit log                 |
 | `AUDIT_REDACT`       | `false`     | Redact sensitive arguments in the audit log                    |
 | `AUDIT_LOG_MAX_SIZE` | `-`           | Max file size before rotation (bytes)                          |

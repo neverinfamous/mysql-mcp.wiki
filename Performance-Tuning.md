@@ -54,7 +54,7 @@ npx -y @neverinfamous/mysql-mcp --tool-filter "starter"
 
 *See [Tool Filtering](Tool-Filtering) for the complete list of groups and shortcuts.*
 
-## Maximize Token and Execution Efficiency
+## Drive Token and Execution Efficiency
 
 Code Mode (`mysql_execute_code`) optimizes agent operations, reducing token overhead by batching complex data pipelines.
 
@@ -71,7 +71,7 @@ Code Mode (`mysql_execute_code`) optimizes agent operations, reducing token over
 
 > *Rule of Thumb: Use Code Mode if a question requires more than two sequential queries.*
 
-## Diagnose Query Performance
+## Proactively Diagnose Execution Bottlenecks
 
 Diagnose slow queries and optimize execution plans using standard queries (e.g., `mysql_read_query`) or guided Prompts. These diagnostic operations are not standalone tools.
 

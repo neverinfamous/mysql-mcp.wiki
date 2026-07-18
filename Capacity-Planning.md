@@ -18,7 +18,7 @@
 
 ## 2. ⚡ Schema Caching
 
-The server caches schema metadata in memory. This reduces redundant `INFORMATION_SCHEMA` queries.
+The server caches schema metadata in memory. This dramatically accelerates execution by eliminating redundant `INFORMATION_SCHEMA` queries and substantially reducing database overhead.
 
 - **Default TTL:** `30000` ms (30 seconds), controlled via `METADATA_CACHE_TTL_MS`.
 - **Footprint:** Moderate schema metadata consumes minimal memory (e.g., a few megabytes).
@@ -38,7 +38,7 @@ export METADATA_CACHE_TTL_MS=300000
 
 ## 3. 🏥 Database Maintenance
 
-As AI agents modify data, InnoDB tables may accumulate fragmentation. Regular maintenance workflows help preserve throughput.
+As AI agents repeatedly modify data, InnoDB tables may accumulate fragmentation. Regular maintenance workflows help preserve high throughput and reduce long-term system overhead.
 
 ### `OPTIMIZE TABLE`
 

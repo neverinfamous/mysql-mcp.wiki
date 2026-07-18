@@ -36,7 +36,7 @@ The server provides a comprehensive suite of tools engineered for advanced MySQL
 | `mysqlsh_dump_*` / `mysqlsh_load_dump` | Shell version should match server version |
 | `mysqlsh_run_script` | Operates under standard execution boundaries. It requires the OAuth `admin` scope **when OAuth is enabled**. |
 ---
-## Optimize Operational Readiness
+## Streamline Enterprise Operations
 
 ### 1. Verify Installation
 ```bash
@@ -103,23 +103,28 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 If you only want MySQL Shell tools (e.g., for a dedicated migration agent):
 ```json
 {
-  "args": [
-    "-y",
-    "@neverinfamous/mysql-mcp",
-    "--transport",
-    "stdio",
-    "--mysql",
-    "mysql://user:password@localhost:3306/database",
-    "--tool-filter",
-    "shell"
-  ]
+  "mcpServers": {
+    "mysql-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@neverinfamous/mysql-mcp",
+        "--transport",
+        "stdio",
+        "--mysql",
+        "mysql://user:password@localhost:3306/database",
+        "--tool-filter",
+        "shell"
+      ]
+    }
+  }
 }
 ```
 This exposes only the MySQL Shell management tools.
 ---
-## Guarantee Safe Tool Execution
+## Enforce Operational Safeguards
 
-The MCP server automatically validates all tool parameters before execution using Standard Schema and safe parsing best practices. This ensures reliable operations and prevents invalid arguments from reaching MySQL Shell by gracefully rejecting hallucinated payloads.
+The MCP server automatically validates all tool parameters before execution using Zod for Standard Schema validation and safe parsing best practices. This ensures reliable operations and prevents invalid arguments from reaching MySQL Shell by gracefully rejecting hallucinated payloads.
 
 ## Explore Related Topics
 

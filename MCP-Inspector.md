@@ -48,7 +48,7 @@ npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
 
 ---
 
-## Orchestrate Focused Tool Environments
+## Design Purpose-Built Agent Environments
 
 Test with specific tool subsets (e.g., starter or dba-monitor):
 ```bash

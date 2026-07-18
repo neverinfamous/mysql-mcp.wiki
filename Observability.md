@@ -13,7 +13,7 @@
 
 
 
-## Distinguish Telemetry Domains
+## Establish Comprehensive Visibility
 
 Establish a clear operational baseline. Differentiate between the two pillars of our observability architecture:
 
@@ -33,7 +33,7 @@ Supported levels:
 > [!TIP]
 > **Forensic Audit Logging**: You may want complete forensic JSONL logging. This includes all queries, mutations, and Code Mode executions. If so, configure the Audit Subsystem. See [Audit Trail](Audit-Trail) for detailed setup instructions.
 
-## Persist Metrics with Local SQLite Storage
+## Ensure Telemetry Resilience with Local Storage
 
 `mysql-mcp` automatically persists crucial telemetry and agent activities, writing directly to a local `SQLite SystemDb`. This architecture provides comprehensive audit trails, token usage tracking, and AI efficiency metrics out-of-the-box. Local storage guarantees high accessibility for critical operational intelligence, ensuring your AI agents retain access during upstream observability pipeline disruptions.
 

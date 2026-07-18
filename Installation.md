@@ -12,14 +12,14 @@
 
 ---
 
-## ✅ Verify Prerequisites
+## Establish Operational Prerequisites
 
 - **Current Node.js LTS version** - Required to run the MCP server and Inspector smoothly.
 - **A modern MySQL release** - Required for database connections. A recent major release is required for native vector embeddings.
 - **Redis (Optional)** - Required for distributed rate limiting.
 - **pnpm** - Package manager
 
-## 📦 Choose Deployment Strategies
+## Flexible Deployment Architectures
 
 > **Note:** Connection configuration is supported both via the CLI flag (`--mysql`) and Environment Variables.
 

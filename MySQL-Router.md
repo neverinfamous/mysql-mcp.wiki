@@ -11,7 +11,7 @@
 > **Equip AI agents with real-time visibility into connection pools and route health. Monitor InnoDB clusters and dynamically optimize database traffic routing to ensure high availability and resilience across critical operations.** [Read the full value proposition](Home)
 
 ---
-## Verify Topology Prerequisites
+## Establish High-Availability Prerequisites
 
 - **A recent version of MySQL Router with REST API enabled.**
 - Router REST API credentials (username/password)
@@ -52,6 +52,7 @@ Bootstrapping Router against an InnoDB Cluster uses `metadata_cache` authenticat
 mysqlrouter_passwd set /tmp/router_admin.pwd router_admin
 # Manually read the generated hash from /tmp/router_admin.pwd and replace <hash_from_mysqlrouter_passwd> below
 # Insert into cluster metadata (on PRIMARY node)
+# Note: The -P 3307 port example assumes a specific high-availability cluster topology
 mysql -h localhost -P 3307 -u cluster_admin -p -e "INSERT INTO mysql_innodb_cluster_metadata.router_rest_accounts(cluster_id, user, authentication_method, authentication_string, description) SELECT cluster_id, 'router_admin', 'modular_crypt_format', '<hash_from_mysqlrouter_passwd>', 'REST API user' FROM mysql_innodb_cluster_metadata.clusters LIMIT 1;"
 ```
 **2. Router config uses metadata_cache backend:**
@@ -140,19 +141,26 @@ Secure MySQL Router operations using OAuth validation. See the [OAuth](OAuth) pa
 If you only want Router tools (e.g., for a dedicated monitoring agent):
 ```json
 {
-  "args": [
-    "--transport",
-    "stdio",
-    "--mysql",
-    "mysql://user:password@localhost:3306/database",
-    "--tool-filter",
-    "router"
-  ]
+  "mcpServers": {
+    "mysql-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@neverinfamous/mysql-mcp",
+        "--transport",
+        "stdio",
+        "--mysql",
+        "mysql://user:password@localhost:3306/database",
+        "--tool-filter",
+        "router"
+      ]
+    }
+  }
 }
 ```
 This exposes only the Router management tools.
 ---
-## Troubleshoot Operational Issues
+## Maintain Uninterrupted Operations
 
 ### Resolve "fetch failed" Error
 

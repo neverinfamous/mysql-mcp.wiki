@@ -11,7 +11,7 @@
 > **Secure your autonomous database operations with industry-standard access controls. Our OAuth integration delivers an enterprise-ready zero-trust architecture, providing granular, scope-based permissions to establish strict security boundaries for AI agents.** [Read the full value proposition](Home)
 
 ---
-## Accelerate Secure Deployments
+## Deploy Zero-Trust Authentication
 
 > [!IMPORTANT]
 > OAuth validation requires the HTTP transport to process bearer tokens. The default `stdio` transport does not support OAuth.
@@ -139,7 +139,7 @@ Your issuer URL is: `http://localhost:8081/realms/mysql-mcp`
 
 ---
 
-## Ensure Industry Standards Compliance
+## Guarantee Enterprise Compliance
 
 mysql-mcp implements:
 

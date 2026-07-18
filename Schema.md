@@ -23,14 +23,14 @@ The server strictly enforces these schemas at the MCP boundary for secure integr
 1. **Strict Error Responses**: Failing tools return a structured `MySQLMcpError` object. This empowers autonomous workflows to recover gracefully from failures.
 2. **Deterministic Table Queries**: Table queries return a `TABLE_NOT_FOUND` error object for missing tables. This enables graceful fallback handling in AI workflows.
 3. **Sandboxed File Operations**: `ALLOWED_IO_ROOTS` bounds file interactions. This prevents directory traversal and ensures isolated, secure execution.
-4. **Safe Parsing & Interoperability**: Tools use industry-standard validation libraries for deterministic safe parsing. This ensures enterprise-grade stability by supporting graceful type coercion while preserving robust JSON Schema compatibility.
+4. **Safe Parsing & Interoperability**: Tools use industry-standard validation libraries for deterministic safe parsing. This maximizes agent stability and enterprise-grade resilience by supporting graceful type coercion while preserving robust JSON Schema compatibility.
 5. **Static Schemas**: Developers must define all schemas statically as constants at the module level.
 6. **Resilient Environment Validation**: The server validates environment variables at startup. This catches misconfigurations before reaching production.
 7. **Distributed Rate Limiting**: The server strictly limits HTTP requests and Code Mode executions. It uses Redis synchronization and in-memory fallbacks.
 
 ## 🔗 Enable Seamless, Type-Safe Integrations
 
-See the repository source for schema definitions. Use Standard Schema-compliant validation methods (such as Zod). This handles validation errors gracefully without exceptions, ensuring deterministic behavior.
+See the repository source for schema definitions. Use Standard Schema-compliant validation methods (such as Zod's `.safeParse()` instead of `.parse()`). This handles validation errors gracefully without exceptions, ensuring deterministic behavior.
 
 For runtime schema introspection, see the [Code Mode](Code-Mode) documentation. It lets you discover API parameters programmatically using the `.help()` introspection method.
 

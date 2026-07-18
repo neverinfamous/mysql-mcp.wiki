@@ -12,7 +12,7 @@
 ---
 ## Comprehensive API Access
 
-Leverage Code Mode to execute sequential operations with conditional branching within a server-side sandbox. This bypasses traditional API round-trips, reducing network latency while enabling autonomous decision-making.
+Transform sequential API round-trips into a single, cohesive server-side execution. By localizing conditional logic and data aggregation within a secure sandbox, Code Mode minimizes latency and maximizes AI autonomy.
 ---
 
 ## ⚡ Minimize Network Latency

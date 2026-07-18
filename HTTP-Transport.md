@@ -227,18 +227,18 @@ MYSQL_DATABASE=production
 | `--server-host` | `MCP_HOST` | `localhost` | Host to bind HTTP transport to (Alias: HOST) |
 | `--mysql`, `-m` | `-` | `-` | MySQL connection string |
 | `--auth-token` | `MCP_AUTH_TOKEN` | `-` | Simple bearer token for HTTP auth |
-| `--stateless` | `-` | `false` | Stateless HTTP Transport (no sessions, no SSE) |
+| `--stateless` | `-` | `false` | Enable strictly stateless HTTP transport (disables sessions and SSE to support serverless scaling) |
 | `--trust-proxy` | `TRUST_PROXY` | `false` | Trust X-Forwarded-For for client IP |
 | `--enable-hsts` | `MCP_ENABLE_HSTS` | `false` | Enable HTTP Strict Transport Security |
 | `--metrics-export` | `MCP_METRICS_EXPORT` | `disabled` | Enable Prometheus metrics endpoint `/metrics` (requires a string provider, e.g., `prometheus`) |
 | `--allowed-io-roots` | `ALLOWED_IO_ROOTS` | `-` | Explicitly authorize filesystem boundaries (Required for HTTP Transport) |
-| `--oauth-enabled`, `-o` | `OAUTH_ENABLED` | `false` | Enable OAuth authentication |
+| `--oauth-enabled`, `-o` | `OAUTH_ENABLED` | `false` | Enable OAuth 2.0 / OIDC authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `--oauth-issuer` | `OAUTH_ISSUER` | `-` | OAuth issuer URL |
 | `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth audience |
 | `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | `-` | JWKS URI (auto-discovered) |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | `60` | Clock tolerance in seconds |
 | `--audit-log` | `AUDIT_LOG` | `-` | Path to the audit log file (enables forensic logging) |
-| `--audit-backup` | `AUDIT_BACKUP` | `false` | Enable pre-mutation snapshots for DDL changes |
+| `--audit-backup` | `AUDIT_BACKUP` | `false` | Enable pre-mutation snapshots for DML changes |
 | `--audit-reads` | `AUDIT_READS` | `false` | Include read-scope tool calls in audit log |
 | `--audit-redact` | `AUDIT_REDACT` | `false` | Redact sensitive arguments in audit log |
 | `--audit-log-max-size` | `AUDIT_LOG_MAX_SIZE` | `-` | Max file size before rotation (bytes) |
