@@ -239,7 +239,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQLSH_PATH`       | `-`           | Path to mysqlsh executable                                     |
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
 | `ALLOWED_IO_ROOTS`   | `-`            | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
-| `CODE_MODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
+| `CODEMODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 | `CODEMODE_TIMEOUT_MS` | `30000` | Code mode execution timeout in ms |
 | `MCP_MAX_BODY_SIZE` | `1048576` | Maximum request body size in bytes |
 | `MCP_REQUEST_TIMEOUT` | `120000` | Global request timeout in ms |
