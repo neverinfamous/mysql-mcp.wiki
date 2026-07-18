@@ -12,7 +12,7 @@
 
 ---
 
-## Proactively Optimize Connection Pooling
+## 🏊 Proactively Optimize Connection Pooling
 
 Fine-tune the underlying `mysql2` connection pool configuration. This is a critical lever. It directly dictates the ceiling of concurrent tool execution. It impacts overall agent responsiveness.
 
@@ -31,13 +31,13 @@ Fine-tune the underlying `mysql2` connection pool configuration. This is a criti
 - **Short-lived queries:** If your workload is mostly reads, a pool of 10–15 handles high throughput because connections are returned quickly.
 - **Long-running analytics:** Increase the pool for complex aggregations holding connections. Consider using Code Mode. It batches work into a single connection.
 
-## Enforce Distributed Rate Limiting
+## 🚦 Enforce Distributed Rate Limiting
 
 Configuring `REDIS_URL` synchronizes rate limits across the HTTP Transport layer and Code Mode sandboxes, governed by `MCP_RATE_LIMIT_MAX` and `CODEMODE_RATE_LIMIT_MAX`. Note that the standard `stdio` transport is local and NOT subject to HTTP rate limits, but Code Mode within `stdio` still enforces rate limits locally. The architecture includes a graceful fallback to in-memory rate limiting if the Redis instance becomes unavailable.
 
 This distributed rate limiting strategy acts as an essential safeguard for critical database resources, ensuring balanced compute access and ensuring platform stability in multi-agent environments.
 
-## Orchestrate Contextual Tool Filtering
+## 🗂️ Orchestrate Contextual Tool Filtering
 
 Exposing the full tool library simultaneously can unnecessarily increase token overhead.
 
@@ -54,7 +54,7 @@ npx -y @neverinfamous/mysql-mcp --tool-filter "starter"
 
 *See [Tool Filtering](Tool-Filtering) for the complete list of groups and shortcuts.*
 
-## Drive Token and Execution Efficiency
+## 🚀 Drive Token and Execution Efficiency
 
 Code Mode (`mysql_execute_code`) optimizes agent operations, reducing token overhead by batching complex data pipelines.
 
@@ -71,7 +71,7 @@ Code Mode (`mysql_execute_code`) optimizes agent operations, reducing token over
 
 > *Rule of Thumb: Use Code Mode if a question requires more than two sequential queries.*
 
-## Proactively Diagnose Enterprise Bottlenecks
+## 🩺 Proactively Diagnose Enterprise Bottlenecks
 
 Diagnose slow queries and optimize execution plans using standard queries (e.g., `mysql_read_query`) or standalone tools. These diagnostic operations are exposed as dedicated tools.
 
@@ -91,7 +91,7 @@ Diagnose slow queries and optimize execution plans using standard queries (e.g.,
 3. **Check for index usage** with `mysql_index_usage` and `mysql_table_stats`.
 4. **Verify improvements** by re-running `mysql_explain` after adding indexes.
 
-## Accelerate Workloads with InnoDB Tuning
+## ⚡ Accelerate Workloads with InnoDB Tuning
 
 | Setting | Recommendation | Prompt / Query to Monitor |
 | --- | --- | --- |
@@ -103,7 +103,7 @@ Diagnose slow queries and optimize execution plans using standard queries (e.g.,
 > [!NOTE]
 > Tune these server-level settings in your MySQL configuration file or via `SET GLOBAL`. Use the `mysql_show_variables` and `mysql_show_status` tools to query system variables and status.
 
-## Monitor Telemetry Real-Time
+## 📊 Monitor Telemetry Real-Time
 
 System latency and active sessions can be monitored in real-time. Do this via the Prometheus `/metrics` endpoint. Visualize them in the Grafana dashboard.
 > [!IMPORTANT]
@@ -111,7 +111,7 @@ System latency and active sessions can be monitored in real-time. Do this via th
 
 For full setup instructions, see [Observability & Telemetry](Observability).
 
-## Verify Performance Characteristics
+## ✅ Verify Performance Characteristics
 
 Our benchmarks confirm sub-millisecond overhead on critical paths:
 

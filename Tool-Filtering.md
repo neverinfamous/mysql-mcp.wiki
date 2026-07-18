@@ -133,7 +133,7 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
 | `-` | Tool | `-mysql_drop_table` | Disable one specific tool |
 | `+` | Tool | `+mysql_create_index` | Enable one specific tool |
 
-### 🛠️ Select Custom Tools
+### 🛠️ Engineer Bespoke Toolchains
 
 List individual tool names (without `+` prefix) to create a fully custom whitelist. This enables only your specified tools:
 

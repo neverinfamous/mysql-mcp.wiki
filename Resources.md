@@ -43,7 +43,7 @@ The server integrates natively with the core MCP `resources/subscribe` protocol.
 
 ---
 
-## ⚖️ Compare Active and Passive Telemetry
+## ⚖️ Contrast Active Intelligence with Passive Telemetry
 
 - **Passive Telemetry:** System-level observability infrastructure aggregates large datasets in the background silently and continuously (e.g., Prometheus, Grafana, Datadog). See [Observability & Telemetry](Observability).
 - **Active Root Cause Analysis:** Empowers AI agents to autonomously query specialized MCP Resources, dynamically surfacing actionable insights to resolve complex bottlenecks faster.

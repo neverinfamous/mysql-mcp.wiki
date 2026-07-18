@@ -35,7 +35,7 @@ This master script will:
 
 ---
 
-## 2. 🏛️ Review the Architecture Overview
+## 2. 🏛️ Architect the Testing Topology
 
 This test ecosystem includes only the necessary components to validate the `mysql-mcp` server:
 
@@ -76,7 +76,7 @@ This test ecosystem includes only the necessary components to validate the `mysq
 
 ---
 
-## 3. 🚑 Execute Disaster Recovery Operations
+## 3. 🚑 Master Disaster Recovery Operations
 
 ### 🔄 Reset Data (Re-seed E2E Test DB)
 Rapidly restore a pristine state. You may need to re-seed the testdb for E2E validation. This avoids the overhead of tearing down the entire cluster:
@@ -93,7 +93,7 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 
 ---
 
-## 4. 🔌 Review Connection Details
+## 4. 🔌 Analyze Network Configurations
 
 ### 🐬 MySQL (via InnoDB Cluster)
 > [!NOTE]

@@ -12,7 +12,7 @@
 
 ---
 
-## Verify Prerequisites
+## Certify Environment Prerequisites
 
 - **ProxySQL** with admin interface enabled
 - Admin interface credentials (default: admin/admin on port 6032)

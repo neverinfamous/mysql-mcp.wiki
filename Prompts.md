@@ -12,7 +12,7 @@
 
 ---
 
-## Orchestrate Instant Enterprise Workflows
+## ⚡ Orchestrate Instant Enterprise Workflows
 
 The server provides a comprehensive library of context-aware prompts designed for context window efficiency. These prompts initialize complex tasks and streamline autonomous workflows, minimizing boilerplate code and preserving token budgets. Query the server via the MCP protocol for the current list of prompts. Note that the `mysql_tool_index` prompt lists only available tools. It does not list resources or prompts.
 
@@ -25,7 +25,7 @@ The server provides a comprehensive library of context-aware prompts designed fo
 
 ---
 
-## Proactively Accelerate Workflows
+## 🚀 Proactively Accelerate Workflows
 
 In Claude Desktop or Cursor, you can invoke prompts directly:
 
@@ -42,9 +42,9 @@ Help me setup replication
 
 ---
 
-## Review Prompt Features
+## 🔍 Review Prompt Features
 
-### mysql_database_health_check
+### `mysql_database_health_check`
 
 Comprehensive health assessment workflow:
 1. Check connection health
@@ -53,7 +53,7 @@ Comprehensive health assessment workflow:
 4. Check replication status
 5. Generate recommendations
 
-### mysql_backup_strategy
+### `mysql_backup_strategy`
 
 Enterprise backup planning:
 - RPO/RTO requirements analysis
@@ -61,7 +61,7 @@ Enterprise backup planning:
 - Point-in-time recovery setup
 - Testing procedures
 
-### mysql_index_tuning
+### `mysql_index_tuning`
 
 Index optimization workflow:
 - Identify unused indexes
@@ -69,7 +69,7 @@ Index optimization workflow:
 - Detect duplicate indexes
 - EXPLAIN analysis for optimization
 
-### mysql_sys_schema_guide
+### `mysql_sys_schema_guide`
 
 Diagnostics using the MySQL sys schema:
 - Analyze I/O usage

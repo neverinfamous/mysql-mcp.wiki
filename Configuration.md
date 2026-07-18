@@ -4,7 +4,7 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
+![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
@@ -96,7 +96,7 @@ Securely manage your enterprise deployments using flexible external configuratio
 
 ## ⚖️ Maximize Throughput
 
-Run `mysql-mcp` as an HTTP server for remote deployments instead of using stdio:
+Unlock true enterprise scalability by deploying `mysql-mcp` as a high-performance HTTP server for remote deployments instead of using stdio:
 
 ```bash
 # Local installation
@@ -136,7 +136,7 @@ docker run -p 3001:3001 \
 | ------------------------- | ----------------------- | ------- | --------------------------------------------------- |
 | `--config`, `-c`          | -                       | `-`       | Configuration file path (.yaml or .json)            |
 | `--dump-config`           | -                       | `-`       | Dump current configuration to stdout and exit       |
-| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio, http (starts both modern streamable HTTP and legacy SSE endpoints), sse (backward-compatibility alias for http). |
+| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio, http (starts both `/mcp` and `/sse` endpoints), sse (alias for http). |
 | `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3001`  | HTTP port for http/sse transports (fallback alias: `PORT`) |
 | `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
 | `--mysql`, `-m`           | -                       | `-`       | MySQL connection string                             |
@@ -425,7 +425,7 @@ For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
     "MYSQL_USER": "cluster_admin",
     "MYSQL_PASSWORD": "cluster_password",
     "MYSQL_DATABASE": "mysql",
-    "MYSQL_XPORT": "6448",
+    "MYSQL_XPORT": "33060",
     "MYSQL_ROUTER_URL": "https://localhost:8443",
     "MYSQL_ROUTER_USER": "rest_api",
     "MYSQL_ROUTER_PASSWORD": "router_password",

@@ -4,8 +4,9 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
+![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
 > **Gain real-time visibility into connection pools and route health. Monitor InnoDB clusters and dynamically optimize database traffic routing to ensure high availability and resilience across critical operations.** [Read the full value proposition](Home)
@@ -134,6 +135,8 @@ Secure MySQL Router operations using OAuth validation. See the [OAuth](OAuth) pa
   }
 }
 ```
+> [!NOTE]
+> Global install users can substitute `npx -y @neverinfamous/mysql-mcp` with `mysql-mcp`.
 
 ---
 ## Proactively Segment and Isolate Workloads
