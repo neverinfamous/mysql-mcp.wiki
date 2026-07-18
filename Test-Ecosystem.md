@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Validate complex agent interactions within a highly reliable, fully isolated integration testing ecosystem. Safely simulate scalable deployments, rigorously enforce secure boundaries, and maintain comprehensive operational oversight prior to transitioning AI workflows to production.
+> **Validate complex agent interactions within a highly reliable, fully isolated integration testing ecosystem. Safely simulate scalable deployments, rigorously enforce secure boundaries, and maintain comprehensive operational oversight prior to transitioning AI workflows to production.** [Read the full value proposition](Home)
 
 This guide details how to seamlessly deploy, manage, and troubleshoot a fully integrated, production-grade test ecosystem combining InnoDB Cluster, MySQL Router, and ProxySQL. This ensures AI agents can be rigorously validated in safe, isolated scenarios before production deployment.
 

@@ -103,7 +103,7 @@ Diagnose slow queries and optimize execution plans using standard queries (e.g.,
 | Buffer pool hit rate | Target ≥99% | `mysql_buffer_pool_stats` |
 
 > [!NOTE]
-> Tune these server-level settings in your MySQL configuration file or via `SET GLOBAL`. Use `mysql_show_variables` and `mysql_show_status` (which are standard SQL queries / prompts, not standalone tools) to query system variables and status.
+> Tune these server-level settings in your MySQL configuration file or via `SET GLOBAL`. Use `mysql_show_variables` and `mysql_show_status` (which are prompts that execute standard SQL queries, not standalone tools) to query system variables and status.
 
 ## Monitor Telemetry Real-Time
 
@@ -128,7 +128,7 @@ Our benchmarks confirm sub-millisecond overhead on critical paths:
 Clone the source repository and run `pnpm run bench` locally for full results on your hardware.
 
 > [!NOTE]
-> Zod schemas are defined statically for near-instantaneous boot times.
+> Standard Schemas are defined statically for near-instantaneous boot times.
 
 ---
 

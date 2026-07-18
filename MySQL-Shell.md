@@ -104,6 +104,8 @@ If you only want MySQL Shell tools (e.g., for a dedicated migration agent):
 ```json
 {
   "args": [
+    "-y",
+    "@neverinfamous/mysql-mcp",
     "--transport",
     "stdio",
     "--mysql",

@@ -12,7 +12,7 @@
 ---
 ## Comprehensive API Access
 
-Leverage Code Mode to execute high-efficiency, sequential operations with conditional branching within a tailored server-side sandbox. This bypasses traditional API round-trips, significantly reducing network latency while enabling autonomous decision-making.
+Leverage Code Mode to execute sequential operations with conditional branching within a server-side sandbox. This bypasses traditional API round-trips, reducing network latency while enabling autonomous decision-making.
 ---
 
 ## ⚡ Minimize Network Latency
@@ -39,16 +39,19 @@ The `mysql` object exposes all other tool groups via the API. Use `mysql.help()`
 | Group | Methods | Example |
 |-------|---------|---------|
 | `mysql.core`         | includes methods like `readQuery`, `writeQuery`, `listTables`, etc.   | `mysql.core.readQuery("SELECT 1")`        |
+| `mysql.json`         | includes JSON-specific methods                                        | `mysql.json.extract(...)`                 |
 
 ### Naming Conventions
 
 Tool names strip prefixes and convert to camelCase. A key exception exists:
 - Core tools map to `mysql.core`
+- Non-core tool groups map to their respective namespace and also support camelCase aliases directly on the namespace
 
-| Tool Name | API Call |
-|-----------|----------|
-| `mysql_read_query`        | `mysql.core.readQuery(query)`      |
-| `mysql_check_version`     | `mysql.core.checkVersion()`      |
+| Tool Name | API Call | Alias |
+|-----------|----------|-------|
+| `mysql_read_query`        | `mysql.core.readQuery(query)`      | - |
+| `mysql_check_version`     | `mysql.core.checkVersion()`      | - |
+| `mysql_json_extract`      | `mysql.json.extract(args)`       | `mysql.jsonExtract(args)` |
 
 ### Positional Shorthand
 

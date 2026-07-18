@@ -77,3 +77,9 @@ For observability, the project's source repository integrates with Datadog. This
 To easily view and search container logs in real-time, the ecosystem includes Dozzle. You can do this without the CLI.
 - **Access**: When running the test infrastructure, Dozzle is available at `http://localhost:8080`.
 
+## Explore Related Topics
+
+- [Tools](Tools)
+- [Resources](Resources)
+- [Audit Trail](Audit-Trail)
+

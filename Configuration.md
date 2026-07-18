@@ -227,7 +227,8 @@ For security, use environment variables instead of connection strings:
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
 | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |
 | `MCP_METRICS_EXPORT` | `disabled`     | Enable Prometheus format metrics endpoint `/metrics` (requires a string provider, e.g., 'prometheus') |
-| `MYSQL_ROUTER_URL`   | `-`           | URL for MySQL Router REST API                                  |
+| `MYSQL_ROUTER_URL`   | `https://localhost:8443` | URL for MySQL Router REST API                                  |
+| `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | MySQL Router REST API version                                  |
 | `MYSQL_ROUTER_USER`  | `-`           | Username for MySQL Router REST API                             |
 | `MYSQL_ROUTER_PASSWORD` | `-`        | Password for MySQL Router REST API                             |
 | `MYSQL_ROUTER_INSECURE` | `false`  | Allow insecure connections to MySQL Router                     |

@@ -15,7 +15,7 @@
 - **Observability Resources and AI-Powered Prompts:** Accelerate agent workflows with deep diagnostic insights.
 
 ## Scale Infrastructure for Enterprise Demands
-- **Code Mode (`mysql_execute_code`):** Experience an advanced runtime sandbox that securely executes complex data manipulations within a native V8 isolate directly on the MCP server. This advanced architecture eliminates network round trips, significantly reducing latency and operational costs while minimizing error vectors. It also features configurable payload thresholds and robust Redis-backed rate limiting with reliable in-memory fallbacks.
+- **Code Mode (`mysql_execute_code`):** Securely execute complex data manipulations within a native V8 isolate directly on the MCP server. This eliminates network round trips, reducing latency and operational costs. It features configurable payload thresholds and robust Redis-backed rate limiting with reliable in-memory fallbacks.
 - **Supported Transports:** Switch smoothly between standard `stdio` and `sse` transports per the MCP spec, where `sse` provides HTTP-based communication.
 - **Observability & Telemetry:** Native Prometheus `/metrics` export on the HTTP transport, enabling pre-configured Grafana dashboards.
 - **Authentication:** Secure deployments with lightweight Simple Bearer Tokens, or enforce strict security using full OAuth 2.0 / OIDC authentication seamlessly integrated with standard Enterprise Identity Providers.
@@ -25,5 +25,5 @@
 - **Optimized Payload Delivery:** Manage LLM token consumption efficiently by enforcing explicit filters for high-cardinality operations.
 
 ## Zero-Trust Security
-- **Dual-Schema Pattern**: We leverage a robust validation architecture via Standard Schema-compatible validation. This provides transparent visibility and rigorous parsing. It intercepts and rejects hallucinated AI payloads, protecting system stability.
+- **Robust Validation Architecture**: We leverage Standard Schema-compatible validation (such as Zod). This provides transparent visibility and rigorous parsing. It intercepts and rejects hallucinated AI payloads, protecting system stability.
 

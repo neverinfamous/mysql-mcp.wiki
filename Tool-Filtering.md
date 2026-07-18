@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Maximize context window efficiency and reduce LLM inference costs. Empower your AI agents with focused, enterprise-grade capabilities tailored to specific workflows by systematically filtering irrelevant tools.**
+> **Maximize context window efficiency and reduce LLM inference costs. Empower your AI agents with focused, enterprise-grade capabilities tailored to specific workflows by systematically filtering irrelevant tools.** [Read the full value proposition](Home)
 
 ---
 
@@ -167,6 +167,7 @@ If you need fine-grained control, use individual groups. Run `--help` for the co
 **Prominent Categories:**
 - **Query & Data (`core`, `json`, `text`)**: Foundational read/write capabilities and formatting.
 - **Code Mode (`codemode`)**: V8 sandbox for server-side execution.
+- **Transactions (`transactions`)**: Transaction management and rollback capabilities.
 - **Performance (`performance`)**: Query execution plans and optimization tools.
 - **ProxySQL (`proxysql`)**: Manage routing rules and connection pooling.
 

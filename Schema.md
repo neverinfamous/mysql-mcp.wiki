@@ -30,7 +30,7 @@ The server strictly enforces these schemas at the MCP boundary for secure integr
 
 ## 🔗 Enable Seamless, Type-Safe Integrations
 
-See the repository source for schema definitions. Use Standard Schema-compliant validation methods. This handles validation errors gracefully without exceptions, ensuring deterministic behavior.
+See the repository source for schema definitions. Use Standard Schema-compliant validation methods (such as Zod). This handles validation errors gracefully without exceptions, ensuring deterministic behavior.
 
 For runtime schema introspection, see the [Code Mode](Code-Mode) documentation. It lets you discover API parameters programmatically using the `.help()` introspection method.
 
