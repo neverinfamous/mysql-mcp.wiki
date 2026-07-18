@@ -7,11 +7,11 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Conserve context window space and reduce LLM inference costs. Streamline agent workflows with robust capabilities tailored to specific workflows by systematically filtering irrelevant tools.** [Read the full value proposition](Home).
+> **Conserve context window space and reduce LLM inference costs. Streamline agent tasks with targeted capabilities by systematically filtering irrelevant tools.** [Read the full value proposition](Home).
 
 ---
 
-## ⚡ Optimize Agent Performance with Context-Aware Tooling
+## Streamline Operations with Context-Aware Tooling
 
 Filter easily using **whitelist mode**. Specify the desired preset or group. This automatically disables everything else.
 
@@ -108,7 +108,7 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
 
 ---
 
-## 🔒 Secure Context Windows via Granular Access Controls
+## Context Window Optimization
 
 > [!NOTE]
 > Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group.
@@ -160,7 +160,7 @@ Use presets to load relevant tools for specific tasks. Run the server executable
 
 ---
 
-## Orchestrate Granular Tool Groups
+## Manage Tool Groups
 
 If you need fine-grained control, use individual groups. Run the server executable with `--help` for the complete current mapping. Note that the `mysql_tool_index` prompt indexes *tools* only, not tool groups.
 

@@ -1,4 +1,4 @@
-# Empower Workflows with a Comprehensive MySQL Tool Suite
+# Streamline Workflows with MySQL Tools
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Streamline agent workflows with a comprehensive MySQL tool suite. Execute secure, context-aware data operations to enable task completion and minimize token overhead.** [Read the full value proposition](Home).
+> **Streamline agent workflows with a focused MySQL tool suite. Execute secure, context-aware data operations while minimizing token overhead.** [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads. They use optional `summary`, `limit`, and `compact` parameters where applicable.
@@ -25,7 +25,7 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 
 ---
 
-## Execute Foundational Core Operations (CLI Group: `--tool-filter core`)
+## Execute Core Data Operations (CLI Group: `--tool-filter core`)
 
 > Safely execute foundational data manipulation and schema queries. These feature built-in parameterization and rigorous security controls. The tools below are foundational examples rather than an exhaustive list.
 
@@ -38,7 +38,7 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 
 
 
-## Master Complex JSON Operations (CLI Group: `--tool-filter json`)
+## Execute JSON Operations (CLI Group: `--tool-filter json`)
 
 > Deep integration with MySQL's native JSON capabilities. Read, mutate, and validate JSON documents securely. The tools below are foundational examples rather than an exhaustive list.
 

@@ -7,12 +7,12 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Improve token efficiency and reduce network latency by combining multi-step database operations into a single server-side execution context. Code Mode helps AI agents operate more autonomously and execute tasks faster.** [Read the full value proposition](Home).
+> **Improve token efficiency and reduce network latency by combining multi-step database operations into a single server-side execution context. Code Mode significantly reduces network latency and enhances AI autonomy.** [Read the full value proposition](Home).
 
 ---
 ## Comprehensive API Access
 
-Enhance performance by combining sequential API round-trips into a single, unified server-side execution context. By localizing advanced conditional logic and data aggregation within a secure, high-performance sandbox, Code Mode drastically cuts network latency and supercharges AI autonomy.
+Enhance performance by combining sequential API round-trips into a single, unified server-side execution context. By localizing advanced conditional logic and data aggregation within a secure, high-performance sandbox, Code Mode significantly reduces network latency and enhances AI autonomy.
 ---
 
 ## ⚡ Minimize Network Latency
@@ -148,7 +148,7 @@ You can run with only Code Mode enabled. This single tool provides access to an 
   }
 }
 ```
-This streamlines the interface by exposing exclusively the mysql_execute_code capability. Agents seamlessly write JavaScript against our strictly typed mysql.* SDK... delivering exactly the required data in a single execution.
+This streamlines the interface by exposing exclusively the mysql_execute_code capability. Agents seamlessly write JavaScript against our strictly typed mysql.* SDKAgents seamlessly write JavaScript against our strictly typed mysql.* SDK, delivering exactly the required data in a single execution.
 ---
 ## Explore Related Topics
 

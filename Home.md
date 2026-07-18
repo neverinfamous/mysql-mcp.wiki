@@ -41,7 +41,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
     -e MYSQL_USER=user \
     -e MYSQL_PASSWORD=password \
     -e MYSQL_DATABASE=database \
-    writenotenow/mysql-mcp:latest \
+    writenotenow/mysql-mcp:<version> \
     --transport stdio
   ```
 

@@ -9,7 +9,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Accelerate AI prototyping and validate operational safety with absolute confidence. The MCP Inspector provides a powerful, isolated environment to visually audit tool boundaries, debug complex workflows, and guarantee reliable agent performance prior to production rollout.**
+> **Accelerate AI prototyping and validate operational safety. The MCP Inspector provides an isolated environment to visually audit tool boundaries, debug complex workflows, and verify agent performance prior to production rollout.**
 
 ---
 ## Accelerate Enterprise Validation Workflows

@@ -1,9 +1,9 @@
 
 
-# Enterprise-Grade MySQL MCP
+# MySQL MCP Documentation
 
 > **Value Proposition**
-> **Enable reliable autonomy with robust MySQL integrations. Optimize LLM token usage and enforce strict execution boundaries to isolate and secure your database interactions.** [Read the full value proposition](Home)
+> **Enhance agent reliability with secure MySQL integrations. Optimize LLM token usage and enforce strict execution boundaries to isolate and secure your database interactions.** [Read the full value proposition](Home)
 
 **[🏠 Home](Home)**
 

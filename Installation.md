@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> **Establish a robust foundation for enterprise AI integrations in minutes. Deploy securely across any environment with flexible installation options, distributed rate limiting, and zero-trust operational boundaries.**
+> **Establish a robust foundation for enterprise AI integrations. Deploy securely across any environment with flexible installation options, distributed rate limiting, and strict operational boundaries.**
 
 ---
 

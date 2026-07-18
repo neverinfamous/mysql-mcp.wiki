@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Manage your infrastructure's routing layer. ProxySQL Integration helps you manage traffic, pool connections, and gain insights.** [Read the full value proposition](Home).
+> **Unlock advanced traffic orchestration. Integrating ProxySQL empowers your AI agents to dynamically manage connection pools, optimize query routing, and gain real-time insights into your database's routing layer.** [Read the full value proposition](Home).
 
 ---
 

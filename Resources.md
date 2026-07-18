@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Equip AI agents with direct access to database telemetry to support autonomous diagnostics. Agents can evaluate performance metrics and respond to structural changes programmatically.** [Read the full value proposition](Home).
+> **Provide AI agents with secure, real-time access to database telemetry. Exposing structured resource endpoints enables autonomous diagnostics, allowing agents to instantly evaluate performance metrics and respond to structural changes without breaking context.** [Read the full value proposition](Home).
 
 ## Empower Agents with Timely Diagnostics
 

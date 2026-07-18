@@ -59,7 +59,7 @@ docker run -p 3001:3001 \
   -e REDIS_URL=redis://host.docker.internal:6379 \
   -e MCP_RATE_LIMIT_MAX=100 \
   -e CODEMODE_RATE_LIMIT_MAX=60 \
-  writenotenow/mysql-mcp:latest \
+  writenotenow/mysql-mcp:<version> \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3001 \

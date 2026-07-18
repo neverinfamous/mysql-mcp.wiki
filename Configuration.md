@@ -290,6 +290,7 @@ Fine-tune your deployment for peak performance by configuring these enterprise-g
 | --------------------------- | -------- | ------------------------------------------------------------------------- |
 | `METADATA_CACHE_TTL_MS`     | `30000`  | Cache TTL for schema metadata (ms)                                        |
 | `LOG_LEVEL`                 | `info`   | Log verbosity: `debug`, `info`, `warn`, `error`                        |
+| `--stateless`               | `None`    | Enable stateless HTTP mode (no sessions, no SSE). *Note: CLI-only flag, cannot be set via env.* |
 | `CODEMODE_ISOLATION`        | `isolate` | Sandbox mode (only native `isolate` is supported) |
 
 

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> **Empower your AI agents to perform high-speed parallel imports and full instance dumps. Establish robust administrative boundaries and seamlessly orchestrate complex database scripts with enterprise-grade security.** [Read the full value proposition](Home)
+> **Enable AI agents to perform parallel imports and full instance dumps. Establish clear administrative boundaries and securely orchestrate complex database scripts.** [Read the full value proposition](Home)
 
 ---
 ## Verify Enterprise Prerequisites
@@ -18,7 +18,7 @@
 ---
 ## Orchestrate Enterprise Shell Capabilities
 
-The server provides a comprehensive suite of tools engineered for advanced MySQL Shell management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of capabilities. Ecosystem tools (Router, Shell) are conditionally loaded only when their respective binaries and credentials are detected.
+The server provides a comprehensive suite of tools engineered for advanced MySQL Shell management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of available tools. Ecosystem tools (Router, Shell) are conditionally loaded only when their respective binaries and credentials are detected.
 
 **Prominent Examples:**
 - `mysqlsh_version`: Get MySQL Shell version and installation status.

@@ -9,7 +9,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Ensure mission-critical database reliability with advanced MySQL Router integrations. Gain real-time observability into InnoDB clusters, connection pools, and traffic routing to dynamically optimize performance and guarantee high availability.** [Read the full value proposition](Home)
+> **Maintain database reliability with advanced MySQL Router integrations. Gain real-time observability into InnoDB clusters, connection pools, and traffic routing to dynamically optimize performance.** [Read the full value proposition](Home)
 
 ---
 ## Establish Enterprise High-Availability Prerequisites
@@ -105,7 +105,7 @@ Secure MySQL Router operations using OAuth validation. See the [OAuth](OAuth) pa
 | `MYSQL_ROUTER_URL` | `https://localhost:8443` | Router REST API base URL |
 | `MYSQL_ROUTER_USER` | - | Router API username |
 | `MYSQL_ROUTER_PASSWORD` | - | Router API password |
-| `MYSQL_ROUTER_API_VERSION` | `/api/<api-version>` | API version path |
+| `MYSQL_ROUTER_API_VERSION` | `Dynamic` | API version path |
 | `MYSQL_ROUTER_INSECURE` | `false` | Skip TLS verification (for self-signed certs) |
 
 > [!WARNING]
@@ -122,6 +122,8 @@ Secure MySQL Router operations using OAuth validation. See the [OAuth](OAuth) pa
         "@neverinfamous/mysql-mcp",
         "--transport",
         "stdio",
+        "--allowed-io-roots",
+        "/data",
         "--mysql",
         "mysql://user:password@localhost:3306/database"
       ],

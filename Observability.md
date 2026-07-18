@@ -9,7 +9,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Achieve comprehensive visibility into AI operations with real-time, comprehensive telemetry. Integrate with industry-leading observability platforms like Prometheus, Grafana, and Datadog to continuously monitor, measure, and optimize agent actions.** [Read the full value proposition](Home)
+> **Gain visibility into AI operations with real-time telemetry. Integrate with observability platforms like Prometheus, Grafana, and Datadog to continuously monitor, measure, and optimize agent actions.** [Read the full value proposition](Home)
 
 
 

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Establish a security perimeter using schema validation. Validating operations at the boundary ensures predictable agent behavior and protects data against malformed requests.** [Read the full value proposition](Home).
+> **Establish a robust security perimeter with strict schema enforcement. Validating operations at the boundary ensures predictable agent behavior, maintains data integrity, and protects your systems against malformed operations.** [Read the full value proposition](Home).
 
 ---
 
@@ -41,4 +41,4 @@ For runtime schema introspection, see the [Code Mode](Code-Mode) documentation. 
 - [Code Mode](Code-Mode) - Code Mode API documentation
 - [Configuration](Configuration) - MCP client configuration
 - [Tools](Tools) - Complete tool list
-- [Tool-Filtering](Tool-Filtering) - Custom tool filtering
+- [Tool Filtering](Tool-Filtering) - Custom tool filtering

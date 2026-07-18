@@ -18,7 +18,7 @@
 
 ## 2. ⚡ Schema Caching
 
-The server intelligently caches schema metadata in memory, accelerating AI execution by eliminating redundant `INFORMATION_SCHEMA` queries and slashing database overhead—ensuring concurrent operations.
+The server intelligently caches schema metadata in memory, accelerating AI execution by eliminating redundant `INFORMATION_SCHEMA` queries and significantly reducing database overhead—ensuring concurrent operations.
 
 - **Default TTL:** Configurable via `METADATA_CACHE_TTL_MS` (defaults to `30000` ms).
 - **Footprint:** Moderate schema metadata consumes minimal memory (e.g., a few megabytes).
