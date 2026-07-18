@@ -82,7 +82,7 @@ For observability, the project's source repository integrates with Datadog. This
 ![Datadog AI Efficiency dashboard](assets/datadog-ai-efficiency.png)
 
 ### Redis Telemetry
-![Datadog Redis Telemetry dashboard](assets/datadog-redis-telemetry.png)
+![Datadog Redis Telemetry dashboard](assets/redis-overview.png)
 
 *Configuration*: The `datadog-unified` agent is configured via `docker-compose.yml` in the `test-server/infrastructure` directory, whereas the agent configuration is in `datadog-integration-configs/`.
 
