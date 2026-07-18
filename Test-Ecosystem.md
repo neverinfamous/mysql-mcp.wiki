@@ -63,6 +63,11 @@ This test ecosystem includes only the necessary components to validate the `mysq
 │            └──────────────────┘           └──────────────┘  └──────────────┘ │
 │                                                                              │
 │            ┌──────────────────┐           ┌──────────────┐                   │
+│            │       Loki       │           │   Promtail   │                   │
+│            │   Port: 3100     │           │  (Internal)  │                   │
+│            └──────────────────┘           └──────────────┘                   │
+│                                                                              │
+│            ┌──────────────────┐           ┌──────────────┐                   │
 │            │      Dozzle      │           │   Datadog    │                   │
 │            │    Port: 8080    │           │  Port: 8126  │                   │
 │            └──────────────────┘           └──────────────┘                   │
@@ -115,6 +120,8 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 |---|---|
 | Datadog | Internal to Docker Network (`8126`). Use `pup` to sync JSON dashboards like AI Efficiency and Token & Tool Metrics (including the `MySQL-MCP Audit Log` widget). |
 | Prometheus | `http://localhost:9090` |
+| Loki | `http://localhost:3100` |
+| Promtail | `(network-internal only)` |
 | Grafana | `http://localhost:3001` (admin/admin) |
 | Dozzle (Logs) | `http://localhost:8080` |
 | Adminer (DB UI) | `http://localhost:8081` (Server: `mysql-node1` (uses internal Docker network port 3306), User: `root`, Pass: `root`) |
