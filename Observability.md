@@ -70,7 +70,7 @@ For observability, the project's source repository integrates with Datadog. This
 - **eBPF System Probe**: Captures deep kernel-level network performance metrics.
 - **APM Tracing**: Enabled for application containers to trace requests across boundaries.
 - **Live Processes**: Tracks host and container processes.
-- **Custom Dashboards**: It includes `datadog-token-metrics.json` for Token and Tool Metrics. This includes the live **MySQL-MCP Audit Log** stream. It also includes `datadog-ai-efficiency.json` for AI Efficiency (cost, caches, and pooling) and deep database insights. These dashboard JSON files reside in `test-server/infrastructure/config/`.
+- **Custom Dashboards**: It includes `datadog-token-metrics.json` for Token and Tool Metrics. This includes the live **MySQL-MCP Audit Log** stream. It also includes `datadog-ai-efficiency.json` for AI Efficiency (cost, caches, and pooling) and deep database insights, as well as `datadog-redis-telemetry.json` for monitoring Redis rate-limiting, cache hits, memory usage, and command rates. These dashboard JSON files reside in `test-server/infrastructure/config/`.
 
 > [!NOTE]
 > **Audit Log Configuration**: The Audit Log widget queries `source:mysql_mcp log_type:mcp_audit` to capture agent activity. By default, `mysql-mcp` omits `read` scope tool payloads (like `mysql_read_query`) to protect sensitive enterprise data and optimize bandwidth. To stream read queries into Datadog, add the `--audit-reads` argument to your server's `args` array in `mcp_config.json`.
@@ -80,6 +80,9 @@ For observability, the project's source repository integrates with Datadog. This
 
 ### AI Efficiency
 ![Datadog AI Efficiency dashboard](assets/datadog-ai-efficiency.png)
+
+### Redis Telemetry
+![Datadog Redis Telemetry dashboard](assets/datadog-redis-telemetry.png)
 
 *Configuration*: The `datadog-unified` agent is configured via `docker-compose.yml` in the `test-server/infrastructure` directory, whereas the agent configuration is in `datadog-integration-configs/`.
 
