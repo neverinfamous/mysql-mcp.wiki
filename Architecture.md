@@ -4,10 +4,10 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
+![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Deploy a resilient, enterprise-grade foundation. It is engineered for robust scalability and reliable AI agent integration. We provide comprehensive telemetry and secure orchestration.** [Read the full value proposition](Home).
+> **Deploy a resilient, enterprise-grade foundation engineered for robust scalability and reliable AI agent integration, backed by comprehensive telemetry and secure orchestration.** [Read the full value proposition](Home).
 
 ## 🏢 Deliver Core Enterprise Capabilities
 - **Comprehensive Database Operations:** Execute fundamental CRUD tasks and advanced system health monitoring. This maintains strict reliability and optimal token efficiency.

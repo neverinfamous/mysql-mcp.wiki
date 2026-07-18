@@ -112,7 +112,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 ## Explore Related Topics
 
-- [Tool Filtering](Tool-Filtering) - Reduce tool count for IDE limits
+- [Tool Filtering](Tool-Filtering) - Reduce tool count to optimize context window limits
 - [Configuration](Configuration) - MCP client configuration
 - [Database Resources](Resources) - Monitor and query resources
 

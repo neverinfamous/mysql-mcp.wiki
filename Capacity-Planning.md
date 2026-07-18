@@ -4,10 +4,10 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
+![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Achieve robust scale and reliable multi-agent concurrency. We provide high-performance connection pooling. Efficient schema caching and optimized payloads maximize throughput.** [Read the full value proposition](Home).
+> **Achieve robust scale and reliable multi-agent concurrency through high-performance connection pooling, efficient schema caching, and optimized payloads that maximize throughput.** [Read the full value proposition](Home).
 
 ## 1. 🛜 Optimize High-Throughput Connection Pooling
 

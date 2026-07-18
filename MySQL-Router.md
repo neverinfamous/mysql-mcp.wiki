@@ -21,7 +21,7 @@
 > [!IMPORTANT]
 > Router REST API typically authenticates against the InnoDB Cluster. Authentication fails with 401 errors if the cluster is down.
 ---
-## Browse Available Tools
+## Leverage Advanced Router Management Tools
 
 The server provides a comprehensive suite of tools engineered for advanced MySQL Router management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of capabilities.
 
@@ -30,7 +30,8 @@ The server provides a comprehensive suite of tools engineered for advanced MySQL
 - `mysql_router_routes`: List all configured routes.
 - `mysql_router_pool_status`: Connection pool statistics.
 
-⚠️ = Requires InnoDB Cluster. Note: The `mysql_router_pool_status` tool does not require an InnoDB Cluster. It only relies on the router's active connection pool configuration.
+> [!NOTE]
+> ⚠️ = Requires InnoDB Cluster. Note: The `mysql_router_pool_status` tool does not require an InnoDB Cluster. It only relies on the router's active connection pool configuration.
 
 **Note:** All Router tools operate safely under the `read` OAuth scope.
 ---

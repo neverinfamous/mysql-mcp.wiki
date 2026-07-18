@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Validate complex enterprise architectures within a comprehensive test ecosystem. Test scalable deployments, rigorously enforce secure isolation, and maintain robust operational oversight. [Read the full value proposition](Home).
+> Validate complex enterprise architectures within a comprehensive test ecosystem. Safely test scalable deployments, rigorously enforce secure isolation, and maintain robust operational oversight for AI agents. [Read the full value proposition](Home).
 
 This guide details how to deploy, manage, and troubleshoot the MySQL test ecosystem. Deploy an integrated topology. Combine InnoDB Cluster, MySQL Router, and ProxySQL. Ensure reliable AI agent behavior in rigorous scenarios.
 
@@ -117,7 +117,6 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 | Prometheus | `http://localhost:9090` |
 | Grafana | `http://localhost:3001` (admin/admin) |
 | Dozzle (Logs) | `http://localhost:8080` |
-| Datadog | `localhost:8126` |
 | Adminer (DB UI) | `http://localhost:8081` (Server: `mysql-node1` (uses internal Docker network port 3306), User: `root`, Pass: `root`) |
 | ProxySQL Admin | `localhost:6032` |
 | ProxySQL Data | `localhost:6033` |

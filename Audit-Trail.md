@@ -4,10 +4,10 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
+![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Enforce rigorous compliance and comprehensive system visibility. Secure your database operations with structured audit trails that systematically capture critical actions.** [Read the full value proposition](Home).
+> **Enforce rigorous compliance and comprehensive system visibility by securing your database operations with structured audit trails that systematically capture critical actions.** [Read the full value proposition](Home).
 
 ## ⚙️ Automate Compliance & Maintain Governance
 

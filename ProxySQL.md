@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Optimize your database architecture with intelligent routing.** The MCP integrates natively with ProxySQL. It delivers dynamic traffic management and sophisticated connection pooling. It also provides deep analytical insights. Empower your AI agents to autonomously govern complex, high-throughput enterprise workloads. [Read the full value proposition](Home)
+> The MCP integrates natively with ProxySQL to deliver dynamic traffic management, connection pooling, and analytical insights. [Read the full value proposition](Home).
 
 ---
 
@@ -20,9 +20,9 @@
 
 ---
 
-## Browse Enterprise ProxySQL Tools
+## Browse ProxySQL Tools
 
-The server provides a comprehensive suite of tools engineered for advanced ProxySQL management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt. They can then explore the complete, dynamic list of capabilities.
+The server provides a comprehensive suite of tools engineered for advanced ProxySQL management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete, dynamic list of ProxySQL tools.
 
 **Prominent Examples:**
 - `proxysql_status`: Get ProxySQL version, uptime, and runtime stats.
@@ -58,6 +58,8 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 > [!CAUTION]
 > **Change default ProxySQL admin credentials in production.** Use environment variables or secure secrets management.
 
+> **💡 Pro Tip:** Use the `mysql_setup_proxysql` prompt as an integrated way to initialize configurations.
+
 ---
 
 ## Integrate MCP Configuration
@@ -79,7 +81,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
         "MYSQL_USER": "user",
         "MYSQL_PASSWORD": "<YOUR_PASSWORD>",
         "MYSQL_DATABASE": "database",
-        "PROXYSQL_HOST": "localhost",
+        "PROXYSQL_HOST": "127.0.0.1",
         "PROXYSQL_PORT": "6032",
         "PROXYSQL_USER": "admin",
         "PROXYSQL_PASSWORD": "<YOUR_ADMIN_PASSWORD>"

@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Unlock comprehensive deployment flexibility for your AI architecture. Adapt seamlessly to any environment. Use versatile transport modes and robust connection pooling. Advanced optimizations deliver high-performance integrations.** [Read the full value proposition](Home).
+> **Unlock comprehensive deployment flexibility for your AI architecture. Adapt seamlessly to any environment with versatile transport modes and robust connection pooling. Advanced optimizations deliver high-performance, secure integrations at scale.** [Read the full value proposition](Home).
 
 ---
 
@@ -138,7 +138,7 @@ docker run -p 3001:3001 \
 
 | `--transport`, `-t`       | —                       | Transport type: stdio, http (unified modern HTTP/SSE), sse (backward-compatibility alias for http) |
 | `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | HTTP port for http/sse transports (fallback alias: `PORT`) |
-| `--server-host`           | `MCP_HOST`              | Host to bind HTTP transport to                      |
+| `--server-host`           | `MCP_HOST`              | Host to bind HTTP transport to (Alias: HOST)        |
 | `--mysql`, `-m`           | —                       | MySQL connection string                             |
 | `--mysql-host`            | `MYSQL_HOST`            | MySQL host                                          |
 | `--mysql-port`            | `MYSQL_PORT`            | MySQL port                                          |
@@ -154,7 +154,7 @@ docker run -p 3001:3001 \
 | `--stateless`             | —                       | Enable stateless HTTP mode (no sessions, no SSE)    |
 | `--trust-proxy`           | `TRUST_PROXY`           | Trust X-Forwarded-For for client IP                 |
 | `--enable-hsts`           | `MCP_ENABLE_HSTS`       | Enable HTTP Strict Transport Security               |
-| `--metrics-export`        | `MCP_METRICS_EXPORT`    | Enable Prometheus format metrics endpoint                  |
+| `--metrics-export`        | `MCP_METRICS_EXPORT`    | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus') |
 | `--log-level`             | `LOG_LEVEL`             | Log level: debug, info, warn, error                 |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
 | `--audit-log`             | `AUDIT_LOG`             | Path to the audit log file                          |
@@ -228,7 +228,7 @@ For security, use environment variables instead of connection strings:
 | `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
 | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |
-| `MCP_METRICS_EXPORT` | `disabled`     | Enable Prometheus format metrics endpoint `/metrics`                  |
+| `MCP_METRICS_EXPORT` | `disabled`     | Enable Prometheus format metrics endpoint `/metrics` (requires a string provider, e.g., 'prometheus') |
 | `MYSQL_ROUTER_URL`   | -           | URL for MySQL Router REST API                                  |
 | `MYSQL_ROUTER_USER`  | -           | Username for MySQL Router REST API                             |
 | `MYSQL_ROUTER_PASSWORD` | -        | Password for MySQL Router REST API                             |

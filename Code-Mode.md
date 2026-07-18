@@ -4,10 +4,10 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
-![OAuth](https://img.shields.io/badge/OAuth-red?style=for-the-badge)
+![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Significantly optimize token efficiency and minimize network latency.** Code Mode consolidates complex, multi-step operations into a single, high-performance server-side execution context. [Read the full value proposition](Home).
+> **Significantly optimize token efficiency and minimize network latency by consolidating complex, multi-step operations into a single, high-performance server-side execution context.** [Read the full value proposition](Home).
 
 ---
 ## Empower Agents with Comprehensive API Access

@@ -12,7 +12,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Enhance your enterprise architecture with scalable, secure remote deployments.** The HTTP transport provides secure OAuth authentication and high-throughput connection pooling. It is designed to support multi-agent concurrency and demanding workloads. [Read the full value proposition](Home).
+> **Enhance your enterprise architecture with scalable, secure remote deployments.** The HTTP transport provides secure OAuth authentication and high-throughput connection pooling, designed to support multi-agent concurrency and demanding workloads. [Read the full value proposition](Home).
 
 
 ---
@@ -236,7 +236,7 @@ MYSQL_DATABASE=production
 | `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | `-` | JWKS URI (auto-discovered) |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | 60 | Clock tolerance in seconds |
 | `--audit-log` | `AUDIT_LOG` | `-` | Path to the audit log file (enables forensic logging) |
-| `--audit-backup` | `AUDIT_BACKUP` | `false` | Enable audit backups |
+| `--audit-backup` | `AUDIT_BACKUP` | `false` | Enable pre-mutation snapshots for DDL changes |
 | `--audit-reads` | `AUDIT_READS` | `false` | Include read-scope tool calls in audit log |
 | `--audit-redact` | `AUDIT_REDACT` | `false` | Redact sensitive arguments in audit log |
 | `--audit-log-max-size` | `AUDIT_LOG_MAX_SIZE` | `-` | Max file size before rotation (bytes) |

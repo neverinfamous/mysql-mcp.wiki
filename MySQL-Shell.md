@@ -16,7 +16,7 @@
 - MySQL Shell binary accessible (in PATH or via environment variable)
 - **Version Compatibility**: MySQL Shell version should match your MySQL Server version.
 ---
-## Browse Available Tools
+## Deploy Enterprise Shell Capabilities
 
 The server provides a comprehensive suite of tools engineered for advanced MySQL Shell management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of capabilities.
 
@@ -117,12 +117,12 @@ If you only want MySQL Shell tools (e.g., for a dedicated migration agent):
 ```
 This exposes only the MySQL Shell management tools.
 ---
+## Guarantee Safe Tool Execution
+
+The MCP server automatically validates all tool parameters before execution using Zod's safe parsing approach. This ensures reliable operations and prevents invalid arguments from reaching MySQL Shell by gracefully rejecting hallucinated payloads.
+
 ## Explore Related Topics
 
 - [Tools](Tools) - Complete tool list
 - [Tool Filtering](Tool-Filtering) - Custom tool filtering
 - [Configuration](Configuration) - General configuration
-
-## Ensure Safe Parsing
-
-The MCP server automatically validates all tool parameters before execution using Zod's safe parsing approach. This ensures reliable operations and prevents invalid arguments from reaching MySQL Shell by gracefully rejecting hallucinated payloads.

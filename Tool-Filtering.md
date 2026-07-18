@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Optimize AI agent efficiency. Strictly minimize context window overhead. Use precision, context-aware tool filtering. This is tailored for enterprise scale. [Read the full value proposition](Home).
+> Optimize AI agent efficiency and strictly minimize context window overhead through precision, context-aware tool filtering designed for enterprise-scale deployments. [Read the full value proposition](Home).
 
 ---
 
@@ -96,7 +96,7 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
         "REDIS_URL=redis://host.docker.internal:6379",
         "-e",
         "ALLOWED_IO_ROOTS=/tmp/sandbox",
-        "neverinfamous/mysql-mcp:latest",
+        "writenotenow/mysql-mcp:latest",
         "--transport",
         "stdio",
         "--tool-filter",

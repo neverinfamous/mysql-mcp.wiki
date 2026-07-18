@@ -33,9 +33,9 @@ Fine-tune the underlying `mysql2` connection pool configuration. This is a criti
 
 ## Enforce Distributed Rate Limiting
 
-Configuring `REDIS_URL` harmonizes and synchronizes rate limits seamlessly. This applies across the HTTP Transport layer and Code Mode sandboxes. These limits are strictly governed by `MCP_RATE_LIMIT_MAX` and `CODEMODE_RATE_LIMIT_MAX`. Our architecture features a highly resilient, graceful fallback to in-memory rate limiting. It activates instantly should the Redis instance experience temporary unavailability.
+Configuring `REDIS_URL` synchronizes rate limits across the HTTP Transport layer and Code Mode sandboxes, governed by `MCP_RATE_LIMIT_MAX` and `CODEMODE_RATE_LIMIT_MAX`. The architecture includes a graceful fallback to in-memory rate limiting if the Redis instance becomes unavailable.
 
-This distributed rate limiting strategy acts as an essential safeguard for critical database resources. It guarantees equitable compute access. It ensures uncompromised platform stability in dense multi-agent environments.
+This distributed rate limiting strategy acts as an essential safeguard for critical database resources, guaranteeing equitable compute access and ensuring platform stability in multi-agent environments.
 
 ## Strategize Contextual Tool Filtering
 
@@ -43,9 +43,9 @@ Indiscriminately exposing the full tool library to an LLM is a problem. It expan
 
 ### Understand the Impact of Filters
 
-The robust `--tool-filter` CLI flag empowers you to selectively mount precise tools. You mount only what your specific workload demands.
+The `--tool-filter` CLI flag allows you to selectively mount tools, so you only expose what your specific workload demands.
 
-Avoid mounting the entire toolset simultaneously, as it incurs significant performance penalties. Strategically leverage specialized presets like `starter` or `dba-monitor`. This streamlines your agent's context and drives optimal token efficiency.
+Avoid mounting the entire toolset simultaneously to prevent performance penalties. Leverage specialized presets like `starter` or `dba-monitor` to streamline your agent's context and improve token efficiency.
 
 ```bash
 # Mount only the tools your agent needs

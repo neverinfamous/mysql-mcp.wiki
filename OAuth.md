@@ -8,10 +8,9 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Secure your AI-driven database operations with industry-standard access controls.** Our OAuth integration is architected for zero-trust environments. It delivers granular, scope-based permissions. This establishes a highly secure operational foundation for your enterprise. [Read the full value proposition](Home)
+> **Secure your AI-driven database operations with industry-standard access controls.** Our OAuth integration is architected for zero-trust environments. It delivers granular, scope-based permissions. This establishes a highly secure operational foundation for your enterprise. [Read the full value proposition](Home).
 
 ---
-
 ## Accelerate Secure Deployments
 
 > [!IMPORTANT]
@@ -69,7 +68,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 | `full` | All operations | All tool groups |
 | `read` | Read-only operations | schema, json, stats, dba-monitor, router |
 | `write` | Data modification | core, transactions, docstore |
-| `admin` | Administrative operations | admin, backup, roles, codemode |
+| `admin` | Administrative operations | admin, backup, roles, codemode, shell |
 
 **Note:** The scope mapping table above is illustrative. It omits major meta-groups (e.g., `vector`, `spatial`, `proxysql`, etc.). Code Mode (`mysql_execute_code`) and `mysqlsh_run_script` operate under standard execution boundaries. They require the `admin` scope **when OAuth is enabled**.
 

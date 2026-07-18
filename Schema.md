@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Enforce execution boundaries with rigorous enterprise schema validation. Ensure secure isolation, data integrity, and highly predictable operations at scale. [Read the full value proposition](Home).
+> Enforce execution boundaries with rigorous enterprise schema validation. Ensure secure isolation, data integrity, and highly predictable operations at scale to protect your infrastructure. [Read the full value proposition](Home).
 
 ---
 
@@ -31,7 +31,7 @@ The server strictly enforces these schemas at the MCP boundary for secure integr
 
 ## 🔗 Enable Seamless, Type-Safe Integrations
 
-See the repository source for schema definitions. Use the Standard Schema interface (`schema['~standard'].validate(input)`). This handles validation errors gracefully without exceptions.
+See the repository source for schema definitions. Use Zod's `.safeParse()` method. This handles validation errors gracefully without exceptions, ensuring deterministic behavior.
 
 For runtime schema introspection, see the [Code Mode](Code-Mode) documentation. It lets you discover API parameters programmatically using the `.schema()` introspection method.
 

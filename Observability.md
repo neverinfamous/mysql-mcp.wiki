@@ -33,9 +33,9 @@ Supported levels:
 > [!TIP]
 > **Forensic Audit Logging**: You may want complete forensic JSONL logging. This includes all queries, mutations, and Code Mode executions. If so, configure the Audit Subsystem. See [Audit Trail](Audit-Trail) for detailed setup instructions.
 
-## Persist Metrics with Autonomous SQLite Storage
+## Persist Metrics with Local SQLite Storage
 
-`mysql-mcp` automatically persists crucial telemetry and agent activities. It writes directly to a local `SQLite SystemDb`. This architecture provides comprehensive audit trails, token usage tracking, and AI efficiency metrics out-of-the-box. Edge-local storage guarantees high accessibility for critical operational intelligence. Your AI agents retain access during upstream observability pipeline disruptions.
+`mysql-mcp` automatically persists crucial telemetry and agent activities, writing directly to a local `SQLite SystemDb`. This architecture provides comprehensive audit trails, token usage tracking, and AI efficiency metrics out-of-the-box. Local storage guarantees high accessibility for critical operational intelligence, ensuring your AI agents retain access during upstream observability pipeline disruptions.
 
 ## Harness Prometheus Metrics
 
