@@ -147,8 +147,7 @@ List individual tool names (without `+` prefix) to create a fully custom whiteli
 # Combine with a preset or group
 --tool-filter "core,+mysql_like_search,+mysql_json_stats"
 ```
-
-This helps automated clients needing minimal capabilities. *Note: Filtering by group no longer auto-injects `codemode`.*
+This helps automated clients needing minimal capabilities. *Note: Filtering by group still auto-injects `codemode` in whitelist mode.*
 
 ---
 
@@ -157,7 +156,7 @@ This helps automated clients needing minimal capabilities. *Note: Filtering by g
 Use presets to load relevant tools for specific tasks. Direct your agent to use `--help` for the full, current list of presets.
 
 **Prominent Examples:**
-- **`starter`**: The recommended default (a preset containing multiple groups: core, json, text, and codemode).
+- **`starter`**: The recommended default (a preset containing multiple groups: core, json, text, transactions, and codemode).
 
 ---
 

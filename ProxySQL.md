@@ -30,7 +30,7 @@ The server provides a comprehensive suite of tools engineered for advanced Proxy
 - `proxysql_process_list`: Get active sessions.
 
 > [!TIP]
-> **Data retrieval tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
+> **Data retrieval tools support token-optimized payloads via optional `summary` and `limit` flags.**
 ---
 
 ## 🔐 Secure Administrative Access

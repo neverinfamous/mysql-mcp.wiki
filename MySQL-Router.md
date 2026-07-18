@@ -26,8 +26,8 @@
 The server provides a comprehensive suite of tools engineered for advanced MySQL Router management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of capabilities.
 
 **Prominent Examples:**
-- `mysql_router_status`: Get Router process status and version.
-- `mysql_router_routes`: List all configured routes.
+- `mysql_router_status`: Get Router process status and version. ⚠️
+- `mysql_router_routes`: List all configured routes. ⚠️
 - `mysql_router_pool_status`: Connection pool statistics.
 
 > [!NOTE]

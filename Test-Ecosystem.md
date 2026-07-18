@@ -113,7 +113,7 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 ### 📊 Observability & Tools
 | Property | URL |
 |---|---|
-| Datadog | `http://localhost:8126` |
+| Datadog | Internal to Docker Network (`8126`) |
 | Prometheus | `http://localhost:9090` |
 | Grafana | `http://localhost:3001` (admin/admin) |
 | Dozzle (Logs) | `http://localhost:8080` |

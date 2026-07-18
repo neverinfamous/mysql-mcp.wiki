@@ -91,7 +91,7 @@ The modern protocol uses a single, session-based endpoint:
 | `DELETE` | `/mcp`   | Session termination                              |
 | `GET`    | `/metrics` | Prometheus metrics export (when enabled)       |
 
-In **stateless mode** (`--stateless`), streams are unsupported. `GET /mcp` returns 405 (Method Not Allowed). `DELETE /mcp` returns 204. `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport. It relies solely on synchronous request-response cycles.
+In **stateless mode** (`--stateless`), all continuous streaming endpoints (e.g. `/sse`, `GET /mcp`) are explicitly disabled to guarantee strict stateless execution via `POST /mcp`. `GET /mcp` returns 405 (Method Not Allowed). `DELETE /mcp` returns 204. `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport. It relies solely on synchronous request-response cycles.
 
 > [!WARNING]
 > **Stateless Limitations:** `--stateless` disables resource subscriptions and progress notifications. It entirely disables Server-Sent Events. Do not use this mode if your AI needs long-running task updates.

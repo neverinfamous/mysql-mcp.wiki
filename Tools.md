@@ -21,7 +21,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 | Preset | Tool Groups Unlocked |
 |---|---|
-| `starter` | `core`, `json`, `text`, `codemode` |
+| `starter` | `core`, `json`, `text`, `transactions`, `codemode` |
 
 ---
 

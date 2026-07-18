@@ -149,7 +149,6 @@ docker run -p 3001:3001 \
 | `--pool-timeout`          | `MYSQL_POOL_TIMEOUT`    | `10000` | Connection acquire timeout in ms                    |
 | `--pool-queue-limit`      | `MYSQL_POOL_QUEUE_LIMIT`| `0`     | Queue limit for waiting requests                    |
 | `--tool-filter`, `-f`     | `TOOL_FILTER`           | -       | Tool filter string                                  |
-| `--name`                  | `MCP_SERVER_NAME`       | -       | Server name                                         |
 | `--auth-token`            | `MCP_AUTH_TOKEN`        | -       | Simple bearer token for HTTP authentication         |
 | `--stateless`             | -                       | `false` | Enable stateless HTTP mode (no sessions, no SSE)    |
 | `--trust-proxy`           | `TRUST_PROXY`           | `false` | Trust X-Forwarded-For for client IP                 |
@@ -219,7 +218,6 @@ For security, use environment variables instead of connection strings:
 #### Server
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `MCP_SERVER_NAME`    | -           | Server name for identification                                 |
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to (Alias: `HOST`)                 |
 | `MYSQLMCP_PORT`      | `3001`      | HTTP port for http/sse transports (fallback alias: `PORT`)     |
 | `MCP_AUTH_TOKEN`     | -           | Simple bearer token for HTTP authentication                    |
@@ -241,13 +239,6 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
 | `ALLOWED_IO_ROOTS`   | `-`            | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
 | `CODE_MODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
-| `MCP_MAX_BODY_SIZE`  | `1048576`   | Maximum request body size in bytes                             |
-| `MCP_REQUEST_TIMEOUT`| `120000`    | Global request timeout in ms                                   |
-| `MCP_HEADERS_TIMEOUT`| `66000`     | Global headers timeout in ms                                   |
-| `MCP_KEEPALIVE_TIMEOUT`| `65000`   | Keep-alive timeout in ms                                       |
-| `MCP_IDLE_TIMEOUT`   | `300000`    | Idle session timeout in ms                                     |
-| `MCP_ABSOLUTE_TIMEOUT`| `3600000`  | Absolute session timeout in ms                                 |
-| `MCP_REAPER_INTERVAL`| `60000`     | Session reaper interval in ms                                  |
 
 #### Audit Trail
 | Variable             | Default     | Description                                                    |
@@ -281,7 +272,6 @@ Fine-tune your deployment for peak performance by configuring these enterprise-g
 | `METADATA_CACHE_TTL_MS`     | `30000`  | Cache TTL for schema metadata (ms)                                        |
 | `LOG_LEVEL`                 | `info`   | Log verbosity: `debug`, `info`, `warn`, `error`                        |
 | `CODEMODE_ISOLATION`        | `isolate` | Sandbox mode (only native `isolate` is supported) |
-| `CODEMODE_TIMEOUT_MS`       | `30000`  | Code mode execution timeout (ms)                                          |
 
 
 > [!TIP]

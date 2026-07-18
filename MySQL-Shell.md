@@ -87,9 +87,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
         "--mysql",
         "mysql://user:password@localhost:3306/database",
         "--allowed-io-roots",
-        "C:/temp",
-        "--allowed-io-roots",
-        "/tmp"
+        "C:/temp,/tmp"
       ],
       "env": {
         "MYSQLSH_PATH": "mysqlsh"

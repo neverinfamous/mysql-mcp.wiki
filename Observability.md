@@ -68,9 +68,9 @@ For observability, the project's source repository integrates with Datadog. This
 - **eBPF System Probe**: Captures deep kernel-level network performance metrics.
 - **APM Tracing**: Enabled for application containers to trace requests across boundaries.
 - **Live Processes**: Tracks host and container processes.
-- **Custom Dashboards**: It includes `datadog-ai-dashboard.json` for Token and Tool Metrics. This also covers AI Efficiency. It includes `datadog-dashboard.json` for deep database insights.
+- **Custom Dashboards**: It includes `datadog-ai-dashboard.json` for Token and Tool Metrics. This also covers AI Efficiency. It includes `datadog-dashboard.json` for deep database insights. These dashboard JSON files reside in `test-server/infrastructure/config/`.
 
-*Configuration*: The `datadog-unified` agent is configured via `docker-compose.yml` and `config/datadog-integration-configs/` in the `test-server/infrastructure` directory.
+*Configuration*: The `datadog-unified` agent is configured via `docker-compose.yml` in the `test-server/infrastructure` directory, whereas the agent configuration is in `datadog-integration-configs/`.
 
 ## Monitor Logs with Dozzle
 

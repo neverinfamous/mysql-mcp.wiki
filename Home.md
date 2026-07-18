@@ -78,7 +78,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 | **Performance & Admin** | EXPLAIN, insights, anomalies |
 | **Ecosystem & Cloud** | Replication, cluster, backup tools |
 | **Advanced Data** | Vector embeddings, JSON document store |
-| **Code Mode** | Sandboxed JavaScript execution (`mysql_execute_code`) |
+| **Code Mode** | Sandboxed TypeScript/JavaScript execution (`mysql_execute_code`) |
 
 ## Master Advanced Topics
 
