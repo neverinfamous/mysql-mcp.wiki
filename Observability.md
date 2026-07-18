@@ -62,6 +62,15 @@ The project's source repository includes pre-configured Grafana dashboards for b
 - **Location**: The JSON definitions for the dashboards are located in the `test-server/infrastructure/config/grafana/dashboards` directory.
 - **Access**: Run the full ecosystem via `docker compose up -d` from the `test-server/infrastructure` directory. Grafana is then available at `http://localhost:3001` (login: `admin` / `admin`). The dashboards are pre-loaded.
 
+### Token & Tool Metrics
+![Grafana Core Dashboard](assets/grafana-dashboard.png)
+
+### AI Efficiency
+![Grafana AI Efficiency Dashboard](assets/grafana-ai-dashboard.png)
+
+### MySQL-MCP Logs (Loki)
+![Grafana Logs Dashboard](assets/grafana-logs.png)
+
 ## Enable Datadog Telemetry
 
 For observability, the project's source repository integrates with Datadog. This includes:
@@ -76,13 +85,16 @@ For observability, the project's source repository integrates with Datadog. This
 > **Audit Log Configuration**: The Audit Log widget queries `source:mysql_mcp log_type:mcp_audit` to capture agent activity. By default, `mysql-mcp` omits `read` scope tool payloads (like `mysql_read_query`) to protect sensitive enterprise data and optimize bandwidth. To stream read queries into Datadog, add the `--audit-reads` argument to your server's `args` array in `mcp_config.json`.
 
 ### Token & Tool Metrics
-![Datadog Token & Tool Metrics dashboard](assets/datadog-token-metrics.png)
+![Datadog Core Dashboard](assets/datadog-dashboard.png)
 
 ### AI Efficiency
-![Datadog AI Efficiency dashboard](assets/datadog-ai-efficiency.png)
+![Datadog AI Efficiency Dashboard](assets/datadog-ai-dashboard.png)
+
+### MySQL Cluster Telemetry
+![Datadog MySQL Telemetry Dashboard](assets/datadog-mysql-laptop.png)
 
 ### Redis Telemetry
-![Datadog Redis Telemetry dashboard](assets/redis-overview.png)
+![Datadog Redis Telemetry Dashboard](assets/datadog-redis-laptop.png)
 
 *Configuration*: The `datadog-unified` agent is configured via `docker-compose.yml` in the `test-server/infrastructure` directory, whereas the agent configuration is in `datadog-integration-configs/`.
 
