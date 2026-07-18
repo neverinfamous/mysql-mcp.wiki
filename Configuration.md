@@ -14,7 +14,7 @@
 
 ## 🔒 Secure Your Enterprise Environment
 
-Safeguard and streamline your enterprise deployments with our highly flexible configuration architecture. Confidently manage secrets via environment variables or .env files, and leverage the --config flag to inject comprehensive, easily maintainable JSON/YAML deployment settings.
+Secure and streamline enterprise deployments with our flexible configuration architecture. Confidently manage secrets via environment variables or .env files, and leverage the --config flag to inject comprehensive, easily maintainable JSON/YAML deployment settings.
 
 ## 🤖 Integrate AI Agents Seamlessly
 
@@ -130,7 +130,7 @@ docker run -p 3001:3001 \
 
 ---
 
-## 🚩 Command Infrastructure with Precision
+## 🚩 Command-Line Configuration
 
 | Option                    | Environment Variable    | Default | Description                                         |
 | ------------------------- | ----------------------- | ------- | --------------------------------------------------- |

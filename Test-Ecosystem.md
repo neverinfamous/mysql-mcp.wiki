@@ -9,7 +9,7 @@
 > **Value Proposition**
 > **Certify complex agent interactions within a secure, fully isolated integration ecosystem. Safely simulate high-scale deployments, rigorously validate security boundaries, and maintain comprehensive operational oversight—ensuring your AI workflows are thoroughly tested and production-ready before deployment.** [Read the full value proposition](Home)
 
-**This guide provides the blueprint to seamlessly deploy, manage, and troubleshoot a fully integrated, production-grade test ecosystem featuring InnoDB Cluster, MySQL Router, and ProxySQL. Empower your teams to rigorously validate AI agents in a safe, isolated environment, guaranteeing stability and performance before entering production.**
+**This guide provides the blueprint to seamlessly deploy, manage, and troubleshoot a fully integrated, production-grade test ecosystem featuring InnoDB Cluster, MySQL Router, and ProxySQL. Empower your teams to rigorously validate AI agents in a safe, isolated environment, validating stability and performance before entering production.**
 
 > [!NOTE]
 > **Note on Datadog:** This environment natively includes `datadog-unified`. It runs alongside Prometheus and Grafana. This enables comprehensive metrics observability and APM.
@@ -51,11 +51,11 @@ This test ecosystem includes the core database architecture alongside a comprehe
 │         │                 │                 │                                │
 │         └────────────┬────┴─────────────────┘                                │
 │                      ▼                                                       │
-│            ┌──────────────────┐           ┌──────────────┐  ┌──────────────┐ │
-│            │   MySQL Router   │           │   ProxySQL   │  │    Redis     │ │
-│            │ RW: 6446 RO: 6447, 6449 │           │ Admin: 6032  │  │  Port: 6379  │ │
-│            │ REST API: 8443   │           │ Data:  6033  │  │              │ │
-│            └──────────────────┴───────────┴──────────────┘  └──────────────┘ │
+│            ┌─────────────────────────┐    ┌──────────────┐  ┌──────────────┐ │
+│            │       MySQL Router      │    │   ProxySQL   │  │    Redis     │ │
+│            │ RW: 6446 RO: 6447, 6449 │    │ Admin: 6032  │  │  Port: 6379  │ │
+│            │     REST API: 8443      │    │ Data:  6033  │  │              │ │
+│            └─────────────────────────┴────┴──────────────┘  └──────────────┘ │
 │                                                                              │
 │            ┌──────────────────┐           ┌──────────────┐  ┌──────────────┐ │
 │            │    Prometheus    │           │   Grafana    │  │   Adminer    │ │

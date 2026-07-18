@@ -14,7 +14,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Scale your AI integrations confidently with our enterprise-grade HTTP transport. Engineered for cloud-native and remote deployments, it features seamless OAuth 2.0 / OIDC security, robust connection pooling, and multi-agent concurrency to effortlessly manage intensive workloads.**
+> **Scale your AI integrations confidently with our enterprise-grade HTTP transport. Engineered for cloud-native and remote deployments, it features OAuth 2.0 / OIDC security, robust connection pooling, and multi-agent concurrency to manage intensive workloads.**
 
 
 ---
@@ -40,7 +40,7 @@
 ## Get Started Quickly
 
 > [!IMPORTANT]
-> You must set `--allowed-io-roots` to explicitly authorize filesystem access for Code Mode across all transports. The server will fail to start without it. This ensures safe bounds for I/O operations.
+> You must set `--allowed-io-roots` to explicitly authorize filesystem access for Code Mode. It is strictly required for HTTP transport (will fail to start), but only emits a warning for `stdio` (filesystem tools will be blocked, but the server will start).
 
 ### Local Installation
 ```bash
@@ -264,7 +264,7 @@ MYSQL_DATABASE=production
 > [!NOTE]
 > The `--stateless` configuration lacks an environment variable equivalent. Standard `MYSQL_*` environment variables are natively parsed. Note that the `--mysql` CLI flag only overrides connection-specific variables (Host, Port, User, Password, DB), not all `MYSQL_*` variables.
 ---
-## Enforce Enterprise Security with OAuth
+## Secure Deployments with OAuth 2.0
 
 HTTP Transport supports OAuth 2.0 / OIDC authentication for enterprise deployments:
 ```bash

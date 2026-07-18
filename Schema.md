@@ -12,12 +12,12 @@
 
 ---
 
-## Guarantee Predictability with Strict Schema Enforcement
+## Schema Enforcement
 
-**Schema validation serves as your first line of defense. By rigorously verifying every input parameter at the boundary, the server ensures strong data integrity and ensures that autonomous workflows operate with high reliability.**
+**Schema validation verifies every input parameter at the boundary, ensuring strong data integrity and that autonomous workflows operate with high reliability.**
 
 
-## Fortify Workflows through Boundary Validation
+## Boundary Validation
 
 The server strictly enforces these schemas at the MCP boundary for secure integrations:
 

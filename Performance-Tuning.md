@@ -9,7 +9,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Maximize throughput and minimize latency across database interactions. Equip your agents with advanced connection pooling, V8-isolated Code Mode, and deep query diagnostics to effortlessly scale and support demanding multi-agent ecosystems.** [Read the full value proposition](Home).
+> **Maximize throughput and minimize latency across database interactions. Equip your agents with advanced connection pooling, V8-isolated Code Mode, and deep query diagnostics to effectively scale and support demanding multi-agent ecosystems.** [Read the full value proposition](Home).
 
 ---
 

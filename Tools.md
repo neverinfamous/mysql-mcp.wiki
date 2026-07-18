@@ -25,7 +25,7 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 
 ---
 
-## Drive Efficiency via High-Performance Core Operations (CLI Group: `--tool-filter core`)
+## Execute Foundational Core Operations (CLI Group: `--tool-filter core`)
 
 > Safely execute foundational data manipulation and schema queries. These feature built-in parameterization and rigorous security controls. The tools below are foundational examples rather than an exhaustive list.
 
@@ -35,14 +35,6 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 | `mysql_write_query`        | Execute INSERT/UPDATE/DELETE               |
 | `mysql_list_tables`        | List tables with metadata                  |
 | `mysql_describe_table`     | Get column definitions                     |
-| `mysql_create_table`       | CREATE TABLE with engine/charset           |
-| `mysql_drop_table`         | DROP TABLE with IF EXISTS                  |
-| `mysql_create_index`       | CREATE INDEX (BTREE, HASH, FULLTEXT)       |
-| `mysql_get_indexes`        | SHOW INDEX FROM table                      |
-| `mysql_enable_versioning`  | Enable OCC on a table                      |
-| `mysql_disable_versioning` | Disable OCC on a table                     |
-| `mysql_check_version`      | Get current _version of a row              |
-| `mysql_conditional_update` | Update row conditionally based on version  |
 
 
 
@@ -56,19 +48,6 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 | `mysql_json_set`           | Insert/update data in JSON documents       |
 | `mysql_json_insert`        | Insert data into JSON documents            |
 | `mysql_json_replace`       | Replace values in JSON documents           |
-| `mysql_json_remove`        | Remove data from JSON documents            |
-| `mysql_json_contains`      | Check if JSON document contains data       |
-| `mysql_json_keys`          | Return keys from JSON documents            |
-| `mysql_json_array_append`  | Append values to JSON array                |
-| `mysql_json_get`           | Get value from JSON document               |
-| `mysql_json_update`        | Update JSON document                       |
-| `mysql_json_search`        | Search for values within JSON document     |
-| `mysql_json_validate`      | Validate JSON document against schema      |
-| `mysql_json_merge`         | Merge multiple JSON documents              |
-| `mysql_json_diff`          | Compare two JSON documents                 |
-| `mysql_json_normalize`     | Normalize JSON document                    |
-| `mysql_json_stats`         | Get statistics about JSON document         |
-| `mysql_json_index_suggest` | Suggest indexes for JSON document          |
 
 ---
 
@@ -81,9 +60,6 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 | `mysql_regexp_match`       | Perform regular expression pattern matches |
 | `mysql_like_search`        | Perform LIKE pattern matching              |
 | `mysql_soundex`            | Perform SOUNDEX string phonetic matching   |
-| `mysql_substring`          | Extract substrings                         |
-| `mysql_concat`             | Concatenate strings                        |
-| `mysql_collation_convert`  | Convert string collation                   |
 
 ---
 

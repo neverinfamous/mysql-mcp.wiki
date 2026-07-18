@@ -10,9 +10,9 @@
 > **Value Proposition**
 > **Equip AI agents with direct access to database telemetry to support autonomous diagnostics. Agents can evaluate performance metrics and respond to structural changes programmatically.** [Read the full value proposition](Home).
 
-## Empower Agents with Real-Time Diagnostics
+## Empower Agents with Timely Diagnostics
 
-**MCP clients instantly and securely access critical database resources. Within enterprise IDE environments like Claude Desktop or Cursor, agents can seamlessly reference live telemetry without breaking workflow context, unlocking immediate and actionable insights:**
+**MCP clients securely access critical database resources. Within enterprise IDE environments like Claude Desktop or Cursor, agents can seamlessly reference live telemetry without breaking workflow context, unlocking actionable insights:**
 
 ```
 Show me the database health status
@@ -30,12 +30,12 @@ Show me any locking issues
 
 ---
 
-## React Instantly via Event-Driven Subscriptions
+## React via Event-Driven Subscriptions
 
-The server integrates natively with the core MCP `resources/subscribe` protocol. Agents receive highly reliable, timely push notifications. These cover critical schema mutations and state changes.
+The server integrates natively with the core MCP `resources/subscribe` protocol. Agents receive timely push notifications. These cover critical schema mutations and state changes.
 
 **Prominent Subscribable URIs:**
-- `mysql://schema`: Real-time awareness of any DDL change across the database.
+- `mysql://schema`: Awareness of any DDL change across the database.
 - `mysql://health`: Periodic, high-fidelity health status updates.
 
 > [!TIP]
@@ -53,7 +53,7 @@ The server integrates natively with the core MCP `resources/subscribe` protocol.
 
 ## Reference Enterprise Resource Metrics
 
-The server securely exposes detailed telemetry through standard MCP resources. Query the native MCP protocol to instantly discover all available resources.
+The server securely exposes detailed telemetry through standard MCP resources. Query the native MCP protocol to discover all available resources.
 
 **Prominent Categories:**
 - **Database & Schema**: Overview of structures and tables (e.g., `mysql://schema`, `mysql://tables`).

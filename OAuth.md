@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Safeguard your database ecosystem with fine-grained access controls. Our enterprise OAuth integration enforces a zero-trust architecture, leveraging scope-based permissions to establish impenetrable security boundaries for autonomous AI agents.** [Read the full value proposition](Home)
+> **Safeguard your database ecosystem with fine-grained access controls. Our enterprise OAuth integration enforces a zero-trust architecture, leveraging scope-based permissions to establish strict security boundaries for autonomous AI agents.** [Read the full value proposition](Home)
 
 ---
 ## Configure Authentication
@@ -16,7 +16,7 @@
 > [!IMPORTANT]
 > OAuth validation requires the HTTP transport to process bearer tokens. The default `stdio` transport does not support OAuth.
 
-Streamline your secure deployments and enforce strict access boundaries. Enable enterprise OAuth effortlessly via standard CLI arguments:
+Streamline your secure deployments and enforce strict access boundaries. Enable enterprise OAuth via standard CLI arguments:
 
 ```bash
 npx -y @neverinfamous/mysql-mcp --mysql mysql://user:password@localhost:3306/database \

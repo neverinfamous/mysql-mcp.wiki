@@ -8,18 +8,18 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Accelerate workflows with our comprehensive library of context-aware automation prompts. Minimize boilerplate, preserve token budgets, and empower your AI agents to intuitively orchestrate complex database operations.** [Read the full value proposition](Home).
+> **Accelerate workflows with our context-aware automation prompts. Minimize boilerplate, preserve token budgets, and empower your AI agents to intuitively orchestrate complex database operations.** [Read the full value proposition](Home).
 
 ---
 
-## Automating Enterprise Workflows
+## Automating Workflows
 
-The server provides a comprehensive library of context-aware prompts designed for context window efficiency. These prompts initialize complex tasks and streamline autonomous workflows, minimizing boilerplate code and preserving token budgets. Query the server via the MCP protocol for the current list of prompts. Note that the `mysql_tool_index` prompt lists only available tools. It does not list resources or prompts.
+The server provides context-aware prompts designed for context window efficiency. These prompts initialize complex tasks and streamline autonomous workflows, minimizing boilerplate code and preserving token budgets. Query the server via the MCP protocol for the current list of prompts. Note that the `mysql_tool_index` prompt lists only available tools. It does not list resources or prompts.
 
 ### Explore Prominent Categories
 
 - **Core Workflows**: Essential automation (e.g., `mysql_query_builder`, `mysql_schema_design`, `mysql_quick_query`, `mysql_quick_schema`).
-- **Health & Ops**: Proactive diagnostics (e.g., `mysql_database_health_check`, `mysql_sys_schema_guide`, `mysql_mcp_heal` (note: this is a prompt, distinguishing it from tools), `mysql_performance_analysis`).
+- **Health & Ops**: Proactive diagnostics (e.g., `mysql_database_health_check`, `mysql_sys_schema_guide`, `mysql_performance_analysis`).
 - **Migrations**: Database migrations (e.g., `mysql_migration`).
 - **Setup Guides**: Expert configurations (e.g., `mysql_setup_replication`, `mysql_setup_proxysql`).
 
@@ -55,7 +55,7 @@ Comprehensive health assessment workflow:
 
 ### `mysql_backup_strategy`
 
-Enterprise backup planning:
+Backup planning:
 - RPO/RTO requirements analysis
 - Choosing backup method (mysqldump, MySQL Shell, XtraBackup)
 - Point-in-time recovery setup

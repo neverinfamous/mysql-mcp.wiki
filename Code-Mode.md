@@ -12,7 +12,7 @@
 ---
 ## Comprehensive API Access
 
-Revolutionize performance by combining sequential API round-trips into a single, unified server-side execution context. By localizing advanced conditional logic and data aggregation within a secure, high-performance sandbox, Code Mode drastically cuts network latency and supercharges AI autonomy.
+Enhance performance by combining sequential API round-trips into a single, unified server-side execution context. By localizing advanced conditional logic and data aggregation within a secure, high-performance sandbox, Code Mode drastically cuts network latency and supercharges AI autonomy.
 ---
 
 ## ⚡ Minimize Network Latency
@@ -148,7 +148,7 @@ You can run with only Code Mode enabled. This single tool provides access to an 
   }
 }
 ```
-This streamlines the interface by exposing exclusively the mysql_execute_code capability. Agents seamlessly write JavaScript against our strictly typed mysql.* SDK... delivering exactly the required data with unparalleled efficiency in a single execution.
+This streamlines the interface by exposing exclusively the mysql_execute_code capability. Agents seamlessly write JavaScript against our strictly typed mysql.* SDK... delivering exactly the required data in a single execution.
 ---
 ## Explore Related Topics
 

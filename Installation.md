@@ -58,7 +58,7 @@ docker run -i --rm \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
-  writenotenow/mysql-mcp:latest \
+  writenotenow/mysql-mcp:<version> \
   --transport stdio
 ```
 

@@ -10,8 +10,8 @@
 > **Engineered for enterprise scale, this architecture delivers reliable, high-performance data operations with integrated telemetry, intelligent rate limiting, and zero-trust security boundaries to ensure stable and secure deployments.**
 
 ## 🏢 Core System Capabilities
-- **Enterprise-Grade Database Operations:** Seamlessly execute fundamental CRUD tasks and advanced system health monitoring, ensuring strict reliability while optimizing AI token consumption.
-- **Contextual Tool Filtering:** Precision-tailor operational capabilities to your unique workflows, empowering AI agents with laser-focused execution contexts.
+- **Enterprise-Grade Database Operations:** Execute fundamental CRUD tasks and advanced system health monitoring, ensuring strict reliability while optimizing AI token consumption.
+- **Contextual Tool Filtering:** Precision-tailor operational capabilities to your unique workflows, providing AI agents with focused execution contexts.
 - **Observability Resources and AI-Powered Prompts:** Accelerate agent workflows with deep diagnostic insights.
 
 ## Scale Infrastructure for High-Demand Environments

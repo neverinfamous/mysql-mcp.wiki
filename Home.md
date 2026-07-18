@@ -7,7 +7,7 @@ _Production-Ready MySQL MCP Server with OAuth 2.0 / OIDC, Extensive Specialized 
 ---
 
 > **Value Proposition**
-> **Accelerate autonomous AI operations with our production-ready MySQL MCP server. Leverage isolated Code Mode execution for safe scripting, enforce strict schema boundaries, and deploy with confidence using native OAuth 2.0 / OIDC authentication. Designed for enterprise resilience and high-concurrency workloads.**
+> **Accelerate autonomous AI operations with a production-ready MySQL MCP server. Leverage isolated Code Mode execution for safe scripting, enforce strict schema boundaries, and deploy with confidence using native OAuth 2.0 / OIDC authentication. Designed for enterprise resilience and high-concurrency workloads.**
 
 ## Streamline Database Operations with Context-Aware AI
 
@@ -49,7 +49,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 
 - **Extensive Specialized Tool Library** across categories (including Code Mode)
 - **Ecosystem Integrations** for MySQL Router, ProxySQL, and MySQL Shell
-- **Deterministic Error Handling** — All system errors are rigorously managed. We return enriched, actionable ErrorResponse payloads. This guarantees resilient execution.
+- **Deterministic Error Handling** — All system errors are rigorously managed. Returns enriched, actionable ErrorResponse payloads. This ensures resilient execution.
 - **Adaptive Instruction Architecture** — The system intelligently loads targeted help content based on the active toolset. This preserves valuable token bandwidth.
 - **Resource Subscriptions** — Native MCP subscriptions deliver real-time schema and status update notifications.
 - **Progress Tracking** — The system emits real-time progress notifications for long-running administrative operations.

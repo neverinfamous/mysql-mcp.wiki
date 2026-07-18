@@ -1,4 +1,4 @@
-# ProxySQL: Autonomous Traffic Orchestration
+# ProxySQL: Traffic Orchestration
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -22,7 +22,7 @@
 
 ## Browse ProxySQL Tools
 
-The server provides a comprehensive suite of tools engineered for advanced ProxySQL management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete, dynamic list of ProxySQL tools.
+The server provides a suite of tools engineered for advanced ProxySQL management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete, dynamic list of ProxySQL tools.
 
 **Prominent Examples:**
 - `proxysql_status`: Get ProxySQL version, uptime, and runtime stats.
@@ -38,7 +38,7 @@ The server provides a comprehensive suite of tools engineered for advanced Proxy
 
 ### Configure the Default Admin Interface
 
-Integrate and manage your database routing layer. ProxySQL's native administrative interface allows AI agents to optimize connection pools and query routing with consistent reliability. Establish a connection using:
+Integrate and manage your database routing layer. ProxySQL's native administrative interface allows AI agents to optimize connection pools and query routing. Establish a connection using:
 
 ```bash
 mysql -h127.0.0.1 -P6032 -uadmin -padmin
@@ -100,7 +100,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 ---
 
-## Enforce Operational Security
+## Isolate Administrative Tools
 
 Isolate administrative capabilities to securely streamline the agent's context window and ensure strictly bounded workflows:
 

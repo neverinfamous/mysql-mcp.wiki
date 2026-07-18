@@ -62,8 +62,8 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 ---
 ## Configure Your Environment
 
-| Configuration | CLI Flag | Environment Variable | Default | Description |
-|---------------|----------|----------------------|---------|-------------|
+| Variable | Default | Description |
+|----------|---------|-------------|
 | `MYSQLSH_PATH` | `mysqlsh` | Path to MySQL Shell binary |
 | `MYSQLSH_WORK_DIR` | Current directory | Working directory for dump/load operations |
 | `MYSQLSH_TIMEOUT` | `300000` | Command timeout in milliseconds (5 min) |
