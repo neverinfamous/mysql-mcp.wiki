@@ -9,7 +9,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Accelerate AI prototyping and validate operational safety. The MCP Inspector provides an isolated environment to visually audit tool boundaries, debug complex workflows, and verify agent performance prior to production rollout.**
+> **Accelerate AI prototyping and validate operational safety. The MCP Inspector provides an isolated environment to visually audit tool boundaries, debug complex workflows, and verify agent performance prior to production rollout.** [Read the full value proposition](Home)
 
 ---
 ## Accelerate Enterprise Validation Workflows
@@ -17,7 +17,7 @@
 # Launch Inspector
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
-  --allowed-io-roots /data \
+  --allowed-io-roots "C:/temp,/tmp" \
   --mysql mysql://user:password@localhost:3306/database
 ```
 Open **http://localhost:5173** in your browser.
@@ -60,14 +60,14 @@ Test with specific tool subsets (e.g., starter or dba-monitor):
 # Example: Test with starter tools only
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
-  --allowed-io-roots /data \
+  --allowed-io-roots "C:/temp,/tmp" \
   --mysql mysql://user:password@localhost:3306/database \
   --tool-filter "starter"
 
 # Example: Test with DBA Monitoring tools
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
-  --allowed-io-roots /data \
+  --allowed-io-roots "C:/temp,/tmp" \
   --mysql mysql://user:password@localhost:3306/database \
   --tool-filter "dba-monitor"
 ```
@@ -81,7 +81,7 @@ The Inspector UI provides buttons to export your server configuration:
 
 This makes configuring clients like Cursor or Claude Desktop easy.
 ---
-## Deploy with Docker
+## Seamlessly Deploy with Docker
 
 ```bash
 # Start Inspector in Docker
@@ -89,13 +89,11 @@ docker run --rm -p 5173:5173 ghcr.io/modelcontextprotocol/inspector:<version>
 # Then configure it to connect to your mysql-mcp instance
 ```
 
-
-
 > [!TIP]
 > Connect to the `/sse` endpoint instead of `/mcp` when manually testing SSE Transport endpoints. The Inspector manages session negotiation automatically.
 
 ---
-### Build from Source (Advanced)
+### Accelerate Source Builds (Advanced)
 
 If you are developing the server locally, run the inspector directly against your build:
 ```bash
@@ -103,7 +101,7 @@ cd /path/to/mysql-mcp
 pnpm run build
 npx -y @modelcontextprotocol/inspector node dist/cli.js \
   --transport stdio \
-  --allowed-io-roots /data \
+  --allowed-io-roots "C:/temp,/tmp" \
   --mysql mysql://user:password@localhost:3306/database
 ```
 

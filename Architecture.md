@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Engineered for enterprise scale, this architecture delivers reliable, high-performance data operations with integrated telemetry, intelligent rate limiting, and zero-trust security boundaries to ensure stable and secure deployments.**
+> **Engineered for enterprise scale, this architecture delivers reliable, high-performance data operations with integrated telemetry, intelligent rate limiting, and zero-trust security boundaries to ensure stable, secure, and future-proof deployments that empower autonomous AI workflows.**
 
 ## 🏢 Core System Capabilities
 - **Enterprise-Grade Database Operations:** Execute fundamental CRUD tasks and advanced system health monitoring, ensuring strict reliability while optimizing AI token consumption.
@@ -16,7 +16,7 @@
 
 ## Scale Infrastructure for High-Demand Environments
 - **Code Mode (`mysql_execute_code`):** Securely execute complex data manipulations within a native V8 isolate directly on the MCP server. This minimizes network round trips, reducing latency and operational costs. It features configurable payload thresholds and Redis-backed rate limiting with in-memory fallbacks.
-- **Supported Transports:** Switch smoothly between standard `stdio` and `http` transports per the MCP spec. Both `/mcp` and `/sse` endpoints are served concurrently on the HTTP transport.
+- **Supported Transports:** Switch smoothly between standard `stdio` and `http` transports per the MCP spec. Note that the SSE standard uses `/messages` and `/sse` for event streaming, whereas `/mcp` serves as a unified HTTP endpoint for standard POST requests.
 - **Observability & Telemetry:** Native Prometheus `/metrics` export on the HTTP transport, enabling pre-configured Grafana dashboards.
 - **Authentication:** Secure deployments with Simple Bearer Tokens, or utilize OAuth 2.0 / OIDC authentication integrated with standard Identity Providers.
 

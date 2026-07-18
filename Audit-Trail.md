@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Automate compliance workflows and enforce strict data governance with comprehensive audit tracking. Capture pre-mutation snapshots to ensure comprehensive visibility into agent actions, seamlessly bridging AI autonomy with rigorous organizational security requirements.**
+> **Automate compliance workflows and enforce strict data governance with end-to-end visibility audit tracking. Capture pre-mutation snapshots to ensure end-to-end visibility into agent actions, seamlessly bridging AI autonomy with rigorous organizational security requirements.**
 
 ## ⚙️ Automate Compliance & Governance
 
@@ -24,6 +24,9 @@ Configure by passing the following flags during server initialization:
 - `--audit-backup-max-size`: Maximum table size in bytes for data capture.
 
 See the [Configuration](Configuration) guide for all audit options, including size limits and the redaction toggle.
+
+> [!NOTE]
+> V8 isolate internal data mutations (Code Mode) are not captured by the audit log; only database queries executed from the isolate are logged.
 
 - **[Resources](Resources)** — `mysql://audit` resource details
 - **[Code Mode](Code-Mode)** — Native V8 isolate

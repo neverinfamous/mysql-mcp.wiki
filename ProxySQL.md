@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Unlock advanced traffic orchestration. Integrating ProxySQL empowers your AI agents to dynamically manage connection pools, optimize query routing, and gain real-time insights into your database's routing layer.** [Read the full value proposition](Home).
+> **Master advanced traffic orchestration. Integrating ProxySQL empowers your AI agents to dynamically optimize connection pools, seamlessly orchestrate query routing, and unlock unprecedented real-time insights into your database's critical routing layer.** [Read the full value proposition](Home).
 
 ---
 
@@ -22,7 +22,7 @@
 
 ## Browse ProxySQL Tools
 
-The server provides a suite of tools for ProxySQL management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the dynamic list of ProxySQL tools.
+The server provides a suite of tools for ProxySQL management. Leverage the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the dynamic list of ProxySQL tools.
 
 **Prominent Examples:**
 - `proxysql_status`: Get ProxySQL version, uptime, and runtime stats.
@@ -117,7 +117,7 @@ Isolate administrative capabilities to streamline the agent's context window and
 }
 ```
 
-This exposes only the ProxySQL tools.
+This exposes only the ProxySQL tools, explicitly preserving access to standalone tools like `proxysql_status` within the filtered context.
 
 ---
 

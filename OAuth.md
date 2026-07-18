@@ -6,6 +6,7 @@
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
 > **Secure your database ecosystem with fine-grained access controls. Our OAuth integration supports a zero-trust architecture, leveraging scope-based permissions to establish clear security boundaries for autonomous AI agents.** [Read the full value proposition](Home)
@@ -23,7 +24,7 @@ npx -y @neverinfamous/mysql-mcp --mysql mysql://user:password@localhost:3306/dat
           --transport http \
           --port 3000 \
           --server-host 0.0.0.0 \
-          --allowed-io-roots "C:/temp,/tmp" \
+          --allowed-io-roots "/data,C:/temp" \
           --oauth-enabled \
           --oauth-issuer http://localhost:8081/realms/mysql-mcp \
           --oauth-audience mysql-mcp-client
@@ -44,7 +45,7 @@ export MYSQL_USER=user
 export MYSQL_PASSWORD=password
 export MYSQL_DATABASE=database
 
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "C:/temp,/tmp"
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "/data,C:/temp"
 ```
 
 > **Note:** The `--mysql <uri>` argument is supported in addition to environment variables.
@@ -91,6 +92,9 @@ Fine-grained access with pattern scopes:
 ### Verify Prerequisites
 
 Download Keycloak from [keycloak.org](https://www.keycloak.org/downloads) and extract it.
+
+> [!NOTE]
+> Windows users should use `.bat` scripts (e.g., `kc.bat`, `kcadm.bat`) instead of `.sh` and `set` or `$env:` instead of `export` for environment variable configuration.
 
 ### 1. Start Keycloak
 

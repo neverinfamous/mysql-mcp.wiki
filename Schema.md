@@ -12,9 +12,9 @@
 
 ---
 
-## Schema Enforcement
+## Tool Input Validation Schemas
 
-**Schema validation verifies every input parameter at the boundary, ensuring strong data integrity and that autonomous workflows operate with high reliability.**
+**Tool input validation verifies every input parameter at the boundary, ensuring strong data integrity and that autonomous workflows operate with high reliability.**
 
 
 ## Boundary Validation
@@ -22,15 +22,18 @@
 The server strictly enforces these schemas at the MCP boundary for secure integrations:
 
 1. **Strict Error Responses**: Failing tools return a structured `MySQLMcpError` object. This empowers autonomous workflows to recover gracefully from failures.
-2. **Deterministic Table Queries**: Table queries return a `TABLE_NOT_FOUND` error object for missing tables. This enables graceful fallback handling in AI workflows.
+2. **Deterministic Table Queries**: Table queries return a structured `TABLE_NOT_FOUND` error object with a descriptive message and error code for missing tables. This enables graceful fallback handling in AI workflows.
 3. **Safe Parsing & Interoperability**: Tools use industry-standard validation libraries for deterministic safe parsing. This maximizes agent stability and resilience by supporting graceful type coercion while preserving robust JSON Schema compatibility.
-4. **Static Schemas**: Developers must define all schemas statically as constants at the module level.
-5. **Resilient Environment Validation**: The server validates environment variables at startup. This catches misconfigurations before reaching production.
-6. **Distributed Rate Limiting**: The server strictly limits MCP tool invocations and Code Mode executions. It uses Redis synchronization and in-memory fallbacks.
+4. **Static Parameter Schemas**: Developers must define all parameter schemas statically as constants at the module level.
+
+## Operational Safeguards
+
+1. **Resilient Environment Validation**: The server validates environment variables at startup. This catches misconfigurations before reaching production.
+2. **Distributed Rate Limiting**: The server strictly limits MCP tool invocations and Code Mode executions. It uses Redis synchronization and in-memory fallbacks.
 
 ## Enable Seamless, Type-Safe Integrations
 
-See the repository source for schema definitions. Use Standard Schema-compliant validation methods (such as `schema['~standard'].validate()`, or Zod's `.safeParse()`). This handles validation errors gracefully without exceptions, ensuring deterministic behavior and resilience.
+See the repository source for schema definitions. Use Standard Schema-compliant validation methods (such as `schema['~standard'].validate()`, or standard safe parsing patterns). This handles validation errors gracefully without exceptions, ensuring deterministic behavior and resilience.
 
 For runtime schema introspection, see the [Code Mode](Code-Mode) documentation. It lets you discover API parameters programmatically using the `.help()` introspection method.
 

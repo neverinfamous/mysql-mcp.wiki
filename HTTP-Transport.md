@@ -29,6 +29,7 @@
 - Enforcing strict enterprise security via native OAuth 2.0 / OIDC
 - Running the server as a standalone network service
 - Serverless/stateless deployments (`--stateless`)
+- Horizontally scalable, stateless execution
 
 **Use stdio Transport (default) when:**
 - Running locally with Claude Desktop or Cursor IDE
@@ -45,13 +46,13 @@
 ### Local Installation
 ```bash
 # Local installation
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 ### Docker
 
 ```bash
 # Run with port mapping (include Redis and rate limiting env vars for production/enterprise)
-docker run -p 3001:3001 \
+docker run -p 3000:3000 \
   -e MYSQL_HOST=host.docker.internal \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
@@ -62,16 +63,16 @@ docker run -p 3001:3001 \
   writenotenow/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
-  --port 3001 \
+  --port 3000 \
   --allowed-io-roots /data
 ```
 ### With Simple Bearer Auth
 ```bash
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --auth-token my-secret --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots /data --auth-token my-secret --mysql mysql://user:password@localhost:3306/database
 ```
 ### Stateless Mode
 ```bash
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --stateless --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --stateless --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 
 ---
@@ -102,14 +103,14 @@ The `Mcp-Session-Id` header manages sessions. The server returns a session ID du
 
 **Example — Initialize a session:**
 ```bash
-curl -X POST http://localhost:3001/mcp \
+curl -X POST http://localhost:3000/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"my-client","version":"<client-version>"}}}'
 ```
 **Example — List tools (with session):**
 ```bash
-curl -X POST http://localhost:3001/mcp \
+curl -X POST http://localhost:3000/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -H "Mcp-Session-Id: <session-id-from-initialize>" \
@@ -131,9 +132,9 @@ The legacy protocol supports older MCP clients:
 **Example:**
 ```bash
 # Establish SSE connection (will stream events)
-curl -N http://localhost:3001/sse
+curl -N http://localhost:3000/sse
 # Send a message (in another terminal, using the sessionId from the SSE stream)
-curl -X POST "http://localhost:3001/messages?sessionId=<id>" \
+curl -X POST "http://localhost:3000/messages?sessionId=<id>" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"my-client","version":"<client-version>"}}}'
 ```
@@ -201,7 +202,7 @@ The default maximum body size is 1MB. Configure this via the `MCP_MAX_BODY_SIZE`
 For production deployments, use a structured `.env` file following fleet groupings:
 ```bash
 # Server
-MYSQLMCP_PORT=3001
+MYSQLMCP_PORT=3000
 MCP_HOST=0.0.0.0
 TRUST_PROXY=false
 REDIS_URL=redis://localhost:6379
@@ -223,7 +224,7 @@ MYSQL_DATABASE=production
 | Argument | Environment Variable | Default | Description |
 |----------|----------------------|---------|-------------|
 | `--transport`, `-t` | `-` | `stdio` | Transport type (`stdio`, `http`, or `sse`) |
-| `--port`, `-p` | `MYSQLMCP_PORT`, `PORT` | `3001` | HTTP server port |
+| `--port`, `-p` | `MYSQLMCP_PORT`, `PORT` | `3000` | HTTP server port |
 | `--server-host` | `MCP_HOST` | `localhost` | Host to bind HTTP transport to (Alias: HOST) |
 | `--mysql`, `-m` | `-` | `-` | MySQL connection string |
 | `--auth-token` | `MCP_AUTH_TOKEN` | `-` | Simple bearer token for HTTP auth |
@@ -270,7 +271,7 @@ HTTP Transport supports OAuth 2.0 / OIDC authentication for enterprise deploymen
 ```bash
 npx -y @neverinfamous/mysql-mcp \
   --transport http \
-  --port 3001 \
+  --port 3000 \
   --allowed-io-roots /data \
   --mysql mysql://user:password@localhost:3306/database \
   --oauth-enabled \
@@ -286,13 +287,13 @@ See the [OAuth](OAuth) page for complete setup instructions.
 Test your HTTP server with MCP Inspector:
 ```bash
 # Start the server
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --mysql mysql://...
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots /data --mysql mysql://...
 # In another terminal, connect Inspector
-npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
+npx -y @modelcontextprotocol/inspector http://localhost:3000/sse
 ```
 ### Health Check
 ```bash
-curl http://localhost:3001/health
+curl http://localhost:3000/health
 # {"status":"healthy","timestamp":"<ISO-8601-Timestamp>"}
 ```
 
@@ -304,7 +305,7 @@ curl http://localhost:3001/health
 # Run container with port mapping
 docker run -d \
   --name mysql-mcp-server \
-  -p 3001:3001 \
+  -p 3000:3000 \
   -e MYSQL_HOST=host.docker.internal \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
@@ -316,7 +317,7 @@ docker run -d \
   writenotenow/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
-  --port 3001 \
+  --port 3000 \
   --allowed-io-roots /data
 ```
 ### Docker Compose
@@ -329,14 +330,14 @@ services:
   mysql-mcp:
     image: writenotenow/mysql-mcp:latest
     ports:
-      - "3001:3001"
+      - "3000:3000"
     command:
       - --transport
       - http
       - --server-host
       - "0.0.0.0"
       - --port
-      - "3001"
+      - "3000"
       - --allowed-io-roots
       - /data
       - --mysql
@@ -350,7 +351,7 @@ services:
       - mysql
       - redis
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -378,7 +379,7 @@ volumes:
 ### AWS ECS / Fargate
 
 1. Push Docker image to ECR
-2. Create ECS task definition with port 3001 exposed
+2. Create ECS task definition with port 3000 exposed
 3. Configure ALB to route traffic to the container
 4. Set environment variables for MySQL connection
 
@@ -390,9 +391,9 @@ gcloud builds submit --tag gcr.io/PROJECT_ID/mysql-mcp
 # Deploy to Cloud Run
 gcloud run deploy mysql-mcp \
   --image gcr.io/PROJECT_ID/mysql-mcp \
-  --port 3001 \
+  --port 3000 \
   --set-env-vars MYSQL_HOST=...,MYSQL_USER=...,MYSQL_PASSWORD=... \
-  --args="--transport","http","--server-host","0.0.0.0","--port","3001","--allowed-io-roots","/data","--stateless"
+  --args="--transport","http","--server-host","0.0.0.0","--port","3000","--allowed-io-roots","/data","--stateless"
 ```
 ### Azure Container Instances
 ```bash
@@ -400,12 +401,12 @@ az container create \
   --resource-group myResourceGroup \
   --name mysql-mcp \
   --image writenotenow/mysql-mcp:latest \
-  --ports 3001 \
+  --ports 3000 \
   --environment-variables \
     MYSQL_HOST=... \
     MYSQL_USER=... \
     MYSQL_PASSWORD=... \
-  --command-line "node dist/cli.js --transport http --server-host 0.0.0.0 --port 3001 --allowed-io-roots /data --stateless"
+  --command-line "node dist/cli.js --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots /data --stateless"
 ```
 
 ---
@@ -416,10 +417,10 @@ az container create \
 **Problem:** Client cannot connect to the server
 
 **Solutions:**
-- Verify server is running: `curl http://localhost:3001/health`
-- Check firewall rules allow port 3001
+- Verify server is running: `curl http://localhost:3000/health`
+- Check firewall rules allow port 3000
 - Ensure `--server-host 0.0.0.0` if connecting from another machine
-- Check Docker port mapping: `-p 3001:3001`
+- Check Docker port mapping: `-p 3000:3000`
 
 ### 406 Not Acceptable (Streamable HTTP)
 

@@ -9,13 +9,13 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Improve throughput and reduce latency across database interactions. Provide your agents with connection pooling, V8-isolated Code Mode, and query diagnostics to scale and support multi-agent ecosystems.** [Read the full value proposition](Home).
+> **Supercharge throughput and minimize latency across all database interactions. Empower your AI agents with enterprise-grade connection pooling, secure sandboxed execution, and comprehensive query diagnostics to seamlessly scale your multi-agent ecosystems.** [Read the full value proposition](Home).
 
 ---
 
 ## Optimizing Connection Pooling
 
-Fine-tune the underlying `mysql2` connection pool configuration. This is a key setting. It directly dictates the ceiling of concurrent tool execution. It impacts overall agent responsiveness.
+Fine-tune the underlying connection pool configuration. This is a key setting. It directly dictates the ceiling of concurrent tool execution. It impacts overall agent responsiveness.
 
 ### Key Parameters
 
@@ -60,7 +60,7 @@ npx -y @neverinfamous/mysql-mcp --tool-filter "starter"
 
 ## Drive Token and Execution Efficiency
 
-Code Mode (`mysql_execute_code`) optimizes agent operations, reducing token overhead by batching complex data pipelines.
+Code Mode (`mysql_execute_code`) dramatically accelerates agent operations, slashing token overhead by intelligently batching complex data pipelines.
 
 ### Decide When to Use Individual Tools
 
@@ -71,29 +71,20 @@ Code Mode (`mysql_execute_code`) optimizes agent operations, reducing token over
 ### Decide When to Use Code Mode
 
 - **Multi-step data pipelines:** Query tables and process results in JavaScript.
-- **Maximize Token and Execution Efficiency:** Batching complex data pipelines reduces token usage, minimizes network latency of multi-step reasoning loops, and returns only the final answer from a V8 isolate.
+- **Maximize Token and Execution Efficiency:** Batching complex data pipelines reduces token usage, minimizes network latency of multi-step reasoning loops, and returns only the final answer from the sandboxed environment.
 
 > *Rule of Thumb: Use Code Mode if a question requires more than two sequential queries.*
 
 ## Diagnosing Performance Bottlenecks
 
-Diagnose slow queries and optimize execution plans using standard queries (e.g., `mysql_read_query`) or standalone tools. These diagnostic operations are exposed as dedicated tools.
+Diagnose slow queries and optimize execution plans using comprehensive diagnostic prompts rather than standalone tools. These prompts intelligently guide the analysis process.
 
-| Tool | Purpose |
-| --- | --- |
-| `mysql_explain` | Analyze query execution plans (EXPLAIN) |
-| `mysql_explain_analyze` | Analyze query execution plans (EXPLAIN ANALYZE) |
-| `mysql_slow_queries` | Identify and analyze slow queries from the performance schema |
-| `mysql_index_usage` | Analyze index usage statistics to find unused or inefficient indexes |
-| `mysql_table_stats` | Retrieve detailed table statistics and access patterns |
-| `mysql_buffer_pool_stats` | Monitor InnoDB buffer pool hit rates and memory usage |
+- `mysql_performance_analysis`: A comprehensive diagnostic prompt to guide analysis of query execution and performance metrics.
+- Other specialized prompts are dynamically available to analyze index usage and table statistics.
 
 ### Follow the Workflow
 
-1. **Identify slow queries** via the `mysql_slow_queries` tool.
-2. **Analyze the plan** with the `mysql_explain_analyze` tool for actual execution metrics.
-3. **Check for index usage** with `mysql_index_usage` and `mysql_table_stats`.
-4. **Verify improvements** by re-running `mysql_explain` after adding indexes.
+Leverage the diagnostic prompts to systematically identify slow queries, analyze query execution plans, check index statistics, and verify optimization improvements.
 
 ## InnoDB Tuning
 
@@ -124,7 +115,7 @@ Our benchmarks confirm sub-millisecond overhead on critical paths:
 | Tool dispatch | High-throughput O(1) hash resolution | O(1) hash-based tool resolution |
 | Schema validation | Sub-millisecond validation | Depends on schema complexity |
 | Token estimation | Sub-millisecond estimation | Content-type-aware |
-| Code Mode sandbox init | Optimized cold start | isolated-vm cold start |
+| Code Mode sandbox init | Optimized cold start | sandbox cold start |
 | Logger | High-throughput | Zero work when below `LOG_LEVEL` |
 
 Clone the source repository and run `pnpm run bench` locally for full results on your hardware.

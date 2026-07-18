@@ -11,10 +11,10 @@
 
 ## 1. 🛜 Connection Pooling
 
-- **Connection lifecycle:** `mysql2` keeps idle connections alive. There is no idle timeout in the pool. Connections persist until the server process exits or MySQL closes them via `wait_timeout`.
+- **Connection lifecycle:** The database driver keeps idle connections alive. There is no idle timeout in the pool. Connections persist until the server process exits or MySQL closes them via `wait_timeout`.
 
 > [!TIP]
-> Set `--pool-size` based on concurrent AI tool calls. The default size of 10 is fully configurable for your single-agent or multi-agent setup.
+> Set `--pool-size` based on concurrent AI tool calls. The pool size is fully configurable for your single-agent or multi-agent setup.
 
 ## 2. ⚡ Schema Caching
 

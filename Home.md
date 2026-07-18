@@ -47,30 +47,39 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 
 ## Core Capabilities
 
-- **Extensive Specialized Tool Library** across categories (including Code Mode)
-- **Ecosystem Integrations** for MySQL Router, ProxySQL, and MySQL Shell
-- **Deterministic Error Handling** — All system errors are rigorously managed. Returns enriched, actionable ErrorResponse payloads. This ensures resilient execution.
+### Performance & Optimization
+- **Token-Optimized Payloads** — Tools with large responses offer `summary`, `limit`, and `compact` flags. These flags significantly reduce token usage.
 - **Adaptive Instruction Architecture** — The system intelligently loads targeted help content based on the active toolset. This preserves valuable token bandwidth.
+- **Connection Pooling** via mysql2
+
+### Security & Reliability
+- **OAuth 2.0 / OIDC** standard authentication support
+- **Advanced Encryption** (TLS/SSL, masking, compliance tools)
+- **Deterministic Error Handling** — All system errors are rigorously managed. Returns enriched, actionable ErrorResponse payloads. This ensures resilient execution.
+- **Distributed Rate Limiting** — Redis backs both HTTP Transport and Code Mode. Automatic in-memory fallback supports high-availability environments.
+
+### Execution & Operations
+- **Extensive Specialized Tool Library** across categories (including Code Mode)
+- **Native Sandbox Isolation** — Code Mode executes within a native isolated-vm V8 instance. Features include synchronous callbacks, enforced heap limits, and hard timeouts.
+- **AI-Powered Prompts** for guided multi-step workflows featuring sandboxed Code Mode and OAuth 2.0 / OIDC authentication
+- **Shortcuts** for rapid tool filtering
+- **Docker Deployment** with multi-arch images
+- **Ecosystem Integrations** for MySQL Router, ProxySQL, and MySQL Shell
+
+### Monitoring & Telemetry
 - **Resource Subscriptions** — Native MCP subscriptions deliver real-time schema and status update notifications.
 - **Progress Tracking** — The system emits real-time progress notifications for long-running administrative operations.
 - **Audit Trail** — JSONL forensic logging with pre-mutation snapshots and token metrics
 - **Observability Resources** for database observability
 - **Prometheus Metrics Export (`/metrics`)** and Pre-configured Grafana Dashboard
-- **Shortcuts** for rapid tool filtering
-- **AI-Powered Prompts** for guided multi-step workflows featuring sandboxed Code Mode and OAuth 2.0 / OIDC authentication
-- **Native Sandbox Isolation** — Code Mode executes within a native isolated-vm V8 instance. Features include synchronous callbacks, enforced heap limits, and hard timeouts.
-- **Token-Optimized Payloads** — Tools with large responses offer `summary`, `limit`, and `compact` flags. These flags significantly reduce token usage.
-- **Distributed Rate Limiting** — Redis backs both HTTP Transport and Code Mode. Automatic in-memory fallback supports high-availability environments.
-- **Connection Pooling** via mysql2
-- **OAuth 2.0 / OIDC** standard authentication support
-- **Advanced Encryption** (TLS/SSL, masking, compliance tools)
-- **Docker Deployment** with multi-arch images
 
 ## Understand the Architecture
 
 `mysql-mcp` is designed as a secure, production-ready middleware layer. It bridges AI agents and MySQL infrastructure. It enforces strict data boundaries, provides distributed rate limiting, and supports high-throughput connection pooling. It offers multi-transport capabilities (STDIO and unified HTTP/SSE) and native OAuth 2.0 / OIDC support. It integrates seamlessly into local development environments. It also supports complex cloud-native architectures. This ensures secure, autonomous database operations at scale.
 
 ## Explore Tool Categories
+
+Discover a comprehensive suite of tools carefully designed to elevate your database management experience, providing both high-level insights and granular control.
 
 | Category | Description |
 |---|---|

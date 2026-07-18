@@ -12,7 +12,9 @@
 
 ---
 
-## Ensure Enterprise Platform Readiness
+## Enterprise Prerequisites
+
+Deploy with unprecedented speed and scale, laying a resilient foundation for your AI-driven database operations.
 
 - **Current Node.js LTS version** - Required to run the MCP server and Inspector smoothly.
 - **A modern MySQL release** - Required for database connections. A recent major release is required for native vector embeddings.

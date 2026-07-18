@@ -45,6 +45,8 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
 }
 ```
 
+Combine groups using the `+` prefix to build focused capabilities. For example, to enable core operations alongside text search tools:
+
 **Core + Text:**
 ```json
 {
@@ -96,7 +98,7 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
         "REDIS_URL=redis://host.docker.internal:6379",
         "-e",
         "ALLOWED_IO_ROOTS=/tmp/sandbox",
-        "writenotenow/mysql-mcp:latest",
+        "writenotenow/mysql-mcp:<VERSION>",
         "--transport",
         "stdio",
         "--tool-filter",
@@ -112,9 +114,9 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
 ## Context Window Optimization
 
 > [!NOTE]
-> Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group.
+> Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group (e.g., `--tool-filter "starter,-codemode"`).
 
-1. **Whitelist Mode (Recommended):** Simpler and safer. Start with just a preset or standalone `group`.
+1. **Whitelist Mode (Recommended):** Precision control for optimal context window efficiency. Enforce strict capability boundaries by starting with a curated preset or standalone `group`.
    - `group` → Specify a group without a preset. Only tools in that group are enabled.
    - `starter` → Enables core, json, text, and codemode tools.
    - `core,+text` → Enables core AND text tools.

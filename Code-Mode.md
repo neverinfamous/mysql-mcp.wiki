@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Improve token efficiency and reduce network latency by combining multi-step database operations into a single server-side execution context.** [Read the full value proposition](Home).
+> **Unleash autonomous agent capabilities by orchestrating complex, multi-step database operations within a unified, high-performance execution context. Dramatically reduce network latency and maximize token efficiency.** [Read the full value proposition](Home).
 
 ---
 ## Comprehensive API Access
@@ -102,7 +102,7 @@ Code Mode replaces multiple sequential tool calls with one execution:
 | Approach | Tool Calls | Typical Tokens |
 |----------|------------|----------------|
 | Individual tools | Multiple sequential calls | Baseline usage |
-| Code Mode        | 1 call      | Substantial token savings |
+| Code Mode        | Unified execution | Substantial token savings |
 
 > [!TIP]
 > **Maximize Token Savings:**
@@ -118,7 +118,7 @@ Code Mode replaces multiple sequential tool calls with one execution:
 ---
 ## Built-in Shortcuts
 
-The system automatically includes Code Mode in all curated shortcuts (meta-groups). You can filter by individual tool groups. If so, it must be added explicitly.
+The system automatically includes Code Mode in curated presets. When filtering by individual tool groups, Code Mode must be added explicitly.
 ---
 ## Deploying Code Mode Only
 

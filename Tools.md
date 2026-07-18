@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Streamline agent workflows with a focused MySQL tool suite. Execute secure, context-aware data operations while minimizing token overhead.** [Read the full value proposition](Home).
+> **Empower agentic workflows with an enterprise-grade MySQL tool suite. Execute secure, context-aware data operations that maximize operational efficiency while minimizing token overhead.** [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads. They use optional `summary`, `limit`, and `compact` parameters where applicable.
@@ -25,8 +25,9 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 
 ---
 
-## Execute Core Data Operations (CLI Group: `--tool-filter core`)
+## Execute Core Data Operations
 
+> **CLI Group: `--tool-filter core`**
 > Safely execute foundational data manipulation and schema queries. These feature built-in parameterization and rigorous security controls. The tools below are foundational examples rather than an exhaustive list.
 
 | Tool                       | Description                                |
@@ -38,8 +39,9 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 
 
 
-## Execute JSON Operations (CLI Group: `--tool-filter json`)
+## Execute JSON Operations
 
+> **CLI Group: `--tool-filter json`**
 > Deep integration with MySQL's native JSON capabilities. Read, mutate, and validate JSON documents securely. The tools below are foundational examples rather than an exhaustive list.
 
 | Tool                       | Description                                |
@@ -51,8 +53,9 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 
 ---
 
-## Execute Text Operations (CLI Group: `--tool-filter text`)
+## Execute Text Operations
 
+> **CLI Group: `--tool-filter text`**
 > Execute text-based operations and matching strategies directly within the database engine. The tools below are foundational examples rather than an exhaustive list.
 
 | Tool                       | Description                                |
@@ -63,8 +66,9 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 
 ---
 
-## Run Code Mode Sandbox (CLI Group: `--tool-filter codemode`)
+## Run Code Mode Sandbox
 
+> **CLI Group: `--tool-filter codemode`**
 > Execute JavaScript in a native isolated-vm V8 instance with access to MySQL tools. Note: Code Mode is strictly bound by your `--tool-filter` rules. It cannot execute explicitly filtered tools. Code Mode is included in the `starter` preset. Read [Code Mode](Code-Mode) for API documentation.
 
 | Tool                 | Description                                                                       |
@@ -73,14 +77,16 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 
 ---
 
-## Analyze Performance Tuning (CLI Group: `--tool-filter performance`)
+## Analyze Performance Tuning
 
+> **CLI Group: `--tool-filter performance`**
 > Analyze and optimize query execution plans and database performance. (Use the `mysql_tool_index` prompt to view the full list of available performance tools. One example is `mysql_explain`).
 
 ---
 
-## Manage ProxySQL Operations (CLI Group: `--tool-filter proxysql`)
+## Manage ProxySQL Operations
 
+> **CLI Group: `--tool-filter proxysql`**
 > Manage ProxySQL configuration, query routing rules, and connection pooling metrics dynamically. (Use the `mysql_tool_index` prompt to view the full list of available ProxySQL tools).
 
 ---

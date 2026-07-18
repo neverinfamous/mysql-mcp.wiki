@@ -3,7 +3,7 @@
 # MySQL MCP Documentation
 
 > **Value Proposition**
-> **Enhance agent reliability with secure MySQL integrations. Optimize LLM token usage and enforce strict execution boundaries to isolate and secure your database interactions.** [Read the full value proposition](Home)
+> **Enforce strict execution boundaries and maximize LLM context efficiency for secure, autonomous database interactions.** [Read the full value proposition](Home)
 
 **[🏠 Home](Home)**
 

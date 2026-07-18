@@ -10,10 +10,7 @@
 > **Value Proposition**
 > **Certify complex AI interactions within a secure, isolated integration environment. Safely simulate production-scale deployments, verify security boundaries, and ensure your autonomous workflows are highly resilient and reliable before reaching production.** [Read the full value proposition](Home)
 
-**This guide provides the blueprint to seamlessly deploy, manage, and troubleshoot a fully integrated, production-grade test ecosystem featuring InnoDB Cluster, MySQL Router, and ProxySQL. Empower your teams to rigorously validate AI agents in a safe, isolated environment, ensuring stability and performance before entering production.**
-
-> [!NOTE]
-> **Note on Datadog:** This environment natively includes `datadog-unified`. It runs alongside Prometheus and Grafana. This enables comprehensive metrics observability and APM.
+**This guide provides the blueprint to seamlessly deploy, manage, and troubleshoot a fully integrated, production-grade test ecosystem featuring InnoDB Cluster, MySQL Router, and ProxySQL. Empower your teams to rigorously validate AI agents in a safe, isolated environment, ensuring stability and performance before entering production. The stack is pre-configured with out-of-the-box Datadog integrations, running alongside Prometheus and Grafana, to provide seamless, comprehensive metrics observability and APM.**
 
 ---
 
@@ -102,8 +99,8 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 
 | Property | Value |
 |---|---|
-| Primary (R/W) | `localhost:3307` |
-| Read Replicas (R/O) | `localhost:3308`, `localhost:3309` |
+| Primary (R/W) | `tcp://localhost:3307` |
+| Read Replicas (R/O) | `tcp://localhost:3308`, `tcp://localhost:3309` |
 | User | `root` |
 | Password | `root` |
 
@@ -126,15 +123,15 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 | Grafana | `http://localhost:3001` (admin/admin) |
 | Dozzle (Logs) | `http://localhost:8080` |
 | Adminer (DB UI) | `http://localhost:8081` (Server: `mysql-node1` (uses internal Docker network port 3306), User: `root`, Pass: `root`) |
-| ProxySQL Admin | `localhost:6032` |
-| ProxySQL Data | `localhost:6033` |
-| Redis | `localhost:6379` |
+| ProxySQL Admin | `tcp://localhost:6032` |
+| ProxySQL Data | `tcp://localhost:6033` |
+| Redis | `tcp://localhost:6379` |
 
 ---
 
-## 5. ⚠️ Ensure WSL2 Stability (Critical)
+## 5. ⚠️ Windows Development: WSL2 Guidance
 
-This environment runs on **native `docker-ce` inside WSL2 Ubuntu** (no Docker Desktop). WSL2 has a known failure mode. The distro terminates without active Windows-side client sessions. This kills Docker and all containers.
+While this ecosystem can be deployed on any standard Docker host, Windows users running **native `docker-ce` inside WSL2 Ubuntu** (without Docker Desktop) may encounter a known WSL2 idle timeout behavior. The distro may terminate without active Windows-side client sessions, stopping all containers.
 
 <details>
 <summary>Windows-Specific Workarounds</summary>
