@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Transform passive observability into active intelligence. Equip agents with direct access to database telemetry, empowering AI workflows to diagnose performance bottlenecks and orchestrate responses to schema changes.** [Read the full value proposition](Home).
+> **Transform passive observability into active intelligence. Equip agents with direct access to database telemetry, unlocking frictionless enterprise-grade autonomy to diagnose performance bottlenecks and orchestrate responses to schema changes.** [Read the full value proposition](Home).
 
 ## ⚡ Access Real-Time Autonomous Telemetry
 

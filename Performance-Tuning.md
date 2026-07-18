@@ -93,7 +93,7 @@ Diagnose slow queries and optimize execution plans using standard queries (e.g.,
 3. **Check for index usage** with `mysql_index_usage` and `mysql_table_stats`.
 4. **Verify improvements** by re-running `mysql_explain` after adding indexes.
 
-## Review InnoDB Tuning Quick Reference
+## Accelerate Workloads with InnoDB Tuning
 
 | Setting | Recommendation | Prompt / Query to Monitor |
 | --- | --- | --- |

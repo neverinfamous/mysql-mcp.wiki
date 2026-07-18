@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Empower AI agents to validate system reliability and establish robust testing workflows. Accelerate prototyping, debugging, and the auditing of tool configurations within a fully isolated environment, ensuring AI workflows perform reliably prior to production deployment.** [Read the full value proposition](Home)
+> **Unlock frictionless enterprise-grade autonomy to validate system reliability and establish robust testing workflows. Accelerate prototyping, debugging, and the auditing of tool configurations within a fully isolated environment, ensuring AI workflows perform reliably prior to production deployment.** [Read the full value proposition](Home)
 
 ---
 ## Accelerate Your Validation Workflow
@@ -33,7 +33,7 @@ npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
 > Do not use the `--stateless` flag when testing SSE Transport. This flag explicitly disables the `/sse` endpoint and will cause immediate connection failures.
 
 > [!NOTE]
-> Testing the SSE Transport exposes the `/metrics` endpoint. Prometheus can scrape this endpoint. The `--metrics-export` flag (`MCP_METRICS_EXPORT`) defaults to disabled. It must be provided a string provider (e.g., `prometheus`). This explicitly enables it.
+> Testing the SSE Transport exposes the `/metrics` endpoint. Prometheus can scrape this endpoint. To enable the metrics endpoint, pass the `--metrics-export prometheus` flag.
 
 ---
 
@@ -78,7 +78,7 @@ This makes configuring clients like Cursor or Claude Desktop easy.
 
 ```bash
 # Start Inspector in Docker
-docker run --rm -p 5173:5173 ghcr.io/modelcontextprotocol/inspector:latest
+docker run --rm -p 5173:5173 ghcr.io/modelcontextprotocol/inspector:<version>
 # Then configure it to connect to your mysql-mcp instance
 ```
 

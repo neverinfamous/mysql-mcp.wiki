@@ -25,7 +25,7 @@ The server provides a comprehensive suite of tools engineered for advanced MySQL
 - `mysqlsh_dump_instance`: Dump entire MySQL instance.
 - `mysqlsh_load_dump`: Load MySQL Shell dump.
 ---
-## Validate Pre-flight Operational Requirements
+## Enforce Pre-Flight Operational Readiness
 
 | Tool | Requirements |
 |------|--------------|

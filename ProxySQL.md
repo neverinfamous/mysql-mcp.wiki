@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Securely orchestrate your infrastructure's routing layer with enterprise-grade precision. Native ProxySQL integration empowers AI agents to manage traffic, pool connections, and gain deep analytical insights across complex topologies.** [Read the full value proposition](Home)
+> **Securely orchestrate your infrastructure's routing layer with enterprise-grade precision. Native ProxySQL integration unlocks frictionless enterprise-grade autonomy to manage traffic, pool connections, and gain deep analytical insights across complex topologies.** [Read the full value proposition](Home)
 
 ---
 
@@ -30,7 +30,7 @@ The server provides a comprehensive suite of tools engineered for advanced Proxy
 - `proxysql_process_list`: Get active sessions.
 
 > [!TIP]
-> **Data retrieval tools support token-optimized payloads via optional `summary` and `limit` flags.**
+> **Data retrieval tools support token-optimized payloads via optional `summary`, `limit`, and `compact` flags.**
 ---
 
 ## Secure Administrative Access

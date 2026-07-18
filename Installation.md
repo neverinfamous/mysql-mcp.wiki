@@ -12,7 +12,7 @@
 
 ---
 
-## Establish Operational Prerequisites
+## Ensure Enterprise Platform Readiness
 
 - **Current Node.js LTS version** - Required to run the MCP server and Inspector smoothly.
 - **A modern MySQL release** - Required for database connections. A recent major release is required for native vector embeddings.
@@ -61,13 +61,13 @@ docker run -i --rm \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
-  writenotenow/mysql-mcp:latest \
+  writenotenow/mysql-mcp:<version> \
   --transport stdio
 ```
 
 ### 🐋 Install via Docker Compose
 
-Run `docker compose up -d` from the repository root to spin up a minimal `mysql-mcp` stack, which includes basic observability with Prometheus and Grafana. For the comprehensive Datadog test ecosystem, deploy from the `test-server/infrastructure` directory.
+Run `docker compose up -d` from the repository root to spin up a minimal `mysql-mcp` stack, which does not include pre-loaded Grafana dashboards; you must build your own. For the comprehensive Datadog test ecosystem and pre-loaded Grafana dashboards, deploy from the `test-server/infrastructure` directory.
 
 > [!NOTE]
 > The Docker image uses the `writenotenow` namespace, whereas the GitHub repo and NPM package use `neverinfamous`.

@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Empower your AI agents with a comprehensive, enterprise-grade MySQL tool suite. Execute secure, context-aware data operations to enable autonomous task completion and maximize context window efficiency.** [Read the full value proposition](Home).
+> **Unlock frictionless enterprise-grade autonomy with a comprehensive, enterprise-grade MySQL tool suite. Execute secure, context-aware data operations to enable autonomous task completion and maximize context window efficiency.** [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads. They use optional `summary`, `limit`, and `compact` parameters where applicable.

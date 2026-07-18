@@ -7,7 +7,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Maximize context window efficiency and reduce LLM inference costs. Empower your AI agents with focused, enterprise-grade capabilities tailored to specific workflows by systematically filtering irrelevant tools.** [Read the full value proposition](Home)
+> **Maximize context window efficiency and reduce LLM inference costs. Unlock frictionless enterprise-grade autonomy with focused, enterprise-grade capabilities tailored to specific workflows by systematically filtering irrelevant tools.** [Read the full value proposition](Home)
 
 ---
 

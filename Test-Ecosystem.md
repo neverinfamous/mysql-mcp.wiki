@@ -138,7 +138,7 @@ If containers are cycling (green → red → green repeatedly):
 2. **Check for the smoking gun:** Run `wsl bash -c "dmesg | grep InitTerminateInstanceInternal"`. This message means WSL sent `systemctl poweroff` to the distro.
 3. **Check the keepalive task:** `Get-ScheduledTask -TaskName 'WSL-KeepAlive' | Select State` — must be `Running`.
 4. **Check Docker daemon:** `wsl bash -c "systemctl status docker"` — must be `active (running)`.
-5. **Check iptables backend:** Modern kernel versions require `iptables-nft`. If Docker fails to start, check `/etc/docker/daemon.json` and `update-alternatives --display iptables`.
+5. **Check iptables backend:** Certain host kernel environments require `iptables-nft`. If Docker fails to start, check `/etc/docker/daemon.json` and `update-alternatives --display iptables`.
 
 ### 📄 Review Key Config Files
 | File | Purpose |
