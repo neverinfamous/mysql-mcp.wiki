@@ -236,7 +236,7 @@ MYSQL_DATABASE=production
 | `--oauth-issuer` | `OAUTH_ISSUER` | `-` | OAuth issuer URL |
 | `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth audience |
 | `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | `-` | JWKS URI (auto-discovered) |
-| `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | 60 | Clock tolerance in seconds |
+| `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | `60` | Clock tolerance in seconds |
 | `--audit-log` | `AUDIT_LOG` | `-` | Path to the audit log file (enables forensic logging) |
 | `--audit-backup` | `AUDIT_BACKUP` | `false` | Enable pre-mutation snapshots for DDL changes |
 | `--audit-reads` | `AUDIT_READS` | `false` | Include read-scope tool calls in audit log |

@@ -134,8 +134,8 @@ docker run -p 3001:3001 \
 
 | Option                    | Environment Variable    | Default | Description                                         |
 | ------------------------- | ----------------------- | ------- | --------------------------------------------------- |
-| `--config`, `-c`          | -                       | -       | Configuration file path (.yaml or .json)            |
-| `--dump-config`           | -                       | -       | Dump current configuration to stdout and exit       |
+| `--config`, `-c`          | -                       | `-`       | Configuration file path (.yaml or .json)            |
+| `--dump-config`           | -                       | `-`       | Dump current configuration to stdout and exit       |
 
 | `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio, http (unified modern HTTP/SSE), sse (backward-compatibility alias for http) |
 | `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3001`  | HTTP port for http/sse transports (fallback alias: `PORT`) |
@@ -201,11 +201,11 @@ For security, use environment variables instead of connection strings:
 #### Database
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `MYSQL_HOST`         | -           | MySQL server hostname                                          |
+| `MYSQL_HOST`         | `-`           | MySQL server hostname                                          |
 | `MYSQL_PORT`         | `3306`      | MySQL server port                                              |
-| `MYSQL_USER`         | -           | MySQL username                                                 |
-| `MYSQL_PASSWORD`     | -           | MySQL password                                                 |
-| `MYSQL_DATABASE`     | -           | Default database                                               |
+| `MYSQL_USER`         | `-`           | MySQL username                                                 |
+| `MYSQL_PASSWORD`     | `-`           | MySQL password                                                 |
+| `MYSQL_DATABASE`     | `-`           | Default database                                               |
 | `MYSQL_POOL_SIZE`    | `10`        | Max connections in pool                                        |
 | `MYSQL_POOL_TIMEOUT` | `10000`     | Connection timeout (ms)                                        |
 | `MYSQL_POOL_QUEUE_LIMIT` | `0`         | Queue limit for waiting requests                               |
@@ -214,29 +214,29 @@ For security, use environment variables instead of connection strings:
 #### Tool Filtering
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `TOOL_FILTER`        | -           | Filter tools by group or exact name                            |
+| `TOOL_FILTER`        | `-`           | Filter tools by group or exact name                            |
 
 #### Server
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to (Alias: `HOST`)                 |
 | `MYSQLMCP_PORT`      | `3001`      | HTTP port for http/sse transports (fallback alias: `PORT`)     |
-| `MCP_AUTH_TOKEN`     | -           | Simple bearer token for HTTP authentication                    |
+| `MCP_AUTH_TOKEN`     | `-`           | Simple bearer token for HTTP authentication                    |
 | `MCP_RATE_LIMIT_MAX` | `100`       | Max HTTP requests per minute per IP address. Requires REDIS_URL for distributed tracking. Falls back to in-memory. |
 | `CODEMODE_RATE_LIMIT_MAX` | `60`       | Code Mode executions per minute per IP address. Requires REDIS_URL for distributed tracking. Falls back to in-memory. |
-| `REDIS_URL`          | -           | Redis URL for distributed rate limiting                        |
+| `REDIS_URL`          | `-`           | Redis URL for distributed rate limiting                        |
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
 | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |
 | `MCP_METRICS_EXPORT` | `disabled`     | Enable Prometheus format metrics endpoint `/metrics` (requires a string provider, e.g., 'prometheus') |
-| `MYSQL_ROUTER_URL`   | -           | URL for MySQL Router REST API                                  |
-| `MYSQL_ROUTER_USER`  | -           | Username for MySQL Router REST API                             |
-| `MYSQL_ROUTER_PASSWORD` | -        | Password for MySQL Router REST API                             |
+| `MYSQL_ROUTER_URL`   | `-`           | URL for MySQL Router REST API                                  |
+| `MYSQL_ROUTER_USER`  | `-`           | Username for MySQL Router REST API                             |
+| `MYSQL_ROUTER_PASSWORD` | `-`        | Password for MySQL Router REST API                             |
 | `MYSQL_ROUTER_INSECURE` | `false`  | Allow insecure connections to MySQL Router                     |
 | `PROXYSQL_HOST`      | `localhost` | ProxySQL admin interface hostname                              |
 | `PROXYSQL_PORT`      | `6032`      | ProxySQL admin interface port                                  |
 | `PROXYSQL_USER`      | `admin`     | ProxySQL admin username                                        |
 | `PROXYSQL_PASSWORD`  | `admin`     | ProxySQL admin password                                        |
-| `MYSQLSH_PATH`       | -           | Path to mysqlsh executable                                     |
+| `MYSQLSH_PATH`       | `-`           | Path to mysqlsh executable                                     |
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
 | `ALLOWED_IO_ROOTS`   | `-`            | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
 | `CODE_MODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
@@ -252,13 +252,13 @@ For security, use environment variables instead of connection strings:
 #### Audit Trail
 | Variable             | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `AUDIT_LOG`          | -           | Path to the audit log file                                     |
+| `AUDIT_LOG`          | `-`           | Path to the audit log file                                     |
 | `AUDIT_BACKUP`       | `false`     | Enable pre-mutation snapshots for DDL changes                  |
 | `AUDIT_READS`        | `false`     | Include read-scope tool calls in the audit log                 |
 | `AUDIT_REDACT`       | `false`     | Redact sensitive arguments in the audit log                    |
-| `AUDIT_LOG_MAX_SIZE` | -           | Max file size before rotation (bytes)                          |
+| `AUDIT_LOG_MAX_SIZE` | `-`           | Max file size before rotation (bytes)                          |
 | `AUDIT_BACKUP_DATA`  | `false`     | Include sample data in pre-mutation snapshots                  |
-| `AUDIT_BACKUP_MAX_SIZE` | -        | Max table size in bytes for data capture                       |
+| `AUDIT_BACKUP_MAX_SIZE` | `-`        | Max table size in bytes for data capture                       |
 
 
 #### OAuth
@@ -267,7 +267,7 @@ For security, use environment variables instead of connection strings:
 | `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.0 / OIDC authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `OAUTH_ISSUER`       | `-` | OAuth issuer URL                   |
 | `OAUTH_AUDIENCE`     | `mysql-mcp-client` | OAuth audience                                                 |
-| `OAUTH_JWKS_URI`     | -           | JWKS URI (auto-discovered)                                     |
+| `OAUTH_JWKS_URI`     | `-`           | JWKS URI (auto-discovered)                                     |
 | `OAUTH_CLOCK_TOLERANCE` | `60`       | Clock tolerance in seconds                                     |
 
 

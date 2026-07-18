@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Execute dynamic traffic management, enterprise-grade connection pooling, and deep analytical insights through native ProxySQL integration. This autonomous routing layer empowers AI agents to manage and redirect database traffic across complex topologies. [Read the full value proposition](Home).
+> **Securely orchestrate your infrastructure's routing layer with enterprise-grade precision. Native ProxySQL integration empowers AI agents to manage traffic, pool connections, and gain deep analytical insights across complex topologies.** [Read the full value proposition](Home).
 
 ---
 

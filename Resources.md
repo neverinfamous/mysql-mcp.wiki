@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Accelerate autonomous root-cause analysis by equipping agents with direct, high-fidelity access to database telemetry. Empower AI workflows to instantly diagnose performance bottlenecks and securely orchestrate responses to schema changes across the infrastructure. [Read the full value proposition](Home).
+> **Transform passive observability into active intelligence. Equip agents with direct access to database telemetry, empowering AI workflows to diagnose performance bottlenecks and orchestrate responses to schema changes.** [Read the full value proposition](Home).
 
 ## ⚡ Access Real-Time Autonomous Telemetry
 

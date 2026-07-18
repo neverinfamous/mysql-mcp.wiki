@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Accelerate time-to-value with a comprehensive library of context-aware automation prompts. Minimize boilerplate and enable the reliable, autonomous execution of complex database operations and workflows.** [Read the full value proposition](Home)
+> **Accelerate time-to-value with context-aware automation prompts. Minimize boilerplate and enable reliable, autonomous execution of complex database operations.** [Read the full value proposition](Home)
 
 ---
 

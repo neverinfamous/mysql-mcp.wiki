@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> Leverage optimized execution pathways for low-latency database interactions. Designed for scale, this integration equips agents with intelligent connection pooling, token-optimized Code Mode, and deep query diagnostics to drive high throughput across multi-agent systems. [Read the full value proposition](Home)
+> **Leverage optimized execution pathways for low-latency database interactions. Designed for scale, this integration equips agents with intelligent connection pooling, token-optimized Code Mode, and deep query diagnostics to drive high throughput across multi-agent systems.** [Read the full value proposition](Home)
 
 ---
 

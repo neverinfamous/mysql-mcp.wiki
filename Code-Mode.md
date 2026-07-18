@@ -7,15 +7,15 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Significantly optimize token efficiency and minimize network latency by consolidating complex, multi-step operations into a single, high-performance server-side execution context.** [Read the full value proposition](Home).
+> **Improve token efficiency and reduce network latency by consolidating complex, multi-step operations into a single server-side execution context.** [Read the full value proposition](Home).
 
 ---
-## Empower Agents with Comprehensive API Access
+## Comprehensive API Access
 
 Leverage Code Mode to execute high-efficiency, sequential operations with conditional branching within a tailored server-side sandbox. This bypasses traditional API round-trips, slashing network latency while empowering AI agents with autonomous, real-time decision-making.
 ---
 
-## ⚡ Minimize Network Latency & Accelerate Decisions
+## ⚡ Minimize Network Latency
 
 ```javascript
 // Get all tables and their row counts in one call
@@ -32,7 +32,7 @@ return results;
 
 ---
 
-## Accelerate Development with the API Reference
+## API Reference
 
 The `mysql` object exposes all other tool groups via the API. Use `mysql.help()` in Code Mode. This lists all available tools and categories:
 
@@ -40,7 +40,7 @@ The `mysql` object exposes all other tool groups via the API. Use `mysql.help()`
 |-------|---------|---------|
 | `mysql.core`         | includes methods like `readQuery`, `writeQuery`, `listTables`, etc.   | `mysql.core.readQuery("SELECT 1")`        |
 
-### Enforce Consistent Naming Conventions
+### Naming Conventions
 
 Tool names strip prefixes and convert to camelCase. A key exception exists:
 - Core tools map to `mysql.core`
@@ -50,7 +50,7 @@ Tool names strip prefixes and convert to camelCase. A key exception exists:
 | `mysql_read_query`        | `mysql.core.readQuery(query)`      |
 | `mysql_check_version`     | `mysql.core.checkVersion()`      |
 
-### Streamline Code with Positional Shorthand
+### Positional Shorthand
 
 Common tools accept positional arguments for convenience:
 ```javascript
@@ -59,7 +59,7 @@ await mysql.core.readQuery("SELECT * FROM users");
 await mysql.core.readQuery({ query: "SELECT * FROM users" });
 ```
 
-### Discover Features with Built-in Help
+### Built-in Help
 
 ```javascript
 // Full API overview
@@ -71,11 +71,11 @@ mysql.core.help();
 > **Note:**
 > The complete Code Mode API reference is available to agents dynamically. Gotchas and tool parameter aliases are also included. Access these via the `mysql://help` and `mysql://help/[group]` resources.
 
-### Ensure Reliability with TypeScript Types
+### TypeScript Types
 
 The server automatically injects TypeScript definitions. This enables rich IntelliSense and validation. You write type-safe code validated before execution. Dynamic types enforce tool filters.
 
-### Adapt Dynamically by Introspecting Runtime Schemas
+### Introspecting Runtime Schemas
 
 Agents can dynamically introspect the database schema during Code Mode execution. Use this to discover tables, columns, and relationships. Do this before constructing complex queries:
 
@@ -92,7 +92,7 @@ const keys = await mysql.core.readQuery(`
 `);
 ```
 
-### Maximize Token Efficiency
+### Token Efficiency
 
 Code Mode replaces multiple sequential tool calls with one execution:
 
@@ -113,11 +113,11 @@ Code Mode replaces multiple sequential tool calls with one execution:
 
 > **Telemetry Note:** Metrics are continuously exported via the Prometheus `/metrics` endpoint. This includes token usage, execution times, and sandbox telemetry.
 ---
-## Speed Up Workflows with Built-in Shortcuts
+## Built-in Shortcuts
 
 The system automatically includes Code Mode in all curated shortcuts (meta-groups). You can filter by individual tool groups. If so, it must be added explicitly.
 ---
-## Optimize Costs by Deploying Code Mode Only
+## Deploying Code Mode Only
 
 You can run with only Code Mode enabled. This single tool provides access to an extensive suite of capabilities. It uses the `mysql.*` API:
 ```json

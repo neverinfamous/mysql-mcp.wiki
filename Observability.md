@@ -58,7 +58,7 @@ Metrics exposed include:
 The project's source repository includes a pre-configured Grafana dashboard that visualizes the Prometheus metrics.
 
 - **Location**: The JSON definitions for the dashboards are located in the `test-server/infrastructure/config/grafana/dashboards` directory.
-- **Access**: Run the full ecosystem via `docker compose up -d`. Grafana is then available at `http://localhost:3001`. The dashboard is pre-loaded.
+- **Access**: Run the full ecosystem via `docker compose up -d`. Grafana is then available at `http://localhost:3000`. The dashboard is pre-loaded.
 
 ## Enable Datadog Telemetry
 

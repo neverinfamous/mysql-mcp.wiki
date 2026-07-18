@@ -7,9 +7,9 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Automate compliance workflows and maintain uncompromised data governance with zero-overhead audit tracking. Capture pre-mutation snapshots to provide immutable visibility into agent actions, bridging the gap between AI autonomy and strict enterprise governance requirements.**
+> **Automate compliance workflows and maintain data governance with low-overhead audit tracking. Capture pre-mutation snapshots to provide clear visibility into agent actions, bridging the gap between AI autonomy and enterprise governance requirements.**
 
-## ⚙️ Automate Compliance & Maintain Governance
+## ⚙️ Automate Compliance & Governance
 
 Achieve uncompromised data governance and automate compliance workflows with robust audit tracking. Enable detailed monitoring to capture pre-mutation snapshots and maintain complete operational visibility across all database interactions.
 

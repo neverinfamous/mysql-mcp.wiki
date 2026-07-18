@@ -7,16 +7,16 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Achieve robust scale and reliable multi-agent concurrency through high-performance connection pooling, efficient schema caching, and optimized payloads that maximize throughput.** [Read the full value proposition](Home).
+> **Achieve reliable multi-agent concurrency through optimized connection pooling, efficient schema caching, and tailored payloads that support high throughput.** [Read the full value proposition](Home).
 
-## 1. 🛜 Optimize High-Throughput Connection Pooling
+## 1. 🛜 Connection Pooling
 
 - **Connection lifecycle:** `mysql2` keeps idle connections alive. There is no idle timeout in the pool. Connections persist until the server process exits or MySQL closes them via `wait_timeout`.
 
 > [!TIP]
 > Set `--pool-size` to 2× the expected concurrent AI tool calls. For a single-agent setup, the default of 10 provides ample headroom.
 
-## 2. ⚡ Cache Schemas Real-Time
+## 2. ⚡ Schema Caching
 
 The server caches schema metadata in memory. This reduces redundant `INFORMATION_SCHEMA` queries.
 
@@ -36,7 +36,7 @@ The server caches schema metadata in memory. This reduces redundant `INFORMATION
 export METADATA_CACHE_TTL_MS=300000
 ```
 
-## 3. 🏥 Database Maintenance for Consistent Performance
+## 3. 🏥 Database Maintenance
 
 As AI agents modify data, InnoDB tables may accumulate fragmentation. Regular maintenance workflows help preserve throughput.
 
@@ -60,7 +60,7 @@ Consider range partitioning for exceptionally large tables or time-series segmen
 - Partition pruning reduces scan scope for time-bounded queries.
 - `ALTER TABLE ... DROP PARTITION` is instant. This is compared to `DELETE FROM ... WHERE date < X`.
 
-## 4. 🚀 Maximize Buffer Pool for Mission-Critical AI Operations
+## 4. 🚀 Buffer Pool Optimization
 
 The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impacts query performance and supports enterprise-scale AI data operations.
 
@@ -71,7 +71,7 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 > [!NOTE]
 > Administrators should use the pre-configured Grafana dashboard. This aids ongoing capacity planning. It visualizes buffer pool stats. This reduces constant manual polling.
 
-## 5. 🪙 Drive Down Operational Costs & Maximize Token Efficiency
+## 5. 🪙 Token Efficiency
 
 - **Cost Optimization:** Transmitting raw query results to LLMs incurs scaling limits and cost bottlenecks. Code Mode addresses this by aggregating data server-side to reduce context size and token consumption.
 - **Default limit:** Granular tool-level arguments efficiently enforce row limits on read queries, delivering surgical control over context windows without relying on restrictive global server defaults. Code Mode strictly enforces a global payload boundary (`CODE_MODE_MAX_RESULT_SIZE`).

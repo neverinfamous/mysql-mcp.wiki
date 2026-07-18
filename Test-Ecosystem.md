@@ -9,7 +9,7 @@
 > **Value Proposition**
 > Validate complex agent interactions within a highly reliable, fully isolated integration testing ecosystem. Safely simulate scalable deployments, rigorously enforce secure boundaries, and maintain comprehensive operational oversight prior to transitioning AI workflows to production.
 
-This guide details how to deploy, manage, and troubleshoot the MySQL test ecosystem. Deploy an integrated topology. Combine InnoDB Cluster, MySQL Router, and ProxySQL. Ensure reliable AI agent behavior in rigorous scenarios.
+This guide details how to seamlessly deploy, manage, and troubleshoot a fully integrated, production-grade test ecosystem combining InnoDB Cluster, MySQL Router, and ProxySQL. This ensures AI agents can be rigorously validated in safe, isolated scenarios before production deployment.
 
 > [!NOTE]
 > **Note on Datadog:** This environment natively includes `datadog-unified`. It runs alongside Prometheus and Grafana. This enables comprehensive metrics observability and APM.
@@ -20,7 +20,7 @@ This guide details how to deploy, manage, and troubleshoot the MySQL test ecosys
 
 Accelerate your testing lifecycle with a fully automated teardown and deployment process. The scripts bootstrap Group Replication idempotently, allowing you to get a production-grade environment in minutes.
 
-```powershell
+```bash
 cd test-server/infrastructure
 node scripts/recreate-test-ecosystem.mjs
 ```
@@ -53,7 +53,7 @@ This test ecosystem includes only the necessary components to validate the `mysq
 │                      ▼                                                       │
 │            ┌──────────────────┐           ┌──────────────┐  ┌──────────────┐ │
 │            │   MySQL Router   │           │   ProxySQL   │  │    Redis     │ │
-│            │ RW: 6446 RO:6447 │           │ Admin: 6032  │  │  Port: 6379  │ │
+│            │ RW: 6446 RO: 6447, 6448 │           │ Admin: 6032  │  │  Port: 6379  │ │
 │            │ REST API: 8443   │           │ Data:  6033  │  │              │ │
 │            └──────────────────┴───────────┴──────────────┘  └──────────────┘ │
 │                                                                              │
@@ -75,13 +75,13 @@ This test ecosystem includes only the necessary components to validate the `mysq
 
 ### 🔄 Reset Data (Re-seed E2E Test DB)
 Rapidly restore a pristine state. You may need to re-seed the testdb for E2E validation. This avoids the overhead of tearing down the entire cluster:
-```powershell
+```bash
 node scripts/reset-database.mjs
 ```
 
 ### 🛠️ Perform Manual Cluster Recovery
 If containers are restarted and the cluster fails to auto-recover via `SET PERSIST`:
-```powershell
+```bash
 node scripts/reboot-cluster.mjs
 ```
 This script executes `dba.rebootClusterFromCompleteOutage()`.
