@@ -99,6 +99,9 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 }
 ```
 
+> [!NOTE]
+> Global install users can substitute `npx -y @neverinfamous/mysql-mcp` with `mysql-mcp`.
+
 ---
 ## Enforce Zero-Trust Workload Isolation
 
@@ -127,11 +130,13 @@ For environments demanding strict workload segregation:
 This exposes only the MySQL Shell management tools.
 
 > [!NOTE]
-> OAuth requires the `http` transport. See [OAuth Configuration](OAuth.md) for details.
+> OAuth requires the `http` transport. See [OAuth Configuration](OAuth) for details.
 ---
 ## Enforce Operational Safeguards
 
 The MCP server automatically validates all tool parameters before execution using Zod for Standard Schema validation and safe parsing best practices. This ensures reliable operations and prevents invalid arguments from reaching MySQL Shell by gracefully rejecting hallucinated payloads.
+
+---
 
 ## Explore Related Topics
 

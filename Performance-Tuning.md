@@ -1,4 +1,4 @@
-# Enterprise Performance Tuning
+# Performance Tuning
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Leverage optimized execution pathways for low-latency database interactions. Designed for scale, this integration equips agents with intelligent connection pooling, token-optimized Code Mode, and deep query diagnostics to drive high throughput across multi-agent systems.** [Read the full value proposition](Home).
+> **Optimize execution pathways for database interactions. This integration equips agents with connection pooling, Code Mode, and query diagnostics to support multi-agent systems.** [Read the full value proposition](Home).
 
 ---
 
@@ -94,7 +94,7 @@ Diagnose slow queries and optimize execution plans using standard queries (e.g.,
 3. **Check for index usage** with `mysql_index_usage` and `mysql_table_stats`.
 4. **Verify improvements** by re-running `mysql_explain` after adding indexes.
 
-## Accelerate Workloads with InnoDB Tuning
+## InnoDB Tuning
 
 | Setting | Recommendation | Prompt / Query to Monitor |
 | --- | --- | --- |
@@ -108,7 +108,7 @@ Diagnose slow queries and optimize execution plans using standard queries (e.g.,
 
 ## Monitor Telemetry Real-Time
 
-System latency and active sessions can be monitored in real-time. Do this via the Prometheus `/metrics` endpoint. Visualize them in the Grafana dashboard.
+Telemetry can be monitored in real-time via the Prometheus `/metrics` endpoint. Visualize them in the Grafana dashboard.
 > [!IMPORTANT]
 > The `/metrics` endpoint requires the HTTP transport (`--transport http`) and the metrics export flag (`--metrics-export prometheus`).
 

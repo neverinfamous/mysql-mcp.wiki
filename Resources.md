@@ -1,4 +1,4 @@
-# 📊 Enterprise Database Telemetry: Autonomous Resources
+# Database Resources and Telemetry
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -43,7 +43,7 @@ The server integrates natively with the core MCP `resources/subscribe` protocol.
 
 ---
 
-## Contrast Active Intelligence with Passive Telemetry
+## Active Diagnostics
 
 - **Passive Telemetry:** System-level observability infrastructure aggregates large datasets in the background silently and continuously (e.g., Prometheus, Grafana, Datadog). See [Observability & Telemetry](Observability).
 - **Active Root Cause Analysis:** Empowers AI agents to autonomously query specialized MCP Resources, dynamically surfacing actionable insights to resolve complex bottlenecks faster.
@@ -65,5 +65,5 @@ The server securely exposes detailed telemetry through standard MCP resources. Q
 ## Explore Related Topics
 
 - [Tools](Tools) - Complete tool list
-- [Tool Filtering](Tool-Filtering) - Custom tool filtering
+- [Tool-Filtering](Tool-Filtering) - Custom tool filtering
 - [Configuration](Configuration) - General configuration

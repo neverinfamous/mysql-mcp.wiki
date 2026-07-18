@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Securely orchestrate your infrastructure's routing layer. Native ProxySQL integration enables robust autonomy to manage traffic, pool connections, and gain deep analytical insights across complex topologies.** [Read the full value proposition](Home).
+> **Manage your infrastructure's routing layer. ProxySQL Integration helps you manage traffic, pool connections, and gain insights.** [Read the full value proposition](Home).
 
 ---
 
@@ -38,7 +38,7 @@ The server provides a comprehensive suite of tools engineered for advanced Proxy
 
 ### Configure the Default Admin Interface
 
-Securely integrate and manage your database routing layer. ProxySQL's native administrative interface empowers AI agents to autonomously optimize connection pools and query routing with enterprise-grade reliability. Establish a secure connection using:
+Integrate and manage your database routing layer. ProxySQL's native administrative interface allows AI agents to optimize connection pools and query routing with consistent reliability. Establish a connection using:
 
 ```bash
 mysql -h127.0.0.1 -P6032 -uadmin -padmin
@@ -83,7 +83,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
         "stdio"
       ],
       "env": {
-        "MYSQL_HOST": "localhost",
+        "MYSQL_HOST": "127.0.0.1",
         "MYSQL_PORT": "6033",
         "MYSQL_USER": "user",
         "MYSQL_PASSWORD": "<YOUR_PASSWORD>",
@@ -123,6 +123,6 @@ This exposes only the ProxySQL tools.
 
 ## Explore Related Topics
 
-- [Tools](Tools) - Complete list of all tools
-- [Tool Filtering](Tool-Filtering) - Custom tool filtering
-- [Configuration](Configuration) - General configuration
+- [Tools](Tools)
+- [Tool Filtering](Tool-Filtering)
+- [Configuration](Configuration)

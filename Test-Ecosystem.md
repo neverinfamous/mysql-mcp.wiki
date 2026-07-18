@@ -76,7 +76,7 @@ This test ecosystem includes the core database architecture alongside a comprehe
 
 ---
 
-## 3. 🚑 Master Disaster Recovery Operations
+## 3. 🚑 Manage Disaster Recovery Operations
 
 ### 🔄 Reset Data (Re-seed E2E Test DB)
 Rapidly restore a pristine state. You may need to re-seed the testdb for E2E validation. This avoids the overhead of tearing down the entire cluster:
@@ -135,6 +135,9 @@ This script executes `dba.rebootClusterFromCompleteOutage()`.
 
 This environment runs on **native `docker-ce` inside WSL2 Ubuntu** (no Docker Desktop). WSL2 has a known failure mode. The distro terminates without active Windows-side client sessions. This kills Docker and all containers.
 
+<details>
+<summary>Windows-Specific Workarounds</summary>
+
 ### 🛡️ Maintain the Keepalive Mechanism
 A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It executes `scripts/wsl-keepalive.vbs`. This script launches `wsl.exe -d <Distro-Name> --exec sleep infinity` with a hidden window. This holds the distro alive indefinitely.
 
@@ -142,7 +145,7 @@ A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It executes `scri
 If containers are cycling (green → red → green repeatedly):
 
 1. **Check if WSL is rebooting:** `wsl bash -c "journalctl --list-boots"`. Multiple short-lived boots indicates a WSL termination issue.
-2. **Check for the smoking gun:** Run `wsl bash -c "dmesg | grep InitTerminateInstanceInternal"`. This message means WSL sent `systemctl poweroff` to the distro.
+2. **Identify the root cause:** Run `wsl bash -c "dmesg | grep InitTerminateInstanceInternal"`. This message means WSL sent `systemctl poweroff` to the distro.
 3. **Check the keepalive task:** `Get-ScheduledTask -TaskName 'WSL-KeepAlive' | Select State` — must be `Running`.
 4. **Check Docker daemon:** `wsl bash -c "systemctl status docker"` — must be `active (running)`.
 5. **Check iptables backend:** Certain host kernel environments require `iptables-nft`. If Docker fails to start, check `/etc/docker/daemon.json` and `update-alternatives --display iptables`.
@@ -154,6 +157,8 @@ If containers are cycling (green → red → green repeatedly):
 | `/etc/docker/daemon.json` | Docker storage driver, log rotation |
 | `/etc/systemd/system/wsl-keepalive.service` | Backup in-distro keepalive (defense-in-depth) |
 | `scripts/wsl-keepalive.vbs` | Hidden launcher for the Windows Scheduled Task |
+
+</details>
 
 ---
 

@@ -116,8 +116,10 @@ Secure MySQL Router operations using OAuth validation. See the [OAuth](OAuth) pa
 {
   "mcpServers": {
     "mysql-mcp": {
-      "command": "mysql-mcp",
+      "command": "npx",
       "args": [
+        "-y",
+        "@neverinfamous/mysql-mcp",
         "--transport",
         "stdio",
         "--mysql",
@@ -144,8 +146,10 @@ For environments requiring strict operational boundaries:
 {
   "mcpServers": {
     "mysql-mcp": {
-      "command": "mysql-mcp",
+      "command": "npx",
       "args": [
+        "-y",
+        "@neverinfamous/mysql-mcp",
         "--transport",
         "stdio",
         "--mysql",
@@ -160,7 +164,7 @@ For environments requiring strict operational boundaries:
 This exposes only the Router management tools.
 
 > [!NOTE]
-> OAuth requires the `http` transport. See [OAuth Configuration](OAuth.md) for details.
+> OAuth requires the `http` transport. See [OAuth Configuration](OAuth) for details.
 ---
 ## Ensure Mission-Critical Reliability and Uptime
 

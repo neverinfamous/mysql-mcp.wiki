@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Accelerate time-to-value with a powerful library of context-aware automation prompts. Minimize boilerplate and empower your AI agents to seamlessly orchestrate complex, reliable, and highly autonomous database operations at scale.** [Read the full value proposition](Home).
+> **Use our library of context-aware automation prompts to minimize boilerplate and help your AI agents orchestrate database operations.** [Read the full value proposition](Home).
 
 ---
 
@@ -19,7 +19,7 @@ The server provides a comprehensive library of context-aware prompts designed fo
 ### Explore Prominent Categories
 
 - **Core Workflows**: Essential automation (e.g., `mysql_query_builder`, `mysql_schema_design`, `mysql_quick_query`, `mysql_quick_schema`).
-- **Health & Ops**: Proactive diagnostics (e.g., `mysql_database_health_check`, `mysql_sys_schema_guide`, `mysql_mcp_heal`, `mysql_performance_analysis`).
+- **Health & Ops**: Proactive diagnostics (e.g., `mysql_database_health_check`, `mysql_sys_schema_guide`, `mysql_mcp_heal` (note: this is a prompt, distinguishing it from tools), `mysql_performance_analysis`).
 - **Migrations**: Database migrations (e.g., `mysql_migration`).
 - **Setup Guides**: Expert configurations (e.g., `mysql_setup_replication`, `mysql_setup_proxysql`).
 

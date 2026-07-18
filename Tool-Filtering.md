@@ -11,7 +11,7 @@
 
 ---
 
-## ⚡ Streamline Enterprise Provisioning
+## ⚡ Streamline Provisioning
 
 Filter easily using **whitelist mode**. Specify the desired preset or group. This automatically disables everything else.
 
@@ -147,7 +147,7 @@ List individual tool names (without `+` prefix) to create a fully custom whiteli
 # Combine with a preset or group
 --tool-filter "core,+mysql_like_search,+mysql_json_stats"
 ```
-This helps automated clients needing minimal capabilities. *Note: `codemode` is auto-injected by default unless explicitly excluded.*
+This helps automated clients needing minimal capabilities. *Note: `codemode` is included in the `starter` preset. It is not globally auto-injected.*
 
 ---
 

@@ -1,9 +1,10 @@
-# 🚧 Implement Robust Boundary Controls
+# Ensure Data Integrity
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
+![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
@@ -11,12 +12,12 @@
 
 ---
 
-## 🛡️ Guarantee Enterprise-Grade Data Integrity
+## Schema Enforcement
 
 **Schema validation serves as your first line of defense. By rigorously verifying every input parameter at the boundary, the server ensures strong data integrity and ensures that autonomous workflows operate with high reliability.**
 
 
-## 🔐 Architect Zero-Trust Security Perimeters
+## Input Validation & Security
 
 The server strictly enforces these schemas at the MCP boundary for secure integrations:
 
@@ -27,7 +28,7 @@ The server strictly enforces these schemas at the MCP boundary for secure integr
 5. **Resilient Environment Validation**: The server validates environment variables at startup. This catches misconfigurations before reaching production.
 6. **Distributed Rate Limiting**: The server strictly limits MCP tool invocations and Code Mode executions. It uses Redis synchronization and in-memory fallbacks.
 
-## 🔗 Enable Seamless, Type-Safe Integrations
+## Enable Seamless, Type-Safe Integrations
 
 See the repository source for schema definitions. Use Standard Schema-compliant validation methods (such as `~standard.validate()`, or Zod's `.safeParse()`). This handles validation errors gracefully without exceptions, ensuring deterministic behavior and enterprise-grade resilience.
 
@@ -35,7 +36,9 @@ For runtime schema introspection, see the [Code Mode](Code-Mode) documentation. 
 
 ---
 
-## 🌐 Explore Related Topics
+## Explore Related Topics
 
 - [Code Mode](Code-Mode) - Code Mode API documentation
 - [Configuration](Configuration) - MCP client configuration
+- [Tools](Tools) - Complete tool list
+- [Tool-Filtering](Tool-Filtering) - Custom tool filtering

@@ -1,4 +1,4 @@
-# Enterprise Authorization & Identity Management
+# Authorization & Identity Management
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -8,10 +8,10 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Secure your autonomous database operations with industry-standard access controls. Our OAuth integration delivers an enterprise-ready zero-trust architecture, providing granular, scope-based permissions to establish strict security boundaries for AI agents.** [Read the full value proposition](Home)
+> **Secure database operations with access controls. Our OAuth integration delivers a zero-trust architecture, providing scope-based permissions to establish security boundaries for AI agents.** [Read the full value proposition](Home)
 
 ---
-## Deploy Zero-Trust Authentication
+## Configure Authentication
 
 > [!IMPORTANT]
 > OAuth validation requires the HTTP transport to process bearer tokens. The default `stdio` transport does not support OAuth.
@@ -47,11 +47,11 @@ export MYSQL_DATABASE=database
 npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "C:/temp,/tmp"
 ```
 
-> **Note:** The `--mysql` URI string is supported in addition to environment variables.
+> **Note:** The `--mysql <uri>` argument is supported in addition to environment variables.
 
 ---
 
-## Configure Enterprise Authorization Parameters
+## Configure Authorization Parameters
 
 | Option | Environment | Description |
 |--------|-------------|-------------|
@@ -83,7 +83,7 @@ Fine-grained access with pattern scopes:
 
 ---
 
-## Implement Keycloak Identity Brokering
+## Configure Keycloak Identity Brokering
 
 ### Verify Prerequisites
 
@@ -139,7 +139,7 @@ Your issuer URL is: `http://localhost:8081/realms/mysql-mcp`
 
 ---
 
-## Guarantee Enterprise Compliance
+## Compliance
 
 mysql-mcp implements:
 

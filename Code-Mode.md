@@ -7,12 +7,12 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Maximize token efficiency and minimize network latency by consolidating multi-step database operations into a single, secure server-side execution context. Code Mode empowers AI agents with unprecedented autonomy and accelerated execution speeds.** [Read the full value proposition](Home).
+> **Improve token efficiency and reduce network latency by combining multi-step database operations into a single server-side execution context. Code Mode helps AI agents operate more autonomously and execute tasks faster.** [Read the full value proposition](Home).
 
 ---
 ## Comprehensive API Access
 
-Transform sequential API round-trips into a single, cohesive server-side execution. By localizing conditional logic and data aggregation within a secure sandbox, Code Mode minimizes latency and maximizes AI autonomy.
+Combine sequential API round-trips into a single server-side execution. By localizing conditional logic and data aggregation within a secure sandbox, Code Mode helps reduce latency and supports AI autonomy.
 ---
 
 ## ⚡ Minimize Network Latency
@@ -114,7 +114,7 @@ Code Mode replaces multiple sequential tool calls with one execution:
 >
 > MCP clients automatically receive server instructions during initialization. Your client might lack native MCP instruction support. If so, point your agents to the [Tools](Tools) wiki page. This ensures optimal Code Mode usage.
 
-> **Telemetry Note:** Metrics are continuously exported via the Prometheus `/metrics` endpoint. This includes token usage, execution times, and sandbox telemetry.
+> **Telemetry Note:** When using HTTP transport and the `--metrics-export` flag, metrics are exported via the Prometheus `/metrics` endpoint. This includes token usage, execution times, and sandbox telemetry.
 ---
 ## Built-in Shortcuts
 

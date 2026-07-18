@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> **Streamline enterprise database integrations with highly flexible deployment options. Securely connect across diverse environments utilizing versatile transport protocols and robust connection pooling to ensure seamless, resilient, and scalable operations.**
+> **Simplify database integrations with flexible deployment options. Connect across different environments using various transport protocols and connection pooling to help support reliable and scalable operations.**
 
 ---
 
@@ -94,9 +94,9 @@ Securely manage your enterprise deployments using flexible external configuratio
 
 ---
 
-## ⚖️ Maximize Throughput
+## ⚖️ Improve Throughput
 
-Unlock true enterprise scalability by deploying `mysql-mcp` as a high-performance HTTP server for remote deployments instead of using stdio:
+Support enterprise scalability by deploying `mysql-mcp` as an HTTP server for remote deployments instead of using stdio:
 
 ```bash
 # Local installation
@@ -153,7 +153,7 @@ docker run -p 3001:3001 \
 | `--stateless`             | -                       | `false` | Enable strictly stateless HTTP transport (disables sessions and SSE to support serverless scaling). (Warning: Entirely disables resource subscriptions and progress notifications).    |
 | `--trust-proxy`           | `TRUST_PROXY`           | `false` | Trust X-Forwarded-For for client IP                 |
 | `--enable-hsts`           | `MCP_ENABLE_HSTS`       | `false` | Enable HTTP Strict Transport Security               |
-| `--metrics-export`        | `MCP_METRICS_EXPORT`    | `disabled` | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus') |
+| `--metrics-export`        | `MCP_METRICS_EXPORT`    | `disabled` | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus'). *(Requires HTTP transport)* |
 | `--log-level`             | `LOG_LEVEL`             | `info`  | Log level: debug, info, warn, error                 |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | `-`       | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
 | `--audit-log`             | `AUDIT_LOG`             | `-`       | Path to the audit log file                          |
@@ -164,7 +164,7 @@ docker run -p 3001:3001 \
 | `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | `false` | Include sample data in pre-mutation snapshots       |
 | `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | `-`       | Max table size in bytes for data capture            |
 | `--mysql-router-url`      | `MYSQL_ROUTER_URL`      | `https://localhost:8443` | URL for MySQL Router REST API                       |
-| `--mysql-router-api-version` | `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | MySQL Router REST API version                       |
+| `--mysql-router-api-version` | `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | MySQL Router REST API path structure (e.g., `/api/20190715`), not a software version |
 | `--mysql-router-user`     | `MYSQL_ROUTER_USER`     | `-`       | Username for MySQL Router REST API                  |
 | `--mysql-router-password` | `MYSQL_ROUTER_PASSWORD` | `-`       | Password for MySQL Router REST API                  |
 | `--mysql-router-insecure` | `MYSQL_ROUTER_INSECURE` | `false` | Allow insecure connections to MySQL Router          |
@@ -236,9 +236,9 @@ For security, use environment variables instead of connection strings:
 | `REDIS_URL`          | `-`           | Redis URL for distributed rate limiting                        |
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
 | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |
-| `MCP_METRICS_EXPORT` | `disabled`     | Enable Prometheus format metrics endpoint `/metrics` (requires a string provider, e.g., 'prometheus') |
+| `MCP_METRICS_EXPORT` | `disabled`     | Enable Prometheus format metrics endpoint `/metrics` (requires a string provider, e.g., 'prometheus'). *(Requires HTTP transport)* |
 | `MYSQL_ROUTER_URL`   | `https://localhost:8443` | URL for MySQL Router REST API                                  |
-| `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | MySQL Router REST API version                                  |
+| `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | MySQL Router REST API path structure (e.g., `/api/20190715`), not a software version |
 | `MYSQL_ROUTER_USER`  | `-`           | Username for MySQL Router REST API                             |
 | `MYSQL_ROUTER_PASSWORD` | `-`        | Password for MySQL Router REST API                             |
 | `MYSQL_ROUTER_INSECURE` | `false`  | Allow insecure connections to MySQL Router                     |

@@ -15,9 +15,9 @@
 
 ---
 
-## Use Curated Enterprise Presets
+## Use Curated Presets
 
-Tool filters can use convenient presets to unlock specific groups of tools instantly. 
+Tool filters can use convenient presets to unlock specific groups of tools. 
 
 | Preset | Tool Groups Unlocked |
 |---|---|
@@ -89,7 +89,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 ## Run Code Mode Sandbox (CLI Group: `--tool-filter codemode`)
 
-> Execute JavaScript in a native isolated-vm V8 instance with access to MySQL tools. Note: Code Mode is strictly bound by your `--tool-filter` rules. It cannot execute explicitly filtered tools. Read [Code Mode](Code-Mode) for API documentation.
+> Execute JavaScript in a native isolated-vm V8 instance with access to MySQL tools. Note: Code Mode is strictly bound by your `--tool-filter` rules. It cannot execute explicitly filtered tools. Code Mode is included in the `starter` preset. Read [Code Mode](Code-Mode) for API documentation.
 
 | Tool                 | Description                                                                       |
 | -------------------- | --------------------------------------------------------------------------------- |
@@ -115,7 +115,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 - [Configuration](Configuration) - General configuration
 - [Database Resources](Resources) - Database telemetry resources (MCP)
 
-> **💡 Pro Tip:** Use the `mysql_tool_index` prompt. It enables dynamic discoverability of the complete, up-to-date tools.
+> **💡 Pro Tip:** Use the `mysql_tool_index` prompt. It searches for specific tools, not groups, enabling dynamic discoverability of the complete, up-to-date tools.
 
 ---
 

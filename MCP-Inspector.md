@@ -94,11 +94,6 @@ docker run --rm -p 5173:5173 ghcr.io/modelcontextprotocol/inspector:<version>
 > Connect to the `/sse` endpoint instead of `/mcp` when manually testing SSE Transport endpoints. The Inspector manages session negotiation automatically.
 
 ---
-## Explore Related Topics
-
-- [Tools](Tools) - Complete tool list
-- [Code Mode](Code-Mode) - Code Mode documentation
-
 ### Build from Source (Advanced)
 
 If you are developing the server locally, run the inspector directly against your build:
@@ -110,6 +105,11 @@ npx -y @modelcontextprotocol/inspector node dist/cli.js \
   --allowed-io-roots /data \
   --mysql mysql://user:password@localhost:3306/database
 ```
+
+## Explore Related Topics
+
+- [Tools](Tools) - Complete tool list
+- [Code Mode](Code-Mode) - Code Mode documentation
 
 ### Access External Resources
 

@@ -9,18 +9,18 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Transform opaque AI operations into transparent, trackable assets using real-time telemetry. Built for enterprise scale, the system natively integrates with premier observability platforms like Prometheus, Grafana, and Datadog to ensure every autonomous action remains fully auditable and measurable.** [Read the full value proposition](Home)
+> **Monitor AI operations with real-time telemetry. The system integrates with observability platforms like Prometheus, Grafana, and Datadog to help track and measure actions.** [Read the full value proposition](Home)
 
 
 
-## Establish Comprehensive Visibility
+## Establish Visibility
 
 Establish a clear operational baseline. Differentiate between the two pillars of our observability architecture:
 
 - **MCP Resources:** These are database-specific endpoints. They are exposed to your AI agent. Examples include `mysql://schema`, `mysql://insights`, and `mysql://metrics/performance`. They also include `mysql://sys/*` for wait events and I/O summaries. They allow the AI to proactively read database state, performance metrics, and schema definitions. See [Resources](Resources) for more details.
 - **System Telemetry:** This refers to passive metrics and logs. The server exports these to external monitoring tools. Examples include Prometheus, Grafana, and Datadog. This page focuses on setting up and using System Telemetry.
 
-## Calibrate Enterprise Server Logging
+## Configure Server Logging
 
 The server outputs structured internal logs based on your configured log level. Set this seamlessly via the `--log-level` flag or by using the `LOG_LEVEL` environment variable.
 
@@ -33,11 +33,11 @@ Supported levels:
 > [!TIP]
 > **Forensic Audit Logging**: You may want complete forensic JSONL logging. This includes all queries, mutations, and Code Mode executions. If so, configure the Audit Subsystem. See [Audit Trail](Audit-Trail) for detailed setup instructions.
 
-## Ensure Telemetry Resilience with Local Storage
+## Telemetry Persistence with Local Storage
 
-`mysql-mcp` automatically persists crucial telemetry and agent activities, writing directly to a local `SQLite SystemDb`. This architecture provides comprehensive audit trails, token usage tracking, and AI efficiency metrics out-of-the-box. Local storage guarantees high accessibility for critical operational intelligence, ensuring your AI agents retain access during upstream observability pipeline disruptions.
+`mysql-mcp` persists telemetry and agent activities to a local SQLite SystemDb. This provides audit trails, token usage tracking, and AI efficiency metrics out-of-the-box.
 
-## Harness Prometheus Metrics
+## Export Prometheus Metrics
 
 The server exports Prometheus metrics via the `/metrics` endpoint. 
 

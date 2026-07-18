@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Automate compliance workflows and enforce strict data governance with comprehensive audit tracking. Capture pre-mutation snapshots to guarantee absolute visibility into agent actions, seamlessly bridging AI autonomy with rigorous organizational security requirements.**
+> **Automate compliance workflows and enforce strict data governance with comprehensive audit tracking. Capture pre-mutation snapshots to ensure comprehensive visibility into agent actions, seamlessly bridging AI autonomy with rigorous organizational security requirements.**
 
 ## ⚙️ Automate Compliance & Governance
 
@@ -26,5 +26,5 @@ Configure by passing the following flags during server initialization:
 See the [Configuration](Configuration) guide for all audit options, including size limits and the redaction toggle.
 
 - **[Resources](Resources)** — `mysql://audit` resource details
-- **[Code Mode](Code-Mode)** — Native isolated-vm sandbox
+- **[Code Mode](Code-Mode)** — Native V8 isolate
 - **[Tools](Tools)** — Full tool list with scope groups

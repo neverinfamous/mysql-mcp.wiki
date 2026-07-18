@@ -61,13 +61,13 @@ docker run -i --rm \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
-  writenotenow/mysql-mcp:latest \
+  writenotenow/mysql-mcp:<version> \
   --transport stdio
 ```
 
 ### 🐋 Install via Docker Compose
 
-Run `docker compose up -d` from the repository root to spin up a minimal `mysql-mcp` stack, which does not include pre-loaded Grafana dashboards; you must build your own. For the comprehensive Datadog test ecosystem and pre-loaded Grafana dashboards, deploy from the `test-server/infrastructure` directory.
+Run `docker compose up -d` from the repository root to spin up a minimal `mysql-mcp` stack, which does not include pre-loaded Grafana dashboards; you must build your own. For the Datadog test ecosystem and pre-loaded Grafana dashboards, deploy from the `test-server/infrastructure` directory.
 
 > [!NOTE]
 > The Docker image uses the `writenotenow` namespace, whereas the GitHub repo and NPM package use `neverinfamous`.
@@ -88,11 +88,10 @@ echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":
 echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"<client-version>"}}}' | node dist/cli.js --transport stdio --mysql mysql://user:password@localhost:3306/database
 ```
 
-## 🌐 Explore Related Topics
+## Explore Related Topics
 
-* [Configuration](Configuration) - Configure MCP clients and environment variables
-* [Tools](Tools) - Complete tool list
-* [Tool Filtering](Tool-Filtering) - Reduce tool count for IDE limits
-* [OAuth](OAuth) - Configure OAuth authentication
-* [Performance Tuning](Performance-Tuning) - Tune connection pooling and metadata caching
-
+- [Configuration](Configuration) - Configure MCP clients and environment variables
+- [Tools](Tools) - Complete tool list
+- [Tool Filtering](Tool-Filtering) - Reduce tool count for IDE limits
+- [OAuth](OAuth) - Configure OAuth authentication
+- [Performance Tuning](Performance-Tuning) - Tune connection pooling and metadata caching

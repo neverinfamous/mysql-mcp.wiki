@@ -14,7 +14,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Accelerate enterprise scaling with a resilient HTTP transport architecture. Deploy globally with confidence. Deliver native OAuth 2.0 / OIDC authentication. Utilize advanced connection pooling. Securely manage multi-agent concurrency and demanding workloads.**
+> **Support enterprise scaling with a resilient HTTP transport architecture. Deploy to remote environments with support for OAuth 2.0 / OIDC authentication and connection pooling. Manage multi-agent concurrency and varied workloads.**
 
 
 ---
@@ -247,22 +247,22 @@ MYSQL_DATABASE=production
 | `--pool-size` | `MYSQL_POOL_SIZE` | `10` | Maximum connection pool size |
 | `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | `10000` | Connection pool timeout in ms |
 | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | `0` | Connection pool queue limit |
-| `-` | `CODEMODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
-| `-` | `CODEMODE_ISOLATION` | `isolate` | Sandbox mode (only native `isolate` is supported) |
-| `-` | `CODEMODE_TIMEOUT_MS` | `30000` | Code mode execution timeout in ms |
-| `-` | `REDIS_URL` | `-` | Redis connection URL (used for rate limiting) |
-| `-` | `MCP_RATE_LIMIT_MAX` | `100` | Custom HTTP request rate limit |
-| `-` | `CODEMODE_RATE_LIMIT_MAX` | `60` | Custom Code Mode execution rate limit |
-| `-` | `MCP_MAX_BODY_SIZE` | `1048576` | Maximum request body size in bytes |
-| `-` | `MCP_REQUEST_TIMEOUT` | `120000` | Global request timeout in ms |
-| `-` | `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
-| `-` | `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms |
-| `-` | `MCP_IDLE_TIMEOUT` | `300000` | Idle session timeout in ms |
-| `-` | `MCP_ABSOLUTE_TIMEOUT` | `3600000` | Absolute session timeout in ms |
-| `-` | `MCP_REAPER_INTERVAL` | `60000` | Session reaper interval in ms |
+| `[ENV Only]` | `CODEMODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
+| `[ENV Only]` | `CODEMODE_ISOLATION` | `isolate` | Sandbox mode (only native `isolate` is supported) |
+| `[ENV Only]` | `CODEMODE_TIMEOUT_MS` | `30000` | Code mode execution timeout in ms |
+| `[ENV Only]` | `REDIS_URL` | `-` | Redis connection URL (used for rate limiting) |
+| `[ENV Only]` | `MCP_RATE_LIMIT_MAX` | `100` | Custom HTTP request rate limit |
+| `[ENV Only]` | `CODEMODE_RATE_LIMIT_MAX` | `60` | Custom Code Mode execution rate limit |
+| `[ENV Only]` | `MCP_MAX_BODY_SIZE` | `1048576` | Maximum request body size in bytes |
+| `[ENV Only]` | `MCP_REQUEST_TIMEOUT` | `120000` | Global request timeout in ms |
+| `[ENV Only]` | `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
+| `[ENV Only]` | `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms |
+| `[ENV Only]` | `MCP_IDLE_TIMEOUT` | `300000` | Idle session timeout in ms |
+| `[ENV Only]` | `MCP_ABSOLUTE_TIMEOUT` | `3600000` | Absolute session timeout in ms |
+| `[ENV Only]` | `MCP_REAPER_INTERVAL` | `60000` | Session reaper interval in ms |
 
 > [!NOTE]
-> The `--stateless` configuration lacks an environment variable equivalent. Standard `MYSQL_*` environment variables are natively parsed in the absence of the `--mysql` CLI flag.
+> The `--stateless` configuration lacks an environment variable equivalent. Standard `MYSQL_*` environment variables are natively parsed. Note that the `--mysql` CLI flag only overrides connection-specific variables (Host, Port, User, Password, DB), not all `MYSQL_*` variables.
 ---
 ## Enforce Enterprise Security with OAuth
 
