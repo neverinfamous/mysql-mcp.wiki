@@ -15,7 +15,7 @@
 
 ---
 
-## Utilize Curated Presets
+## Orchestrate Curated Enterprise Presets
 
 Tool filters can use convenient presets to unlock specific groups of tools instantly. 
 
@@ -25,7 +25,7 @@ Tool filters can use convenient presets to unlock specific groups of tools insta
 
 ---
 
-## Execute Core Database Operations (CLI Group: `--tool-filter core`)
+## Proactively Execute Core Database Operations (CLI Group: `--tool-filter core`)
 
 > Safely execute foundational data manipulation and schema queries. These feature built-in parameterization and rigorous security controls. The tools below are foundational examples rather than an exhaustive list.
 

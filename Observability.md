@@ -73,7 +73,7 @@ For observability, the project's source repository integrates with Datadog. This
 - **Custom Dashboards**: It includes `datadog-token-metrics.json` for Token and Tool Metrics. This includes the live **MySQL-MCP Audit Log** stream. It also includes `datadog-ai-efficiency.json` for AI Efficiency (cost, caches, and pooling) and deep database insights. These dashboard JSON files reside in `test-server/infrastructure/config/`.
 
 > [!NOTE]
-> **Audit Log Configuration**: The Audit Log widget queries `source:mysql_mcp log_type:mcp_audit` to capture agent activity. By default, `mysql-mcp` omits `read` scope tool payloads (like `mysql_read_query`) to protect sensitive data and save bandwidth. To stream read queries into Datadog, start the server with the `--audit-reads` flag configured in your `mcp_config.json`.
+> **Audit Log Configuration**: The Audit Log widget queries `source:mysql_mcp log_type:mcp_audit` to capture agent activity. By default, `mysql-mcp` omits `read` scope tool payloads (like `mysql_read_query`) to protect sensitive enterprise data and optimize bandwidth. To stream read queries into Datadog, add the `--audit-reads` argument to your server's `args` array in `mcp_config.json`.
 
 ### Token & Tool Metrics
 ![Datadog Token & Tool Metrics dashboard](assets/datadog-token-metrics.png)

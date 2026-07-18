@@ -66,8 +66,8 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 | Scope | Operations | Allowed Tool Groups |
 |-------|------------|---------------------|
 | `full` | All operations | All tool groups |
-| `read` | Read-only operations | schema, json, stats, dba-monitor, router |
-| `write` | Data modification | core, transactions, docstore |
+| `read` | Read-only operations | core (read), schema, json, stats, dba-monitor, router |
+| `write` | Data modification | core (write), transactions, docstore |
 | `admin` | Administrative operations | admin, backup, roles, codemode, shell |
 
 **Note:** The scope mapping table above is illustrative. It omits major meta-groups (e.g., `vector`, `spatial`, `proxysql`, etc.). Code Mode (`mysql_execute_code`) requires the `admin` scope. The `shell` group encompasses tools with varying scope requirements: `read`, `write`, and `admin`.
@@ -143,7 +143,6 @@ Your issuer URL is: `http://localhost:8081/realms/mysql-mcp`
 
 mysql-mcp implements:
 
-- **RFC 9728** - OAuth Protected Resource Metadata
 - **RFC 8414** - OAuth 2.0 Authorization Server Metadata Discovery
 - **RFC 7591** - OAuth 2.0 Dynamic Client Registration
 

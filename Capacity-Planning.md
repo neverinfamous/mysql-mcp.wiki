@@ -14,13 +14,13 @@
 - **Connection lifecycle:** `mysql2` keeps idle connections alive. There is no idle timeout in the pool. Connections persist until the server process exits or MySQL closes them via `wait_timeout`.
 
 > [!TIP]
-> Set `--pool-size` to 2× the expected concurrent AI tool calls. For a single-agent setup, the default of 10 provides ample headroom.
+> Set `--pool-size` based on concurrent AI tool calls. The default size of 10 is fully configurable for your single-agent or multi-agent setup.
 
 ## 2. ⚡ Schema Caching
 
 The server caches schema metadata in memory. This dramatically accelerates execution by eliminating redundant `INFORMATION_SCHEMA` queries and substantially reducing database overhead.
 
-- **Default TTL:** `30000` ms (30 seconds), controlled via `METADATA_CACHE_TTL_MS`.
+- **Default TTL:** Configurable via `METADATA_CACHE_TTL_MS` (defaults to `30000` ms).
 - **Footprint:** Moderate schema metadata consumes minimal memory (e.g., a few megabytes).
 - **Invalidation:** DDL tools automatically invalidate the cache upon execution.
 

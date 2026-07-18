@@ -16,7 +16,7 @@
 - MySQL Shell binary accessible (in PATH or via environment variable)
 - **Version Compatibility**: MySQL Shell version should match your MySQL Server version.
 ---
-## Deploy Enterprise Shell Capabilities
+## Orchestrate Enterprise Shell Capabilities
 
 The server provides a comprehensive suite of tools engineered for advanced MySQL Shell management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of capabilities. Ecosystem tools (Router, Shell) are conditionally loaded only when their respective binaries and credentials are detected.
 
@@ -25,7 +25,7 @@ The server provides a comprehensive suite of tools engineered for advanced MySQL
 - `mysqlsh_dump_instance`: Dump entire MySQL instance.
 - `mysqlsh_load_dump`: Load MySQL Shell dump.
 ---
-## Enforce Pre-Flight Operational Readiness
+## Proactively Enforce Pre-Flight Readiness
 
 | Tool | Requirements |
 |------|--------------|
@@ -36,7 +36,7 @@ The server provides a comprehensive suite of tools engineered for advanced MySQL
 | `mysqlsh_dump_*` / `mysqlsh_load_dump` | Shell version should match server version |
 | `mysqlsh_*` | Operates under standard execution boundaries. When OAuth is enabled, the shell tools require varying scopes: read (e.g., version), write (e.g., dump/load), and admin (e.g., run_script). |
 ---
-## Streamline Enterprise Operations
+## Proactively Streamline Enterprise Operations
 
 ### 1. Verify Installation
 ```bash
@@ -98,7 +98,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 ```
 
 ---
-## Isolate Your Workloads
+## Enforce Zero-Trust Workload Isolation
 
 If you only want MySQL Shell tools (e.g., for a dedicated migration agent):
 ```json

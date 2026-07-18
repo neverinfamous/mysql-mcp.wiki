@@ -11,7 +11,7 @@
 > **Streamline system validation and establish robust testing workflows. Accelerate prototyping, debugging, and the auditing of tool configurations within a fully isolated environment to ensure AI workflows perform reliably prior to production deployment.** [Read the full value proposition](Home)
 
 ---
-## Accelerate Your Validation Workflow
+## Accelerate Enterprise Validation Workflows
 ```bash
 # Launch Inspector with mysql-mcp
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
@@ -48,7 +48,7 @@ npx -y @modelcontextprotocol/inspector http://localhost:3001/sse
 
 ---
 
-## Design Purpose-Built Agent Environments
+## Orchestrate Purpose-Built Agent Environments
 
 Test with specific tool subsets (e.g., starter or dba-monitor):
 ```bash
@@ -66,7 +66,7 @@ npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
 ```
 
 ---
-## Streamline Configuration Export
+## Streamline Enterprise Configuration Export
 
 The Inspector UI provides buttons to export your server configuration:
 - **Server Entry** — Copy a single server config for your `mcp.json`

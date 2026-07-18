@@ -11,7 +11,7 @@
 > **Gain real-time visibility into connection pools and route health. Monitor InnoDB clusters and dynamically optimize database traffic routing to ensure high availability and resilience across critical operations.** [Read the full value proposition](Home)
 
 ---
-## Establish High-Availability Prerequisites
+## Establish Enterprise High-Availability Prerequisites
 
 - **A recent version of MySQL Router with REST API enabled.**
 - Router REST API credentials (username/password)
@@ -21,7 +21,7 @@
 > [!IMPORTANT]
 > Router REST API typically authenticates against the InnoDB Cluster. Authentication fails with 401 errors if the cluster is down.
 ---
-## Leverage Advanced Router Management Tools
+## Orchestrate Advanced Router Management
 
 The server provides a comprehensive suite of tools engineered for advanced MySQL Router management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of capabilities.
 
@@ -35,7 +35,7 @@ The server provides a comprehensive suite of tools engineered for advanced MySQL
 
 **Note:** All Router tools operate safely under the `read` OAuth scope.
 ---
-## Enforce Secure Authentication
+## Enforce Zero-Trust Authentication
 
 ### Authenticate via InnoDB Cluster (Recommended)
 
@@ -136,7 +136,7 @@ Secure MySQL Router operations using OAuth validation. See the [OAuth](OAuth) pa
 ```
 
 ---
-## Segment and Isolate Workloads
+## Proactively Segment and Isolate Workloads
 
 If you only want Router tools (e.g., for a dedicated monitoring agent):
 ```json

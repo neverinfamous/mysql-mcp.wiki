@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Automate compliance workflows and maintain comprehensive data governance with low-overhead audit tracking. Capture precise pre-mutation snapshots to guarantee clear visibility into agent actions, seamlessly bridging the gap between AI autonomy and stringent enterprise governance requirements.**
+> **Automate compliance workflows. Maintain data governance with low-overhead audit tracking. Capture precise pre-mutation snapshots. Ensure clear visibility into agent actions. Bridge AI autonomy with strict enterprise requirements.**
 
 ## ⚙️ Automate Compliance & Governance
 
@@ -20,7 +20,7 @@ Configure by passing the following flags during server initialization:
 - `--audit-reads`: Includes read-scope tool calls (like SELECTs) in the audit log.
 - `--audit-redact`: Automatically redacts sensitive parameters from the JSONL output.
 - `--audit-log-max-size`: Maximum size for the audit log file. Reaching this maximum triggers automatic log rotation.
-- `--audit-backup-data`: Includes sample data in pre-mutation snapshots.
+- `--audit-backup-data`: Includes the original row data in pre-mutation snapshots.
 - `--audit-backup-max-size`: Maximum table size in bytes for data capture.
 
 See the [Configuration](Configuration) guide for all audit options, including sizes and redaction rules.

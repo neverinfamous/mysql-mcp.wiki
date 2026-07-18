@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> **Streamline enterprise database integrations with flexible deployment options. Securely integrate across diverse environments utilizing versatile transport protocols, robust connection pooling, and comprehensive configuration management to ensure seamless and resilient operations.**
+> **Streamline enterprise database integrations. Use flexible deployment options. Securely integrate across diverse environments. Utilize versatile transport protocols and robust connection pooling. Ensure seamless and resilient operations.**
 
 ---
 
@@ -119,7 +119,7 @@ docker run -p 3001:3001 \
 
 - Deploying to cloud platforms (AWS, GCP, Azure)
 - Multiple AI clients connecting to one database
-- Enabling OAuth authentication
+- Enabling OAuth 2.0 / OIDC authentication
 - Running as a standalone network service
 - Serverless/stateless deployments (--stateless)
 - Exposing Prometheus metrics (/metrics) for telemetry
@@ -447,7 +447,7 @@ For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
 ## 🌐 Explore Related Topics
 
 - [HTTP Transport](HTTP-Transport) - HTTP transport deployment
-- [OAuth](OAuth) - OAuth authentication setup
+- [OAuth](OAuth) - OAuth 2.0 / OIDC authentication setup
 - [Tool Filtering](Tool-Filtering) - Reduce tool count for IDE limits
 - [MySQL Router](MySQL-Router) - Configure Router tool access
 - [ProxySQL](ProxySQL) - Configure ProxySQL tool access

@@ -11,7 +11,7 @@
 
 ---
 
-## ⚡ Streamline Provisioning with Recommended Configurations
+## ⚡ Proactively Streamline Enterprise Provisioning
 
 Filter easily using **whitelist mode**. Specify the desired preset or group. This automatically disables everything else.
 
@@ -108,7 +108,7 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
 
 ---
 
-## 🔒 Enforce Granular Access Control via Master Filter
+## 🔒 Enforce Zero-Trust Access Control
 
 > [!NOTE]
 > Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group.
@@ -160,7 +160,7 @@ Use presets to load relevant tools for specific tasks. Direct your agent to use 
 
 ---
 
-## 🗂️ Browse Available Tool Groups
+## 🗂️ Orchestrate Available Tool Groups
 
 If you need fine-grained control, use individual groups. Run `--help` for the complete current mapping. Note that the `mysql_tool_index` prompt indexes *tools* only, not tool groups.
 

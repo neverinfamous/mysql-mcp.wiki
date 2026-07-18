@@ -10,7 +10,7 @@
 > **Value Proposition**
 > **Elevate passive observability into active, autonomous intelligence. By equipping AI agents with direct, real-time access to database telemetry, you unlock frictionless, enterprise-grade autonomy—empowering your agents to instantly diagnose performance bottlenecks and proactively orchestrate responses to structural changes.** [Read the full value proposition](Home).
 
-## ⚡ Access Real-Time Autonomous Telemetry
+## ⚡ Orchestrate Real-Time Autonomous Telemetry
 
 **MCP clients instantly and securely access critical database resources. Within enterprise IDE environments like Claude Desktop or Cursor, agents can seamlessly reference live telemetry without breaking workflow context, unlocking immediate and actionable insights:**
 
@@ -30,7 +30,7 @@ Show me any locking issues
 
 ---
 
-## 🔔 Subscribe to Event-Driven Architecture
+## 🔔 Proactively Subscribe to Event-Driven Architecture
 
 The server integrates natively with the core MCP `resources/subscribe` protocol. Agents receive highly reliable, timely push notifications. These cover critical schema mutations and state changes.
 

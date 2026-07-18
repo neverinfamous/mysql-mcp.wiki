@@ -14,7 +14,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Accelerate enterprise scaling with our resilient HTTP transport architecture. Designed for global deployments, it delivers native OAuth authentication and advanced connection pooling to securely manage multi-agent concurrency and demanding workloads.**
+> **Accelerate enterprise scaling with a resilient HTTP transport architecture. Deploy globally with confidence. Deliver native OAuth 2.0 / OIDC authentication. Utilize advanced connection pooling. Securely manage multi-agent concurrency and demanding workloads.**
 
 
 ---
@@ -26,7 +26,7 @@
 **Use HTTP Transport to unlock enterprise-scale capabilities when:**
 - Deploying globally to remote or cloud environments
 - Facilitating concurrent multi-agent access to a centralized server instance
-- Enforcing strict enterprise security via native OAuth
+- Enforcing strict enterprise security via native OAuth 2.0 / OIDC
 - Running the server as a standalone network service
 - Serverless/stateless deployments (`--stateless`)
 
@@ -266,7 +266,7 @@ MYSQL_DATABASE=production
 ---
 ## Enforce Enterprise Security with OAuth
 
-HTTP Transport supports OAuth authentication for enterprise deployments:
+HTTP Transport supports OAuth 2.0 / OIDC authentication for enterprise deployments:
 ```bash
 npx -y @neverinfamous/mysql-mcp \
   --transport http \
@@ -445,7 +445,7 @@ The server requires clients to accept JSON and SSE formats.
 ---
 ## Explore Related Topics
 - [Configuration](Configuration) - General configuration options
-- [OAuth](OAuth) - OAuth authentication setup
+- [OAuth](OAuth) - OAuth 2.0 / OIDC authentication setup
 - [MCP Inspector](MCP-Inspector) - Testing with MCP Inspector
 - [MCP Protocol Specification](https://modelcontextprotocol.io/docs/specification) - Official MCP docs
 

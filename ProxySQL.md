@@ -52,7 +52,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 | Variable            | Default     | Description                                      |
 | ------------------- | ----------- | ------------------------------------------------ |
-| `PROXYSQL_HOST`     | `localhost` | ProxySQL admin interface host                    |
+| `PROXYSQL_HOST`     | `127.0.0.1` | ProxySQL admin interface host (forces TCP)       |
 | `PROXYSQL_PORT`     | `6032`      | ProxySQL admin port                              |
 | `PROXYSQL_USER`     | `admin`     | Admin username (often `radmin` for remote admin) |
 | `PROXYSQL_PASSWORD` | `admin`     | Admin password                                   |

@@ -12,7 +12,7 @@
 
 ---
 
-## Optimize Intelligent Connection Pooling
+## Proactively Optimize Connection Pooling
 
 Fine-tune the underlying `mysql2` connection pool configuration. This is a critical lever. It directly dictates the ceiling of concurrent tool execution. It impacts overall agent responsiveness.
 
@@ -37,7 +37,7 @@ Configuring `REDIS_URL` synchronizes rate limits across the HTTP Transport layer
 
 This distributed rate limiting strategy acts as an essential safeguard for critical database resources, ensuring balanced compute access and ensuring platform stability in multi-agent environments.
 
-## Strategize Contextual Tool Filtering
+## Orchestrate Contextual Tool Filtering
 
 Exposing the full tool library simultaneously can unnecessarily increase token overhead.
 
@@ -71,7 +71,7 @@ Code Mode (`mysql_execute_code`) optimizes agent operations, reducing token over
 
 > *Rule of Thumb: Use Code Mode if a question requires more than two sequential queries.*
 
-## Proactively Diagnose Execution Bottlenecks
+## Proactively Diagnose Enterprise Bottlenecks
 
 Diagnose slow queries and optimize execution plans using standard queries (e.g., `mysql_read_query`) or standalone tools. These diagnostic operations are exposed as dedicated tools.
 
