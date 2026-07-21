@@ -12,6 +12,9 @@
 
 **This guide provides the blueprint to seamlessly deploy, manage, and troubleshoot a fully integrated, production-grade test ecosystem featuring InnoDB Cluster, MySQL Router, and ProxySQL. Empower your teams to rigorously validate AI agents in a safe, isolated environment, ensuring stability and performance before entering production. The stack is pre-configured with out-of-the-box Datadog integrations, running alongside Prometheus and Grafana, to provide seamless, comprehensive metrics observability and APM.**
 
+> [!TIP]
+> **Looking for end-user templates?** This page documents the heavy internal E2E testing infrastructure. If you just want a clean, user-friendly Docker template for your own projects, check out the [`examples/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples) directory in the main repository!
+
 ---
 
 ## 1. 🚀 Quick Start: Accelerate Validation via Idempotent Deployments
@@ -20,7 +23,7 @@ Ensure validation safety and accelerate your testing lifecycle with our fully au
 
 ```bash
 cd test-server/infrastructure
-node scripts/recreate-test-ecosystem.mjs
+node scripts/recreate-ecosystem.mjs
 ```
 
 This master script will:
@@ -82,12 +85,12 @@ Rapidly restore a pristine state. You may need to re-seed the testdb for E2E val
 node scripts/reset-database.mjs
 ```
 
-### 🛠️ Perform Manual Cluster Recovery
-If containers are restarted and the cluster fails to auto-recover via `SET PERSIST`:
+### 🛠️ Automated Cluster Recovery
+If containers are restarted and the cluster fails to auto-recover via `SET PERSIST`, you do not need to run manual scripts. The `cluster-healer` Docker sidecar constantly monitors the cluster topology. 
+If it detects a complete outage, it automatically executes `dba.rebootClusterFromCompleteOutage()`. To monitor recovery events:
 ```bash
-node scripts/reboot-cluster.mjs
+docker logs -f cluster-healer
 ```
-This script executes `dba.rebootClusterFromCompleteOutage()`.
 
 ---
 
