@@ -111,9 +111,18 @@ For observability, the project's source repository integrates with Datadog. This
 ### Redis Telemetry
 ![Datadog Redis Telemetry Dashboard](assets/datadog-redis-laptop.png)
 
-*Configuration*: The `datadog-unified` agent is configured via `docker-compose.yml` in the `test-server/infrastructure` directory, whereas the agent configuration is in `test-server/infrastructure/datadog-integration-configs/`.
+### Infrastructure Templates
+
+We provide production-ready Docker Compose templates in the [`examples/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples) directory of the repository. These templates include full Datadog observability out-of-the-box:
+
+- **Basic Template:** A lightweight, single-node MySQL setup with Datadog Agent.
+- **Enterprise HA Template:** A highly-available InnoDB Cluster with MySQL Router, ProxySQL, and Datadog Agent.
+
+See the README files in those directories for quick start instructions.
 
 ---
+
+*Configuration*: End-users should start with the templates in the `examples/` directory. The internal development test server configures the `datadog-unified` agent via `docker-compose.yml` in the `test-server/infrastructure` directory.
 
 ## Monitor Logs with Dozzle
 
