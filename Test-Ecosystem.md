@@ -54,7 +54,7 @@ This test ecosystem includes the core database architecture alongside a comprehe
 │                      ▼                                                       │
 │            ┌─────────────────────────┐    ┌──────────────┐  ┌──────────────┐ │
 │            │       MySQL Router      │    │   ProxySQL   │  │    Redis     │ │
-│            │ RW: 6446 RO: 6447, 6449 │    │ Admin: 6032  │  │  Port: 6379  │ │
+│            │ RW: 6446 RO: 6447, 6448 │    │ Admin: 6032  │  │  Port: 6379  │ │
 │            │     REST API: 8443      │    │ Data:  6033  │  │              │ │
 │            └─────────────────────────┴────┴──────────────┘  └──────────────┘ │
 │                                                                              │
@@ -70,7 +70,7 @@ This test ecosystem includes the core database architecture alongside a comprehe
 │                                                                              │
 │            ┌──────────────────┐           ┌──────────────┐                   │
 │            │      Dozzle      │           │   Datadog    │                   │
-│            │    Port: 8080    │           │  Port: 8126  │                   │
+│            │    Port: 8080    │           │  (Internal)  │                   │
 │            └──────────────────┘           └──────────────┘                   │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -114,12 +114,12 @@ docker logs -f cluster-healer
 | REST API User | `rest_api` |
 | REST API Password | `router_api` |
 | RW Routing Port | `6446` (→ PRIMARY) |
-| RO Routing Port | `6447` (Classic), `6449` (X-Protocol) (→ SECONDARY) |
+| RO Routing Port | `6447` (Classic), `6448` (X-Protocol) (→ SECONDARY) |
 
 ### 📊 Observability & Tools
 | Property | URL |
 |---|---|
-| Datadog | Internal to Docker Network (`8126`). Use the included `pup` script to sync JSON dashboards like AI Efficiency and Token & Tool Metrics (including the `MySQL-MCP Audit Log` widget). |
+| Datadog | Internal to Docker Network. Use the included `pup` script to sync JSON dashboards like AI Efficiency and Token & Tool Metrics (including the `MySQL-MCP Audit Log` widget). |
 | Prometheus | `http://localhost:9090` |
 | Loki | `http://localhost:3100` |
 | Promtail | `(network-internal only)` |
