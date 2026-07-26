@@ -28,6 +28,7 @@
 
 - [MySQL Router](MySQL-Router)
 - [ProxySQL](ProxySQL)
+- [Redis Integration](Redis-Integration)
 - [MySQL Shell](MySQL-Shell)
 - [Test Ecosystem](Test-Ecosystem)
 - [MCP Inspector](MCP-Inspector)

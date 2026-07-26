@@ -1,0 +1,261 @@
+# Redis Integration
+
+![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
+![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
+![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
+<br>
+![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
+
+> **Value Proposition**
+> **Enable distributed rate limiting for Code Mode with an optional Redis backend. Gracefully degrade to in-memory enforcement when Redis is unavailable, ensuring zero-downtime security boundaries in multi-agent environments.** [Read the full value proposition](Home).
+
+---
+
+## Overview
+
+Redis serves a single, focused purpose in the `mysql-mcp` architecture: **distributed fixed-window rate limiting for [Code Mode](Code-Mode)** (`mysql_execute_code`). It is an entirely optional dependency — the server operates identically without it, falling back to a local in-memory rate limiter.
+
+| Aspect | Detail |
+|---|---|
+| **Client library** | `redis` v4 (node-redis) |
+| **Connection model** | Single client, `disableOfflineQueue: true` |
+| **Key pattern** | `codemode:rl:${clientId}` |
+| **Data structures** | Simple strings holding integer counters |
+| **Pub/Sub / Streams** | Not used |
+
+> [!NOTE]
+> Redis is **not** used for schema caching. The schema metadata cache (`SchemaManager`) is implemented as an in-memory `Map` within each server process.
+
+---
+
+## Architecture
+
+### Connection Lifecycle
+
+The `CodeModeSecurityManager` establishes a single Redis connection on startup if `REDIS_URL` is provided. The connection is configured with `disableOfflineQueue: true`, which means commands issued while disconnected are immediately rejected rather than buffered — this is critical for the fallback mechanism to engage instantly.
+
+```
+┌──────────────────────────────────────────────────────┐
+│                  mysql-mcp Server                     │
+│                                                       │
+│   ┌─────────────────────┐    ┌─────────────────────┐ │
+│   │ CodeModeSecurityMgr │───▶│   Redis (optional)  │ │
+│   │                     │    │   Port: 6379        │ │
+│   │  REDIS_URL set?     │    └─────────────────────┘ │
+│   │  ├─ Yes: Redis RL   │                            │
+│   │  └─ No: Memory RL   │                            │
+│   └─────────────────────┘                            │
+│            │                                          │
+│            ▼                                          │
+│   ┌─────────────────────┐                            │
+│   │   In-Memory Map     │ ◀── Fallback (always       │
+│   │   (rate limiter)    │     available)              │
+│   └─────────────────────┘                            │
+└──────────────────────────────────────────────────────┘
+```
+
+### Graceful Fallback
+
+If the Redis client throws an error during a rate limit check (network timeout, connection refused, etc.), the system:
+
+1. **Logs the failure** as a structured warning
+2. **Falls through** to the in-memory `Map`-based rate limiter
+3. **Continues enforcing limits** locally without interruption
+4. **Emits a `redis_fallback_to_memory` metric** for monitoring
+
+Recovery is automatic — subsequent calls will attempt Redis again if the client reconnects.
+
+---
+
+## Rate Limiting Deep Dive
+
+### Fixed Window Algorithm
+
+The rate limiter uses a **fixed window** algorithm implemented as an atomic Lua script executed via `EVAL`:
+
+```lua
+local current = redis.call('INCR', KEYS[1])
+if current == 1 then
+  redis.call('PEXPIRE', KEYS[1], ARGV[1])
+end
+return current
+```
+
+**How it works:**
+1. `INCR` atomically increments the counter for the client's key
+2. On the **first increment** (counter == 1), a TTL is set via `PEXPIRE` (millisecond precision)
+3. The returned count is compared against `maxExecutionsPerMinute`
+4. When the TTL expires, Redis automatically evicts the key, resetting the window
+
+This approach is race-condition-free because the entire script executes atomically within Redis.
+
+### Key Pattern
+
+```
+codemode:rl:${clientId}
+```
+
+- **Prefix**: `codemode:rl:` — identifies this as a Code Mode rate limit key
+- **Suffix**: `${clientId}` — unique per MCP client connection
+- **TTL**: Configurable via `windowMs` (default: 60,000ms / 1 minute)
+
+### Multi-Client Behavior
+
+Each client gets an independent counter. In HTTP Transport mode with multiple agents, Redis ensures that rate limits are enforced **globally** — an agent cannot circumvent limits by reconnecting.
+
+---
+
+## Configuration
+
+| Variable | Default | Description |
+|---|---|---|
+| `REDIS_URL` | *(none)* | Redis connection URL (e.g., `redis://localhost:6379`). If unset, rate limiting uses in-memory only. |
+| `CODEMODE_RATE_LIMIT_MAX` | `60` | Maximum Code Mode executions per client per window |
+| `MCP_RATE_LIMIT_MAX` | `100` | Maximum HTTP requests per client per window (HTTP Transport only) |
+
+> [!IMPORTANT]
+> The `stdio` transport is **not** subject to HTTP rate limits (`MCP_RATE_LIMIT_MAX`), but Code Mode within stdio **still** enforces `CODEMODE_RATE_LIMIT_MAX` — locally if no Redis, distributed if Redis is configured.
+
+---
+
+## Timeout & Fallback Behavior
+
+### How Timeout is Detected
+
+The Redis client is configured with `disableOfflineQueue: true`. This means:
+- If the connection drops, commands are **not queued** — they throw immediately
+- The catch block in `checkRateLimit()` traps the error and falls through to the in-memory path
+
+### Latency Characteristics
+
+| Scenario | Latency | Notes |
+|---|---|---|
+| Redis healthy | Sub-millisecond | Local network Lua EVAL |
+| Redis unreachable | ~0ms penalty | Immediate throw due to `disableOfflineQueue` |
+| In-memory fallback | Sub-millisecond | Simple Map lookup |
+
+### Recovery
+
+The `redis` v4 client (node-redis) includes automatic reconnection. When the connection is restored:
+- The `ready` event fires
+- Subsequent `checkRateLimit()` calls will use Redis again
+- No manual intervention is required
+
+---
+
+## Test Isolation
+
+Redis integration tests use a carefully designed isolation pattern to prevent cross-test contamination.
+
+### UUID-Prefixed Key Namespaces
+
+Each test generates a unique namespace:
+```typescript
+const prefix = `test:codemode:${randomUUID()}:`;
+```
+
+This ensures parallel test runs never interfere with each other.
+
+### Safe Teardown (No FLUSHDB)
+
+The test utilities explicitly **prohibit** `FLUSHDB` and `FLUSHALL` to prevent wiping real data. Instead, cleanup uses targeted key deletion:
+
+```typescript
+// Scan for keys matching the test prefix
+const keys = await redis.keys(`${prefix}*`);
+if (keys.length > 0) {
+  const multi = redis.multi();
+  for (const key of keys) {
+    multi.del(key);
+  }
+  await multi.exec();
+}
+```
+
+### TTL Assertion Utility
+
+A `waitForKeyExpiry` polling utility validates the Lua script's timeout logic in integration tests by repeatedly checking `EXISTS` until the key expires.
+
+> [!TIP]
+> See `src/__tests__/helpers/redis-test-utils.ts` for the complete test harness implementation.
+
+---
+
+## Monitoring & Observability
+
+### Prometheus Metrics
+
+The following application-level Redis metrics are exported via the `/metrics` endpoint:
+
+| Metric | Type | Description |
+|---|---|---|
+| `mysql_mcp_redis_rate_limit_exceeded_total` | counter | Code Mode rate limit rejections |
+| `mysql_mcp_redis_fallback_to_memory_total` | counter | Fallback events to in-memory rate limiter |
+| `mysql_mcp_redis_connected` | gauge | Whether Redis is currently connected (0/1) |
+| `mysql_mcp_redis_lua_eval_latency_p95_ms` | gauge | P95 latency of the rate limit Lua EVAL |
+
+### Datadog Dashboard
+
+The Redis Laptop dashboard provides infrastructure-level monitoring including:
+- Memory usage and fragmentation ratio
+- Keyspace metrics (total keys, expires, evictions)
+- Client connections (connected, blocked, rejected)
+- Commands per second and slowlog
+- Cache hit/miss rate
+- Network I/O throughput
+- Replication health
+
+See [Observability](Observability#enable-datadog-telemetry) for dashboard setup instructions.
+
+### Key Metrics to Watch
+
+| Metric | Why | Alert Threshold |
+|---|---|---|
+| `redis_fallback_to_memory_total` | Indicates Redis connectivity issues | Any increment |
+| `redis.mem.fragmentation_ratio` | High fragmentation wastes memory | > 1.5 |
+| `redis.keys.evicted` | Evictions mean memory pressure | Any non-zero |
+| `redis.clients.blocked` | Blocked clients indicate contention | > 0 sustained |
+| `redis.net.rejected` | Connection limit reached | Any non-zero |
+
+---
+
+## Troubleshooting
+
+### Redis Unreachable
+
+**Symptom**: Warning logs: `Redis rate limit error, falling back to memory`
+
+**Resolution**:
+1. Verify Redis is running: `docker ps | grep redis`
+2. Test connectivity: `redis-cli -h <host> -p 6379 ping`
+3. Check `REDIS_URL` environment variable
+4. The server continues to function via in-memory fallback — no action is strictly required
+
+### High Eviction Rates
+
+**Symptom**: `redis.keys.evicted` metric is non-zero
+
+**Resolution**:
+1. Check `maxmemory` configuration
+2. Rate limit keys are tiny (integer counters) and short-lived (60s TTL) — evictions should not occur under normal load
+3. If evictions persist, another workload may be consuming Redis memory
+
+### Rate Limits Not Synchronizing
+
+**Symptom**: Different agents can exceed the global rate limit
+
+**Resolution**:
+1. Verify all server instances use the same `REDIS_URL`
+2. Check that `CODEMODE_RATE_LIMIT_MAX` is consistent across instances
+3. Confirm Redis is not in cluster mode (the Lua script requires all keys on one node)
+
+---
+
+## Explore Related Topics
+
+- [Code Mode](Code-Mode) - Code Mode API documentation
+- [Performance Tuning](Performance-Tuning) - Connection pooling and rate limiting guidance
+- [Configuration](Configuration) - Environment variable reference
+- [Observability](Observability) - Telemetry and monitoring setup
+- [Test Ecosystem](Test-Ecosystem) - Infrastructure setup and testing

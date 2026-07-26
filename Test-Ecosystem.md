@@ -168,3 +168,4 @@ If containers are cycling (green → red → green repeatedly):
 - [MySQL Router](MySQL-Router) - Connect and query through MySQL Router
 - [ProxySQL](ProxySQL) - ProxySQL integration
 - [MySQL Shell](MySQL-Shell) - Run MySQL Shell scripts
+- [Redis Integration](Redis-Integration) - Redis rate limiting and test isolation

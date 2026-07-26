@@ -39,7 +39,7 @@ Configuring `REDIS_URL` synchronizes rate limits across the HTTP Transport layer
 This distributed rate limiting strategy acts as an essential safeguard for critical database resources, ensuring balanced compute access and ensuring platform stability in multi-agent environments.
 
 > [!TIP]
-> **Monitor Redis Performance:** To visualize cache hit rates, query latencies, and blocked clients for the rate-limiting subsystem, see the **Redis Telemetry** Datadog dashboard documented in [Observability](Observability#enable-datadog-telemetry).
+> **Monitor Redis Performance:** To visualize cache hit rates, query latencies, and blocked clients for the rate-limiting subsystem, see the **Redis Telemetry** Datadog dashboard documented in [Observability](Observability#enable-datadog-telemetry). For a comprehensive guide to the Redis rate limiting architecture, fallback behavior, and test isolation, see [Redis Integration](Redis-Integration).
 
 ## Contextual Tool Filtering
 
