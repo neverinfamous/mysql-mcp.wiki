@@ -106,10 +106,10 @@ For observability, the project's source repository integrates with Datadog. This
 ![Datadog AI Efficiency Dashboard](assets/datadog-ai-dashboard.png)
 
 ### MySQL Cluster Telemetry
-![Datadog MySQL Telemetry Dashboard](assets/datadog-mysql-laptop.png)
+![Datadog MySQL Telemetry Dashboard](assets/datadog-mysql.png)
 
 ### Redis Telemetry
-![Datadog Redis Telemetry Dashboard](assets/datadog-redis-laptop.png)
+![Datadog Redis Telemetry Dashboard](assets/datadog-redis.png)
 
 ### Infrastructure Templates
 
