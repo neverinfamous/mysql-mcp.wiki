@@ -20,7 +20,7 @@ npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --allowed-io-roots "C:/temp,/tmp" \
   --mysql mysql://user:password@localhost:3306/database
 ```
-Open **http://localhost:5173** in your browser.
+Open **https://localhost:5173** in your browser.
 
 > [!NOTE]
 > Global install users can substitute `npx -y @neverinfamous/mysql-mcp` with `mysql-mcp`.
@@ -31,7 +31,7 @@ Open **http://localhost:5173** in your browser.
 npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "C:/temp,/tmp" --mysql mysql://user:password@localhost:3306/database
 
 # In a separate terminal, launch the Inspector pointing to the SSE endpoint:
-npx -y @modelcontextprotocol/inspector http://localhost:3000/mcp
+npx -y @modelcontextprotocol/inspector https://localhost:3000/mcp
 ```
 
 > [!WARNING]

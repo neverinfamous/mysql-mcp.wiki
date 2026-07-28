@@ -98,14 +98,14 @@ The `Mcp-Session-Id` header manages sessions. The server returns a session ID du
 
 **Example — Initialize a session:**
 ```bash
-curl -X POST http://localhost:3000/mcp \
+curl -k -X POST https://localhost:3000/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"my-client","version":"<client-version>"}}}'
 ```
 **Example — List tools (with session):**
 ```bash
-curl -X POST http://localhost:3000/mcp \
+curl -k -X POST https://localhost:3000/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -H "Mcp-Session-Id: <session-id-from-initialize>" \
@@ -252,7 +252,7 @@ npx -y @neverinfamous/mysql-mcp \
   --allowed-io-roots /data \
   --mysql mysql://user:password@localhost:3306/database \
   --oauth-enabled \
-  --oauth-issuer http://localhost:8080/realms/mysql-mcp \
+  --oauth-issuer https://localhost:8080/realms/mysql-mcp \
   --oauth-audience mysql-mcp-client
 ```
 See the [OAuth](OAuth) page for complete setup instructions.
@@ -266,11 +266,11 @@ Test your HTTP server with MCP Inspector:
 # Start the server
 npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots /data --mysql mysql://...
 # In another terminal, connect Inspector
-npx -y @modelcontextprotocol/inspector http://localhost:3000/mcp
+npx -y @modelcontextprotocol/inspector https://localhost:3000/mcp
 ```
 ### Health Check
 ```bash
-curl http://localhost:3000/health
+curl -k https://localhost:3000/health
 # {"status":"healthy","timestamp":"<ISO-8601-Timestamp>"}
 ```
 
@@ -328,7 +328,7 @@ services:
       - mysql
       - redis
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      test: ["CMD", "curl", "-k", "-f", "https://localhost:3000/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -394,7 +394,7 @@ az container create \
 **Problem:** Client cannot connect to the server
 
 **Solutions:**
-- Verify server is running: `curl http://localhost:3000/health`
+- Verify server is running: `curl -k https://localhost:3000/health`
 - Check firewall rules allow port 3000
 - Ensure `--server-host 0.0.0.0` if connecting from another machine
 - Check Docker port mapping: `-p 3000:3000`

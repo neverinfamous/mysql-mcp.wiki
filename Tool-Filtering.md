@@ -156,6 +156,9 @@ This helps automated clients needing minimal capabilities. *Note: `codemode` is 
 
 ## 📦 Shortcuts (Predefined Bundles)
 
+> [!NOTE]
+> Tool counts are illustrative and may vary as new capabilities are released. Code Mode (`mysql_execute_code`) is automatically injected into all bundles.
+
 | Shortcut | Tools | Use Case | What's Included |
 |---|---|---|---|
 | `starter` | 43 | Standard Package | core, json, transactions, text, codemode |

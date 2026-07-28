@@ -26,7 +26,7 @@ npx -y @neverinfamous/mysql-mcp --mysql mysql://user:password@localhost:3306/dat
           --server-host 0.0.0.0 \
           --allowed-io-roots "/data,C:/temp" \
           --oauth-enabled \
-          --oauth-issuer http://localhost:8081/realms/mysql-mcp \
+          --oauth-issuer https://localhost:8081/realms/mysql-mcp \
           --oauth-audience mysql-mcp-client
 ```
 
@@ -35,7 +35,7 @@ Or with environment variables:
 ```bash
 # OAuth
 export OAUTH_ENABLED=true
-export OAUTH_ISSUER=http://localhost:8081/realms/mysql-mcp
+export OAUTH_ISSUER=https://localhost:8081/realms/mysql-mcp
 export OAUTH_AUDIENCE=mysql-mcp-client
 
 # Database
@@ -103,11 +103,11 @@ cd keycloak-<version>/bin
 ./kc.sh start-dev --http-port 8081
 ```
 
-Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8081`
+Wait for: `Keycloak started in X.XXs. Listening on: https://0.0.0.0:8081`
 
 ### 2. Create Admin Account
 
-1. Open http://localhost:8081
+1. Open https://localhost:8081
 2. Create an admin user on first access
 
 ### 3. Create Realm and Client (CLI)
@@ -116,7 +116,7 @@ Open a new terminal and navigate to the `keycloak-<version>/bin` directory.
 
 ```bash
 # Login to admin CLI
-./kcadm.sh config credentials --server http://localhost:8081 --realm master --user admin --password YOUR_PASSWORD
+./kcadm.sh config credentials --server https://localhost:8081 --realm master --user admin --password YOUR_PASSWORD
 
 # Create mysql-mcp realm
 ./kcadm.sh create realms -s realm=mysql-mcp -s enabled=true
@@ -134,7 +134,7 @@ Open a new terminal and navigate to the `keycloak-<version>/bin` directory.
 ### 4. Verify Token Endpoint
 
 ```bash
-curl -X POST http://localhost:8081/realms/mysql-mcp/protocol/openid-connect/token \
+curl -k -X POST https://localhost:8081/realms/mysql-mcp/protocol/openid-connect/token \
   -d "client_id=mysql-mcp-client" \
   -d "client_secret=test-secret" \
   -d "grant_type=client_credentials"
@@ -142,7 +142,7 @@ curl -X POST http://localhost:8081/realms/mysql-mcp/protocol/openid-connect/toke
 
 ### 5. Issuer URL
 
-Your issuer URL is: `http://localhost:8081/realms/mysql-mcp`
+Your issuer URL is: `https://localhost:8081/realms/mysql-mcp`
 
 ---
 
