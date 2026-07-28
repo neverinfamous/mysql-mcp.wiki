@@ -8,7 +8,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Enable distributed rate limiting for Code Mode with an optional Redis backend. Gracefully degrade to in-memory enforcement when Redis is unavailable, ensuring zero-downtime security boundaries in multi-agent environments.** [Read the full value proposition](Home).
+> **Enable distributed rate limiting for Code Mode with an optional Redis backend. Benefit from atomic rate-limiting safeguards, automatic in-memory fallback, and zero-downtime security boundaries in multi-agent environments.** [Read the full value proposition](Home).
 
 ---
 
@@ -102,7 +102,7 @@ codemode:rl:${clientId}
 
 ### Multi-Client Behavior
 
-Each client gets an independent counter. In HTTP Transport mode with multiple agents, Redis ensures that rate limits are enforced **globally** — an agent cannot circumvent limits by reconnecting.
+Each client gets an independent counter. Under MCP v2 streamable HTTP transport (`NodeStreamableHTTPServerTransport`) with multiple agents, rate limits are enforced globally per client session via atomic Redis Lua scripts — an agent cannot circumvent limits by reconnecting.
 
 ---
 
@@ -115,7 +115,7 @@ Each client gets an independent counter. In HTTP Transport mode with multiple ag
 | `MCP_RATE_LIMIT_MAX` | `100` | Maximum HTTP requests per client per window (HTTP Transport only) |
 
 > [!IMPORTANT]
-> The `stdio` transport is **not** subject to HTTP rate limits (`MCP_RATE_LIMIT_MAX`), but Code Mode within stdio **still** enforces `CODEMODE_RATE_LIMIT_MAX` — locally if no Redis, distributed if Redis is configured.
+> The `stdio` transport is **not** subject to HTTP rate limits (`MCP_RATE_LIMIT_MAX`), but Code Mode within `stdio` **still** enforces `CODEMODE_RATE_LIMIT_MAX` — locally if no Redis, distributed if Redis is configured.
 
 ---
 

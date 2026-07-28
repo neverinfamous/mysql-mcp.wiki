@@ -25,17 +25,17 @@ Open **http://localhost:5173** in your browser.
 > [!NOTE]
 > Global install users can substitute `npx -y @neverinfamous/mysql-mcp` with `mysql-mcp`.
 
-### Test SSE Transport
+### Test HTTP Transport (MCP v2 Stateless)
 ```bash
 # Start the HTTP server in one terminal:
 npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "C:/temp,/tmp" --mysql mysql://user:password@localhost:3306/database
 
 # In a separate terminal, launch the Inspector pointing to the SSE endpoint:
-npx -y @modelcontextprotocol/inspector http://localhost:3000/sse
+npx -y @modelcontextprotocol/inspector http://localhost:3000/mcp
 ```
 
 > [!WARNING]
-> Do not use the `--stateless` flag when testing SSE Transport. This flag explicitly disables the `/sse` endpoint and will cause immediate connection failures.
+> Testing HTTP Transport involves the MCP v2 stateless HTTP architecture on `/mcp`. Ensure your configuration supports the stateless constraints and test the unified POST endpoint.
 
 > [!NOTE]
 > The HTTP transport exposes the `/metrics` endpoint. Prometheus can scrape this endpoint. To enable the metrics endpoint, pass the `--metrics-export prometheus` flag.
@@ -90,7 +90,7 @@ docker run --rm -p 5173:5173 ghcr.io/modelcontextprotocol/inspector:<version>
 ```
 
 > [!TIP]
-> Connect to the `/sse` endpoint instead of `/mcp` when manually testing SSE Transport endpoints. The Inspector manages session negotiation automatically.
+> Connect to the `/mcp` endpoint when manually testing MCP v2 HTTP Transport endpoints. The Inspector manages standard HTTP JSON-RPC POST communication automatically.
 
 ---
 ### Accelerate Source Builds (Advanced)

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Manage advanced traffic orchestration. Integrating ProxySQL empowers your AI agents to dynamically optimize connection pools, orchestrate query routing, and gain real-time insights into your database's critical routing layer.** [Read the full value proposition](Home).
+> **Manage advanced traffic orchestration. Integrating ProxySQL empowers your AI agents with dynamic connection pool optimization, intelligent query routing, and real-time routing diagnostics.** [Read the full value proposition](Home).
 
 ---
 
@@ -57,6 +57,9 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 | `PROXYSQL_PORT`     | `6032`      | ProxySQL admin port                              |
 | `PROXYSQL_USER`     | `admin`     | Admin username (often `radmin` for remote admin) |
 | `PROXYSQL_PASSWORD` | `admin`     | Admin password                                   |
+
+> [!NOTE]
+> ProxySQL environment variables (`PROXYSQL_HOST`, etc.) function identically across `stdio` and streamable `http` transports under MCP v2 stateless architecture.
 
 > [!CAUTION]
 > **Change default ProxySQL admin credentials in production.** Use environment variables or secure secrets management.

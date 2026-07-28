@@ -9,7 +9,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Optimize throughput and reduce latency across all database interactions. Empower your AI agents with enterprise-grade connection pooling, secure sandboxed execution, and comprehensive query diagnostics to support multi-agent ecosystems.** [Read the full value proposition](Home).
+> **Optimize throughput and reduce latency across all database interactions with sub-millisecond execution path overhead. Empower your AI agents with enterprise-grade connection pooling, intelligent query batching, and comprehensive query diagnostics to ensure platform stability across multi-agent ecosystems.** [Read the full value proposition](Home).
 
 ---
 
@@ -28,7 +28,7 @@ Fine-tune the underlying connection pool configuration. This is a key setting. I
 ### Guidance
 
 - **stdio (single agent):** Default 10 works well. AI agents usually issue queries sequentially.
-- **HTTP Transport (--transport http) (multiple agents):** Increase to 20–50. Each tool call needs a connection. Monitor for `acquireTimeout` errors.
+- **HTTP Transport (--transport http) (multiple agents):** Increase to 20–50. Under the MCP v2 stateless HTTP transport (`NodeStreamableHTTPServerTransport`), each tool invocation operates cleanly over streamable HTTP requests while leveraging the shared MySQL pool. Monitor for `acquireTimeout` errors.
 - **Short-lived queries:** If your workload is mostly reads, a pool of 10–15 handles high throughput because connections are returned quickly.
 - **Long-running analytics:** Increase the pool for complex aggregations holding connections. Consider using Code Mode. It batches work into a single connection.
 
@@ -88,7 +88,7 @@ Leverage the diagnostic prompts to systematically identify slow queries, analyze
 
 ## InnoDB Tuning
 
-| Setting | Recommendation | Prompt / Query to Monitor |
+| Setting | Recommendation | Tool / Query to Monitor |
 | --- | --- | --- |
 | `innodb_buffer_pool_size` | 70–80% of available RAM on dedicated servers | `mysql_buffer_pool_stats` |
 | `innodb_flush_log_at_trx_commit` | `1` for durability, `2` for throughput (risk: 1s data loss on crash) | `mysql_show_variables` |

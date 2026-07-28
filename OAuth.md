@@ -15,7 +15,7 @@
 ## Configure Authentication
 
 > [!IMPORTANT]
-> OAuth validation requires the HTTP transport to process bearer tokens. The default `stdio` transport does not support OAuth.
+> OAuth validation requires the HTTP transport to process bearer tokens. The HTTP mode utilizes the MCP v2 stateless server (`NodeStreamableHTTPServerTransport`). The default `stdio` transport does not support OAuth.
 
 Streamline your secure deployments and enforce strict access boundaries. Enable enterprise OAuth via standard CLI arguments:
 

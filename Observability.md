@@ -9,7 +9,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Gain visibility into AI operations with real-time telemetry. Integrate with observability platforms like Prometheus, Grafana, and Datadog to continuously monitor, measure, and optimize agent actions.** [Read the full value proposition](Home)
+> **Gain visibility into AI operations with continuous real-time telemetry. Integrate with observability platforms like Prometheus, Grafana, and Datadog for zero-overhead metrics export and forensic diagnostic auditing to monitor, measure, and optimize agent actions.** [Read the full value proposition](Home).
 
 
 
@@ -53,7 +53,7 @@ Supported levels:
 The server exports Prometheus metrics via the `/metrics` endpoint. 
 
 > [!IMPORTANT]
-> **Transport Requirement**: The `/metrics` endpoint is only available when using the HTTP transport (`--transport http`). It is not available in `stdio` mode.
+> **Transport Requirement**: The `/metrics` endpoint is exposed via the MCP v2 streamable HTTP transport (`--transport http` / `NodeStreamableHTTPServerTransport`) and remains disabled in `stdio` mode.
 
 To enable the metrics endpoint, pass the `--metrics-export prometheus` flag or set `MCP_METRICS_EXPORT=prometheus`. 
 

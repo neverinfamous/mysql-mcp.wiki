@@ -136,8 +136,8 @@ docker run -p 3000:3000 \
 | ------------------------- | ----------------------- | ------- | --------------------------------------------------- |
 | `--config`, `-c`          | -                       | `-`       | Configuration file path (.yaml or .json)            |
 | `--dump-config`           | -                       | `-`       | Dump current configuration to stdout and exit       |
-| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio, http (starts `/mcp`, `/sse`, and `/messages` endpoints), sse (alias for http). |
-| `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3000`  | HTTP port for http/sse transports (fallback alias: `PORT`) |
+| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio or http (MCP v2 stateless transport using NodeStreamableHTTPServerTransport at /mcp). |
+| `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3000`  | HTTP port for HTTP transport (fallback alias: `PORT`) |
 | `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
 | `--mysql`, `-m`           | -                       | `-`       | MySQL connection string                             |
 | `--mysql-host`            | `MYSQL_HOST`            | `-`       | MySQL host                                          |
@@ -150,7 +150,7 @@ docker run -p 3000:3000 \
 | `--pool-queue-limit`      | `MYSQL_POOL_QUEUE_LIMIT`| `0`     | Queue limit for waiting requests                    |
 | `--tool-filter`, `-f`     | `TOOL_FILTER`           | `-`       | Tool filter string                                  |
 | `--auth-token`            | `MCP_AUTH_TOKEN`        | `-`       | Simple bearer token for HTTP authentication         |
-| `--stateless`             | -                       | `false` | Enable strictly stateless HTTP transport (disables sessions and SSE to support serverless scaling). (Warning: Entirely disables resource subscriptions and progress notifications).    |
+| `--stateless`             | -                       | `false` | Enable stateless HTTP mode for serverless and auto-scaling cloud deployments.    |
 | `--trust-proxy`           | `TRUST_PROXY`           | `false` | Trust X-Forwarded-For for client IP                 |
 | `--enable-hsts`           | `MCP_ENABLE_HSTS`       | `false` | Enable HTTP Strict Transport Security               |
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | `disabled` | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus'). *(Requires HTTP transport)* |
@@ -235,7 +235,7 @@ For security, use environment variables instead of connection strings:
 | Parameter            | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to (Alias: `HOST`)                 |
-| `MYSQLMCP_PORT`      | `3000`      | HTTP port for http/sse transports (fallback alias: `PORT`)     |
+| `MYSQLMCP_PORT`      | `3000`      | HTTP port for HTTP transport (fallback alias: `PORT`)     |
 | `MCP_AUTH_TOKEN`     | `-`           | Simple bearer token for HTTP authentication                    |
 | `MCP_RATE_LIMIT_MAX` | `100`       | Max HTTP requests per minute per IP address. Requires REDIS_URL for distributed tracking. Falls back to in-memory. |
 | `CODEMODE_RATE_LIMIT_MAX` | `60`       | Code Mode executions per minute per IP address. Requires REDIS_URL for distributed tracking. Falls back to in-memory. |
@@ -296,7 +296,7 @@ Fine-tune your deployment for peak performance by configuring these enterprise-g
 | --------------------------- | -------- | ------------------------------------------------------------------------- |
 | `METADATA_CACHE_TTL_MS`     | `30000`  | Cache TTL for schema metadata (ms)                                        |
 | `LOG_LEVEL`                 | `info`   | Log verbosity: `debug`, `info`, `warn`, `error`                           |
-| `--stateless`               | `false`  | Enable stateless HTTP mode (no sessions, no SSE). *Note: CLI-only flag, cannot be set via env.* |
+| `--stateless`               | `false`  | Enable stateless HTTP mode for serverless and auto-scaling cloud deployments. *Note: CLI-only flag, cannot be set via env.* |
 | `CODEMODE_ISOLATION`        | `isolate` | Sandbox mode (only native `isolate` is supported)                        |
 
 

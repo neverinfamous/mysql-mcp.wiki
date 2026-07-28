@@ -1,4 +1,4 @@
-# Streamline Workflows with MySQL Tools
+# Optimize Operational Efficiency and Context Windows with MCP v2 Tools
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -97,7 +97,7 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 - [Configuration](Configuration) - General configuration
 - [Database Resources](Resources) - Database telemetry resources (MCP)
 
-> **💡 Pro Tip:** Use the `mysql_tool_index` prompt. It searches for specific tools, not groups, enabling dynamic discoverability of the complete, up-to-date tools.
+> **💡 Pro Tip:** Use the [`mysql_tool_index`](Prompts#mysql_tool_index) prompt. It searches for specific tools, not groups, enabling dynamic discoverability of the complete, up-to-date tools.
 
 ---
 

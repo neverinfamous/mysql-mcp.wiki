@@ -21,7 +21,7 @@
 ## Architect Your Deployment: Stdio vs. HTTP Transport
 
 > [!NOTE]
-> `--transport http` and `--transport sse` are functionally identical in mysql-mcp. The `sse` alias is maintained for backwards compatibility with earlier MCP specifications.
+> The http transport utilizes the MCP v2 stateless HTTP architecture via NodeStreamableHTTPServerTransport, exclusively exposing a unified POST endpoint at `/mcp` for JSON-RPC communication.
 
 **Use HTTP Transport to unlock enterprise-scale capabilities when:**
 - Deploying globally to remote or cloud environments
@@ -78,20 +78,15 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 ---
 ## Understand Transport Protocols
 
-The unified HTTP transport layer concurrently serves both modern and legacy protocol endpoints on the same port. This allows both modern and legacy clients to connect simultaneously without requiring separate deployments.
-
-- **`/mcp` (Streamable HTTP):** The modern protocol uses a single, session-based endpoint for all communication.
-- **`/sse` (Legacy SSE):** The backward-compatible protocol establishes a long-lived Server-Sent Events connection.
+The unified HTTP transport layer serves endpoints on the specified port. It utilizes the MCP v2 stateless architecture (`NodeStreamableHTTPServerTransport`) for standard POST requests.
 
 ### Streamable HTTP (Recommended)
 
-The modern protocol uses a single, session-based endpoint:
+The modern protocol uses a stateless HTTP architecture:
 
 | Method   | Endpoint | Purpose                                          |
 |----------|----------|--------------------------------------------------|
 | `POST`   | `/mcp`   | JSON-RPC requests (initialize, tools/list, etc.) |
-| `GET`    | `/mcp`   | SSE stream for server notifications              |
-| `DELETE` | `/mcp`   | Session termination                              |
 | `GET`    | `/metrics` | Prometheus metrics export (when enabled)       |
 
 In **stateless mode** (`--stateless`), all continuous streaming endpoints (e.g. `/sse`, `GET /mcp`) are explicitly disabled to guarantee strict stateless execution via `POST /mcp`. `GET /mcp` returns 405 (Method Not Allowed). `DELETE /mcp` returns 204. `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport. It relies solely on synchronous request-response cycles.
@@ -120,24 +115,6 @@ curl -X POST http://localhost:3000/mcp \
 > [!IMPORTANT]
 > Streamable HTTP requests must include `Accept: application/json, text/event-stream`.
 
-### Legacy SSE (Backward Compatibility)
-
-The legacy protocol supports older MCP clients:
-
-| Method | Endpoint                   | Purpose                                                       |
-|--------|----------------------------|---------------------------------------------------------------|
-| `GET`  | `/sse`                     | Opens SSE stream, returns `/messages?sessionId=<id>` endpoint |
-| `POST` | `/messages?sessionId=<id>` | Send JSON-RPC messages to the session                         |
-
-**Example:**
-```bash
-# Establish SSE connection (will stream events)
-curl -N http://localhost:3000/sse
-# Send a message (in another terminal, using the sessionId from the SSE stream)
-curl -X POST "http://localhost:3000/messages?sessionId=<id>" \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"my-client","version":"<client-version>"}}}'
-```
 
 ### Review Security Headers
 
@@ -223,12 +200,12 @@ MYSQL_DATABASE=production
 
 | Argument | Environment Variable | Default | Description |
 |----------|----------------------|---------|-------------|
-| `--transport`, `-t` | `-` | `stdio` | Transport type (`stdio`, `http`, or `sse`) |
+| `--transport`, `-t` | `-` | `stdio` | Transport type (`stdio` or `http`) |
 | `--port`, `-p` | `MYSQLMCP_PORT`, `PORT` | `3000` | HTTP server port |
 | `--server-host` | `MCP_HOST` | `localhost` | Host to bind HTTP transport to (Alias: HOST) |
 | `--mysql`, `-m` | `-` | `-` | MySQL connection string |
 | `--auth-token` | `MCP_AUTH_TOKEN` | `-` | Simple bearer token for HTTP auth |
-| `--stateless` | `-` | `false` | Enable strictly stateless HTTP transport (disables sessions and SSE to support serverless scaling) |
+| `--stateless` | `-` | `false` | Enable strictly stateless HTTP transport (disables sessions to support serverless scaling) |
 | `--trust-proxy` | `TRUST_PROXY` | `false` | Trust X-Forwarded-For for client IP |
 | `--enable-hsts` | `MCP_ENABLE_HSTS` | `false` | Enable HTTP Strict Transport Security |
 | `--metrics-export` | `MCP_METRICS_EXPORT` | `disabled` | Enable Prometheus metrics endpoint `/metrics` (requires a string provider, e.g., `prometheus`) |
@@ -289,7 +266,7 @@ Test your HTTP server with MCP Inspector:
 # Start the server
 npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots /data --mysql mysql://...
 # In another terminal, connect Inspector
-npx -y @modelcontextprotocol/inspector http://localhost:3000/sse
+npx -y @modelcontextprotocol/inspector http://localhost:3000/mcp
 ```
 ### Health Check
 ```bash
@@ -438,7 +415,7 @@ The server requires clients to accept JSON and SSE formats.
 
 **Solutions:**
 - Send the `Mcp-Session-Id` header from the `initialize` response
-- Cross-protocol guard prevents mixing SSE sessions and `/mcp`
+
 - Sessions expire when clients disconnect
 
 ### OAuth Authentication Failures
