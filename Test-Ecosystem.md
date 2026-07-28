@@ -120,12 +120,12 @@ docker logs -f cluster-healer
 | Property | URL |
 |---|---|
 | Datadog | Internal to Docker Network. Use the included `pup` script to sync JSON dashboards like AI Efficiency and Token & Tool Metrics (including the `MySQL-MCP Audit Log` widget). |
-| Prometheus | `https://localhost:9090` |
-| Loki | `https://localhost:3100` |
+| Prometheus | `http://localhost:9090` |
+| Loki | `http://localhost:3100` |
 | Promtail | `(network-internal only)` |
-| Grafana | `https://localhost:3001` (admin/admin) |
-| Dozzle (Logs) | `https://localhost:8080` |
-| Adminer (DB UI) | `https://localhost:8081` (Server: `mysql-node1` (uses internal Docker network port 3306), User: `root`, Pass: `root`) |
+| Grafana | `http://localhost:3001` (admin/admin) |
+| Dozzle (Logs) | `http://localhost:8080` |
+| Adminer (DB UI) | `http://localhost:8081` (Server: `mysql-node1` (uses internal Docker network port 3306), User: `root`, Pass: `root`) |
 | ProxySQL Admin | `tcp://localhost:6032` |
 | ProxySQL Data | `tcp://localhost:6033` |
 | Redis | `tcp://localhost:6379` |
