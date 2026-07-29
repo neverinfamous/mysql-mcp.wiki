@@ -140,7 +140,7 @@ While this ecosystem can be deployed on any standard Docker host, Windows users 
 <summary>Windows-Specific Workarounds</summary>
 
 ### 🛡️ Maintain the Keepalive Mechanism
-A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It executes `scripts/wsl-keepalive.vbs`. This script launches `wsl.exe -d <Distro-Name> --exec sleep infinity` with a hidden window. This holds the distro alive indefinitely.
+A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It executes `scripts/register-wsl-keepalive.ps1`. This script launches `wsl.exe -d <Distro-Name> --exec sleep infinity` with a hidden window. This holds the distro alive indefinitely.
 
 ### 🩺 Diagnose Crashes
 If containers are cycling (green → red → green repeatedly):
@@ -157,7 +157,7 @@ If containers are cycling (green → red → green repeatedly):
 | `%USERPROFILE%\.wslconfig` | WSL2 VM config: memory, swap, `vmIdleTimeout=-1` |
 | `/etc/docker/daemon.json` | Docker storage driver, log rotation |
 | `/etc/systemd/system/wsl-keepalive.service` | Backup in-distro keepalive (defense-in-depth) |
-| `scripts/wsl-keepalive.vbs` | Hidden launcher for the Windows Scheduled Task |
+| `scripts/register-wsl-keepalive.ps1` | Hidden launcher for the Windows Scheduled Task |
 
 </details>
 
