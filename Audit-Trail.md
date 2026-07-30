@@ -15,7 +15,7 @@ Deliver strict data governance and streamline compliance workflows with our robu
 
 Configure by passing the following flags during server initialization:
 
-- `--audit-log <path>`: Enables the audit log and specifies the file path (e.g., `--audit-log /var/log/mcp-audit.jsonl`).
+- `--audit-log <path>`: Enables the audit log and specifies the file path (e.g., `--audit-log logs/mcp-audit.jsonl`).
 - `--audit-backup`: Enables pre-mutation snapshots for DML changes.
 - `--audit-reads`: Includes read-scope tool calls (like SELECTs) in the audit log.
 - `--audit-redact`: Automatically redacts sensitive parameters from the JSONL output.
@@ -24,6 +24,16 @@ Configure by passing the following flags during server initialization:
 - `--audit-backup-max-size`: Maximum table size in bytes for data capture.
 
 See the [Configuration](Configuration) guide for all audit options, including size limits and the redaction toggle.
+
+### Exporter Container Integration
+
+When running the Prometheus metrics exporter in Docker, the container reads the IDE's audit log via a separate environment variable:
+
+| Variable | Value | Purpose |
+|----------|-------|--------|
+| `AUDIT_LOG_PATH` | `/var/log/mysql-mcp/mcp-audit.jsonl` | Read-only path to the IDE's live audit JSONL, mounted from `../../logs` |
+
+This separates the **read path** (metrics aggregation) from the **write path** (`--audit-log` for the exporter's own AuditLogger), preventing log rotation race conditions.
 
 > [!NOTE]
 > V8 isolate internal data mutations (Code Mode) are not captured by the audit log; only database queries executed from the isolate are logged.

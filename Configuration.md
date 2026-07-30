@@ -269,6 +269,7 @@ For security, use environment variables instead of connection strings:
 | Parameter            | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `AUDIT_LOG`          | `-`           | Path to the audit log file                                     |
+| `AUDIT_LOG_PATH` | `-` | Path to audit log file used by the metrics JSONL fallback reader (overrides `--audit-log` for read path) |
 | `AUDIT_BACKUP`       | `false`     | Enable pre-mutation snapshots for DML changes                  |
 | `AUDIT_READS`        | `false`     | Include read-scope tool calls in the audit log                 |
 | `AUDIT_REDACT`       | `false`     | Redact sensitive arguments in the audit log                    |
