@@ -56,9 +56,32 @@ The server integrates natively with the core MCP `resources/subscribe` protocol.
 The server securely exposes detailed telemetry through standard MCP resources. Query the native MCP protocol to discover all available resources.
 
 **Prominent Categories:**
-- **Database & Schema**: Overview of structures and tables (e.g., `mysql://schema`, `mysql://tables`).
-- **Performance & Health**: Active diagnostics and query insights (e.g., `mysql://health`, `mysql://insights`, `mysql://sysschema`, `mysql://locks`).
-- **Replication & Topology**: Cluster and replica telemetry (e.g., `mysql://replication`, `mysql://cluster`).
+
+| Resource | Category | Description |
+| --- | --- | --- |
+| `mysql://schema` | Core | Full database schema |
+| `mysql://tables` | Core | Table listing with metadata |
+| `mysql://variables` | Core | Server configuration variables |
+| `mysql://status` | Core | Server status metrics |
+| `mysql://processlist` | Core | Active connections and queries |
+| `mysql://pool` | Core | Connection pool statistics |
+| `mysql://capabilities` | Extended | Server version, features, and tool categories |
+| `mysql://health` | Extended | Comprehensive database health status |
+| `mysql://performance` | Extended | Query performance metrics |
+| `mysql://indexes` | Extended | Index usage and statistics |
+| `mysql://replication` | Extended | Replication status and lag |
+| `mysql://innodb` | Extended | InnoDB buffer pool and engine metrics |
+| `mysql://events` | Domain | Event Scheduler status and scheduled events |
+| `mysql://sysschema` | Domain | sys schema diagnostics summary |
+| `mysql://locks` | Domain | InnoDB lock contention detection |
+| `mysql://cluster` | Domain | Group Replication / InnoDB Cluster status |
+| `mysql://spatial` | Domain | Spatial columns and indexes |
+| `mysql://docstore` | Domain | Document Store collections |
+| `mysql://insights` | Analytics | Business insights memo from mysql_append_insight |
+| `mysql://metrics` | Observability | In-memory token usage, latency, and request metrics |
+| `mysql://audit` | Observability | Forensic trail and snapshot of system errors |
+| `mysql://help` | Documentation | Critical gotchas and high-level API reference |
+| `mysql://help/{group}` | Documentation | Dynamic group-specific tool reference (e.g., `core`, `codemode`) |
 
 ---
 
