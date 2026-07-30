@@ -71,7 +71,7 @@ Metrics exposed include:
 The project's source repository includes pre-configured Grafana dashboards for both metrics and logs.
 
 - **Metrics**: Visualizes Prometheus metrics exposing `mysql-mcp` tool usage, latencies, and resource reads.
-- **Logs**: The **MySQL-MCP Logs (Loki)** dashboard visualizes structured `mcp-audit.jsonl` and `agent-issues.jsonl` streams, aggregated natively by Promtail.
+- **Logs**: The **MySQL-MCP Logs (Loki)** dashboard visualizes structured `mcp-audit.jsonl` and `agent-issues.jsonl` streams, aggregated natively by **Grafana Alloy** (replaces EOL Promtail).
 - **Location**: The JSON definitions for the dashboards are located in the `test-server/infrastructure/config` directory.
 - **Access**: Run the full ecosystem via `docker compose up -d` from the `test-server/infrastructure` directory. Grafana is then available at `http://localhost:3001` (login: `admin` / `admin`). The dashboards are pre-loaded.
 

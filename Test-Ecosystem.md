@@ -64,8 +64,8 @@ This test ecosystem includes the core database architecture alongside a comprehe
 │            └──────────────────┘           └──────────────┘  └──────────────┘ │
 │                                                                              │
 │            ┌──────────────────┐           ┌──────────────┐                   │
-│            │       Loki       │           │   Promtail   │                   │
-│            │   Port: 3100     │           │  (Internal)  │                   │
+│            │       Loki       │           │  Grafana     │                   │
+│            │   Port: 3100     │           │  Alloy       │                   │
 │            └──────────────────┘           └──────────────┘                   │
 │                                                                              │
 │            ┌──────────────────┐           ┌──────────────┐                   │
@@ -122,7 +122,7 @@ docker logs -f cluster-healer
 | Datadog | Internal to Docker Network. Use the included `pup` script to sync JSON dashboards like AI Efficiency and Token & Tool Metrics (including the `MySQL-MCP Audit Log` widget). |
 | Prometheus | `http://localhost:9090` |
 | Loki | `http://localhost:3100` |
-| Promtail | `(network-internal only)` |
+| Grafana Alloy | `http://localhost:12345` (internal HTTP status) |
 | Grafana | `http://localhost:3001` (admin/admin) |
 | Dozzle (Logs) | `http://localhost:8080` |
 | Adminer (DB UI) | `http://localhost:8081` (Server: `mysql-node1` (uses internal Docker network port 3306), User: `root`, Pass: `root`) |
