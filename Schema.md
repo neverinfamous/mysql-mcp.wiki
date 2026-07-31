@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Establish a robust security perimeter with strict schema enforcement. Validating operations at the boundary ensures predictable agent behavior, maintains data integrity, and protects your systems against malformed operations.** [Read the full value proposition](Home).
+> **Establish a robust security perimeter with strict schema enforcement. Validating operations at the MCP boundary guarantees predictable agent behavior, maintains pristine data integrity, and proactively shields your databases from malformed or hallucinated AI operations.** [Read the full value proposition](Home).
 
 ---
 

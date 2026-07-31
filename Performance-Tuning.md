@@ -93,13 +93,13 @@ Leverage the diagnostic prompts to systematically identify slow queries, analyze
 
 | Setting | Recommendation | Tool / Query to Monitor |
 | --- | --- | --- |
-| `innodb_buffer_pool_size` | 70–80% of available RAM on dedicated servers | `mysql_buffer_pool_stats` |
-| `innodb_flush_log_at_trx_commit` | `1` for durability, `2` for throughput (risk: 1s data loss on crash) | `mysql_show_variables` |
-| `innodb_log_file_size` | Large enough to hold 1–2 hours of writes | `mysql_show_variables` |
-| Buffer pool hit rate | Target ≥99% | `mysql_buffer_pool_stats` |
+| `innodb_buffer_pool_size` | 70–80% of available RAM on dedicated servers | `mysql_read_query` (e.g. SHOW ENGINE INNODB STATUS) |
+| `innodb_flush_log_at_trx_commit` | `1` for durability, `2` for throughput (risk: 1s data loss on crash) | `mysql_read_query` (e.g. SHOW VARIABLES) |
+| `innodb_log_file_size` | Large enough to hold 1–2 hours of writes | `mysql_read_query` (e.g. SHOW VARIABLES) |
+| Buffer pool hit rate | Target ≥99% | `mysql_read_query` (e.g. SHOW STATUS) |
 
 > [!NOTE]
-> Tune these server-level settings in your MySQL configuration file or via `SET GLOBAL`. Use the `mysql_show_variables` and `mysql_show_status` tools to query system variables and status.
+> Tune these server-level settings in your MySQL configuration file or via `SET GLOBAL`. Use the `mysql_read_query` tool to query system variables and status.
 
 ## Monitor Telemetry Real-Time
 

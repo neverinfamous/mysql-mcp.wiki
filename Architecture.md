@@ -25,7 +25,7 @@
 - **Optimized Payload Delivery:** Manage LLM token consumption efficiently by enforcing explicit filters for high-cardinality operations.
 
 ## 🔒 Robust Enterprise Security Boundaries
-- **Robust Validation Architecture**: We leverage Standard Schema-compatible validation (such as Zod). This provides transparent visibility and rigorous parsing. It intercepts and rejects invalid or unexpected AI payloads, protecting system stability.
+- **Robust Validation Architecture**: We leverage robust Standard Schema-compatible validation (such as Zod) to provide transparent visibility, rigorous payload parsing, and deterministic execution boundaries. It intercepts and rejects invalid or unexpected AI payloads, protecting system stability.
 
 ---
 ## Explore Related Topics

@@ -4,13 +4,11 @@
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
-
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
@@ -21,7 +19,7 @@
 ## Architect Your Deployment: Stdio vs. HTTP Transport
 
 > [!NOTE]
-> The http transport utilizes the MCP v2 stateless HTTP architecture via NodeStreamableHTTPServerTransport, exclusively exposing a unified POST endpoint at `/mcp` for JSON-RPC communication.
+> The http transport utilizes the MCP v2 stateless HTTP architecture via NodeStreamableHTTPServerTransport, exposing a unified POST endpoint at `/mcp` for JSON-RPC communication.
 
 **Use HTTP Transport to unlock enterprise-scale capabilities when:**
 - Deploying globally to remote or cloud environments

@@ -181,12 +181,12 @@ docker run -p 3000:3000 \
 | `--oauth-audience`        | `OAUTH_AUDIENCE`        | `mysql-mcp-client` | OAuth audience                                      |
 | `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | `-`       | JWKS URI (auto-discovered)                          |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | `60`    | Clock tolerance in seconds                          |
-| `-`                       | `CODEMODE_ISOLATION`    | `isolate` | Sandbox mode (only native `isolate` is supported)   |
-| `-`                       | `METADATA_CACHE_TTL_MS` | `30000` | Cache TTL for schema metadata (ms)                  |
-| `-`                       | `CODEMODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes               |
-| `-`                       | `MCP_RATE_LIMIT_MAX`    | `100`   | Max HTTP requests per minute per IP                 |
-| `-`                       | `CODEMODE_RATE_LIMIT_MAX`| `60`    | Max Code Mode executions per minute per IP          |
-| `-`                       | `REDIS_URL`             | `-`     | Redis URL for distributed rate limiting             |
+| `[ENV Only]`              | `CODEMODE_ISOLATION`    | `isolate` | Sandbox mode (only native `isolate` is supported)   |
+| `[ENV Only]`              | `METADATA_CACHE_TTL_MS` | `30000` | Cache TTL for schema metadata (ms)                  |
+| `[ENV Only]`              | `CODEMODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes               |
+| `[ENV Only]`              | `MCP_RATE_LIMIT_MAX`    | `100`   | Max HTTP requests per minute per IP                 |
+| `[ENV Only]`              | `CODEMODE_RATE_LIMIT_MAX`| `60`    | Max Code Mode executions per minute per IP          |
+| `[ENV Only]`              | `REDIS_URL`             | `-`     | Redis URL for distributed rate limiting             |
 
 
 ---

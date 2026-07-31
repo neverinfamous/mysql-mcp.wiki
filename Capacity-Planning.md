@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Achieve multi-agent concurrency and maximize token efficiency through intelligent connection pooling, in-memory schema caching, and configurable data payloads designed to sustain enterprise operations.**
+> **Achieve multi-agent concurrency and maximize token efficiency through intelligent connection pooling, in-memory schema caching, and configurable data payloads designed to sustain enterprise operations.** [Read the full value proposition](Home).
 
 ## 1. 🛜 Connection Pooling
 
@@ -38,7 +38,7 @@ export METADATA_CACHE_TTL_MS=300000
 
 ## 3. 🏥 Database Maintenance
 
-As AI agents autonomously drive high-volume data modifications, proactive maintenance of InnoDB tables becomes vital. Implement regular optimization workflows to mitigate fragmentation, preserve sustained high throughput, and minimize long-term system overhead.
+As AI agents intelligently orchestrate high-volume data operations, proactive maintenance of InnoDB tables becomes vital. Implement regular optimization workflows to mitigate fragmentation, preserve sustained high throughput, and minimize long-term system overhead.
 
 ### `OPTIMIZE TABLE`
 

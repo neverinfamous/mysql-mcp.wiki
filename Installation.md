@@ -96,7 +96,7 @@ curl -k -X POST http://localhost:3000/mcp \
 ```
 
 > [!WARNING]
-> **Stateless Limitations:** When running HTTP Transport in `--stateless` mode, resource subscriptions and progress notifications are completely disabled. Server-Sent Events (SSE) will not function. Do not use this mode if your AI requires long-running task updates.
+> **Stateless Limitations:** When using HTTP Transport (`--transport http`), the server operates in a stateless mode. Resource subscriptions and progress notifications are completely disabled. Server-Sent Events (SSE) will not function. Do not use this mode if your AI requires long-running task updates.
 
 ## Performance Benchmarks
 
