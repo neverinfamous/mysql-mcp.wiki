@@ -118,6 +118,7 @@ We provide production-ready Docker Compose templates in the [`examples/`](https:
 
 - **Basic Template:** A lightweight, single-node MySQL setup with Datadog Agent.
 - **Enterprise HA Template:** A highly-available InnoDB Cluster with MySQL Router, ProxySQL, and Datadog Agent.
+- **Full Observability Ecosystem:** The complete open-source observability stack (Prometheus, Grafana, Loki, Alloy, Dozzle, Redis) along with Datadog integrations and the enterprise MySQL architecture.
 
 See the README files in those directories for quick start instructions.
 
