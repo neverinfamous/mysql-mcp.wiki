@@ -58,6 +58,8 @@ The server exports Prometheus metrics via the `/metrics` endpoint.
 
 To enable the metrics endpoint, pass the `--metrics-export prometheus` flag or set `MCP_METRICS_EXPORT=prometheus`. 
 
+When running the exporter container to aggregate telemetry, you must isolate its audit log to prevent race conditions. The container reads the live `mcp-audit.jsonl` written by the IDE, and must be configured to output its own audit events to a separate file (e.g., `--audit-log /var/log/mysql-mcp/exporter-audit.jsonl`). You must also explicitly set the `AUDIT_LOG_PATH` environment variable in the container so it knows where to find the IDE's live JSONL file. 
+
 Metrics exposed include:
 - `mysql_mcp_tool_calls_total`: Total number of MCP tool invocations.
 - `mysql_mcp_tool_latency_ms_p50`: Median tool execution latency.
@@ -73,7 +75,7 @@ The project's source repository includes pre-configured Grafana dashboards for b
 
 - **Metrics**: Visualizes Prometheus metrics exposing `mysql-mcp` tool usage, latencies, and resource reads.
 - **Logs**: The **MySQL-MCP Logs (Loki)** dashboard visualizes structured `mcp-audit.jsonl` and `agent-issues.jsonl` streams, aggregated natively by **Grafana Alloy** (replaces EOL Promtail).
-- **Location**: The JSON definitions for the dashboards are located in the `test-server/infrastructure/config` directory.
+- **Location**: The JSON definitions for the dashboards are located in the `examples/dashboards/` directory.
 - **Access**: Run the full ecosystem via `docker compose up -d` from the `test-server/infrastructure` directory. Grafana is then available at `http://localhost:3001` (login: `admin` / `admin`). The dashboards are pre-loaded.
 
 ### Token & Tool Metrics
@@ -95,7 +97,7 @@ For observability, the project's source repository integrates with Datadog. This
 - **eBPF System Probe**: Captures deep kernel-level network performance metrics.
 - **APM Tracing**: Enabled for application containers to trace requests across boundaries.
 - **Live Processes**: Tracks host and container processes.
-- **Custom Dashboards**: We include pre-configured `datadog-dashboard.json` for Token and Tool Metrics (including the live **MySQL-MCP Audit Log** stream), `datadog-ai-dashboard.json` for AI Efficiency, `datadog-mysql.json` for MySQL Cluster Telemetry, and `datadog-redis.json` for Redis Telemetry. These dashboard JSON files reside in the [`test-server/infrastructure/config/`](https://github.com/neverinfamous/mysql-mcp/tree/main/test-server/infrastructure/config) directory.
+- **Custom Dashboards**: We include pre-configured `datadog-dashboard.json` for Token and Tool Metrics (including the live **MySQL-MCP Audit Log** stream), `datadog-ai-dashboard.json` for AI Efficiency, `datadog-mysql.json` for MySQL Cluster Telemetry, and `datadog-redis.json` for Redis Telemetry. These dashboard JSON files reside in the [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/dashboards) directory.
 
 > [!NOTE]
 > **Audit Log Configuration**: The Audit Log widget dynamically queries `source:mysql_mcp log_type:mcp_audit` to capture detailed agent activity. By default, `mysql-mcp` intelligently omits `read` scope tool payloads (like `mysql_read_query`) to protect sensitive enterprise data and optimize bandwidth. To actively stream read queries into Datadog, simply append the `--audit-reads` argument to your server's args array in your MCP client configuration file.

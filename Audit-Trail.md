@@ -25,9 +25,9 @@ Configure by passing the following flags during server initialization:
 
 See the [Configuration](Configuration) guide for all audit options, including size limits and the redaction toggle.
 
-### Exporter Container Integration (`writenotenow/mysql-mcp`)
+### Exporter Container Integration (`mysql-mcp-exporter` / `writenotenow/mysql-mcp`)
 
-When running the Prometheus metrics exporter in Docker, the container reads the IDE's audit log via a separate environment variable:
+When running the Prometheus metrics exporter in Docker (using the local `mysql-mcp-exporter` build or the remote `writenotenow/mysql-mcp` image), the container reads the IDE's audit log via a separate environment variable:
 
 | Variable | Value | Purpose |
 |----------|-------|--------|
