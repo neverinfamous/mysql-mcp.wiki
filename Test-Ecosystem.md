@@ -105,8 +105,8 @@ docker logs -f cluster-healer
 
 | Property | Value |
 |---|---|
-| Primary (R/W) | `tcp://localhost:3317` |
-| Read Replicas (R/O) | `tcp://localhost:3318`, `tcp://localhost:3319` |
+| Primary (R/W) | `tcp://localhost:3307` |
+| Read Replicas (R/O) | `tcp://localhost:3308`, `tcp://localhost:3309` |
 | User | `root` |
 | Password | `root` |
 
@@ -116,7 +116,7 @@ docker logs -f cluster-healer
 | REST API URL | `https://localhost:8443` |
 | REST API User | `rest_api` |
 | REST API Password | `router_api` |
-| RW Routing Port | `6456` (→ PRIMARY) |
+| RW Routing Port | `6446` (→ PRIMARY) |
 | RO Routing Port | `6447` (Classic), `6448` (X-Protocol) (→ SECONDARY) |
 
 ### 📊 Observability & Tools
@@ -129,8 +129,8 @@ docker logs -f cluster-healer
 | Grafana | `http://localhost:3001` (admin/admin) |
 | Dozzle (Logs) | `http://localhost:8080` |
 | Adminer (DB UI) | `http://localhost:8081` (Server: `mysql-node1` (uses internal Docker network port 3306), User: `root`, Pass: `root`) |
-| ProxySQL Admin | `tcp://localhost:6042` |
-| ProxySQL Data | `tcp://localhost:6043` |
+| ProxySQL Admin | `tcp://localhost:6032` |
+| ProxySQL Data | `tcp://localhost:6033` |
 | Redis | `tcp://localhost:6379` |
 
 ---
