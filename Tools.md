@@ -6,7 +6,8 @@
 <br>
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-> **Execute secure, context-aware data operations. These tools maximize operational efficiency and minimize token overhead. Help agents accomplish complex tasks faster and more cost-effectively.**
+> **Value Proposition**
+> **Execute secure, context-aware data operations. These tools maximize operational efficiency and minimize token overhead. Help agents accomplish complex tasks faster and more cost-effectively.** [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads. They use optional `summary`, `limit`, and `compact` parameters where applicable.
@@ -81,12 +82,22 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 > **CLI Group: `--tool-filter performance`**
 > Proactively analyze query execution plans and optimize database performance to resolve bottlenecks faster.
 
+| Tool Name | Description |
+|---|---|
+| `mysql_explain` | Get the execution plan for a SQL statement |
+| `mysql_optimizer_trace` | Enable and retrieve optimizer trace data |
+
 ---
 
 ## Manage ProxySQL Operations
 
 > **CLI Group: `--tool-filter proxysql`**
 > Dynamically control ProxySQL routing rules and connection pooling to ensure highly available, read-scaled AI workflows.
+
+| Tool Name | Description |
+|---|---|
+| `proxysql_status` | Retrieve global status variables |
+| `proxysql_query_rules` | View configured query routing rules |
 
 > [!NOTE]
 > **Disclaimer:** The tools listed on this page are non-exhaustive examples. For a complete list of tools and their respective groups, please refer to the [Tool Filtering](Tool-Filtering) page.

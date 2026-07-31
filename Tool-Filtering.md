@@ -6,7 +6,8 @@
 <br>
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-> **Conserve context window space and significantly reduce LLM inference costs. Streamline agent workflows with targeted capabilities by systematically filtering irrelevant tools, equipping your AI with the precise context it needs for reliable execution.**
+> **Value Proposition**
+> **Conserve context window space and significantly reduce LLM inference costs. Streamline agent workflows with targeted capabilities by systematically filtering irrelevant tools, equipping your AI with the precise context it needs for reliable execution.** [Read the full value proposition](Home).
 
 ---
 
