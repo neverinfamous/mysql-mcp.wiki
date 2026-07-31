@@ -98,14 +98,14 @@ The `Mcp-Session-Id` header manages sessions. The server returns a session ID du
 
 **Example — Initialize a session:**
 ```bash
-curl -k -X POST https://localhost:3000/mcp \
+curl -k -X POST http://localhost:3000/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"my-client","version":"<client-version>"}}}'
 ```
 **Example — List tools (with session):**
 ```bash
-curl -k -X POST https://localhost:3000/mcp \
+curl -k -X POST http://localhost:3000/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -H "Mcp-Session-Id: <session-id-from-initialize>" \
@@ -252,7 +252,7 @@ npx -y @neverinfamous/mysql-mcp \
   --allowed-io-roots /data \
   --mysql mysql://user:password@localhost:3306/database \
   --oauth-enabled \
-  --oauth-issuer https://localhost:8080/realms/mysql-mcp \
+  --oauth-issuer http://localhost:8080/realms/mysql-mcp \
   --oauth-audience mysql-mcp-client
 ```
 See the [OAuth](OAuth) page for complete setup instructions.
@@ -266,11 +266,11 @@ Test your HTTP server with MCP Inspector:
 # Start the server
 npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots /data --mysql mysql://...
 # In another terminal, connect Inspector
-npx -y @modelcontextprotocol/inspector https://localhost:3000/mcp
+npx -y @modelcontextprotocol/inspector http://localhost:3000/mcp
 ```
 ### Health Check
 ```bash
-curl -k https://localhost:3000/health
+curl -k http://localhost:3000/health
 # {"status":"healthy","timestamp":"<ISO-8601-Timestamp>"}
 ```
 
@@ -328,7 +328,7 @@ services:
       - mysql
       - redis
     healthcheck:
-      test: ["CMD", "curl", "-k", "-f", "https://localhost:3000/health"]
+      test: ["CMD", "curl", "-k", "-f", "http://localhost:3000/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -394,7 +394,7 @@ az container create \
 **Problem:** Client cannot connect to the server
 
 **Solutions:**
-- Verify server is running: `curl -k https://localhost:3000/health`
+- Verify server is running: `curl -k http://localhost:3000/health`
 - Check firewall rules allow port 3000
 - Ensure `--server-host 0.0.0.0` if connecting from another machine
 - Check Docker port mapping: `-p 3000:3000`
@@ -428,6 +428,23 @@ The server requires clients to accept JSON and SSE formats.
 - Ensure JWKS URI is accessible from the server
 - See [OAuth](OAuth) troubleshooting section
 ---
+## Performance Benchmarks
+
+| Metric | Performance |
+| ------ | ----------- |
+| `parseToolFilter` | ~32,000-62,000 ops/sec |
+| `CodeModeSandbox.create` cold start | ~2.78M ops/sec |
+| Sandbox dispose | ~2.37M ops/sec |
+| `SandboxPool` init | ~109k ops/sec |
+| `Set.has` tool check | ~4.4M ops/sec |
+| `Map.get` reverse lookup | ~4.5M ops/sec |
+| `Map.get` URI match | ~5.1M ops/sec |
+| `validateCode` safe short | ~173k ops/sec |
+| `validateCode` blocked | ~298k ops/sec |
+| `checkRateLimit` | ~205k ops/sec |
+| `sanitizeResult` small payload | ~1.49M ops/sec |
+| `prompt` schema parse | ~1.3M ops/sec |
+
 ## Explore Related Topics
 - [Configuration](Configuration) - General configuration options
 - [OAuth](OAuth) - OAuth 2.0 / OIDC authentication setup

@@ -20,7 +20,7 @@ npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --allowed-io-roots "C:/temp,/tmp" \
   --mysql mysql://user:password@localhost:3306/database
 ```
-Open **https://localhost:5173** in your browser.
+Open **http://localhost:5173** in your browser.
 
 > [!NOTE]
 > Global install users can substitute `npx -y @neverinfamous/mysql-mcp` with `mysql-mcp`.
@@ -30,12 +30,12 @@ Open **https://localhost:5173** in your browser.
 # Start the HTTP server in one terminal:
 npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "C:/temp,/tmp" --mysql mysql://user:password@localhost:3306/database
 
-# In a separate terminal, launch the Inspector pointing to the SSE endpoint:
-npx -y @modelcontextprotocol/inspector https://localhost:3000/mcp
+# In a separate terminal, launch the Inspector pointing to the HTTP endpoint:
+npx -y @modelcontextprotocol/inspector http://localhost:3000/mcp
 ```
 
 > [!WARNING]
-> Testing HTTP Transport involves the MCP v2 stateless HTTP architecture on `/mcp`. Ensure your configuration supports the stateless constraints and test the unified POST endpoint.
+> Testing HTTP Transport involves the MCP v2 stateless HTTP architecture on `/mcp`. Ensure your configuration supports the stateless constraints and test the unified POST endpoint. **Stateless Limitations:** When running HTTP Transport in `--stateless` mode, resource subscriptions and progress notifications are completely disabled. Server-Sent Events (SSE) will not function. Do not use this mode if your AI requires long-running task updates.
 
 > [!NOTE]
 > The HTTP transport exposes the `/metrics` endpoint. Prometheus can scrape this endpoint. To enable the metrics endpoint, pass the `--metrics-export prometheus` flag.
@@ -104,6 +104,23 @@ npx -y @modelcontextprotocol/inspector node dist/cli.js \
   --allowed-io-roots "C:/temp,/tmp" \
   --mysql mysql://user:password@localhost:3306/database
 ```
+
+## Performance Benchmarks
+
+| Metric | Performance |
+| ------ | ----------- |
+| `parseToolFilter` | ~32,000-62,000 ops/sec |
+| `CodeModeSandbox.create` cold start | ~2.78M ops/sec |
+| Sandbox dispose | ~2.37M ops/sec |
+| `SandboxPool` init | ~109k ops/sec |
+| `Set.has` tool check | ~4.4M ops/sec |
+| `Map.get` reverse lookup | ~4.5M ops/sec |
+| `Map.get` URI match | ~5.1M ops/sec |
+| `validateCode` safe short | ~173k ops/sec |
+| `validateCode` blocked | ~298k ops/sec |
+| `checkRateLimit` | ~205k ops/sec |
+| `sanitizeResult` small payload | ~1.49M ops/sec |
+| `prompt` schema parse | ~1.3M ops/sec |
 
 ## Explore Related Topics
 

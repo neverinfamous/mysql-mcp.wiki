@@ -102,7 +102,7 @@ Leverage the diagnostic prompts to systematically identify slow queries, analyze
 
 Telemetry can be monitored in real-time via the Prometheus `/metrics` endpoint. Visualize them in the Grafana dashboard.
 > [!IMPORTANT]
-> The `/metrics` endpoint requires the HTTP transport (`--transport http`) and the metrics export flag (`--metrics-export prometheus`).
+> The `/metrics` endpoint requires the HTTP transport (`--transport http`) and the metrics export flag (`--metrics-export prometheus`) or the `MCP_METRICS_EXPORT=prometheus` environment variable.
 
 For full setup instructions, see [Observability & Telemetry](Observability).
 
@@ -110,13 +110,20 @@ For full setup instructions, see [Observability & Telemetry](Observability).
 
 Our benchmarks confirm sub-millisecond overhead on critical paths:
 
-| Area | Key Metric | Notes |
-| --- | --- | --- |
-| Tool dispatch | High-throughput O(1) hash resolution | O(1) hash-based tool resolution |
-| Schema validation | Sub-millisecond validation | Depends on schema complexity |
-| Token estimation | Sub-millisecond estimation | Content-type-aware |
-| Code Mode sandbox init | Optimized cold start | sandbox cold start |
-| Logger | High-throughput | Zero work when below `LOG_LEVEL` |
+| Metric | Performance |
+| ------ | ----------- |
+| `parseToolFilter` | ~32,000-62,000 ops/sec |
+| `CodeModeSandbox.create` cold start | ~2.78M ops/sec |
+| Sandbox dispose | ~2.37M ops/sec |
+| `SandboxPool` init | ~109k ops/sec |
+| `Set.has` tool check | ~4.4M ops/sec |
+| `Map.get` reverse lookup | ~4.5M ops/sec |
+| `Map.get` URI match | ~5.1M ops/sec |
+| `validateCode` safe short | ~173k ops/sec |
+| `validateCode` blocked | ~298k ops/sec |
+| `checkRateLimit` | ~205k ops/sec |
+| `sanitizeResult` small payload | ~1.49M ops/sec |
+| `prompt` schema parse | ~1.3M ops/sec |
 
 Clone the source repository and run `pnpm run bench` locally for full results on your hardware.
 

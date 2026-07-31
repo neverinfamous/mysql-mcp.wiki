@@ -18,7 +18,7 @@ The server provides context-aware prompts designed for context window efficiency
 
 ### Explore Prominent Categories
 
-- **Core Workflows**: Essential automation (e.g., `mysql_query_builder`, `mysql_schema_design`, `mysql_quick_query`, `mysql_quick_schema`).
+- **Core Workflows**: Essential automation (e.g., `mysql_query_builder`, `mysql_schema_design`, `mysql_quick_query`, `mysql_quick_schema`, `mysql_mcp_heal`, `mysql_tool_index`).
 - **Health & Ops**: Proactive diagnostics (e.g., `mysql_database_health_check`, `mysql_sys_schema_guide`, `mysql_performance_analysis`).
 - **Migrations**: Database migrations (e.g., `mysql_migration`).
 - **Setup Guides**: Advanced configurations (e.g., `mysql_setup_replication`, `mysql_setup_proxysql`).

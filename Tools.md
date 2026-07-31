@@ -21,7 +21,7 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 
 | Preset | Tool Groups Unlocked |
 |---|---|
-| `starter` | `core`, `json`, `text`, `codemode` |
+| `starter` | `core`, `transactions`, `json`, `text`, `codemode` |
 
 ---
 
@@ -88,6 +88,9 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 
 > **CLI Group: `--tool-filter proxysql`**
 > Manage ProxySQL configuration, query routing rules, and connection pooling metrics dynamically. (Use the `mysql_tool_index` prompt to view the full list of available ProxySQL tools).
+
+> [!NOTE]
+> **Disclaimer:** The tools listed on this page are non-exhaustive examples. For a complete list of all 150+ tools and their respective groups, please refer to the [Tool Filtering](Tool-Filtering) page.
 
 ---
 

@@ -146,7 +146,7 @@ docker run -p 3000:3000 \
 | `--mysql-password`        | `MYSQL_PASSWORD`        | `-`       | MySQL password                                      |
 | `--mysql-database`        | `MYSQL_DATABASE`        | `-`       | MySQL database name                                 |
 | `--pool-size`             | `MYSQL_POOL_SIZE`       | `10`    | Connection pool size                                |
-| `--pool-timeout`          | `MYSQL_POOL_TIMEOUT`    | `10000` | Connection acquire timeout in ms                    |
+| `--pool-timeout`          | `MYSQL_POOL_TIMEOUT`    | `30000` | Connection acquire timeout in ms                    |
 | `--pool-queue-limit`      | `MYSQL_POOL_QUEUE_LIMIT`| `0`     | Queue limit for waiting requests                    |
 | `--tool-filter`, `-f`     | `TOOL_FILTER`           | `-`       | Tool filter string                                  |
 | `--auth-token`            | `MCP_AUTH_TOKEN`        | `-`       | Simple bearer token for HTTP authentication         |
@@ -160,18 +160,18 @@ docker run -p 3000:3000 \
 | `--audit-backup`          | `AUDIT_BACKUP`          | `false` | Enable pre-mutation snapshots for DML changes       |
 | `--audit-reads`           | `AUDIT_READS`           | `false` | Include read-scope tool calls in the audit log      |
 | `--audit-redact`          | `AUDIT_REDACT`          | `false` | Redact sensitive arguments in the audit log         |
-| `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | `-`       | Max file size before rotation (bytes)               |
+| `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | `10485760` | Max file size before rotation (bytes)               |
 | `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | `false` | Include sample data in pre-mutation snapshots       |
-| `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | `-`       | Max table size in bytes for data capture            |
-| `--mysql-router-url`      | `MYSQL_ROUTER_URL`      | `https://localhost:8443` | URL for MySQL Router REST API                       |
-| `--mysql-router-api-version` | `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | MySQL Router REST API path structure (e.g., `/api/20190715`), not a software version |
-| `--mysql-router-user`     | `MYSQL_ROUTER_USER`     | `-`       | Username for MySQL Router REST API                  |
-| `--mysql-router-password` | `MYSQL_ROUTER_PASSWORD` | `-`       | Password for MySQL Router REST API                  |
-| `--mysql-router-insecure` | `MYSQL_ROUTER_INSECURE` | `false` | Allow insecure connections to MySQL Router          |
-| `--proxysql-host`         | `PROXYSQL_HOST`         | `localhost` | ProxySQL admin interface hostname                   |
-| `--proxysql-port`         | `PROXYSQL_PORT`         | `6032`  | ProxySQL admin interface port                       |
-| `--proxysql-user`         | `PROXYSQL_USER`         | `admin` | ProxySQL admin username                             |
-| `--proxysql-password`     | `PROXYSQL_PASSWORD`     | `admin` | ProxySQL admin password                             |
+| `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | `52428800` | Max table size in bytes for data capture            |
+| `[ENV Only]`              | `MYSQL_ROUTER_URL`      | `https://localhost:8443` | URL for MySQL Router REST API                       |
+| `[ENV Only]`              | `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | MySQL Router REST API path structure (e.g., `/api/20190715`), not a software version |
+| `[ENV Only]`              | `MYSQL_ROUTER_USER`     | `-`       | Username for MySQL Router REST API                  |
+| `[ENV Only]`              | `MYSQL_ROUTER_PASSWORD` | `-`       | Password for MySQL Router REST API                  |
+| `[ENV Only]`              | `MYSQL_ROUTER_INSECURE` | `false` | Allow insecure connections to MySQL Router          |
+| `[ENV Only]`              | `PROXYSQL_HOST`         | `localhost` | ProxySQL admin interface hostname                   |
+| `[ENV Only]`              | `PROXYSQL_PORT`         | `6032`  | ProxySQL admin interface port                       |
+| `[ENV Only]`              | `PROXYSQL_USER`         | `admin` | ProxySQL admin username                             |
+| `[ENV Only]`              | `PROXYSQL_PASSWORD`     | `admin` | ProxySQL admin password                             |
 | `--mysqlsh-path`          | `MYSQLSH_PATH`          | `-`       | Path to mysqlsh executable                          |
 | `--mysql-xport`           | `MYSQL_XPORT`           | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
 | `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | `false` | Enable OAuth 2.0 / OIDC authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
@@ -222,7 +222,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_PASSWORD`     | `-`           | MySQL password                                                 |
 | `MYSQL_DATABASE`     | `-`           | Default database                                               |
 | `MYSQL_POOL_SIZE`    | `10`        | Max connections in pool                                        |
-| `MYSQL_POOL_TIMEOUT` | `10000`     | Connection timeout (ms)                                        |
+| `MYSQL_POOL_TIMEOUT` | `30000`     | Connection timeout (ms)                                        |
 | `MYSQL_POOL_QUEUE_LIMIT` | `0`         | Queue limit for waiting requests                               |
 
 
@@ -273,9 +273,9 @@ For security, use environment variables instead of connection strings:
 | `AUDIT_BACKUP`       | `false`     | Enable pre-mutation snapshots for DML changes                  |
 | `AUDIT_READS`        | `false`     | Include read-scope tool calls in the audit log                 |
 | `AUDIT_REDACT`       | `false`     | Redact sensitive arguments in the audit log                    |
-| `AUDIT_LOG_MAX_SIZE` | `-`           | Max file size before rotation (bytes)                          |
+| `AUDIT_LOG_MAX_SIZE` | `10485760`  | Max file size before rotation (bytes)                          |
 | `AUDIT_BACKUP_DATA`  | `false`     | Include sample data in pre-mutation snapshots                  |
-| `AUDIT_BACKUP_MAX_SIZE` | `-`        | Max table size in bytes for data capture                       |
+| `AUDIT_BACKUP_MAX_SIZE` | `52428800` | Max table size in bytes for data capture                       |
 
 
 #### OAuth
@@ -424,7 +424,7 @@ MySQL benefits from connection pooling. Configure via environment variables:
     "MYSQL_PASSWORD": "secure_password",
     "MYSQL_DATABASE": "production",
     "MYSQL_POOL_SIZE": "20", // 20 is an increase from default 10
-    "MYSQL_POOL_TIMEOUT": "10000"
+    "MYSQL_POOL_TIMEOUT": "30000"
   }
 }
 ```

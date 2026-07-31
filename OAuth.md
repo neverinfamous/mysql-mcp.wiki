@@ -152,6 +152,7 @@ mysql-mcp implements:
 
 - **RFC 8414** - OAuth 2.0 Authorization Server Metadata Discovery
 - **RFC 7591** - OAuth 2.0 Dynamic Client Registration
+- **RFC 9728** - OAuth 2.0 Protected Resource Metadata
 
 ---
 

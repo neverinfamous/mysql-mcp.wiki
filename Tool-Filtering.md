@@ -118,7 +118,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
 
 1. **Whitelist Mode (Recommended):** Precision control for optimal context window efficiency. Enforce strict capability boundaries by starting with a curated preset or standalone `group`.
    - `group` → Specify a group without a preset. Only tools in that group are enabled.
-   - `starter` → Enables core, json, text, and codemode tools.
+   - `starter` → Enables core, transactions, json, text, and codemode tools.
    - `core,+text` → Enables core AND text tools.
 
 2. **Legacy/Exclusion Mode:** Start with `-group`.
@@ -157,13 +157,13 @@ This helps automated clients needing minimal capabilities. *Note: `codemode` is 
 ## 📦 Shortcuts (Predefined Bundles)
 
 > [!NOTE]
-> Tool counts are illustrative and may vary as new capabilities are released. Code Mode (`mysql_execute_code`) is automatically injected into all bundles.
+> Tool counts are illustrative and may vary as new capabilities are released. Note: `codemode` is included in the `starter` preset and these shortcuts, but it is not globally auto-injected.
 
 | Shortcut | Tools | Use Case | What's Included |
 |---|---|---|---|
 | `starter` | 43 | Standard Package | core, json, transactions, text, codemode |
 | `essential` | 20 | Minimal footprint | core, transactions, codemode |
-| `dev-power` | 47 | Power Developer | core, schema, performance, fulltext, transactions, codemode |
+| `dev-power` | 48 | Power Developer | core, schema, performance, fulltext, transactions, codemode |
 | `dev-analytics` | 44 | Developer Analytics | core, stats, performance, codemode |
 | `ai-data-nosql` | 39 | AI Data NoSQL | core, json, docstore, codemode |
 | `ai-search` | 35 | AI Search | core, text, fulltext, vector, codemode |
@@ -172,8 +172,8 @@ This helps automated clients needing minimal capabilities. *Note: `codemode` is 
 | `dba-monitor` | 43 | DBA Monitoring | core, monitoring, performance, sysschema, optimization, codemode |
 | `dba-manage` | 44 | DBA Management | core, admin, backup, replication, partitioning, events, codemode |
 | `dba-secure` | 37 | DBA Security | core, security, roles, transactions, codemode |
-| `dba-schema` | 36 | DBA Schema | core, schema, introspection, migration, codemode |
-| `base-relational` | 37 | Base Relational | core, transactions, text, schema, codemode |
+| `dba-schema` | 37 | DBA Schema | core, schema, introspection, migration, codemode |
+| `base-relational` | 38 | Base Relational | core, transactions, text, schema, codemode |
 | `base-analytics` | 27 | Base Analytics | stats, events, codemode |
 | `base-nosql` | 33 | Base NoSQL | docstore, spatial, vector, codemode |
 | `ecosystem` | 41 | External Tools | cluster, proxysql, router, shell, codemode |
@@ -199,7 +199,7 @@ This helps automated clients needing minimal capabilities. *Note: `codemode` is 
 | `backup` | 7 | Export, import, mysqldump, audit backups |
 | `replication` | 5 | Master/slave, binlog |
 | `partitioning` | 4 | Partition management |
-| `schema` | 11 | Views, procedures, triggers, constraints |
+| `schema` | 12 | Views, procedures, triggers, constraints |
 | `introspection` | 6 | Dependency graphs, cascade simulation, snapshots |
 | `migration` | 6 | Schema versioning, apply, rollback, history |
 | `shell` | 10 | MySQL Shell utilities |

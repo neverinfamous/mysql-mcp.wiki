@@ -178,7 +178,7 @@ if (keys.length > 0) {
 A `waitForKeyExpiry` polling utility validates the Lua script's timeout logic in integration tests by repeatedly checking `EXISTS` until the key expires.
 
 > [!TIP]
-> See `src/__tests__/helpers/redis-test-utils.ts` for the complete test harness implementation.
+> See `src/__tests__/helpers/redis-test-utils.ts` for the complete test harness implementation. The test ecosystem comprehensively benchmarks code mode VM sandbox performance against these rate limiting capabilities.
 
 ---
 
@@ -212,7 +212,7 @@ See [Observability](Observability#enable-datadog-telemetry) for dashboard setup 
 
 | Metric | Why | Alert Threshold |
 |---|---|---|
-| `redis_fallback_to_memory_total` | Indicates Redis connectivity issues | Any increment |
+| `mysql_mcp_redis_fallback_to_memory_total` | Indicates Redis connectivity issues | Any increment |
 | `redis.mem.fragmentation_ratio` | High fragmentation wastes memory | > 1.5 |
 | `redis.keys.evicted` | Evictions mean memory pressure | Any non-zero |
 | `redis.clients.blocked` | Blocked clients indicate contention | > 0 sustained |

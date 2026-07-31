@@ -30,6 +30,9 @@ The server provides a suite of tools for ProxySQL management. Leverage the nativ
 - `proxysql_process_list`: Get active sessions.
 
 > [!TIP]
+> **Performance:** ProxySQL operations are comprehensively benchmarked via the E2E ecosystem payload contracts to guarantee deterministic routing validation.
+
+> [!TIP]
 > **See [Tools](Tools) for global token optimization parameters.**
 
 ---
@@ -55,7 +58,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 | ------------------- | ----------- | ------------------------------------------------ |
 | `PROXYSQL_HOST`     | `127.0.0.1` | ProxySQL admin interface host (forces TCP)       |
 | `PROXYSQL_PORT`     | `6032`      | ProxySQL admin port                              |
-| `PROXYSQL_USER`     | `admin`     | Admin username (often `radmin` for remote admin) |
+| `PROXYSQL_USER`     | `admin`     | Admin username (Note: `radmin` is the remote default for ProxySQL) |
 | `PROXYSQL_PASSWORD` | `admin`     | Admin password                                   |
 
 > [!NOTE]

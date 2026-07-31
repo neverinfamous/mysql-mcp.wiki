@@ -15,6 +15,9 @@
 > [!TIP]
 > **Looking for end-user templates?** This page documents the heavy internal E2E testing infrastructure. If you just want a clean, user-friendly Docker template for your own projects, check out the [`examples/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples) directory in the main repository!
 
+> [!NOTE]
+> **Benchmarks:** This test ecosystem includes comprehensive VM sandbox lifecycle benchmarks to validate sandbox pool performance, security validation, and context creation overhead.
+
 ---
 
 ## 1. 🚀 Quick Start: Accelerate Validation via Idempotent Deployments
@@ -82,6 +85,7 @@ This test ecosystem includes the core database architecture alongside a comprehe
 ### 🔄 Reset Data (Re-seed E2E Test DB)
 Rapidly restore a pristine state. You may need to re-seed the testdb for E2E validation. This avoids the overhead of tearing down the entire cluster:
 ```bash
+cd test-server/infrastructure
 node scripts/reset-database.mjs
 ```
 
@@ -140,7 +144,7 @@ While this ecosystem can be deployed on any standard Docker host, Windows users 
 <summary>Windows-Specific Workarounds</summary>
 
 ### 🛡️ Maintain the Keepalive Mechanism
-A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It executes `scripts/register-wsl-keepalive.ps1`. This script launches `wsl.exe -d <Distro-Name> --exec sleep infinity` with a hidden window. This holds the distro alive indefinitely.
+A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It executes `test-server/infrastructure/scripts/register-wsl-keepalive.ps1`. This script launches `wsl.exe -d <Distro-Name> --exec sleep infinity` with a hidden window. This holds the distro alive indefinitely.
 
 ### 🩺 Diagnose Crashes
 If containers are cycling (green → red → green repeatedly):
@@ -157,7 +161,7 @@ If containers are cycling (green → red → green repeatedly):
 | `%USERPROFILE%\.wslconfig` | WSL2 VM config: memory, swap, `vmIdleTimeout=-1` |
 | `/etc/docker/daemon.json` | Docker storage driver, log rotation |
 | `/etc/systemd/system/wsl-keepalive.service` | Backup in-distro keepalive (defense-in-depth) |
-| `scripts/register-wsl-keepalive.ps1` | Hidden launcher for the Windows Scheduled Task |
+| `test-server/infrastructure/scripts/register-wsl-keepalive.ps1` | Hidden launcher for the Windows Scheduled Task |
 
 </details>
 

@@ -89,10 +89,30 @@ echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":
 
 **HTTP Transport (MCP v2 Stateless via `POST /mcp`):**
 ```bash
-curl -k -X POST https://localhost:3000/mcp \
+curl -k -X POST http://localhost:3000/mcp \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"<client-version>"}}}'
 ```
+
+> [!WARNING]
+> **Stateless Limitations:** When running HTTP Transport in `--stateless` mode, resource subscriptions and progress notifications are completely disabled. Server-Sent Events (SSE) will not function. Do not use this mode if your AI requires long-running task updates.
+
+## Performance Benchmarks
+
+| Metric | Performance |
+| ------ | ----------- |
+| `parseToolFilter` | ~32,000-62,000 ops/sec |
+| `CodeModeSandbox.create` cold start | ~2.78M ops/sec |
+| Sandbox dispose | ~2.37M ops/sec |
+| `SandboxPool` init | ~109k ops/sec |
+| `Set.has` tool check | ~4.4M ops/sec |
+| `Map.get` reverse lookup | ~4.5M ops/sec |
+| `Map.get` URI match | ~5.1M ops/sec |
+| `validateCode` safe short | ~173k ops/sec |
+| `validateCode` blocked | ~298k ops/sec |
+| `checkRateLimit` | ~205k ops/sec |
+| `sanitizeResult` small payload | ~1.49M ops/sec |
+| `prompt` schema parse | ~1.3M ops/sec |
 
 ## Explore Related Topics
 
