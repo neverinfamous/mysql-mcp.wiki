@@ -116,17 +116,17 @@ Our internal benchmarks consistently demonstrate exceptional sub-millisecond ove
 | Metric | Performance Range (Reference) |
 | ------ | ----------- |
 | `parseToolFilter` | Tens of thousands ops/sec |
-| `CodeModeSandbox.create` cold start | Millions ops/sec |
-| Sandbox dispose | Millions ops/sec |
+| `CodeModeSandbox.create` cold start | Sub-millisecond overhead |
+| Sandbox dispose | Sub-millisecond overhead |
 | `SandboxPool` init | Hundreds of thousands ops/sec |
-| `Set.has` tool check | Millions ops/sec |
-| `Map.get` reverse lookup | Millions ops/sec |
-| `Map.get` URI match | Millions ops/sec |
+| `Set.has` tool check | Sub-millisecond overhead |
+| `Map.get` reverse lookup | Sub-millisecond overhead |
+| `Map.get` URI match | Sub-millisecond overhead |
 | `validateCode` safe short | Hundreds of thousands ops/sec |
 | `validateCode` blocked | Hundreds of thousands ops/sec |
 | `checkRateLimit` | Hundreds of thousands ops/sec |
-| `sanitizeResult` small payload | Millions ops/sec |
-| `prompt` schema parse | Millions ops/sec |
+| `sanitizeResult` small payload | Sub-millisecond overhead |
+| `prompt` schema parse | Sub-millisecond overhead |
 
 Clone the source repository and run `pnpm run bench` locally to generate precise, up-to-date results on your bespoke hardware configuration.
 

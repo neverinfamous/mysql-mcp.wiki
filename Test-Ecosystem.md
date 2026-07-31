@@ -123,7 +123,7 @@ docker logs -f cluster-healer
 ### 📊 Observability & Tools
 | Property | URL |
 |---|---|
-| Datadog | Internal to Docker Network. Use the included `pup` script to sync JSON dashboards like AI Efficiency and Token & Tool Metrics (including the `MySQL-MCP Audit Log` widget). |
+| Datadog | Internal to Docker Network. Use the included Datadog pup CLI script to sync JSON dashboards like AI Efficiency and Token & Tool Metrics (including the `MySQL-MCP Audit Log` widget). |
 | Prometheus | `http://localhost:9090` |
 | Loki | `http://localhost:3100` |
 | Grafana Alloy | `http://localhost:12345` (internal HTTP status) |

@@ -6,6 +6,7 @@
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
 > **Equip AI agents with secure, real-time database telemetry. Structured resource endpoints provide context-optimized diagnostics and event-driven schema notifications, enabling agents to evaluate performance and seamlessly orchestrate responses to structural changes autonomously.** [Read the full value proposition](Home).
@@ -77,7 +78,6 @@ The server securely exposes detailed telemetry through standard MCP resources. Q
 | `mysql://cluster` | Domain | Group Replication / InnoDB Cluster status |
 | `mysql://spatial` | Domain | Spatial columns and indexes |
 | `mysql://docstore` | Domain | Document Store collections |
-| `mysql://insights` | Analytics | Business insights memo from mysql_append_insight |
 | `mysql://metrics` | Observability | In-memory token usage, latency, and request metrics (Note: this is an MCP resource, distinct from the HTTP Prometheus `/metrics` endpoint) |
 | `mysql://audit` | Observability | Forensic trail and snapshot of system errors |
 | `mysql://help` | Documentation | Critical gotchas and high-level API reference |

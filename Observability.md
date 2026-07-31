@@ -10,7 +10,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Gain visibility into AI operations with continuous real-time telemetry. Integrate with observability platforms like Prometheus, Grafana, and Datadog for zero-overhead metrics export and forensic diagnostic auditing to monitor, measure, and optimize agent actions.** [Read the full value proposition](Home).
+> **Gain visibility into AI operations with continuous real-time telemetry. Integrate with observability platforms like Prometheus, Grafana, and Datadog for minimal-overhead metrics export and forensic diagnostic auditing to monitor, measure, and optimize agent actions.** [Read the full value proposition](Home).
 
 
 

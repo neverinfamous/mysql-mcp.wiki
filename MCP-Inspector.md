@@ -27,11 +27,11 @@ Open **http://localhost:5173** in your browser.
 
 ### Test HTTP Transport (MCP v2 Stateless)
 
-The MCP Inspector requires Server-Sent Events (SSE), which is not supported by our stateless HTTP transport. To test the stateless HTTP endpoint, use `curl` instead:
+The MCP Inspector requires Server-Sent Events (SSE), which is natively supported by the standard HTTP transport. However, it is specifically the `--stateless` flag that disables it. To test the stateless HTTP endpoint, use `curl` instead:
 
 ```bash
 # Start the HTTP server in one terminal:
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "C:/temp,/tmp" --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --stateless --server-host 0.0.0.0 --port 3000 --allowed-io-roots "C:/temp,/tmp" --mysql mysql://user:password@localhost:3306/database
 
 # In a separate terminal, test the unified POST endpoint using curl:
 curl -X POST http://localhost:3000/mcp \
@@ -42,7 +42,7 @@ curl -X POST http://localhost:3000/mcp \
 > [!WARNING]
 > Testing HTTP Transport involves the MCP v2 stateless HTTP architecture on `/mcp`. Ensure your configuration supports the stateless constraints and test the unified POST endpoint.
 > 
-> **Stateless Limitations:** When using HTTP Transport (`--transport http`), the server operates in a stateless mode. Resource subscriptions and progress notifications are completely disabled. Server-Sent Events (SSE) will not function. Do not use this mode if your AI requires long-running task updates.
+> **Stateless Limitations:** When using HTTP Transport (`--transport http`) **with the `--stateless` flag**, the server operates in a stateless mode. Resource subscriptions and progress notifications are completely disabled. Server-Sent Events (SSE) will not function. Do not use this mode if your AI requires long-running task updates.
 
 > [!NOTE]
 > The HTTP transport exposes the `/metrics` endpoint. Prometheus can scrape this endpoint. To enable the metrics endpoint, pass the `--metrics-export prometheus` flag.

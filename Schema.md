@@ -6,6 +6,7 @@
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
 > **Establish a resilient zero-trust security perimeter with strict schema enforcement. Validating operations at the MCP boundary ensures predictable agent orchestration, maintains strict data integrity, and proactively protects your databases from malformed or hallucinated AI operations.** [Read the full value proposition](Home).
@@ -29,7 +30,7 @@ The server strictly enforces these schemas at the MCP boundary for secure integr
 ## Operational Safeguards
 
 1. **Resilient Environment Validation**: The server validates environment variables at startup. This catches misconfigurations before reaching production.
-2. **Distributed Rate Limiting**: The server strictly limits MCP tool invocations (using `MCP_RATE_LIMIT_MAX` for the HTTP transport layer, not `stdio`) and Code Mode executions (which are governed by global rate limits). It uses Redis synchronization and in-memory fallbacks.
+2. **Distributed Rate Limiting**: The server strictly limits MCP tool invocations (using `MCP_RATE_LIMIT_MAX` for the HTTP transport layer, not `stdio`) and Code Mode executions (which are governed by per-client rate limits). It uses Redis synchronization and in-memory fallbacks.
 
 ## Enable Seamless, Type-Safe Integrations
 

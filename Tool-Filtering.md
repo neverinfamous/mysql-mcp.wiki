@@ -206,12 +206,12 @@ This helps automated clients needing minimal capabilities. *Note: `codemode` is 
 | `stats` | Statistical analysis, window functions, sampling | 20 |
 | `spatial` | Spatial/GIS operations | 12 |
 | `security` | Audit, SSL, encryption, masking | 9 |
-| `roles` | MySQL 8.0 role management | 8 |
+| `roles` | Role management | 8 |
 | `docstore` | Document Store collections | 9 |
 | `cluster` | Group Replication, InnoDB Cluster | 10 |
 | `proxysql` | ProxySQL management | 11 |
 | `router` | MySQL Router REST API | 9 |
-| `vector` | Vector embeddings, KNN search, hybrid search (MySQL 9.0+) | 11 |
+| `vector` | Vector embeddings, KNN search, hybrid search | 11 |
 
 ---
 

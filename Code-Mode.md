@@ -18,16 +18,14 @@ Execute complex database operations within a secure, high-performance V8 sandbox
 ## ⚡ Minimize Network Latency
 
 ```javascript
-// Get all tables and their row counts in one call
-const tables = await mysql.core.listTables();
-const results = [];
-for (const t of tables.tables) {
-  const count = await mysql.core.query(
-    `SELECT COUNT(*) as n FROM \`${t.name}\``,
-  );
-  results.push({ table: t.name, rows: count.rows[0].n });
-}
-return results;
+// Get host summary and wait event statistics in one execution
+const hostStats = await mysql.sys.hostSummary();
+const waitStats = await mysql.sys.waitSummary({ limit: 5 });
+
+return {
+  host: hostStats,
+  topWaits: waitStats
+};
 ```
 
 ---
@@ -38,8 +36,8 @@ The `mysql` object exposes all other tool groups via the API. Use `mysql.help()`
 
 | Group | Methods | Example |
 |-------|---------|---------|
-| `mysql.core`         | includes methods like `query`, `writeQuery`, `listTables`, etc.       | `mysql.core.query("SELECT 1")`            |
-| `mysql.json`         | includes JSON-specific methods                                        | `mysql.json.extract(...)`                 |
+| `mysql.sys`          | includes diagnostic methods like `hostSummary`, `schemaStats`, etc.   | `mysql.sys.hostSummary()`                 |
+| `mysql.docstore`     | includes document store methods                                       | `mysql.docstore.find(...)`                |
 
 ### Naming Conventions
 
@@ -49,9 +47,8 @@ Tool names strip prefixes and convert to camelCase. A key exception exists:
 
 | Tool Name | API Call | Alias |
 |-----------|----------|-------|
-| `mysql_read_query`        | `mysql.core.query(query)`          | - |
+| `mysql_doc_find`          | `mysql.docstore.find(args)`        | - |
 | `mysql_sys_host_summary`  | `mysql.sys.hostSummary()`          | - |
-| `mysql_json_extract`      | `mysql.json.extract(args)`         | - |
 
 ### Positional Shorthand
 
@@ -84,15 +81,11 @@ Agents can dynamically introspect the database schema during Code Mode execution
 
 ```javascript
 // Discover schema dynamically
-const schema = await mysql.core.listTables();
-const tableDetails = await mysql.core.describeTable(schema.tables[0].name);
+const schema = await mysql.listTables();
+const tableDetails = await mysql.describeTable(schema.tables[0].name);
 
-// Alternatively, query INFORMATION_SCHEMA directly
-const keys = await mysql.core.query(`
-  SELECT COLUMN_NAME, REFERENCED_TABLE_NAME 
-  FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE 
-  WHERE TABLE_NAME = '${schema.tables[0].name}'
-`);
+// Alternatively, get wait event summaries
+const waitStats = await mysql.sys.waitSummary({ limit: 5 });
 ```
 
 ### Token Efficiency
@@ -122,7 +115,7 @@ The system automatically includes Code Mode in curated presets. When filtering b
 ---
 ## Deploying Code Mode Only
 
-You can run with only Code Mode enabled. This single tool provides access to an extensive suite of capabilities. It uses the `mysql.*` API:
+You can run with only Code Mode enabled. This unified tool provides access to an extensive suite of capabilities. It uses the `mysql.*` API:
 ```json
 {
   "mcpServers": {

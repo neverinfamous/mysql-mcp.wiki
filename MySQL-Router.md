@@ -143,6 +143,9 @@ Secure MySQL Router operations using OAuth validation. See the [Authorization & 
 > [!NOTE]
 > Global install users can substitute `npx -y @neverinfamous/mysql-mcp` with `mysql-mcp`.
 
+> [!WARNING]
+> If plaintext credentials (like `MYSQL_ROUTER_PASSWORD`) are kept in the `mcp.json` config file, that file MUST be strictly excluded from version control.
+
 ---
 ## Workload Isolation
 

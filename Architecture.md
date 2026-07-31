@@ -9,22 +9,22 @@
 > **Value Proposition**
 > **Engineered for enterprise scale, this architecture delivers reliable, high-performance database operations. Integrated telemetry, distributed rate limiting, strict zero-trust security boundaries, and context optimization ensure stable, seamless orchestration of autonomous AI workflows.** [Read the full value proposition](Home).
 
-## 🏢 Enterprise-Grade Core System Capabilities
-- **Enterprise-Grade Database Operations:** Execute fundamental CRUD tasks and advanced system health monitoring, ensuring strict reliability while optimizing AI token consumption.
+## 🏢 Core System Capabilities
+- **Database Operations:** Execute fundamental CRUD tasks and advanced system health monitoring, ensuring strict reliability while optimizing AI token consumption.
 - **Contextual Tool Filtering:** Precision-tailor operational capabilities to your unique workflows, providing AI agents with focused execution contexts.
 - **Observability Resources and AI-Powered Prompts:** Accelerate agent workflows with deep diagnostic insights.
 
-## 📈 Scale Enterprise Infrastructure for High-Demand AI Environments
+## 📈 Scale Infrastructure for High-Demand AI Environments
 - **Code Mode (`mysql_execute_code`):** Securely execute complex data manipulations within a native V8 isolate directly on the MCP server. This minimizes network round trips, reducing latency and operational costs. It features configurable payload thresholds and Redis-backed rate limiting with in-memory fallbacks.
 - **Supported Transports:** Switch smoothly between standard `stdio` and `http` transports per the MCP spec. The http transport utilizes the MCP v2 stateless architecture via NodeStreamableHTTPServerTransport (with an optional strict stateless mode via `--stateless` that disables streaming), exposing a unified POST endpoint at /mcp for JSON-RPC communication.
 - **Observability & Telemetry:** Native Prometheus `/metrics` export on the HTTP transport, enabling pre-configured Grafana dashboards.
 - **Authentication:** Secure deployments with Simple Bearer Tokens, or utilize OAuth 2.0 / OIDC authentication integrated with standard Identity Providers.
 
-## 🛡️ Engineered for Enterprise Resilience
+## 🛡️ Engineered for Resilience
 - **Strict Execution Boundaries:** Enforce execution boundaries by validating all parameters and query shapes at the MCP layer strictly prior to database execution.
 - **Optimized Payload Delivery:** Manage LLM token consumption efficiently by enforcing explicit filters for high-cardinality operations.
 
-## 🔒 Robust Enterprise Security Boundaries
+## 🔒 Robust Security Boundaries
 - **Robust Validation Architecture**: We leverage robust Standard Schema-compatible validation (such as Zod) to provide transparent visibility, rigorous payload parsing, and deterministic execution boundaries. It intercepts and rejects invalid or unexpected AI payloads, protecting system stability.
 
 ---
@@ -34,4 +34,4 @@
 - [HTTP Transport](HTTP-Transport)
 - [Code Mode](Code-Mode)
 - [Capacity Planning](Capacity-Planning)
-- [Observability](Observability)
+- [Observability & Telemetry](Observability)

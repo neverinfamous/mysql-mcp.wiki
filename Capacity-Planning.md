@@ -45,18 +45,18 @@ As AI agents intelligently orchestrate high-volume data operations, proactive ma
 Because InnoDB does not automatically reclaim disk space from deleted rows, optimize your storage footprint by using OPTIMIZE TABLE to rebuild tables and indexes, defragmenting your data files.
 
 - **When to use:** After large bulk deletes, archival operations, or significant churn.
-- **How:** Use the generic `mysql_write_query` or `mysql_execute_code` tools.
+- **How:** Use the `mysql_execute_code` tool.
 - **Note:** `OPTIMIZE TABLE` locks the table. It remains I/O-intensive. Schedule this during low-traffic windows.
 
 ### `ANALYZE TABLE`
 
 - **When to use:** After bulk loads that change data distribution significantly. Stale statistics cause the query optimizer to choose suboptimal indexes.
-- **How:** Use the generic `mysql_write_query` or `mysql_execute_code` tools.
+- **How:** Use the `mysql_execute_code` tool.
 - **Note:** For newer MySQL environments, consider using histogram statistics. Use `ANALYZE TABLE ... UPDATE HISTOGRAM ON ...`. Do this for columns with skewed distributions.
 
 ### Partitioned Tables
 
-Consider range partitioning for large tables or time-series segments. Use the generic `mysql_write_query` or `mysql_execute_code` tools to manage them. Benefits:
+Consider range partitioning for large tables or time-series segments. Use the `mysql_execute_code` tool to manage them. Benefits:
 - Partition pruning reduces scan scope for time-bounded queries.
 - `ALTER TABLE ... DROP PARTITION` is instant. This is compared to `DELETE FROM ... WHERE date < X`.
 
