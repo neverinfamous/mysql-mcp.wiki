@@ -217,6 +217,6 @@ This helps automated clients needing minimal capabilities. *Note: `codemode` is 
 
 ## Explore Related Topics
 
-- [Tools](Tools) - Complete list of all tools
+- [Tools](Tools) - Curated overview of available tools
 - [Code Mode](Code-Mode) - Code Mode API documentation
 - [Configuration](Configuration) - MCP client configuration

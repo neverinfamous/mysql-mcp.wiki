@@ -12,13 +12,13 @@
 > **Enable AI agents to perform parallel imports and full instance dumps. Establish clear administrative boundaries and securely orchestrate complex database scripts.** [Read the full value proposition](Home).
 
 ---
-## Orchestrate Prerequisites
+## Prerequisites
 
 - MySQL Shell binary accessible (in PATH or via environment variable)
 - **Version Compatibility**: MySQL Shell version should match your MySQL Server version.
 
 ---
-## Leverage Advanced Shell Management Capabilities
+## Shell Management Capabilities
 
 The server provides tools for MySQL Shell management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of available tools. Ecosystem tools (Router, Shell) are conditionally loaded only when their respective binaries and credentials are detected.
 
@@ -28,7 +28,7 @@ The server provides tools for MySQL Shell management. Direct users to the native
 - `mysqlsh_load_dump`: Load MySQL Shell dump.
 
 ---
-## Streamline Tool Requirements
+## Tool Requirements
 
 | Tool | Requirements |
 |------|--------------|
@@ -40,7 +40,7 @@ The server provides tools for MySQL Shell management. Direct users to the native
 | `mysqlsh_*` | Operates under standard execution boundaries. When OAuth is enabled, the shell tools require the `admin` scope. |
 
 ---
-## Establish Enterprise Operational Baselines
+## Operational Baselines
 
 Ensure execution of database migrations by verifying your environment against these operational baselines:
 
@@ -64,7 +64,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 ```
 
 ---
-## Optimize Your Enterprise Environment
+## Environment Configuration
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -74,13 +74,13 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 | `MYSQL_XPORT` | `33060` | X Protocol port (for `mysqlsh_import_json`). Intentionally used instead of the standard `MYSQLX_PORT`. |
 
 > [!WARNING]
-> Shell operations may exceed default HTTP timeouts. Increase `MCP_REQUEST_TIMEOUT` to prevent dropped connections. This applies specifically to HTTP transport clients (MCP v2 stateless server), not standard `stdio`. When running heavy HTTP migrations, explicitly align `MCP_REQUEST_TIMEOUT` with `MYSQLSH_TIMEOUT`.
+> Shell operations may exceed default HTTP timeouts. Increase `MCP_REQUEST_TIMEOUT` (the global limit per request) to prevent dropped connections. This applies specifically to HTTP transport clients (MCP v2 stateless server), not standard `stdio`. When running heavy HTTP migrations, explicitly align `MCP_REQUEST_TIMEOUT` with `MYSQLSH_TIMEOUT`. See [Configuration](Configuration) for details.
 
 > [!WARNING]
 > **MySQL Shell commands execute as subprocesses.** Ensure proper file permissions. Configure `--allowed-io-roots` to permit sandbox access.
 
 ---
-## Seamless Server Integration
+## Server Integration
 ```json
 {
   "mcpServers": {
@@ -108,7 +108,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 > Global install users can substitute `npx -y @neverinfamous/mysql-mcp` with `mysql-mcp`.
 
 ---
-## Architect Workload Isolation
+## Workload Isolation
 
 For environments requiring workload isolation:
 ```json
@@ -138,7 +138,7 @@ This exposes only the MySQL Shell management tools.
 > OAuth requires the `http` transport. Desktop clients (such as Claude Desktop and Cursor) using `mcp.json` and `stdio` cannot natively use OAuth. See [Authorization & Identity Management](OAuth) for details.
 
 ---
-## Ensure Enterprise Validation & Safeguards
+## Validation & Safeguards
 
 The MCP server automatically validates all tool parameters before execution using Zod for Standard Schema validation and safe parsing best practices. This ensures reliable operations and prevents invalid arguments from reaching MySQL Shell by gracefully rejecting hallucinated payloads.
 
@@ -146,6 +146,6 @@ The MCP server automatically validates all tool parameters before execution usin
 
 ## Explore Related Topics
 
-- [Tools](Tools) - Complete tool list
+- [Tools](Tools) - Curated overview of available tools
 - [Tool Filtering](Tool-Filtering) - Custom tool filtering
 - [Configuration](Configuration) - General configuration

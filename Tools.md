@@ -69,11 +69,11 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 ## Run Code Mode Sandbox
 
 > **CLI Group: `--tool-filter codemode`**
-> Safely execute JavaScript in an isolated-vm V8 instance for massive token savings and uncompromised security. Read [Code Mode](Code-Mode) for API documentation.
+> Safely execute JavaScript in an isolated-vm V8 instance for improved token efficiency and security. Read [Code Mode](Code-Mode) for API documentation.
 
 | Tool                 | Description                                                                       |
 | -------------------- | --------------------------------------------------------------------------------- |
-| `mysql_execute_code` | Execute code with access to all `mysql.*` APIs. Yields significant token savings. |
+| `mysql_execute_code` | Execute code with access to all `mysql.*` APIs. Yields token savings. |
 
 ---
 

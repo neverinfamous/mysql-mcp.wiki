@@ -203,7 +203,7 @@ MYSQL_DATABASE=production
 | `--server-host` | `MCP_HOST` | `localhost` | Host to bind HTTP transport to (Alias: HOST) |
 | `--mysql`, `-m` | `-` | `-` | MySQL connection string |
 | `--auth-token` | `MCP_AUTH_TOKEN` | `-` | Simple bearer token for HTTP auth |
-| `--stateless` | `-` | `false` | Enable strictly stateless HTTP transport (disables sessions to support serverless scaling) |
+| `--stateless` | `-` | `false` | Enable strictly stateless HTTP transport (disables sessions to support serverless scaling). *Note: CLI-only flag, no direct env var equivalent.* |
 | `--trust-proxy` | `TRUST_PROXY` | `false` | Trust X-Forwarded-For for client IP |
 | `--enable-hsts` | `MCP_ENABLE_HSTS` | `false` | Enable HTTP Strict Transport Security |
 | `--metrics-export` | `MCP_METRICS_EXPORT` | `disabled` | Enable Prometheus metrics endpoint `/metrics` (requires a string provider, e.g., `prometheus`) |
@@ -236,6 +236,7 @@ MYSQL_DATABASE=production
 | `[ENV Only]` | `MCP_IDLE_TIMEOUT` | `300000` | Idle session timeout in ms |
 | `[ENV Only]` | `MCP_ABSOLUTE_TIMEOUT` | `3600000` | Absolute session timeout in ms |
 | `[ENV Only]` | `MCP_REAPER_INTERVAL` | `60000` | Session reaper interval in ms |
+| `[ENV Only]` | `METADATA_CACHE_TTL_MS` | `30000` | Cache TTL for schema metadata in ms |
 
 > [!NOTE]
 > The `--stateless` configuration lacks an environment variable equivalent. Standard `MYSQL_*` environment variables are natively parsed. Note that the `--mysql` CLI flag only overrides connection-specific variables (Host, Port, User, Password, DB), not all `MYSQL_*` variables.

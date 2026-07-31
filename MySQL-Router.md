@@ -12,7 +12,7 @@
 > **Maintain database reliability with advanced MySQL Router integrations. Gain real-time observability into InnoDB clusters, connection pools, and traffic routing to dynamically optimize performance.** [Read the full value proposition](Home).
 
 ---
-## Orchestrate High-Availability Prerequisites
+## High-Availability Prerequisites
 
 - **A recent version of MySQL Router with REST API enabled.**
 - Router REST API credentials (username/password)
@@ -23,7 +23,7 @@
 > Router REST API typically authenticates against the InnoDB Cluster. Authentication fails with 401 errors if the cluster is down.
 
 ---
-## Leverage Advanced Router Management Capabilities
+## Router Management Capabilities
 
 The server provides tools for MySQL Router management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of capabilities.
 
@@ -38,7 +38,7 @@ The server provides tools for MySQL Router management. Direct users to the nativ
 **Note:** All Router tools operate safely under the `read` OAuth scope.
 
 ---
-## Streamline Authentication Configuration
+## Authentication Configuration
 
 ### Authenticate via InnoDB Cluster (Recommended)
 
@@ -100,7 +100,7 @@ mysqlrouter_passwd set /path/to/mysqlrouter.pwd router_admin
 Secure MySQL Router operations using OAuth validation. See the [Authorization & Identity Management](OAuth) page for setup instructions.
 
 ---
-## Optimize Your Enterprise Environment
+## Environment Configuration
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -114,7 +114,7 @@ Secure MySQL Router operations using OAuth validation. See the [Authorization & 
 > Never commit Router credentials to version control. Use environment variables or secure secrets management.
 
 ---
-## Seamless Server Integration
+## Server Integration
 ```json
 {
   "mcpServers": {
@@ -131,7 +131,7 @@ Secure MySQL Router operations using OAuth validation. See the [Authorization & 
         "mysql://user:password@localhost:3306/database"
       ],
       "env": {
-        "MYSQL_ROUTER_URL": "https://router.example.com:8443",
+        "MYSQL_ROUTER_URL": "https://localhost:8443",
         "MYSQL_ROUTER_USER": "router_admin",
         "MYSQL_ROUTER_PASSWORD": "router_password",
         "MYSQL_ROUTER_INSECURE": "true"
@@ -144,7 +144,7 @@ Secure MySQL Router operations using OAuth validation. See the [Authorization & 
 > Global install users can substitute `npx -y @neverinfamous/mysql-mcp` with `mysql-mcp`.
 
 ---
-## Architect Workload Isolation
+## Workload Isolation
 
 For environments requiring workload isolation:
 ```json
@@ -174,7 +174,7 @@ This exposes only the Router management tools.
 > OAuth requires the `http` transport. Desktop clients (such as Claude Desktop and Cursor) using `mcp.json` and `stdio` cannot natively use OAuth. See [Authorization & Identity Management](OAuth) for details.
 
 ---
-## Accelerate Troubleshooting Resolution
+## Troubleshooting
 
 ### Resolve "fetch failed" Error
 
@@ -215,6 +215,6 @@ mysqlsh --uri cluster_admin:password@localhost:3307 --js \
 ---
 ## Explore Related Topics
 
-- [Tools](Tools) - Complete tool list
+- [Tools](Tools) - Curated overview of available tools
 - [Tool Filtering](Tool-Filtering) - Custom tool filtering
 - [Configuration](Configuration) - General configuration

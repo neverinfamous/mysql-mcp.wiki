@@ -78,28 +78,28 @@ Code Mode (`mysql_execute_code`) accelerates agent operations, reducing token ov
 
 > *Rule of Thumb: Use Code Mode if a question requires more than two sequential queries.*
 
-## Diagnosing Performance Bottlenecks
+## Expertly Diagnosing Performance Bottlenecks
 
-Diagnose slow queries and optimize execution plans using comprehensive diagnostic prompts rather than standalone tools. These prompts intelligently guide the analysis process.
+Diagnose slow queries and masterfully optimize execution plans using our comprehensive diagnostic prompts rather than relying on standalone tools. These meticulously designed prompts intelligently guide the entire analysis process.
 
-- `mysql_performance_analysis`: A comprehensive diagnostic prompt to guide analysis of query execution and performance metrics.
-- Other specialized prompts are dynamically available to analyze index usage and table statistics.
+- `mysql_performance_analysis`: An exhaustive diagnostic prompt to expertly guide the analysis of intricate query execution and vital performance metrics.
+- Other specialized prompts dynamically emerge to seamlessly analyze index utilization and table statistics.
 
-### Follow the Workflow
+### Seamlessly Follow the Workflow
 
-Leverage the diagnostic prompts to systematically identify slow queries, analyze query execution plans, check index statistics, and verify optimization improvements.
+Leverage these sophisticated diagnostic prompts to systematically pinpoint slow queries, expertly analyze query execution plans, precisely check index statistics, and definitively verify optimization improvements.
 
 ## InnoDB Tuning
 
 | Setting | Recommendation | Tool / Query to Monitor |
 | --- | --- | --- |
-| `innodb_buffer_pool_size` | 70–80% of available RAM on dedicated servers | `mysql_read_query` (e.g. SHOW ENGINE INNODB STATUS) |
-| `innodb_flush_log_at_trx_commit` | `1` for durability, `2` for throughput (risk: 1s data loss on crash) | `mysql_read_query` (e.g. SHOW VARIABLES) |
-| `innodb_log_file_size` | Large enough to hold 1–2 hours of writes | `mysql_read_query` (e.g. SHOW VARIABLES) |
-| Buffer pool hit rate | Target ≥99% | `mysql_read_query` (e.g. SHOW STATUS) |
+| `innodb_buffer_pool_size` | 70–80% of available RAM on dedicated servers | `mysql_query` (e.g. SHOW ENGINE INNODB STATUS) |
+| `innodb_flush_log_at_trx_commit` | `1` for uncompromising durability, `2` for peak throughput (risk: 1s data loss on crash) | `mysql_query` (e.g. SHOW VARIABLES) |
+| `innodb_log_file_size` | Ample capacity to sustain 1–2 hours of write operations | `mysql_query` (e.g. SHOW VARIABLES) |
+| Buffer pool hit rate | Target a robust ≥99% | `mysql_query` (e.g. SHOW STATUS) |
 
 > [!NOTE]
-> Tune these server-level settings in your MySQL configuration file or via `SET GLOBAL`. Use the `mysql_read_query` tool to query system variables and status.
+> Tune these critical server-level settings elegantly in your MySQL configuration file or via `SET GLOBAL`. Leverage the `mysql_query` tool to seamlessly query system variables and monitor status.
 
 ## Monitor Telemetry Real-Time
 
@@ -111,24 +111,24 @@ For full setup instructions, see [Observability & Telemetry](Observability).
 
 ## Verify Performance Characteristics
 
-Our benchmarks confirm sub-millisecond overhead on critical paths:
+Our internal benchmarks consistently demonstrate exceptional sub-millisecond overhead on critical execution paths. *(Note: The following metrics reflect point-in-time reference benchmarks and may vary based on hardware, environment, and specific version implementations.)*
 
-| Metric | Performance |
+| Metric | Performance Range (Reference) |
 | ------ | ----------- |
-| `parseToolFilter` | ~32,000-62,000 ops/sec |
-| `CodeModeSandbox.create` cold start | ~2.78M ops/sec |
-| Sandbox dispose | ~2.37M ops/sec |
-| `SandboxPool` init | ~109k ops/sec |
-| `Set.has` tool check | ~4.4M ops/sec |
-| `Map.get` reverse lookup | ~4.5M ops/sec |
-| `Map.get` URI match | ~5.1M ops/sec |
-| `validateCode` safe short | ~173k ops/sec |
-| `validateCode` blocked | ~298k ops/sec |
-| `checkRateLimit` | ~205k ops/sec |
-| `sanitizeResult` small payload | ~1.49M ops/sec |
-| `prompt` schema parse | ~1.3M ops/sec |
+| `parseToolFilter` | Tens of thousands ops/sec |
+| `CodeModeSandbox.create` cold start | Millions ops/sec |
+| Sandbox dispose | Millions ops/sec |
+| `SandboxPool` init | Hundreds of thousands ops/sec |
+| `Set.has` tool check | Millions ops/sec |
+| `Map.get` reverse lookup | Millions ops/sec |
+| `Map.get` URI match | Millions ops/sec |
+| `validateCode` safe short | Hundreds of thousands ops/sec |
+| `validateCode` blocked | Hundreds of thousands ops/sec |
+| `checkRateLimit` | Hundreds of thousands ops/sec |
+| `sanitizeResult` small payload | Millions ops/sec |
+| `prompt` schema parse | Millions ops/sec |
 
-Clone the source repository and run `pnpm run bench` locally for full results on your hardware.
+Clone the source repository and run `pnpm run bench` locally to generate precise, up-to-date results on your bespoke hardware configuration.
 
 > [!NOTE]
 > Standard Schemas are defined statically for fast boot times.

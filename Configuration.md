@@ -187,6 +187,14 @@ docker run -p 3000:3000 \
 | `[ENV Only]`              | `MCP_RATE_LIMIT_MAX`    | `100`   | Max HTTP requests per minute per IP                 |
 | `[ENV Only]`              | `CODEMODE_RATE_LIMIT_MAX`| `60`    | Max Code Mode executions per minute per IP          |
 | `[ENV Only]`              | `REDIS_URL`             | `-`     | Redis URL for distributed rate limiting             |
+| `[ENV Only]`              | `CODEMODE_TIMEOUT_MS`   | `30000` | Code mode execution timeout in ms                   |
+| `[ENV Only]`              | `MCP_MAX_BODY_SIZE`     | `1048576`| Maximum request body size in bytes                  |
+| `[ENV Only]`              | `MCP_REQUEST_TIMEOUT`   | `120000`| Global request timeout in ms                        |
+| `[ENV Only]`              | `MCP_HEADERS_TIMEOUT`   | `66000` | Global headers timeout in ms                        |
+| `[ENV Only]`              | `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms                            |
+| `[ENV Only]`              | `MCP_IDLE_TIMEOUT`      | `300000`| Idle session timeout in ms                          |
+| `[ENV Only]`              | `MCP_ABSOLUTE_TIMEOUT`  | `3600000`| Absolute session timeout in ms                      |
+| `[ENV Only]`              | `MCP_REAPER_INTERVAL`   | `60000` | Session reaper interval in ms                       |
 
 
 ---
@@ -452,8 +460,8 @@ For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
     "MYSQL_ROUTER_INSECURE": "true",
     "PROXYSQL_HOST": "localhost",
     "PROXYSQL_PORT": "6032",
-    "PROXYSQL_USER": "radmin",
-    "PROXYSQL_PASSWORD": "radmin",
+    "PROXYSQL_USER": "admin",
+    "PROXYSQL_PASSWORD": "admin",
     "MYSQLSH_PATH": "/usr/local/bin/mysqlsh"
   }
 }

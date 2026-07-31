@@ -14,7 +14,7 @@
 
 ## Overview
 
-Redis serves a single, focused purpose in the `mysql-mcp` architecture: **distributed fixed-window rate limiting for [Code Mode](Code-Mode)** (`mysql_execute_code`). It is an entirely optional dependency — the server operates identically without it, falling back to a local in-memory rate limiter.
+Redis serves a single, focused purpose in the `mysql-mcp` architecture: **distributed fixed-window rate limiting for [Code Mode](Code-Mode)** (`mysql_execute_code`) and the **HTTP Transport layer**. It is an entirely optional dependency — the server operates identically without it, falling back to a local in-memory rate limiter.
 
 | Aspect | Detail |
 |---|---|
@@ -90,14 +90,22 @@ return current
 
 This approach is race-condition-free because the entire script executes atomically within Redis.
 
-### Key Pattern
+### Key Patterns
 
+**Code Mode Rate Limiting:**
 ```
 codemode:rl:${clientId}
 ```
-
 - **Prefix**: `codemode:rl:` — identifies this as a Code Mode rate limit key
 - **Suffix**: `${clientId}` — unique per MCP client connection
+- **TTL**: Configurable via `windowMs` (default: 60,000ms / 1 minute)
+
+**HTTP Transport Rate Limiting:**
+```
+http:rl:${ipAddress}
+```
+- **Prefix**: `http:rl:` — identifies this as an HTTP transport rate limit key
+- **Suffix**: `${ipAddress}` — client IP address
 - **TTL**: Configurable via `windowMs` (default: 60,000ms / 1 minute)
 
 ### Multi-Client Behavior

@@ -9,7 +9,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Manage advanced traffic orchestration. Integrating ProxySQL empowers your AI agents with dynamic connection pool optimization, intelligent query routing, and real-time routing diagnostics.** [Read the full value proposition](Home).
+> **Orchestrate database traffic seamlessly. Integrating ProxySQL empowers AI agents to optimize connection pools dynamically, intelligently route queries, and surface real-time diagnostic insights.** [Read the full value proposition](Home).
 
 ---
 

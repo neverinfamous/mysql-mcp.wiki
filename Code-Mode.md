@@ -22,7 +22,7 @@ Execute database operations within a secure, high-performance V8 sandbox, delive
 const tables = await mysql.core.listTables();
 const results = [];
 for (const t of tables.tables) {
-  const count = await mysql.core.readQuery(
+  const count = await mysql.core.query(
     `SELECT COUNT(*) as n FROM \`${t.name}\``,
   );
   results.push({ table: t.name, rows: count.rows[0].n });
@@ -38,7 +38,7 @@ The `mysql` object exposes all other tool groups via the API. Use `mysql.help()`
 
 | Group | Methods | Example |
 |-------|---------|---------|
-| `mysql.core`         | includes methods like `readQuery`, `writeQuery`, `listTables`, etc.   | `mysql.core.readQuery("SELECT 1")`        |
+| `mysql.core`         | includes methods like `query`, `writeQuery`, `listTables`, etc.       | `mysql.core.query("SELECT 1")`            |
 | `mysql.json`         | includes JSON-specific methods                                        | `mysql.json.extract(...)`                 |
 
 ### Naming Conventions
@@ -49,17 +49,17 @@ Tool names strip prefixes and convert to camelCase. A key exception exists:
 
 | Tool Name | API Call | Alias |
 |-----------|----------|-------|
-| `mysql_read_query`        | `mysql.core.readQuery(query)`      | - |
-| `mysql_check_version`     | `mysql.core.checkVersion()`      | - |
-| `mysql_json_extract`      | `mysql.json.extract(args)`       | - |
+| `mysql_query`             | `mysql.core.query(query)`          | - |
+| `mysql_sys_host_summary`  | `mysql.sys.hostSummary()`          | - |
+| `mysql_json_extract`      | `mysql.json.extract(args)`         | - |
 
 ### Positional Shorthand
 
 Common tools accept positional arguments for convenience:
 ```javascript
 // These are equivalent:
-await mysql.core.readQuery("SELECT * FROM users");
-await mysql.core.readQuery({ query: "SELECT * FROM users" });
+await mysql.core.query("SELECT * FROM users");
+await mysql.core.query({ query: "SELECT * FROM users" });
 ```
 
 ### Built-in Help
@@ -88,7 +88,7 @@ const schema = await mysql.core.listTables();
 const tableDetails = await mysql.core.describeTable(schema.tables[0].name);
 
 // Alternatively, query INFORMATION_SCHEMA directly
-const keys = await mysql.core.readQuery(`
+const keys = await mysql.core.query(`
   SELECT COLUMN_NAME, REFERENCED_TABLE_NAME 
   FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE 
   WHERE TABLE_NAME = '${schema.tables[0].name}'
