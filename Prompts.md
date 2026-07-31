@@ -6,6 +6,7 @@
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
 > **Streamline workflows with context-aware automation prompts. Minimize boilerplate, preserve token budgets, and enable your AI agents to orchestrate complex database operations.** [Read the full value proposition](Home).

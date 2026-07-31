@@ -11,7 +11,7 @@
 
 ## 1. 🛜 Connection Pooling
 
-- **Connection lifecycle:** The database driver keeps idle connections alive. There is no idle timeout in the pool. Connections persist until the server process exits or MySQL closes them via `wait_timeout`.
+- **Connection lifecycle:** The database driver keeps idle connections alive. There is no idle timeout in the pool. Connections persist until the server process exits or MySQL closes them via `wait_timeout`. Configure with `MYSQL_POOL_SIZE` (default 10) and `MYSQL_POOL_TIMEOUT` (default 30000 ms).
 
 > [!TIP]
 > Set `--pool-size` based on concurrent AI tool calls. The pool size is fully configurable for your single-agent or multi-agent setup.
@@ -64,9 +64,9 @@ Consider range partitioning for large tables or time-series segments. Use the ge
 
 The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impacts query performance and supports enterprise-scale AI data operations.
 
-- **Monitoring:** Use `mysql_buffer_pool_stats` to query performance metrics. Inspect hit rates, dirty page ratios, and free buffers.
+- **Monitoring:** Use `mysql_show_status` / `mysql_show_variables` or the `mysql://innodb` resource to query performance metrics. Inspect hit rates, dirty page ratios, and free buffers.
 - **Sizing rule of thumb:** Set `innodb_buffer_pool_size` to 70–80% of available RAM on a dedicated MySQL server.
-- **Hit rate target:** A hit rate below 99% indicates a pool too small for the working set. Use `mysql_buffer_pool_stats` to review this metric.
+- **Hit rate target:** A hit rate below 99% indicates a pool too small for the working set. Use `mysql_show_status` / `mysql_show_variables` or the `mysql://innodb` resource to review this metric.
 
 > [!NOTE]
 > Administrators should use the pre-configured Grafana dashboard. This aids ongoing capacity planning. It visualizes buffer pool stats. This reduces constant manual polling.
@@ -74,7 +74,7 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 ## 5. 🪙 Token Efficiency
 
 - **Cost Optimization:** Transmitting raw query results to LLMs incurs scaling limits and cost bottlenecks. Code Mode addresses this by aggregating data server-side to reduce context size and token consumption. For Code Mode rate limiting, consider Redis memory usage and scaling requirements.
-- **Granular limits:** Granular tool-level arguments efficiently enforce row limits on read queries, delivering precise control over context windows without relying on restrictive global server defaults. Code Mode strictly enforces a global payload boundary (`CODEMODE_MAX_RESULT_SIZE`).
+- **Granular limits:** Granular tool-level arguments efficiently enforce row limits on read queries, delivering precise control over context windows without relying on restrictive global server defaults. Code Mode strictly enforces a global payload boundary (`CODEMODE_MAX_RESULT_SIZE` default 102400 bytes, max limit 100MB).
 - **Cursor pagination:** Leverage keyset-based cursor pagination for scanning large tables instead of traditional OFFSET, which inefficiently forces MySQL to scan and discard rows. Cursor pagination executes in optimal O(1) time on indexed columns, ensuring consistent performance regardless of table size.
 - **Token-saving flags:** Many tools support `compact`, `summary`, and `limit` flags. These provide a significant reduction in token overhead. Truncating tools return `limited` and `totalAvailable` flags. This informs agents about capped results.
 

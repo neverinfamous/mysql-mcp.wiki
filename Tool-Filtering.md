@@ -31,10 +31,10 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
         "starter"
       ],
       "env": {
-        // Local testing requires port 3307 and root/root
+        // Local testing requires port 3307 and root
         "MYSQL_HOST": "localhost",
-        "MYSQL_PORT": "3306",
-        "MYSQL_USER": "user",
+        "MYSQL_PORT": "3307",
+        "MYSQL_USER": "root",
         "MYSQL_PASSWORD": "<YOUR_PASSWORD>",
         "MYSQL_DATABASE": "database",
         "REDIS_URL": "redis://localhost:6379",
@@ -63,8 +63,8 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
       ],
       "env": {
         "MYSQL_HOST": "localhost",
-        "MYSQL_PORT": "3306",
-        "MYSQL_USER": "user",
+        "MYSQL_PORT": "3307",
+        "MYSQL_USER": "root",
         "MYSQL_PASSWORD": "<YOUR_PASSWORD>",
         "MYSQL_DATABASE": "database",
         "REDIS_URL": "redis://localhost:6379",
@@ -159,61 +159,61 @@ This helps automated clients needing minimal capabilities. *Note: `codemode` is 
 > [!NOTE]
 > Tool counts are illustrative and may vary as new capabilities are released. Note: `codemode` is included in the `starter` preset and these shortcuts, but it is not globally auto-injected.
 
-| Shortcut | Tools | Use Case | What's Included |
+| Shortcut | Scope | Use Case | What's Included |
 |---|---|---|---|
-| `starter` | 43 | Standard Package | core, json, transactions, text, codemode |
-| `essential` | 20 | Minimal footprint | core, transactions, codemode |
-| `dev-power` | 48 | Power Developer | core, schema, performance, fulltext, transactions, codemode |
-| `dev-analytics` | 44 | Developer Analytics | core, stats, performance, codemode |
-| `ai-data-nosql` | 39 | AI Data NoSQL | core, json, docstore, codemode |
-| `ai-search` | 35 | AI Search | core, text, fulltext, vector, codemode |
-| `ai-spatial` | 32 | AI Spatial Analyst | core, spatial, transactions, codemode |
-| `ai-vector` | 29 | AI Vector Analyst | core, vector, fulltext, codemode |
-| `dba-monitor` | 43 | DBA Monitoring | core, monitoring, performance, sysschema, optimization, codemode |
-| `dba-manage` | 44 | DBA Management | core, admin, backup, replication, partitioning, events, codemode |
-| `dba-secure` | 37 | DBA Security | core, security, roles, transactions, codemode |
-| `dba-schema` | 37 | DBA Schema | core, schema, introspection, migration, codemode |
-| `base-relational` | 38 | Base Relational | core, transactions, text, schema, codemode |
-| `base-analytics` | 27 | Base Analytics | stats, events, codemode |
-| `base-nosql` | 33 | Base NoSQL | docstore, spatial, vector, codemode |
-| `ecosystem` | 41 | External Tools | cluster, proxysql, router, shell, codemode |
+| `starter` | Core Set | Standard Package | core, json, transactions, text, codemode |
+| `essential` | Minimal | Minimal footprint | core, transactions, codemode |
+| `dev-power` | Full Suite | Power Developer | core, schema, performance, fulltext, transactions, codemode |
+| `dev-analytics` | Extensive | Developer Analytics | core, stats, performance, codemode |
+| `ai-data-nosql` | Extensive | AI Data NoSQL | core, json, docstore, codemode |
+| `ai-search` | Targeted | AI Search | core, text, fulltext, vector, codemode |
+| `ai-spatial` | Targeted | AI Spatial Analyst | core, spatial, transactions, codemode |
+| `ai-vector` | Targeted | AI Vector Analyst | core, vector, fulltext, codemode |
+| `dba-monitor` | Full Suite | DBA Monitoring | core, monitoring, performance, sysschema, optimization, codemode |
+| `dba-manage` | Full Suite | DBA Management | core, admin, backup, replication, partitioning, events, codemode |
+| `dba-secure` | Extensive | DBA Security | core, security, roles, transactions, codemode |
+| `dba-schema` | Extensive | DBA Schema | core, schema, introspection, migration, codemode |
+| `base-relational` | Extensive | Base Relational | core, transactions, text, schema, codemode |
+| `base-analytics` | Targeted | Base Analytics | stats, events, codemode |
+| `base-nosql` | Targeted | Base NoSQL | docstore, spatial, vector, codemode |
+| `ecosystem` | Full Suite | External Tools | cluster, proxysql, router, shell, codemode |
 
 ---
 
-## 🛠️ Tool Groups (28 Available)
+## 🛠️ Tool Groups
 
-> Note: Tool counts below do NOT include Code Mode (`mysql_execute_code`), which is automatically added to all groups.
+> Note: Tool counts below do NOT include Code Mode (`mysql_execute_code`), which can be included via the `codemode` group or presets.
 
-| Group | Tools | Description |
-|---|---|---|
-| `codemode` | 1 | Code Mode (sandboxed code execution) 🌟 Recommended |
-| `core` | 12 | Read/write queries, tables, indexes |
-| `transactions` | 7 | BEGIN, COMMIT, ROLLBACK, savepoints |
-| `json` | 17 | JSON functions, merge, diff, stats |
-| `text` | 6 | REGEXP, LIKE, SOUNDEX |
-| `fulltext` | 5 | Natural language & boolean search |
-| `performance` | 11 | EXPLAIN, query analysis, anomaly detection |
-| `optimization` | 4 | Index hints, database-wide audits, EXPLAIN recommendations |
-| `admin` | 9 | OPTIMIZE, ANALYZE, CHECK, insights |
-| `monitoring` | 7 | PROCESSLIST, status variables |
-| `backup` | 7 | Export, import, mysqldump, audit backups |
-| `replication` | 5 | Master/slave, binlog |
-| `partitioning` | 4 | Partition management |
-| `schema` | 12 | Views, procedures, triggers, constraints |
-| `introspection` | 6 | Dependency graphs, cascade simulation, snapshots |
-| `migration` | 6 | Schema versioning, apply, rollback, history |
-| `shell` | 10 | MySQL Shell utilities |
-| `events` | 6 | Event Scheduler management |
-| `sysschema` | 8 | sys schema diagnostics |
-| `stats` | 20 | Statistical analysis, window functions, sampling |
-| `spatial` | 12 | Spatial/GIS operations |
-| `security` | 9 | Audit, SSL, encryption, masking |
-| `roles` | 8 | MySQL 8.0 role management |
-| `docstore` | 9 | Document Store collections |
-| `cluster` | 10 | Group Replication, InnoDB Cluster |
-| `proxysql` | 11 | ProxySQL management |
-| `router` | 9 | MySQL Router REST API |
-| `vector` | 11 | Vector embeddings, KNN search, hybrid search (MySQL 9.0+) |
+| Group | Description |
+|---|---|
+| `codemode` | Code Mode (sandboxed code execution) 🌟 Recommended |
+| `core` | Read/write queries, tables, indexes |
+| `transactions` | BEGIN, COMMIT, ROLLBACK, savepoints |
+| `json` | JSON functions, merge, diff, stats |
+| `text` | REGEXP, LIKE, SOUNDEX |
+| `fulltext` | Natural language & boolean search |
+| `performance` | EXPLAIN, query analysis, anomaly detection |
+| `optimization` | Index hints, database-wide audits, EXPLAIN recommendations |
+| `admin` | OPTIMIZE, ANALYZE, CHECK, insights |
+| `monitoring` | PROCESSLIST, status variables |
+| `backup` | Export, import, mysqldump, audit backups |
+| `replication` | Master/slave, binlog |
+| `partitioning` | Partition management |
+| `schema` | Views, procedures, triggers, constraints |
+| `introspection` | Dependency graphs, cascade simulation, snapshots |
+| `migration` | Schema versioning, apply, rollback, history |
+| `shell` | MySQL Shell utilities |
+| `events` | Event Scheduler management |
+| `sysschema` | sys schema diagnostics |
+| `stats` | Statistical analysis, window functions, sampling |
+| `spatial` | Spatial/GIS operations |
+| `security` | Audit, SSL, encryption, masking |
+| `roles` | MySQL 8.0 role management |
+| `docstore` | Document Store collections |
+| `cluster` | Group Replication, InnoDB Cluster |
+| `proxysql` | ProxySQL management |
+| `router` | MySQL Router REST API |
+| `vector` | Vector embeddings, KNN search, hybrid search (MySQL 9.0+) |
 
 ---
 

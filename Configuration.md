@@ -152,7 +152,7 @@ docker run -p 3000:3000 \
 | `--pool-queue-limit`      | `MYSQL_POOL_QUEUE_LIMIT`| `0`     | Queue limit for waiting requests                    |
 | `--tool-filter`, `-f`     | `TOOL_FILTER`           | `-`       | Tool filter string                                  |
 | `--auth-token`            | `MCP_AUTH_TOKEN`        | `-`       | Simple bearer token for HTTP authentication         |
-| `--stateless`             | -                       | `false` | Enable stateless HTTP mode for serverless and auto-scaling cloud deployments.    |
+| `--stateless`             | -                       | `false` | Enable stateless HTTP mode for serverless and auto-scaling cloud deployments. *Note: CLI-only flag, no direct env var equivalent.* |
 | `--trust-proxy`           | `TRUST_PROXY`           | `false` | Trust X-Forwarded-For for client IP                 |
 | `--enable-hsts`           | `MCP_ENABLE_HSTS`       | `false` | Enable HTTP Strict Transport Security               |
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | `disabled` | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus'). *(Requires HTTP transport)* |

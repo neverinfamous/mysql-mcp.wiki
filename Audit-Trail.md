@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Automate compliance workflows and enforce strict data governance with end-to-end visibility audit tracking. Capture pre-mutation snapshots to ensure end-to-end visibility into agent actions, seamlessly bridging AI autonomy with rigorous organizational security requirements.**
+> **Automate compliance workflows and enforce strict data governance with end-to-end visibility audit tracking. Capture pre-mutation snapshots to ensure end-to-end visibility into agent actions, seamlessly bridging AI autonomy with rigorous organizational security requirements.** [Read the full value proposition](Home).
 
 ## ⚙️ Automate Compliance & Governance
 
@@ -19,9 +19,9 @@ Configure by passing the following flags during server initialization:
 - `--audit-backup`: Enables pre-mutation snapshots for DML changes.
 - `--audit-reads`: Includes read-scope tool calls (like SELECTs) in the audit log.
 - `--audit-redact`: Automatically redacts sensitive parameters from the JSONL output.
-- `--audit-log-max-size`: Maximum size for the audit log file. Reaching this maximum triggers automatic log rotation.
+- `--audit-log-max-size`: Maximum size for the audit log file. Reaching this maximum triggers automatic log rotation (default: 10MB, Env: `AUDIT_LOG_MAX_SIZE`).
 - `--audit-backup-data`: Includes the original row data in pre-mutation snapshots.
-- `--audit-backup-max-size`: Maximum table size in bytes for data capture.
+- `--audit-backup-max-size`: Maximum table size in bytes for data capture (default: 50MB, Env: `AUDIT_BACKUP_MAX_SIZE`).
 
 See the [Configuration](Configuration) guide for all audit options, including size limits and the redaction toggle.
 
@@ -41,3 +41,4 @@ This separates the **read path** (metrics aggregation) from the **write path** (
 - **[Resources](Resources)** — `mysql://audit` resource details
 - **[Code Mode](Code-Mode)** — Native V8 isolate
 - **[Tools](Tools)** — Full tool list with scope groups
+- **[Configuration](Configuration)** — Configuration options

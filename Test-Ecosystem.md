@@ -10,7 +10,7 @@
 > **Value Proposition**
 > **Certify AI interactions within a secure, isolated integration environment. Simulate production-scale deployments, verify security boundaries, and ensure your autonomous workflows are reliable before reaching production.** [Read the full value proposition](Home).
 
-**This guide provides the blueprint to deploy, manage, and troubleshoot an integrated test ecosystem featuring InnoDB Cluster, MySQL Router, and ProxySQL. Validate AI agents in an isolated environment before entering production. The stack is configured with Datadog integrations, running alongside Prometheus and Grafana, to provide metrics observability and APM.**
+**This guide provides the blueprint to deploy, manage, and troubleshoot an integrated test ecosystem featuring InnoDB Cluster, MySQL Router, and ProxySQL. Validate AI agents in an isolated environment before entering production. The stack is configured with Datadog integrations, running alongside Prometheus and Grafana, to provide metrics observability and APM. See [Observability](Observability) for more details.**
 
 > [!TIP]
 > **Looking for end-user templates?** This page documents the heavy internal E2E testing infrastructure. If you just want a clean, user-friendly Docker template for your own projects, check out the [`examples/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples) directory in the main repository!
@@ -173,3 +173,4 @@ If containers are cycling (green → red → green repeatedly):
 - [ProxySQL](ProxySQL) - ProxySQL integration
 - [MySQL Shell](MySQL-Shell) - Run MySQL Shell scripts
 - [Redis Integration](Redis-Integration) - Redis rate limiting and test isolation
+- [Observability](Observability) - Telemetry and monitoring setup

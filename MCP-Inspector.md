@@ -42,7 +42,7 @@ npx -y @modelcontextprotocol/inspector http://localhost:3000/mcp
 
 ---
 
-## Leverage Inspector Capabilities
+## Maximize Agent Testing with Inspector Capabilities
 
 | Tab | Capability |
 |-----|------------|
@@ -107,7 +107,7 @@ npx -y @modelcontextprotocol/inspector node dist/cli.js \
 
 ## Performance Benchmarks
 
-Please refer to the [Performance Benchmarks](Performance-Tuning#performance-benchmarks) section in the Performance Tuning documentation.
+Please refer to the [Verify Performance Characteristics](Performance-Tuning#verify-performance-characteristics) section in the Performance Tuning documentation.
 
 ## Explore Related Topics
 

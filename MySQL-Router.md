@@ -97,7 +97,7 @@ mysqlrouter_passwd set /path/to/mysqlrouter.pwd router_admin
 
 ### Secure with OAuth
 
-Secure MySQL Router operations using OAuth validation. See the [OAuth](OAuth) page for setup instructions.
+Secure MySQL Router operations using OAuth validation. See the [Authorization & Identity Management](OAuth) page for setup instructions.
 
 ---
 ## Optimize Your Enterprise Environment
@@ -171,7 +171,7 @@ For environments requiring workload isolation:
 This exposes only the Router management tools.
 
 > [!NOTE]
-> OAuth requires the `http` transport. Desktop clients (such as Claude Desktop and Cursor) using `mcp.json` and `stdio` cannot natively use OAuth. See [OAuth Configuration](OAuth) for details.
+> OAuth requires the `http` transport. Desktop clients (such as Claude Desktop and Cursor) using `mcp.json` and `stdio` cannot natively use OAuth. See [Authorization & Identity Management](OAuth) for details.
 
 ---
 ## Accelerate Troubleshooting Resolution

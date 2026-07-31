@@ -39,7 +39,7 @@ The server integrates natively with the core MCP `resources/subscribe` protocol.
 - `mysql://health`: Periodic, high-fidelity health status updates.
 
 > [!TIP]
-> The MCP server automatically and deterministically synchronizes state changes triggered by local tool executions. External architectural modifications may experience minor notification delays. These delays are bounded by the configured polling cycle. Resource routing and matching is highly optimized (Map.get single URI match benchmark: ~5.1M ops/sec).
+> The MCP server automatically and deterministically synchronizes state changes triggered by local tool executions. External architectural modifications may experience minor notification delays. These delays are bounded by the configured polling cycle. Resource routing and matching is highly optimized.
 
 ---
 
@@ -90,3 +90,6 @@ The server securely exposes detailed telemetry through standard MCP resources. Q
 - [Tools](Tools) - Complete tool list
 - [Tool Filtering](Tool-Filtering) - Custom tool filtering
 - [Configuration](Configuration) - General configuration
+- [Code Mode](Code-Mode) - Code Mode API documentation
+- [Schema](Schema) - Strict schema enforcement
+- [Observability](Observability) - Telemetry and monitoring setup

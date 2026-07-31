@@ -6,6 +6,7 @@
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
 > **Manage advanced traffic orchestration. Integrating ProxySQL empowers your AI agents with dynamic connection pool optimization, intelligent query routing, and real-time routing diagnostics.** [Read the full value proposition](Home).
@@ -28,6 +29,9 @@ The server provides a suite of tools for ProxySQL management. Leverage the nativ
 - `proxysql_status`: Get ProxySQL version, uptime, and runtime stats.
 - `proxysql_query_rules`: List query routing rules.
 - `proxysql_process_list`: Get active sessions.
+
+> [!NOTE]
+> **OAuth Scopes:** ProxySQL operations use the `read` scope for status and monitoring tools, and the `admin` scope for command and configuration tools.
 
 > [!TIP]
 > **Performance:** ProxySQL operations are comprehensively benchmarked via the E2E ecosystem payload contracts to guarantee deterministic routing validation.
@@ -112,14 +116,19 @@ Isolate administrative capabilities to streamline the agent's context window and
 
 ```json
 {
-  "args": [
-    "-y",
-    "@neverinfamous/mysql-mcp",
-    "--transport",
-    "stdio",
-    "--tool-filter",
-    "proxysql"
-  ]
+  "mcpServers": {
+    "mysql-mcp-proxysql": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@neverinfamous/mysql-mcp",
+        "--transport",
+        "stdio",
+        "--tool-filter",
+        "proxysql"
+      ]
+    }
+  }
 }
 ```
 

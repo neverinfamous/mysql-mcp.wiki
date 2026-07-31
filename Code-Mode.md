@@ -12,7 +12,7 @@
 ---
 ## Comprehensive API Access
 
-Execute database operations within a secure, high-performance sandbox.
+Execute database operations within a secure, high-performance V8 sandbox, delivering unparalleled efficiency with sub-millisecond execution overhead.
 ---
 
 ## ⚡ Minimize Network Latency
@@ -155,4 +155,5 @@ This streamlines the interface by exposing exclusively the mysql_execute_code ca
 - [Tool Filtering](Tool-Filtering) — Presets and custom tool filtering
 - [Tools](Tools) — Complete tool list
 - [Configuration](Configuration) — MCP client configuration
-
+- [Performance Tuning](Performance-Tuning) — Performance tuning options
+- [Capacity Planning](Capacity-Planning) — Capacity planning details

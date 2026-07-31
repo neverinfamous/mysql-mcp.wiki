@@ -135,7 +135,7 @@ For environments requiring workload isolation:
 This exposes only the MySQL Shell management tools.
 
 > [!NOTE]
-> OAuth requires the `http` transport. Desktop clients (such as Claude Desktop and Cursor) using `mcp.json` and `stdio` cannot natively use OAuth. See [OAuth Configuration](OAuth) for details.
+> OAuth requires the `http` transport. Desktop clients (such as Claude Desktop and Cursor) using `mcp.json` and `stdio` cannot natively use OAuth. See [Authorization & Identity Management](OAuth) for details.
 
 ---
 ## Ensure Enterprise Validation & Safeguards

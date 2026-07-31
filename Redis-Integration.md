@@ -18,7 +18,7 @@ Redis serves a single, focused purpose in the `mysql-mcp` architecture: **distri
 
 | Aspect | Detail |
 |---|---|
-| **Client library** | `redis` v4 (node-redis) |
+| **Client library** | node-redis client |
 | **Connection model** | Single client, `disableOfflineQueue: true` |
 | **Key pattern** | `codemode:rl:${clientId}` |
 | **Data structures** | Simple strings holding integer counters |
@@ -115,7 +115,7 @@ Each client gets an independent counter. Under MCP streamable HTTP transport (`N
 | `MCP_RATE_LIMIT_MAX` | `100` | Maximum HTTP requests per client per window (HTTP Transport only) |
 
 > [!IMPORTANT]
-> The `stdio` transport is **not** subject to HTTP rate limits (`MCP_RATE_LIMIT_MAX`), but Code Mode within `stdio` **still** enforces `CODEMODE_RATE_LIMIT_MAX` — locally if no Redis, distributed if Redis is configured.
+> The `stdio` transport is **not** subject to HTTP transport rate limits (`MCP_RATE_LIMIT_MAX`). However, Code Mode execution (`mysql_execute_code`) is always subject to `CODEMODE_RATE_LIMIT_MAX` regardless of transport — enforced globally via Redis or locally in-memory.
 
 ---
 
@@ -137,7 +137,7 @@ The Redis client is configured with `disableOfflineQueue: true`. This means:
 
 ### Recovery
 
-The `redis` v4 client (node-redis) includes automatic reconnection. When the connection is restored:
+The node-redis client includes automatic reconnection. When the connection is restored:
 - The `ready` event fires
 - Subsequent `checkRateLimit()` calls will use Redis again
 - No manual intervention is required
@@ -197,7 +197,7 @@ The following application-level Redis metrics are exported via the `/metrics` en
 
 ### Datadog Dashboard
 
-The Redis Laptop dashboard provides infrastructure-level monitoring including:
+The Redis Telemetry dashboard provides infrastructure-level monitoring including:
 - Memory usage and fragmentation ratio
 - Keyspace metrics (total keys, expires, evictions)
 - Client connections (connected, blocked, rejected)

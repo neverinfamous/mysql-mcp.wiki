@@ -105,20 +105,8 @@ Discover a comprehensive suite of tools carefully designed to elevate your datab
 ## Track Innovations
 
 ### Performance Benchmarks
-| Metric | Performance |
-| ------ | ----------- |
-| `parseToolFilter` | ~32,000-62,000 ops/sec |
-| `CodeModeSandbox.create` cold start | ~2.78M ops/sec |
-| Sandbox dispose | ~2.37M ops/sec |
-| `SandboxPool` init | ~109k ops/sec |
-| `Set.has` tool check | ~4.4M ops/sec |
-| `Map.get` reverse lookup | ~4.5M ops/sec |
-| `Map.get` URI match | ~5.1M ops/sec |
-| `validateCode` safe short | ~173k ops/sec |
-| `validateCode` blocked | ~298k ops/sec |
-| `checkRateLimit` | ~205k ops/sec |
-| `sanitizeResult` small payload | ~1.49M ops/sec |
-| `prompt` schema parse | ~1.3M ops/sec |
+
+Engineered for high-throughput operations, the server delivers microsecond-level latency across schema parsing, rate limiting, and Code Mode sandbox initialization. For comprehensive benchmark data, refer to [Performance Tuning](Performance-Tuning).
 
 ### Security Features
 - **Strict Security Standards**: Implements OAuth 2.0 / OIDC validator middleware for secure integrations.

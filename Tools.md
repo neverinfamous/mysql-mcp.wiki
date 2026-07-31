@@ -28,7 +28,7 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 ## Execute Core Data Operations
 
 > **CLI Group: `--tool-filter core`**
-> Safely execute foundational data manipulation and schema queries. These feature built-in parameterization and rigorous security controls. The tools below are foundational examples rather than an exhaustive list.
+> Execute secure, high-performance data manipulation and schema queries with built-in parameterization and rigorous security controls.
 
 | Tool                       | Description                                |
 | -------------------------- | ------------------------------------------ |
@@ -42,7 +42,7 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 ## Execute JSON Operations
 
 > **CLI Group: `--tool-filter json`**
-> Deep integration with MySQL's native JSON capabilities. Read, mutate, and validate JSON documents securely. The tools below are foundational examples rather than an exhaustive list.
+> Deeply integrate with MySQL's native JSON capabilities to read, mutate, and validate documents with zero-overhead.
 
 | Tool                       | Description                                |
 | -------------------------- | ------------------------------------------ |
@@ -56,7 +56,7 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 ## Execute Text Operations
 
 > **CLI Group: `--tool-filter text`**
-> Execute text-based operations and matching strategies directly within the database engine. The tools below are foundational examples rather than an exhaustive list.
+> Perform lightning-fast pattern matching and text operations directly within the database engine.
 
 | Tool                       | Description                                |
 | -------------------------- | ------------------------------------------ |
@@ -69,7 +69,7 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 ## Run Code Mode Sandbox
 
 > **CLI Group: `--tool-filter codemode`**
-> Execute JavaScript in a native isolated-vm V8 instance with access to MySQL tools. Note: Code Mode is strictly bound by your `--tool-filter` rules. It cannot execute explicitly filtered tools. Code Mode is included in the `starter` preset. Read [Code Mode](Code-Mode) for API documentation.
+> Safely execute JavaScript in an isolated-vm V8 instance for massive token savings and uncompromised security. Read [Code Mode](Code-Mode) for API documentation.
 
 | Tool                 | Description                                                                       |
 | -------------------- | --------------------------------------------------------------------------------- |
@@ -80,14 +80,14 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 ## Analyze Performance Tuning
 
 > **CLI Group: `--tool-filter performance`**
-> Analyze and optimize query execution plans and database performance. (Use the `mysql_tool_index` prompt to view the full list of available performance tools. One example is `mysql_explain`).
+> Proactively analyze query execution plans and optimize database performance to resolve bottlenecks faster.
 
 ---
 
 ## Manage ProxySQL Operations
 
 > **CLI Group: `--tool-filter proxysql`**
-> Manage ProxySQL configuration, query routing rules, and connection pooling metrics dynamically. (Use the `mysql_tool_index` prompt to view the full list of available ProxySQL tools).
+> Dynamically control ProxySQL routing rules and connection pooling to ensure highly available, read-scaled AI workflows.
 
 > [!NOTE]
 > **Disclaimer:** The tools listed on this page are non-exhaustive examples. For a complete list of tools and their respective groups, please refer to the [Tool Filtering](Tool-Filtering) page.
@@ -102,6 +102,3 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 
 > **💡 Pro Tip:** Use the [`mysql_tool_index`](Prompts#mysql_tool_index) prompt. It searches for specific tools, not groups, enabling dynamic discoverability of the complete, up-to-date tools.
 
----
-
-_This documentation is generated automatically._

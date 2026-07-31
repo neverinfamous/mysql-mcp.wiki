@@ -23,8 +23,8 @@ The server strictly enforces these schemas at the MCP boundary for secure integr
 
 1. **Strict Error Responses**: Failing tools return a structured `MySQLMcpError` object. This empowers autonomous workflows to recover gracefully from failures.
 2. **Deterministic Table Queries**: Table queries return a structured `TABLE_NOT_FOUND` error object with a descriptive message and error code for missing tables. This enables graceful fallback handling in AI workflows.
-3. **Safe Parsing & Interoperability**: Tools use industry-standard validation libraries for deterministic safe parsing. This maximizes agent stability and resilience by supporting graceful type coercion while preserving robust JSON Schema compatibility. (Validation and parsing are comprehensively benchmarked to ensure minimal overhead).
-4. **Static Parameter Schemas**: Developers must define all parameter schemas statically as constants at the module level.
+3. **Safe Parsing & Interoperability**: Tools use industry-standard validation libraries for deterministic safe parsing. This maximizes agent stability and resilience by supporting graceful type coercion while preserving robust JSON Schema compatibility.
+4. **Static Parameter Schemas**: Statically declared schemas ensure zero-overhead validation at the MCP boundary.
 
 ## Operational Safeguards
 
