@@ -219,11 +219,11 @@ MYSQL_DATABASE=production
 | `--audit-backup` | `AUDIT_BACKUP` | `false` | Enable pre-mutation snapshots for DML changes |
 | `--audit-reads` | `AUDIT_READS` | `false` | Include read-scope tool calls in audit log |
 | `--audit-redact` | `AUDIT_REDACT` | `false` | Redact sensitive arguments in audit log |
-| `--audit-log-max-size` | `AUDIT_LOG_MAX_SIZE` | `-` | Max file size before rotation (bytes) |
+| `--audit-log-max-size` | `AUDIT_LOG_MAX_SIZE` | `10485760` | Max file size before rotation (bytes) |
 | `--audit-backup-data` | `AUDIT_BACKUP_DATA` | `false` | Include sample data in pre-mutation snaps |
-| `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | `-` | Max table size in bytes for data capture |
+| `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | `52428800` | Max table size in bytes for data capture |
 | `--pool-size` | `MYSQL_POOL_SIZE` | `10` | Maximum connection pool size |
-| `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | `10000` | Connection pool timeout in ms |
+| `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | `30000` | Connection pool timeout in ms |
 | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | `0` | Connection pool queue limit |
 | `[ENV Only]` | `CODEMODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 | `[ENV Only]` | `CODEMODE_ISOLATION` | `isolate` | Sandbox mode (only native `isolate` is supported) |

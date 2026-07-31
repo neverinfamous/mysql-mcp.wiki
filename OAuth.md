@@ -9,7 +9,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Secure your database ecosystem with fine-grained access controls. Our OAuth integration supports a zero-trust architecture, leveraging scope-based permissions to establish clear security boundaries for autonomous AI agents.** [Read the full value proposition](Home)
+> **Secure your database ecosystem with fine-grained access controls. Our OAuth integration supports a zero-trust architecture, leveraging scope-based permissions to establish clear security boundaries for autonomous AI agents.** [Read the full value proposition](Home).
 
 ---
 ## Configure Authentication

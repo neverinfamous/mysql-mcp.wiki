@@ -1,4 +1,4 @@
-# Optimize Operational Efficiency and Context Windows with MCP v2 Tools
+# Optimize Operational Efficiency and Context Windows with MCP Tools
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
@@ -90,7 +90,7 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 > Manage ProxySQL configuration, query routing rules, and connection pooling metrics dynamically. (Use the `mysql_tool_index` prompt to view the full list of available ProxySQL tools).
 
 > [!NOTE]
-> **Disclaimer:** The tools listed on this page are non-exhaustive examples. For a complete list of all 150+ tools and their respective groups, please refer to the [Tool Filtering](Tool-Filtering) page.
+> **Disclaimer:** The tools listed on this page are non-exhaustive examples. For a complete list of tools and their respective groups, please refer to the [Tool Filtering](Tool-Filtering) page.
 
 ---
 

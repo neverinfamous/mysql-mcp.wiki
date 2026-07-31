@@ -8,13 +8,13 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> **Establish a robust foundation for enterprise AI integrations. Deploy securely across any environment with flexible installation options, distributed rate limiting, and strict operational boundaries.**
+> **Establish a robust foundation for enterprise AI integrations. Deploy securely across any environment with flexible installation options, distributed rate limiting, and strict operational boundaries.** [Read the full value proposition](Home).
 
 ---
 
 ## Enterprise Prerequisites
 
-Deploy with unprecedented speed and scale, laying a resilient foundation for your AI-driven database operations.
+Deploy reliably and efficiently, laying a resilient foundation for your AI-driven database operations.
 
 - **Current Node.js LTS version** - Required to run the MCP server and Inspector smoothly.
 - **A modern MySQL release** - Required for database connections. A recent major release is required for native vector embeddings.
@@ -60,6 +60,7 @@ docker run -i --rm \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
+  -e ALLOWED_IO_ROOTS=/data \
   writenotenow/mysql-mcp:latest \
   --transport stdio
 ```

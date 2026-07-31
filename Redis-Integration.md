@@ -102,7 +102,7 @@ codemode:rl:${clientId}
 
 ### Multi-Client Behavior
 
-Each client gets an independent counter. Under MCP v2 streamable HTTP transport (`NodeStreamableHTTPServerTransport`) with multiple agents, rate limits are enforced globally per client session via atomic Redis Lua scripts — an agent cannot circumvent limits by reconnecting.
+Each client gets an independent counter. Under MCP streamable HTTP transport (`NodeStreamableHTTPServerTransport`) with multiple agents, rate limits are enforced globally per client session via atomic Redis Lua scripts — an agent cannot circumvent limits by reconnecting.
 
 ---
 

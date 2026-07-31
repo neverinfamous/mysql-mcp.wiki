@@ -9,7 +9,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Accelerate AI prototyping and validate operational safety. The MCP Inspector provides an isolated environment to visually audit tool boundaries, debug complex workflows, and verify agent performance prior to production rollout.** [Read the full value proposition](Home)
+> **Accelerate AI prototyping and validate operational safety. The MCP Inspector provides an isolated environment to visually audit tool boundaries, debug complex workflows, and verify agent performance prior to production rollout.** [Read the full value proposition](Home).
 
 ---
 ## Accelerate Enterprise Validation Workflows
@@ -107,20 +107,7 @@ npx -y @modelcontextprotocol/inspector node dist/cli.js \
 
 ## Performance Benchmarks
 
-| Metric | Performance |
-| ------ | ----------- |
-| `parseToolFilter` | ~32,000-62,000 ops/sec |
-| `CodeModeSandbox.create` cold start | ~2.78M ops/sec |
-| Sandbox dispose | ~2.37M ops/sec |
-| `SandboxPool` init | ~109k ops/sec |
-| `Set.has` tool check | ~4.4M ops/sec |
-| `Map.get` reverse lookup | ~4.5M ops/sec |
-| `Map.get` URI match | ~5.1M ops/sec |
-| `validateCode` safe short | ~173k ops/sec |
-| `validateCode` blocked | ~298k ops/sec |
-| `checkRateLimit` | ~205k ops/sec |
-| `sanitizeResult` small payload | ~1.49M ops/sec |
-| `prompt` schema parse | ~1.3M ops/sec |
+Please refer to the [Performance Benchmarks](Performance-Tuning#performance-benchmarks) section in the Performance Tuning documentation.
 
 ## Explore Related Topics
 

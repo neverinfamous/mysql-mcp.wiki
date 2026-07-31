@@ -3,7 +3,7 @@
 # MySQL MCP Documentation
 
 > **Value Proposition**
-> **Enforce strict execution boundaries and maximize LLM context efficiency for secure, autonomous database interactions.** [Read the full value proposition](Home)
+> **Enforce strict execution boundaries and maximize LLM context efficiency for secure, autonomous database interactions.** [Read the full value proposition](Home).
 
 **[🏠 Home](Home)**
 
