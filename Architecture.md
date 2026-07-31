@@ -7,7 +7,7 @@
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 > **Value Proposition**
-> **Engineered for enterprise scale, this architecture delivers reliable, high-performance database operations. Integrated telemetry, distributed rate limiting, strict zero-trust security boundaries, and context optimization ensure stable, seamless orchestration of autonomous AI workflows.** [Read the full value proposition](Home).
+> **Designed for high-performance database operations, this architecture provides reliable execution for AI workflows through integrated telemetry, distributed rate limiting, and strict security boundaries.**
 
 ## 🏢 Core System Capabilities
 - **Database Operations:** Execute fundamental CRUD tasks and advanced system health monitoring, ensuring strict reliability while optimizing AI token consumption.
@@ -16,7 +16,7 @@
 
 ## 📈 Scale Infrastructure for High-Demand AI Environments
 - **Code Mode (`mysql_execute_code`):** Securely execute complex data manipulations within a native V8 isolate directly on the MCP server. This minimizes network round trips, reducing latency and operational costs. It features configurable payload thresholds and Redis-backed rate limiting with in-memory fallbacks.
-- **Supported Transports:** Switch smoothly between standard `stdio` and `http` transports per the MCP spec. The http transport utilizes the MCP v2 stateless architecture via NodeStreamableHTTPServerTransport (with an optional strict stateless mode via `--stateless` that disables streaming), exposing a unified POST endpoint at /mcp for JSON-RPC communication.
+- **Supported Transports:** Switch smoothly between standard `stdio` and `http` transports per the MCP spec. The http transport utilizes the stateless HTTP architecture via NodeStreamableHTTPServerTransport (with an optional strict stateless mode via `--stateless` that disables streaming), exposing a unified POST endpoint at /mcp for JSON-RPC communication.
 - **Observability & Telemetry:** Native Prometheus `/metrics` export on the HTTP transport, enabling pre-configured Grafana dashboards.
 - **Authentication:** Secure deployments with Simple Bearer Tokens, or utilize OAuth 2.0 / OIDC authentication integrated with standard Identity Providers.
 

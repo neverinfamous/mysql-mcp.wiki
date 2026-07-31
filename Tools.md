@@ -6,8 +6,7 @@
 <br>
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-> **Value Proposition**
-> **Execute secure, context-aware data operations. These tools maximize operational efficiency and minimize token overhead. Help agents accomplish complex tasks faster and more cost-effectively.** [Read the full value proposition](Home).
+> **Execute secure, highly context-aware data operations. Our specialized tools are engineered to maximize operational efficiency while minimizing token overhead, empowering AI agents to accomplish complex database tasks faster and more cost-effectively.** [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads. They use optional `summary`, `limit`, and `compact` parameters where applicable.

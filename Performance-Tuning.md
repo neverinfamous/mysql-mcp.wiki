@@ -31,7 +31,7 @@ Fine-tune the underlying connection pool configuration. This is a key setting. I
 ### Guidance
 
 - **stdio (single agent):** Default 10 works well. AI agents usually issue queries sequentially.
-- **HTTP Transport (--transport http) (multiple agents):** Increase to 20–50. Under the MCP v2 stateless HTTP transport (`NodeStreamableHTTPServerTransport`), each tool invocation operates cleanly over streamable HTTP requests while leveraging the shared MySQL pool. Monitor for `acquireTimeout` errors.
+- **HTTP Transport (--transport http) (multiple agents):** Increase to 20–50. Each tool invocation operates cleanly over streamable HTTP requests while leveraging the shared MySQL pool. Monitor for `acquireTimeout` errors.
 - **Short-lived queries:** If your workload is mostly reads, a pool of 10–15 handles high throughput because connections are returned quickly.
 - **Long-running analytics:** Increase the pool for complex aggregations holding connections. Consider using Code Mode. It batches work into a single connection.
 

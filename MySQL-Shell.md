@@ -74,7 +74,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 | `MYSQL_XPORT` | `33060` | X Protocol port (for `mysqlsh_import_json`). Intentionally used instead of the standard `MYSQLX_PORT`. |
 
 > [!WARNING]
-> Shell operations may exceed default HTTP timeouts. Increase `MCP_REQUEST_TIMEOUT` (the global limit per request) to prevent dropped connections. This applies specifically to HTTP transport clients (MCP v2 stateless server), not standard `stdio`. When running heavy HTTP migrations, explicitly align `MCP_REQUEST_TIMEOUT` with `MYSQLSH_TIMEOUT`. Note that progress notifications (SSE) are still not received for HTTP transport. See [Configuration](Configuration) for details.
+> Shell operations may exceed default HTTP timeouts. Increase `MCP_REQUEST_TIMEOUT` (the global limit per request) to prevent dropped connections. This applies specifically to HTTP transport clients, not standard `stdio`. When running heavy HTTP migrations, explicitly align `MCP_REQUEST_TIMEOUT` with `MYSQLSH_TIMEOUT`. Note that progress notifications (SSE) are supported by default on the HTTP transport, and are only unavailable when running in explicit `--stateless` mode. See [Configuration](Configuration) for details.
 
 > [!WARNING]
 > **MySQL Shell commands execute as subprocesses.** Ensure proper file permissions. Configure `--allowed-io-roots` to permit sandbox access.

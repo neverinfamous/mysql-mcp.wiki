@@ -66,7 +66,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 | `PROXYSQL_PASSWORD` | `admin`     | Admin password                                   |
 
 > [!NOTE]
-> ProxySQL environment variables (`PROXYSQL_HOST`, etc.) function identically across `stdio` and streamable `http` transports under MCP v2 stateless architecture.
+> ProxySQL environment variables (`PROXYSQL_HOST`, etc.) function identically across `stdio` and streamable `http` transports.
 
 > [!CAUTION]
 > **Change default ProxySQL admin credentials in production.** Use environment variables or secure secrets management.

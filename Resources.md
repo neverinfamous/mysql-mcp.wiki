@@ -8,8 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
-> **Value Proposition**
-> **Equip AI agents with secure, real-time database telemetry. Structured resource endpoints provide context-optimized diagnostics and event-driven schema notifications, enabling agents to evaluate performance and seamlessly orchestrate responses to structural changes autonomously.** [Read the full value proposition](Home).
+> **Equip AI agents with secure, high-fidelity real-time database telemetry. Our structured resource endpoints deliver context-optimized diagnostics and intelligent event-driven schema notifications. This empowers agents to continuously evaluate performance and seamlessly orchestrate responses to dynamic structural changes.** [Read the full value proposition](Home).
 
 ## Empower Agents with Timely Diagnostics
 

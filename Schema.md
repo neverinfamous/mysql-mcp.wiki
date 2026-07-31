@@ -8,14 +8,13 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
-> **Value Proposition**
-> **Establish a resilient zero-trust security perimeter with strict schema enforcement. Validating operations at the MCP boundary ensures predictable agent orchestration, maintains strict data integrity, and proactively protects your databases from malformed or hallucinated AI operations.** [Read the full value proposition](Home).
+> **Establish a robust zero-trust security perimeter with strict schema enforcement. Validating operations at the MCP boundary ensures deterministic agent orchestration, enforces uncompromising data integrity, and proactively safeguards your databases against malformed or hallucinated AI operations.** [Read the full value proposition](Home).
 
 ---
 
 ## Tool Input Validation Schemas
 
-**Tool input validation verifies every input parameter at the boundary, ensuring strong data integrity and that autonomous workflows operate with high reliability.**
+Tool input validation enforces robust parameter checks at the boundary, ensuring seamless data integrity. This empowers autonomous workflows to operate with high reliability and predictable execution.
 
 
 ## Boundary Validation
