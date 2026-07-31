@@ -11,7 +11,7 @@
 
 ## ⚙️ Automate Compliance & Governance
 
-Deliver strict data governance and streamline compliance workflows with our robust, automated audit tracking. Ensure complete operational visibility across all AI database interactions by capturing granular pre-mutation snapshots—empowering autonomous agents without sacrificing security.
+Deliver strict data governance and streamline compliance workflows with our robust, automated audit tracking. Ensure complete operational visibility across all AI database interactions by capturing granular pre-mutation snapshots, seamlessly bridging AI autonomy with rigorous organizational security requirements.
 
 Configure by passing the following flags during server initialization:
 
@@ -25,7 +25,7 @@ Configure by passing the following flags during server initialization:
 
 See the [Configuration](Configuration) guide for all audit options, including size limits and the redaction toggle.
 
-### Exporter Container Integration
+### Exporter Container Integration (`writenotenow/mysql-mcp-exporter`)
 
 When running the Prometheus metrics exporter in Docker, the container reads the IDE's audit log via a separate environment variable:
 

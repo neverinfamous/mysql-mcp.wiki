@@ -8,7 +8,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Enable distributed rate limiting for Code Mode with an optional Redis backend. Benefit from atomic rate-limiting safeguards, automatic in-memory fallback, and zero-downtime security boundaries in multi-agent environments.** [Read the full value proposition](Home).
+> **Enable robust distributed rate limiting for Code Mode with an optional Redis backend. Benefit from atomic rate-limiting safeguards, automatic in-memory fallback, and zero-trust security boundaries in multi-agent orchestration environments.** [Read the full value proposition](Home).
 
 ---
 

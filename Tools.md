@@ -41,7 +41,7 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 ## Execute JSON Operations
 
 > **CLI Group: `--tool-filter json`**
-> Deeply integrate with MySQL's native JSON capabilities to read, mutate, and validate documents with zero-overhead.
+> Deeply integrate with MySQL's native JSON capabilities to read, mutate, and validate documents with minimal overhead.
 
 | Tool                       | Description                                |
 | -------------------------- | ------------------------------------------ |
@@ -55,7 +55,7 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 ## Execute Text Operations
 
 > **CLI Group: `--tool-filter text`**
-> Perform lightning-fast pattern matching and text operations directly within the database engine.
+> Perform highly efficient pattern matching and text operations directly within the database engine.
 
 | Tool                       | Description                                |
 | -------------------------- | ------------------------------------------ |

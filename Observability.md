@@ -20,7 +20,7 @@
 
 Establish a clear operational baseline. Differentiate between the two pillars of our observability architecture:
 
-- **MCP Resources:** These are robust database-specific endpoints seamlessly exposed to your AI agent. Examples include `mysql://schema`, `mysql://insights`, `mysql://performance`, and `mysql://metrics`. They also include `mysql://sysschema` for comprehensive wait events and I/O summaries. They empower the AI to proactively evaluate database state, performance metrics, and schema definitions with unparalleled clarity. See [Resources](Resources) for more details.
+- **MCP Resources:** These are robust database-specific endpoints seamlessly exposed to your AI agent. Examples include `mysql://schema`, `mysql://insights`, `mysql://performance`, and `mysql://metrics`. They also include `mysql://sysschema` for comprehensive wait events and I/O summaries. They empower the AI to proactively evaluate database state, performance metrics, and schema definitions with comprehensive clarity. See [Resources](Resources) for more details.
 - **System Telemetry:** This refers to passive metrics and logs. The server exports these to external monitoring tools. Examples include Prometheus, Grafana, and Datadog. This page focuses on setting up and using System Telemetry.
 
 ---
@@ -98,7 +98,7 @@ For observability, the project's source repository integrates with Datadog. This
 - **Custom Dashboards**: We include pre-configured `datadog-dashboard.json` for Token and Tool Metrics (including the live **MySQL-MCP Audit Log** stream), `datadog-ai-dashboard.json` for AI Efficiency, `datadog-mysql.json` for MySQL Cluster Telemetry, and `datadog-redis.json` for Redis Telemetry. These dashboard JSON files reside in the [`test-server/infrastructure/config/`](https://github.com/neverinfamous/mysql-mcp/tree/main/test-server/infrastructure/config) directory.
 
 > [!NOTE]
-> **Audit Log Configuration**: The Audit Log widget dynamically queries `source:mysql_mcp log_type:mcp_audit` to capture detailed agent activity. By default, `mysql-mcp` intelligently omits `read` scope tool payloads (like `mysql_query` or `mysql_execute_code`) to protect sensitive enterprise data and optimize bandwidth. To actively stream read queries into Datadog, simply append the `--audit-reads` argument to your server's args array in your MCP client configuration file.
+> **Audit Log Configuration**: The Audit Log widget dynamically queries `source:mysql_mcp log_type:mcp_audit` to capture detailed agent activity. By default, `mysql-mcp` intelligently omits `read` scope tool payloads (like `mysql_read_query`) to protect sensitive enterprise data and optimize bandwidth. To actively stream read queries into Datadog, simply append the `--audit-reads` argument to your server's args array in your MCP client configuration file.
 
 ### Token & Tool Metrics
 ![Datadog Core Dashboard](assets/datadog-dashboard.png)

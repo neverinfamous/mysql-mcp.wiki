@@ -9,7 +9,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Orchestrate database traffic seamlessly. Integrating ProxySQL empowers AI agents to optimize connection pools dynamically, intelligently route queries, and surface real-time diagnostic insights.** [Read the full value proposition](Home).
+> **Orchestrate enterprise database traffic seamlessly. Integrating ProxySQL empowers autonomous AI agents to dynamically optimize connection pools, route queries intelligently, and surface real-time diagnostic insights for robust, high-availability deployments.** [Read the full value proposition](Home).
 
 ---
 

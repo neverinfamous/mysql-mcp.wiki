@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> **Simplify database integrations with flexible deployment options. Connect across different environments using various transport protocols and connection pooling to help support reliable and scalable operations.** [Read the full value proposition](Home).
+> **Establish seamless orchestration for your database integrations with flexible, context-optimized deployment options. Enforce zero-trust security and connect across diverse enterprise environments using varied transport protocols to support autonomous, scalable operations.** [Read the full value proposition](Home).
 
 ---
 

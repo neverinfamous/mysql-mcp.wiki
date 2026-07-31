@@ -9,7 +9,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Maintain database reliability with advanced MySQL Router integrations. Gain real-time observability into InnoDB clusters, connection pools, and traffic routing to dynamically optimize performance.** [Read the full value proposition](Home).
+> **Maintain database reliability with advanced MySQL Router integrations. Gain real-time observability into InnoDB clusters, connection pools, and traffic routing to dynamically optimize performance and ensure high availability.** [Read the full value proposition](Home).
 
 ---
 ## High-Availability Prerequisites
@@ -35,7 +35,7 @@ The server provides tools for MySQL Router management. Direct users to the nativ
 > [!NOTE]
 > ⚠️ = Requires InnoDB Cluster. The `mysql_router_pool_status` tool requires no cluster and operates independently only when using standalone file-based authentication.
 
-**Note:** All Router tools operate safely under the `read` OAuth scope.
+**Note:** All Router tools operate safely under the `read` OAuth scope and benefit from strict Standard Schema validation to ensure payload safety.
 
 ---
 ## Authentication Configuration

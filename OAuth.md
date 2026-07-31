@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
-> **Secure your database ecosystem with fine-grained access controls. Our OAuth integration supports a zero-trust architecture. Leverage scope-based permissions to establish clear security boundaries for autonomous AI agents.**
+> **Secure your database ecosystem with fine-grained access controls. Our OAuth integration supports a zero-trust enterprise architecture, leveraging scope-based permissions to establish clear security boundaries for autonomous AI agents.**
 
 ---
 ## Configure Authentication
@@ -44,7 +44,7 @@ export MYSQL_USER=user
 export MYSQL_PASSWORD=password
 export MYSQL_DATABASE=database
 
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "/data,C:/temp"
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "C:/temp,/tmp"
 ```
 
 > **Note:** The `--mysql <uri>` argument is supported in addition to environment variables.

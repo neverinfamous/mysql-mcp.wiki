@@ -12,7 +12,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Scale your AI integrations confidently with our enterprise-grade HTTP transport. Engineered for cloud-native and remote deployments, it features OAuth 2.0 / OIDC security, robust connection pooling, and multi-agent concurrency to manage intensive workloads.** [Read the full value proposition](Home).
+> **Scale your AI orchestrations confidently with our enterprise-grade HTTP transport. Engineered for seamless cloud-native deployments, it leverages zero-trust OAuth 2.0 / OIDC security, robust connection pooling, and context-optimized multi-agent concurrency to manage intensive autonomous workloads.** [Read the full value proposition](Home).
 
 
 ---

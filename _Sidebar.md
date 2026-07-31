@@ -2,7 +2,7 @@
 
 # MySQL MCP Documentation
 
-> **Enforce strict execution boundaries and maximize LLM context efficiency. Secure your autonomous database interactions.**
+> **Enforce strict execution boundaries and maximize LLM context efficiency with a robust toolkit for secure, autonomous database interactions.**
 
 **[🏠 Home](Home)**
 

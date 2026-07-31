@@ -78,16 +78,16 @@ Code Mode (`mysql_execute_code`) accelerates agent operations, reducing token ov
 
 > *Rule of Thumb: Use Code Mode if a question requires more than two sequential queries.*
 
-## Expertly Diagnosing Performance Bottlenecks
+## Diagnosing Performance Bottlenecks
 
-Diagnose slow queries and masterfully optimize execution plans using our comprehensive diagnostic prompts rather than relying on standalone tools. These meticulously designed prompts intelligently guide the entire analysis process.
+Diagnose slow queries and optimize execution plans using our comprehensive diagnostic prompts rather than relying on standalone tools. These prompts guide the entire analysis process.
 
-- `mysql_performance_analysis`: An exhaustive diagnostic prompt to expertly guide the analysis of intricate query execution and vital performance metrics.
-- Other specialized prompts dynamically emerge to seamlessly analyze index utilization and table statistics.
+- `mysql_performance_analysis`: A diagnostic prompt to guide the analysis of query execution and performance metrics.
+- Other specialized prompts dynamically emerge to analyze index utilization and table statistics.
 
-### Seamlessly Follow the Workflow
+### Follow the Workflow
 
-Leverage these sophisticated diagnostic prompts to systematically pinpoint slow queries, expertly analyze query execution plans, precisely check index statistics, and definitively verify optimization improvements.
+Leverage these diagnostic prompts to systematically pinpoint slow queries, analyze query execution plans, check index statistics, and verify optimization improvements.
 
 ## InnoDB Tuning
 
@@ -99,7 +99,7 @@ Leverage these sophisticated diagnostic prompts to systematically pinpoint slow 
 | Buffer pool hit rate | Target a robust ≥99% | `mysql_query` (e.g. SHOW STATUS) |
 
 > [!NOTE]
-> Tune these critical server-level settings elegantly in your MySQL configuration file or via `SET GLOBAL`. Leverage the `mysql_query` tool to seamlessly query system variables and monitor status.
+> Tune these critical server-level settings in your MySQL configuration file or via `SET GLOBAL`. Leverage the `mysql_read_query` tool to query system variables and monitor status.
 
 ## Monitor Telemetry Real-Time
 

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
 > **Value Proposition**
-> **Establish a robust security perimeter with strict schema enforcement. Validating operations at the MCP boundary supports predictable agent behavior, maintains data integrity, and helps protect your databases from malformed or hallucinated AI operations.** [Read the full value proposition](Home).
+> **Establish a resilient zero-trust security perimeter with strict schema enforcement. Validating operations at the MCP boundary ensures predictable agent orchestration, maintains strict data integrity, and proactively protects your databases from malformed or hallucinated AI operations.** [Read the full value proposition](Home).
 
 ---
 
@@ -29,11 +29,11 @@ The server strictly enforces these schemas at the MCP boundary for secure integr
 ## Operational Safeguards
 
 1. **Resilient Environment Validation**: The server validates environment variables at startup. This catches misconfigurations before reaching production.
-2. **Distributed Rate Limiting**: The server strictly limits MCP tool invocations and Code Mode executions. It uses Redis synchronization and in-memory fallbacks.
+2. **Distributed Rate Limiting**: The server strictly limits MCP tool invocations (using `MCP_RATE_LIMIT_MAX` for the HTTP transport layer, not `stdio`) and Code Mode executions (which are governed by global rate limits). It uses Redis synchronization and in-memory fallbacks.
 
 ## Enable Seamless, Type-Safe Integrations
 
-See the repository source for schema definitions. Use Standard Schema-compliant validation methods (such as `schema['~standard'].validate()`, or standard safe parsing patterns). This handles validation errors gracefully without exceptions, ensuring deterministic behavior and resilience.
+See the repository source for schema definitions. Use Standard Schema-compliant validation methods (such as `schema['~standard'].validate()`) or best practices for Zod safe parsing (`.safeParse()`). This handles validation errors gracefully without exceptions, ensuring deterministic behavior and resilience.
 
 For runtime schema introspection, see the [Code Mode](Code-Mode) documentation. It lets you discover API parameters programmatically using the `.help()` introspection method.
 

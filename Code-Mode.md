@@ -11,7 +11,7 @@
 ---
 ## Comprehensive API Access
 
-Execute database operations within a secure, high-performance V8 sandbox, delivering unparalleled efficiency with sub-millisecond execution overhead.
+Execute complex database operations within a secure, high-performance V8 sandbox, delivering unified execution with sub-millisecond overhead to seamlessly orchestrate data workflows.
 ---
 
 ## ⚡ Minimize Network Latency
@@ -48,7 +48,7 @@ Tool names strip prefixes and convert to camelCase. A key exception exists:
 
 | Tool Name | API Call | Alias |
 |-----------|----------|-------|
-| `mysql_query`             | `mysql.core.query(query)`          | - |
+| `mysql_read_query`        | `mysql.core.query(query)`          | - |
 | `mysql_sys_host_summary`  | `mysql.sys.hostSummary()`          | - |
 | `mysql_json_extract`      | `mysql.json.extract(args)`         | - |
 
