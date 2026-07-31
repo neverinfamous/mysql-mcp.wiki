@@ -8,8 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
-> **Value Proposition**
-> **Enable AI agents to perform parallel imports and full instance dumps. Establish clear administrative boundaries and securely orchestrate complex database scripts.** [Read the full value proposition](Home).
+> **Enable AI agents to perform parallel imports and full instance dumps. Establish clear administrative boundaries and securely orchestrate complex database scripts.**
 
 ---
 ## Prerequisites

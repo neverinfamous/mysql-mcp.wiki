@@ -6,8 +6,7 @@
 <br>
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 
-> **Value Proposition**
-> **Empower agentic workflows with a comprehensive MySQL tool suite. Execute secure, context-aware data operations that maximize operational efficiency while minimizing token overhead, ensuring your agents accomplish complex tasks faster and more cost-effectively.** [Read the full value proposition](Home).
+> **Execute secure, context-aware data operations. These tools maximize operational efficiency and minimize token overhead. Help agents accomplish complex tasks faster and more cost-effectively.**
 
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads. They use optional `summary`, `limit`, and `compact` parameters where applicable.
