@@ -58,7 +58,7 @@ The server exports Prometheus metrics via the `/metrics` endpoint.
 
 To enable the metrics endpoint, pass the `--metrics-export prometheus` flag or set `MCP_METRICS_EXPORT=prometheus`. 
 
-When running the exporter container to aggregate telemetry, you must isolate its audit log to prevent race conditions. The container reads the live `mcp-audit.jsonl` written by the IDE, and must be configured to output its own audit events to a separate file (e.g., `--audit-log /var/log/mysql-mcp/exporter-audit.jsonl`). You must also explicitly set the `AUDIT_LOG_PATH` environment variable in the container so it knows where to find the IDE's live JSONL file. 
+When running the exporter container to aggregate telemetry, you must isolate its audit log to prevent race conditions. The container reads the live `mcp-audit.jsonl` written by the IDE, and must be configured to output its own audit events to a separate file (e.g., `--audit-log /var/log/mysql-mcp/exporter-audit.jsonl`). You must also explicitly set the `AUDIT_LOG_PATH` environment variable in the container (`/var/log/mysql-mcp/mcp-audit.jsonl`) so it knows where to find the IDE's live JSONL file. 
 
 Metrics exposed include:
 - `mysql_mcp_tool_calls_total`: Total number of MCP tool invocations.

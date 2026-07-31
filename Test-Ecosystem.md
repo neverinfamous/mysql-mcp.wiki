@@ -101,12 +101,12 @@ docker logs -f cluster-healer
 
 ### 🐬 MySQL (via InnoDB Cluster)
 > [!NOTE]
-> The local test cluster uses non-standard ports (3307-3309). This differs from the default `3306` shown in standard configuration examples. This avoids conflicts with local installations.
+> The local test cluster uses non-standard ports (3317-3319). This differs from the default `3306` shown in standard configuration examples. This avoids conflicts with local installations.
 
 | Property | Value |
 |---|---|
-| Primary (R/W) | `tcp://localhost:3307` |
-| Read Replicas (R/O) | `tcp://localhost:3308`, `tcp://localhost:3309` |
+| Primary (R/W) | `tcp://localhost:3317` |
+| Read Replicas (R/O) | `tcp://localhost:3318`, `tcp://localhost:3319` |
 | User | `root` |
 | Password | `root` |
 
@@ -116,7 +116,7 @@ docker logs -f cluster-healer
 | REST API URL | `https://localhost:8443` |
 | REST API User | `rest_api` |
 | REST API Password | `router_api` |
-| RW Routing Port | `6446` (→ PRIMARY) |
+| RW Routing Port | `6456` (→ PRIMARY) |
 | RO Routing Port | `6447` (Classic), `6448` (X-Protocol) (→ SECONDARY) |
 
 ### 📊 Observability & Tools
@@ -129,8 +129,8 @@ docker logs -f cluster-healer
 | Grafana | `http://localhost:3001` (admin/admin) |
 | Dozzle (Logs) | `http://localhost:8080` |
 | Adminer (DB UI) | `http://localhost:8081` (Server: `mysql-node1` (uses internal Docker network port 3306), User: `root`, Pass: `root`) |
-| ProxySQL Admin | `tcp://localhost:6032` |
-| ProxySQL Data | `tcp://localhost:6033` |
+| ProxySQL Admin | `tcp://localhost:6042` |
+| ProxySQL Data | `tcp://localhost:6043` |
 | Redis | `tcp://localhost:6379` |
 
 ---
