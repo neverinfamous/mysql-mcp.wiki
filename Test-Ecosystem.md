@@ -107,6 +107,7 @@ docker logs -f cluster-healer
 |---|---|
 | Primary (R/W) | `tcp://localhost:3307` |
 | Read Replicas (R/O) | `tcp://localhost:3308`, `tcp://localhost:3309` |
+| Async Replica (R/O) | `tcp://localhost:3310` |
 | User | `root` |
 | Password | `root` |
 
