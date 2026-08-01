@@ -102,6 +102,12 @@ For observability, the project's source repository integrates with Datadog. This
 > [!NOTE]
 > **Audit Log Configuration**: The Audit Log widget dynamically queries `source:mysql_mcp log_type:mcp_audit` to capture detailed agent activity. By default, `mysql-mcp` intelligently omits `read` scope tool payloads (like `mysql_read_query`) to protect sensitive enterprise data and optimize bandwidth. To actively stream read queries into Datadog, simply append the `--audit-reads` argument to your server's args array in your MCP client configuration file.
 
+> [!NOTE]
+> **MySQL Shell Status Widget**: The `MySQL Shell Status` widget specifies `.fill(last)` behavior to ensure continuous visibility of the shell's operational state between discrete execution events.
+
+> [!NOTE]
+> **WSL2 UDP Routing**: To route UDP telemetry across the Windows-WSL boundary, use `wsl -c "nc -u"` to bridge the UDP packets.
+
 ### Token & Tool Metrics
 ![Datadog Core Dashboard](assets/datadog-dashboard.png)
 

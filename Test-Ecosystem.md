@@ -122,7 +122,7 @@ docker logs -f cluster-healer
 ### 📊 Observability & Tools
 | Property | URL |
 |---|---|
-| Datadog | Internal to Docker Network. Use the included Datadog pup CLI script to sync JSON dashboards like AI Efficiency and Token & Tool Metrics (including the `MySQL-MCP Audit Log` widget). |
+| Datadog | Internal to Docker Network. Use the included Datadog pup CLI script to sync JSON dashboards like AI Efficiency and Token & Tool Metrics (including the `MySQL-MCP Audit Log` widget and shell metrics). |
 | Prometheus | `http://localhost:9090` |
 | Loki | `http://localhost:3100` |
 | Grafana Alloy | `http://localhost:12345` (internal HTTP status) |
@@ -144,6 +144,9 @@ While this ecosystem can be deployed on any standard Docker host, Windows users 
 
 ### 🛡️ Maintain the Keepalive Mechanism
 A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It executes `test-server/infrastructure/scripts/register-wsl-keepalive.ps1`. This script launches `wsl.exe -d <Distro-Name> --exec sleep infinity` with a hidden window. This holds the distro alive indefinitely.
+
+### 📡 UDP Telemetry Bridging
+When running Datadog Agent or other UDP-based telemetry in a Windows-WSL environment, UDP packets must be explicitly routed across the Windows-WSL boundary. You can achieve this packet bridging using `wsl -c "nc -u"`.
 
 ### 🩺 Diagnose Crashes
 If containers are cycling (green → red → green repeatedly):

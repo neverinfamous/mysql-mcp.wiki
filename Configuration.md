@@ -175,6 +175,7 @@ docker run -p 3000:3000 \
 | `[ENV Only]`              | `PROXYSQL_USER`         | `admin` | ProxySQL admin username                             |
 | `[ENV Only]`              | `PROXYSQL_PASSWORD`     | `admin` | ProxySQL admin password                             |
 | `--mysqlsh-path`          | `MYSQLSH_PATH`          | `-`       | Path to mysqlsh executable                          |
+| `--mysqlsh-port`          | `MYSQLSH_PORT`          | `3307`  | Port used for MySQL Shell connections               |
 | `--mysql-xport`           | `MYSQL_XPORT`           | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
 | `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | `false` | Enable OAuth 2.0 / OIDC authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `--oauth-issuer`          | `OAUTH_ISSUER`          | `-`       | OAuth issuer URL |
@@ -263,6 +264,7 @@ For security, use environment variables instead of connection strings:
 | `PROXYSQL_USER`      | `admin`     | ProxySQL admin username                                        |
 | `PROXYSQL_PASSWORD`  | `admin`     | ProxySQL admin password                                        |
 | `MYSQLSH_PATH`       | `-`           | Path to mysqlsh executable                                     |
+| `MYSQLSH_PORT`       | `3307`      | Port used for MySQL Shell connections                          |
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
 | `ALLOWED_IO_ROOTS`   | `-`            | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
 | `CODEMODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
@@ -462,7 +464,8 @@ For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
     "PROXYSQL_PORT": "6032",
     "PROXYSQL_USER": "admin",
     "PROXYSQL_PASSWORD": "admin",
-    "MYSQLSH_PATH": "/usr/local/bin/mysqlsh"
+    "MYSQLSH_PATH": "/usr/local/bin/mysqlsh",
+    "MYSQLSH_PORT": "3307"
   }
 }
 ```

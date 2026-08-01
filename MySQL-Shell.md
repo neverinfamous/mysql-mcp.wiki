@@ -69,6 +69,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `MYSQLSH_PATH` | `mysqlsh` | Path to MySQL Shell binary |
+| `MYSQLSH_PORT` | `3307` | Default MySQL Shell port |
 | `MYSQLSH_WORK_DIR` | Current directory | Working directory for dump/load operations |
 | `MYSQLSH_TIMEOUT` | `300000` | Command timeout in milliseconds (5 min) |
 | `MYSQL_XPORT` | `33060` | X Protocol port (for `mysqlsh_import_json`). Intentionally used instead of the standard `MYSQLX_PORT`. |
@@ -97,7 +98,8 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
         "C:/temp,/tmp"
       ],
       "env": {
-        "MYSQLSH_PATH": "mysqlsh"
+        "MYSQLSH_PATH": "mysqlsh",
+        "MYSQLSH_PORT": "3307"
       }
     }
   }
@@ -127,7 +129,10 @@ For environments requiring workload isolation:
         "C:/temp,/tmp",
         "--tool-filter",
         "shell"
-      ]
+      ],
+      "env": {
+        "MYSQLSH_PORT": "3307"
+      }
     }
   }
 }
