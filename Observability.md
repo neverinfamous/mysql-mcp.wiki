@@ -130,6 +130,10 @@ We provide production-ready Docker Compose templates in the [`examples/`](https:
 
 See the README files in those directories for quick start instructions.
 
+### Stack Resilience
+
+All observability containers (including Prometheus, Grafana Alloy, Exporter, and Datadog) are configured with `restart: unless-stopped` to gracefully survive host laptop reboots and Docker daemon restarts without manual intervention.
+
 ---
 
 *Configuration*: End-users should start with the templates in the `examples/` directory. The internal development test server configures the `datadog-unified` agent via `docker-compose.yml` in the `test-server/infrastructure` directory.

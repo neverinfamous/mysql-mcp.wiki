@@ -100,6 +100,9 @@ If it detects a complete outage, it automatically executes `dba.rebootClusterFro
 docker logs -f cluster-healer
 ```
 
+### 🛡️ Host Restart Resilience
+All containers in the ecosystem are configured with `restart: unless-stopped` to gracefully survive host laptop reboots and Docker daemon restarts without manual intervention.
+
 ---
 
 ## 4. 🔌 Analyze Network Configurations
