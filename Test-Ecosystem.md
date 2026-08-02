@@ -44,7 +44,7 @@ This test ecosystem includes the core database architecture alongside a comprehe
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                    Docker Network: infrastructure_default                    │
+│                    Docker Network: mysql-mcp                                 │
 │                                                                              │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐                       │
 │  │ mysql-node1  │  │ mysql-node2  │  │ mysql-node3  │                       │
