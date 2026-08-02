@@ -74,6 +74,11 @@ This test ecosystem includes the core database architecture alongside a comprehe
 │            │      Dozzle      │           │   Datadog    │                   │
 │            │    Port: 8080    │           │  (Internal)  │                   │
 │            └──────────────────┘           └──────────────┘                   │
+│                                                                              │
+│            ┌──────────────────┐                                              │
+│            │mysql-mcp-exporter│                                              │
+│            │    Port: 3000    │                                              │
+│            └──────────────────┘                                              │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -125,6 +130,7 @@ docker logs -f cluster-healer
 |---|---|
 | Datadog | Internal to Docker Network. Use the included Datadog pup CLI script to sync JSON dashboards like AI Efficiency and Token & Tool Metrics (including the `MySQL-MCP Audit Log` widget and shell metrics). |
 | Prometheus | `http://localhost:9090` |
+| mysql-mcp-exporter | `http://localhost:3000` |
 | Loki | `http://localhost:3100` |
 | Grafana Alloy | `http://localhost:12345` (internal HTTP status) |
 | Grafana | `http://localhost:3001` (admin/admin) |
