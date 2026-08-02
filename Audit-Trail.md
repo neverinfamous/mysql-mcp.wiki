@@ -31,7 +31,7 @@ When running the Prometheus metrics exporter in Docker (using the local `mysql-m
 
 | Variable | Value | Purpose |
 |----------|-------|--------|
-| `AUDIT_LOG_PATH` | `/var/log/mysql-mcp/mcp-audit.jsonl` | Read-only path to the IDE's live audit JSONL, mounted from `../../logs` |
+| `AUDIT_LOG_PATH` | `/var/log/mysql-mcp/mcp-audit.jsonl` | Read-only path to the IDE's live audit JSONL, mounted from your host's local log directory (e.g., `./logs` or `../../logs` depending on your deployment directory) |
 
 This separates the **read path** (metrics aggregation) from the **write path** (`--audit-log` for the exporter's own AuditLogger), preventing log rotation race conditions.
 
