@@ -106,7 +106,7 @@ docker logs -f cluster-healer
 
 ### 🐬 MySQL (via InnoDB Cluster)
 > [!NOTE]
-> The local test cluster uses non-standard ports (3317-3319). This differs from the default `3306` shown in standard configuration examples. This avoids conflicts with local installations.
+> The local test cluster uses non-standard ports (3307-3309). This differs from the default `3306` shown in standard configuration examples. This avoids conflicts with local installations.
 
 | Property | Value |
 |---|---|
