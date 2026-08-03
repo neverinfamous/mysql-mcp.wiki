@@ -153,7 +153,7 @@ While this ecosystem can be deployed on any standard Docker host, Windows users 
 <summary>Windows-Specific Workarounds</summary>
 
 ### 🛡️ Maintain the Keepalive Mechanism
-A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It executes `test-server/infrastructure/scripts/register-wsl-keepalive.ps1`. This script launches `wsl.exe -d <Distro-Name> --exec sleep infinity` with a hidden window. This holds the distro alive indefinitely.
+A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It is automatically registered by `recreate-ecosystem.mjs`. It launches `wsl.exe -d <Distro-Name> --exec sleep infinity` with a hidden window. This holds the distro alive indefinitely.
 
 ### 📡 UDP Telemetry Bridging
 When running Datadog Agent or other UDP-based telemetry in a Windows-WSL environment, UDP packets must be explicitly routed across the Windows-WSL boundary. You can achieve this packet bridging using `wsl -c "nc -u"`.
@@ -173,7 +173,6 @@ If containers are cycling (green → red → green repeatedly):
 | `%USERPROFILE%\.wslconfig` | WSL2 VM config: memory, swap, `vmIdleTimeout=-1` |
 | `/etc/docker/daemon.json` | Docker storage driver, log rotation |
 | `/etc/systemd/system/wsl-keepalive.service` | Backup in-distro keepalive (defense-in-depth) |
-| `test-server/infrastructure/scripts/register-wsl-keepalive.ps1` | Hidden launcher for the Windows Scheduled Task |
 
 </details>
 
