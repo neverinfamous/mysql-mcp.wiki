@@ -44,7 +44,7 @@ This test ecosystem includes the core database architecture alongside a comprehe
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                    Docker Network: mysql-mcp                                 │
+│                    Docker Network: infrastructure_default                    │
 │                                                                              │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐                       │
 │  │ mysql-node1  │  │ mysql-node2  │  │ mysql-node3  │                       │
@@ -52,13 +52,13 @@ This test ecosystem includes the core database architecture alongside a comprehe
 │  │  Port: 3307  │  │  Port: 3308  │  │  Port: 3309  │                       │
 │  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘                       │
 │         │                 │                 │                                │
-│         └────────────┬────┴─────────────────┘                                │
-│                      ▼                                                       │
-│            ┌─────────────────────────┐    ┌──────────────┐  ┌──────────────┐ │
-│            │       MySQL Router      │    │   ProxySQL   │  │    Redis     │ │
-│            │ RW: 6446 RO: 6447, 6448 │    │ Admin: 6032  │  │  Port: 6379  │ │
-│            │     REST API: 8443      │    │ Data:  6033  │  │              │ │
-│            └─────────────────────────┴────┴──────────────┘  └──────────────┘ │
+│         ├────────────┬────┴─────────────────┘                                │
+│         ▼            ▼                                                       │
+│ ┌──────────────┐   ┌─────────────────────────┐    ┌──────────────┐  ┌──────────────┐ │
+│ │ async-replica│   │       MySQL Router      │    │   ProxySQL   │  │    Redis     │ │
+│ │  Port: 3310  │   │ RW: 6446 RO: 6447, 6448 │    │ Admin: 6032  │  │  Port: 6379  │ │
+│ └──────────────┘   │     REST API: 8443      │    │ Data:  6033  │  │              │ │
+│                    └─────────────────────────┴────┴──────────────┘  └──────────────┘ │
 │                                                                              │
 │            ┌──────────────────┐           ┌──────────────┐  ┌──────────────┐ │
 │            │    Prometheus    │           │   Grafana    │  │   Adminer    │ │
@@ -95,7 +95,7 @@ node scripts/reset-database.mjs
 
 ### 🛠️ Automated Cluster Recovery
 If containers are restarted and the cluster fails to auto-recover via `SET PERSIST`, you do not need to run manual scripts. The `cluster-healer` Docker sidecar constantly monitors the cluster topology. 
-If it detects a complete outage, it automatically executes `dba.rebootClusterFromCompleteOutage()`. To monitor recovery events:
+If it detects a complete outage, it automatically executes native SQL statements (`SET GLOBAL group_replication_bootstrap_group=ON; START GROUP_REPLICATION; SET GLOBAL group_replication_bootstrap_group=OFF;`). To monitor recovery events:
 ```bash
 docker logs -f cluster-healer
 ```
