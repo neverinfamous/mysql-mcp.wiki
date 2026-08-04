@@ -54,9 +54,9 @@ This test ecosystem includes the core database architecture alongside a comprehe
 │         │                 │                 │                                │
 │         ├────────────┬────┴─────────────────┘                                │
 │         ▼            ▼                                                       │
-│ ┌──────────────┐   ┌─────────────────────────┐    ┌──────────────┐  ┌──────────────┐ │
-│ │ async-replica│   │       MySQL Router      │    │   ProxySQL   │  │    Redis     │ │
-│ │  Port: 3310  │   │ RW: 6446 RO: 6447, 6448 │    │ Admin: 6032  │  │  Port: 6379  │ │
+│ ┌───────────────────┐┌─────────────────────────┐    ┌──────────────┐  ┌──────────────┐ │
+│ │mysql-async-replica││       MySQL Router      │    │   ProxySQL   │  │    Redis     │ │
+│ │    Port: 3310     ││ RW: 6446 RO: 6447, 6448 │    │ Admin: 6032  │  │  Port: 6379  │ │
 │ └──────────────┘   │     REST API: 8443      │    │ Data:  6033  │  │              │ │
 │                    └─────────────────────────┴────┴──────────────┘  └──────────────┘ │
 │                                                                              │

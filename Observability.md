@@ -97,7 +97,7 @@ For observability, the project's source repository integrates with Datadog. This
 - **eBPF System Probe**: Captures deep kernel-level network performance metrics.
 - **APM Tracing**: Enabled for application containers to trace requests across boundaries.
 - **Live Processes**: Tracks host and container processes.
-- **Custom Dashboards**: We include pre-configured `datadog-dashboard.json` for Token and Tool Metrics (including the live **MySQL-MCP Audit Log** stream), `datadog-ai-dashboard.json` for AI Efficiency, `datadog-mysql.json` for MySQL Cluster Telemetry, and `datadog-redis.json` for Redis Telemetry. These dashboard JSON files reside in the [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/dashboards) directory.
+- **Custom Dashboards**: We include pre-configured `datadog-tool-performance.json` for Token and Tool Metrics (including the live **MySQL-MCP Audit Log** stream), `datadog-ai-efficiency.json` for AI Efficiency, `datadog-mysql.json` for MySQL Cluster Telemetry, and `datadog-redis.json` for Redis Telemetry. These dashboard JSON files reside in the [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/dashboards) directory.
 
 > [!NOTE]
 > **Audit Log Configuration**: The Audit Log widget dynamically queries `source:mysql_mcp log_type:mcp_audit` to capture detailed agent activity. By default, `mysql-mcp` intelligently omits `read` scope tool payloads (like `mysql_read_query`) to protect sensitive enterprise data and optimize bandwidth. To actively stream read queries into Datadog, simply append the `--audit-reads` argument to your server's args array in your MCP client configuration file.
