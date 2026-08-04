@@ -131,7 +131,7 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 ### 📊 Observability & Tools
 | Property | URL |
 |---|---|
-| Datadog | Internal to Docker Network. Use the included Datadog pup CLI script to sync JSON dashboards like AI Efficiency and Token & Tool Metrics (including the `MySQL-MCP Audit Log` widget and shell metrics). |
+| Datadog | Internal to Docker Network. Use the included Datadog pup CLI script to sync JSON dashboards like AI Efficiency, Token & Tool Metrics, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry. |
 | Prometheus | `http://localhost:9090` |
 | mysql-mcp-exporter | `http://localhost:3000` |
 | Loki | `http://localhost:3100` |
