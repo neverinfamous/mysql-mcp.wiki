@@ -95,7 +95,7 @@ node scripts/reset-database.mjs
 
 ### 🛠️ Automated Cluster Recovery
 If containers are restarted and the cluster fails to auto-recover via `SET PERSIST`, you do not need to run manual scripts. The `cluster-healer` Docker sidecar constantly monitors the cluster topology. 
-If it detects a complete outage, it automatically executes native SQL statements (`SET GLOBAL group_replication_bootstrap_group=ON; START GROUP_REPLICATION; SET GLOBAL group_replication_bootstrap_group=OFF;`). To monitor recovery events:
+If it detects a complete outage, it automatically executes `dba.rebootClusterFromCompleteOutage('mcpCluster')` and `STOP/START GROUP_REPLICATION` via `mysqlsh`. To monitor recovery events:
 ```bash
 docker logs -f cluster-healer
 ```
