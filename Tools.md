@@ -38,6 +38,8 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 | `mysql_write_query`        | Execute INSERT/UPDATE/DELETE               |
 | `mysql_list_tables`        | List tables with metadata                  |
 | `mysql_describe_table`     | Get column definitions                     |
+| `mysql_create_index`       | Create an index on a table                 |
+| `mysql_create_table`       | Create a new table                         |
 
 
 
@@ -52,6 +54,9 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 | `mysql_json_set`           | Insert/update data in JSON documents       |
 | `mysql_json_insert`        | Insert data into JSON documents            |
 | `mysql_json_replace`       | Replace values in JSON documents           |
+| `mysql_json_merge`         | Merge JSON documents                       |
+| `mysql_json_diff`          | Compute diff between JSON documents        |
+| `mysql_json_stats`         | Generate statistics for JSON documents     |
 
 ---
 

@@ -37,7 +37,7 @@ The server intelligently caches schema metadata in memory, accelerating AI execu
 export METADATA_CACHE_TTL_MS=300000
 ```
 
-## 3. 🏥 Database Maintenance
+## 3. 🏥 Proactive Database Maintenance
 
 As AI agents intelligently orchestrate high-volume data operations, proactive maintenance of InnoDB tables becomes vital. Implement regular optimization workflows to mitigate fragmentation, preserve sustained high throughput, and minimize long-term system overhead.
 

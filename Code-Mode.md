@@ -82,8 +82,8 @@ Agents can dynamically introspect the database schema during Code Mode execution
 
 ```javascript
 // Discover schema dynamically
-const schema = await mysql.listTables();
-const tableDetails = await mysql.describeTable(schema.tables[0].name);
+const schema = await mysql.core.listTables();
+const tableDetails = await mysql.core.describeTable(schema.tables[0].name);
 
 // Alternatively, get wait event summaries
 const waitStats = await mysql.sys.waitSummary({ limit: 5 });
@@ -110,7 +110,7 @@ Code Mode replaces multiple sequential tool calls with one execution:
 
 > **Telemetry Note:** When using HTTP transport and the `--metrics-export` flag, metrics are exported via the Prometheus `/metrics` endpoint. This includes token usage, execution times, and sandbox telemetry.
 ---
-## Built-in Shortcuts
+## Accelerate Workflows with Built-in Shortcuts
 
 The system automatically includes Code Mode in curated presets. When filtering by individual tool groups, Code Mode must be added explicitly.
 ---

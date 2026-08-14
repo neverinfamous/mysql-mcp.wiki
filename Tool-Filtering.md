@@ -9,7 +9,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Maximize context window efficiency and significantly reduce LLM inference costs. Streamline autonomous workflows by delivering highly targeted capabilities—systematically filtering out irrelevant tools to equip your AI with the precise, focused context required for flawlessly reliable execution.** [Read the full value proposition](Home).
+> **Maximize context window efficiency and significantly reduce LLM inference costs. Streamline autonomous workflows by delivering highly targeted capabilities—systematically filtering out irrelevant tools to equip your AI with the precise, focused context required for highly reliable execution.** [Read the full value proposition](Home).
 
 ---
 

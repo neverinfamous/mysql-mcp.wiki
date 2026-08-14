@@ -298,7 +298,7 @@ docker run -d \
 ```
 ### Docker Compose
 
-The following is a *minimal excerpt* for deploying the HTTP transport via `docker-compose.yml`. See the [Observability & Telemetry](Observability) page for the full Datadog test ecosystem. It is located in `test-server/infrastructure`.
+The following is a *minimal excerpt* for deploying the HTTP transport via `docker-compose.yml`. See the [Observability & Telemetry](Observability) page for the full Datadog test ecosystem. It is located in `test-server/infrastructure`. Metrics can be seamlessly ingested into Datadog or OpenTelemetry-compatible observability pipelines via standard Prometheus scraping.
 
 ```yaml
 # Note: Always include a healthcheck when deploying HTTP transport

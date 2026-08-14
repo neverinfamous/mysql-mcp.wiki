@@ -204,7 +204,7 @@ The following application-level Redis metrics are exported via the `/metrics` en
 | `mysql_mcp_redis_connected` | gauge | Whether Redis is currently connected (0/1) |
 | `mysql_mcp_redis_lua_eval_latency_p95_ms` | gauge | P95 latency of the rate limit Lua EVAL |
 
-### Datadog Dashboard
+### Datadog & OpenTelemetry Dashboards
 
 The Redis Telemetry dashboard provides infrastructure-level monitoring including:
 - Memory usage and fragmentation ratio
@@ -215,7 +215,7 @@ The Redis Telemetry dashboard provides infrastructure-level monitoring including
 - Network I/O throughput
 - Replication health
 
-See [Observability](Observability#enable-datadog-telemetry) for dashboard setup instructions.
+See [Observability](Observability#enable-datadog-telemetry) for dashboard setup instructions, and the [OpenTelemetry guidelines](Observability#opentelemetry) for further details.
 
 ### Key Metrics to Watch
 

@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> **Certify your AI interactions within a secure, fully isolated integration environment. Effortlessly simulate complex, production-scale deployments to verify zero-trust security boundaries, ensuring your autonomous orchestrations operate with maximum reliability before they ever reach production.** [Read the full value proposition](Home).
+> **Certify your AI interactions within a secure, fully isolated integration environment. Easily simulate complex, production-scale deployments to verify zero-trust security boundaries, ensuring your autonomous orchestrations operate with high reliability before they ever reach production.** [Read the full value proposition](Home).
 
 **This guide provides the blueprint to deploy, manage, and troubleshoot an integrated test ecosystem featuring InnoDB Cluster, MySQL Router, and ProxySQL. Validate AI agents in an isolated environment before entering production. The stack is configured with Datadog integrations, running alongside Prometheus and Grafana, to provide metrics observability and APM. See [Observability](Observability) for more details.**
 
@@ -132,7 +132,7 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 ### 📊 Observability & Tools
 | Property | URL |
 |---|---|
-| Datadog | Internal to Docker Network. Use the included Datadog pup CLI script to sync JSON dashboards like AI Efficiency, Token & Tool Metrics, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry. |
+| Datadog & OpenTelemetry | Internal to Docker Network. Use the included Datadog pup CLI script to sync JSON dashboards like AI Efficiency, Token & Tool Metrics, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry. |
 | Prometheus | `http://localhost:9090` |
 | mysql-mcp-exporter | `http://localhost:3000` |
 | Loki | `http://localhost:3100` |

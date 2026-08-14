@@ -132,7 +132,7 @@ docker run -p 3000:3000 \
 
 ---
 
-## 🚩 Command-Line Configuration
+## 🚩 Streamline Setup with Command-Line Configuration
 
 | Option                    | Environment Variable    | Default | Description                                         |
 | ------------------------- | ----------------------- | ------- | --------------------------------------------------- |
@@ -163,7 +163,7 @@ docker run -p 3000:3000 \
 | `--audit-reads`           | `AUDIT_READS`           | `false` | Include read-scope tool calls in the audit log      |
 | `--audit-redact`          | `AUDIT_REDACT`          | `false` | Redact sensitive arguments in the audit log         |
 | `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | `10485760` | Max file size before rotation (bytes)               |
-| `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | `false` | Include sample data in pre-mutation snapshots       |
+| `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | `false` | Include original row data in pre-mutation snapshots |
 | `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | `52428800` | Max table size in bytes for data capture            |
 | `[ENV Only]`              | `MYSQL_ROUTER_URL`      | `https://localhost:8443` | URL for MySQL Router REST API                       |
 | `[ENV Only]`              | `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | MySQL Router REST API path structure (e.g., `/api/20190715`), not a software version |
@@ -419,7 +419,7 @@ Enable native Prometheus format metrics export via the `/metrics` endpoint. This
 }
 ```
 
-Deploy via `test-server/infrastructure`. Prometheus and Grafana are pre-configured. They scrape this endpoint and display metrics instantly.
+Deploy via `test-server/infrastructure`. Prometheus and Grafana are pre-configured. They scrape this endpoint and display metrics instantly. Metrics can be seamlessly ingested into Datadog or OpenTelemetry-compatible observability pipelines via standard Prometheus scraping.
 
 ---
 
