@@ -6,8 +6,9 @@
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> **Support concurrent agent operations and optimize performance with intelligent connection pooling, in-memory schema caching, and configurable data payloads designed for high-throughput environments.**
+> **Support concurrent agent operations and optimize performance with intelligent connection pooling, in-memory schema caching, and configurable data payloads designed for high-throughput environments.** [Read the full value proposition](Home).
 
 ## 1. 🛜 Connection Pooling
 

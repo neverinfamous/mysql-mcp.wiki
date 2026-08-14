@@ -6,6 +6,7 @@
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
 > **Orchestrate complex, multi-step database operations within a unified, high-performance execution context. Reduce network latency and maximize token efficiency.** [Read the full value proposition](Home).
 

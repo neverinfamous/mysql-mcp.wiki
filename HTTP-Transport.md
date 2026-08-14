@@ -12,7 +12,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Scale your deployments securely with the HTTP transport. Designed for cloud environments, it features OAuth 2.0 / OIDC security, robust connection pooling, and supports concurrent agent access for intensive workloads.**
+> **Scale your deployments securely with the HTTP transport. Designed for cloud environments, it features OAuth 2.0 / OIDC security, robust connection pooling, and supports concurrent agent access for intensive workloads.** [Read the full value proposition](Home).
 
 
 ---

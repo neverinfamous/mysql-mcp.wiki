@@ -4,8 +4,11 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
+![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
+> **Value Proposition**
 > **Execute secure, highly context-aware data operations. Our specialized tools are engineered to maximize operational efficiency while minimizing token overhead, empowering AI agents to accomplish complex database tasks faster and more cost-effectively.** [Read the full value proposition](Home).
 
 > [!NOTE]
@@ -84,6 +87,16 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 | Tool Name | Description |
 |---|---|
 | `mysql_explain` | Get the execution plan for a SQL statement |
+
+---
+
+## Execute Optimization
+
+> **CLI Group: `--tool-filter optimization`**
+> Apply index hints, run database-wide audits, and get EXPLAIN recommendations.
+
+| Tool Name | Description |
+|---|---|
 | `mysql_optimizer_trace` | Enable and retrieve optimizer trace data |
 
 ---
@@ -109,5 +122,5 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 - [Configuration](Configuration) - General configuration
 - [Database Resources](Resources) - Database telemetry resources (MCP)
 
-> **💡 Pro Tip:** Use the [`mysql_tool_index`](Prompts#mysql_tool_index) prompt. It searches for specific tools, not groups, enabling dynamic discoverability of the complete, up-to-date tools.
+> **💡 Pro Tip:** Use the [`mysql_tool_index`](Prompts) prompt. It searches for specific tools, not groups, enabling dynamic discoverability of the complete, up-to-date tools.
 

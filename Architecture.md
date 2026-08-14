@@ -6,8 +6,9 @@
 <br>
 ![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> **Designed for high-performance database operations, this architecture provides reliable execution for AI workflows through integrated telemetry, distributed rate limiting, and strict security boundaries.**
+> **Designed for high-performance database operations, this architecture provides reliable execution for AI workflows through integrated telemetry, distributed rate limiting, and strict security boundaries.** [Read the full value proposition](Home).
 
 ## 🏢 Core System Capabilities
 - **Database Operations:** Execute fundamental CRUD tasks and advanced system health monitoring, ensuring strict reliability while optimizing AI token consumption.

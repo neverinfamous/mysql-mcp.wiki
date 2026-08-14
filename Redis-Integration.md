@@ -8,6 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
+> **Value Proposition**
 > **Enable highly available, distributed rate limiting for Code Mode with an optional Redis backend. Secure your multi-agent orchestrations with atomic safeguards, resilient automatic in-memory fallbacks, and strict zero-trust security boundaries.** [Read the full value proposition](Home).
 
 ---

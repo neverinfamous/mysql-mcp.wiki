@@ -20,7 +20,7 @@ The server provides context-aware prompts designed for context window efficiency
 ### Explore Prominent Categories
 
 - **Core Workflows**: Essential automation (e.g., `mysql_query_builder`, `mysql_schema_design`, `mysql_quick_query`, `mysql_quick_schema`, `mysql_mcp_heal`, `mysql_tool_index`).
-- **Health & Ops**: Proactive diagnostics (e.g., `mysql_database_health_check`, `mysql_sys_schema_guide`, `mysql_performance_analysis`).
+- **Health & Ops**: Proactive diagnostics (e.g., `mysql_database_health_check`, `mysql_sys_schema_guide`, `mysql_performance_analysis`, `mysql_backup_strategy`, `mysql_index_tuning`).
 - **Migrations**: Database migrations (e.g., `mysql_migration`).
 - **Setup Guides**: Advanced configurations (e.g., `mysql_setup_replication`, `mysql_setup_proxysql`).
 
@@ -77,6 +77,10 @@ Diagnostics using the MySQL sys schema:
 - Find most expensive statements
 - Check for full table scans
 - Investigate excessive locking
+
+### mysql_tool_index
+
+Dynamic discoverability prompt that searches for specific tools and enables quick index-based tool selection.
 
 ### Configure Setup Prompts
 

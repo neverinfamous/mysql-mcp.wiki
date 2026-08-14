@@ -8,7 +8,7 @@
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
-> **Manage database integrations with flexible deployment options. Securely connect your environments using varied transport protocols to support scalable AI operations.**
+> **Manage database integrations with flexible deployment options. Securely connect your environments using varied transport protocols to support scalable AI operations.** [Read the full value proposition](Home).
 
 ---
 
@@ -174,9 +174,9 @@ docker run -p 3000:3000 \
 | `[ENV Only]`              | `PROXYSQL_PORT`         | `6032`  | ProxySQL admin interface port                       |
 | `[ENV Only]`              | `PROXYSQL_USER`         | `admin` | ProxySQL admin username                             |
 | `[ENV Only]`              | `PROXYSQL_PASSWORD`     | `admin` | ProxySQL admin password                             |
-| `--mysqlsh-path`          | `MYSQLSH_PATH`          | `-`       | Path to mysqlsh executable                          |
-| `--mysqlsh-port`          | `MYSQLSH_PORT`          | `3307`  | Port used for MySQL Shell connections               |
-| `--mysql-xport`           | `MYSQL_XPORT`           | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
+| `[ENV Only]`              | `MYSQLSH_PATH`          | `-`       | Path to mysqlsh executable                          |
+| `[ENV Only]`              | `MYSQLSH_PORT`          | `3307`  | Port used for MySQL Shell connections               |
+| `[ENV Only]`              | `MYSQL_XPORT`           | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
 | `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | `false` | Enable OAuth 2.0 / OIDC authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `--oauth-issuer`          | `OAUTH_ISSUER`          | `-`       | OAuth issuer URL |
 | `--oauth-audience`        | `OAUTH_AUDIENCE`        | `mysql-mcp-client` | OAuth audience                                      |

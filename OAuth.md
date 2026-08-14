@@ -70,7 +70,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 | Scope | Operations | Allowed Tool Groups |
 |-------|------------|---------------------|
 | `full` | All operations | All tool groups |
-| `read` | Read-only operations | core (read), schema, json, stats, dba-monitor, router, proxysql |
+| `read` | Read-only operations | core (read), schema, json, stats, monitoring, router, proxysql |
 | `write` | Data modification | core (write), transactions, docstore |
 | `admin` | Administrative operations | admin, backup, roles, codemode, shell |
 

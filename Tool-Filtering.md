@@ -4,8 +4,11 @@
 ![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
 ![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
 <br>
+![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
 ![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
+![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
+> **Value Proposition**
 > **Maximize context window efficiency and significantly reduce LLM inference costs. Streamline autonomous workflows by delivering highly targeted capabilities—systematically filtering out irrelevant tools to equip your AI with the precise, focused context required for flawlessly reliable execution.** [Read the full value proposition](Home).
 
 ---
@@ -158,59 +161,59 @@ This helps automated clients needing minimal capabilities. *Note: `codemode` is 
 > [!NOTE]
 > Note: `codemode` is included in the `starter` preset and these shortcuts, but it is not globally auto-injected.
 
-| Shortcut | Scope | Use Case | Tools | What's Included |
-|---|---|---|---|---|
-| `starter` | Core Set | Standard Package | 43 | core, json, transactions, text, codemode |
-| `essential` | Minimal | Minimal footprint | 20 | core, transactions, codemode |
-| `dev-power` | Full Suite | Power Developer | 46 | core, schema, performance, fulltext, transactions, codemode |
-| `dev-analytics` | Extensive | Developer Analytics | 44 | core, stats, performance, codemode |
-| `ai-data-nosql` | Extensive | AI Data NoSQL | 39 | core, json, docstore, codemode |
-| `ai-search` | Targeted | AI Search | 35 | core, text, fulltext, vector, codemode |
-| `ai-spatial` | Targeted | AI Spatial Analyst | 32 | core, spatial, transactions, codemode |
-| `ai-vector` | Targeted | AI Vector Analyst | 29 | core, vector, fulltext, codemode |
-| `dba-monitor` | Full Suite | DBA Monitoring | 43 | core, monitoring, performance, sysschema, optimization, codemode |
-| `dba-manage` | Full Suite | DBA Management | 44 | core, admin, backup, replication, partitioning, events, codemode |
-| `dba-secure` | Extensive | DBA Security | 37 | core, security, roles, transactions, codemode |
-| `dba-schema` | Extensive | DBA Schema | 35 | core, schema, introspection, migration, codemode |
-| `base-relational` | Extensive | Base Relational | 36 | core, transactions, text, schema, codemode |
-| `base-analytics` | Targeted | Base Analytics | 27 | stats, events, codemode |
-| `base-nosql` | Targeted | Base NoSQL | 33 | docstore, spatial, vector, codemode |
-| `ecosystem` | Full Suite | External Tools | 41 | cluster, proxysql, router, shell, codemode |
+| Shortcut | Scope | Use Case | What's Included |
+|---|---|---|---|
+| `starter` | Core Set | Standard Package | core, json, transactions, text, codemode |
+| `essential` | Minimal | Minimal footprint | core, transactions, codemode |
+| `dev-power` | Full Suite | Power Developer | core, schema, performance, fulltext, transactions, codemode |
+| `dev-analytics` | Extensive | Developer Analytics | core, stats, performance, codemode |
+| `ai-data-nosql` | Extensive | AI Data NoSQL | core, json, docstore, codemode |
+| `ai-search` | Targeted | AI Search | core, text, fulltext, vector, codemode |
+| `ai-spatial` | Targeted | AI Spatial Analyst | core, spatial, transactions, codemode |
+| `ai-vector` | Targeted | AI Vector Analyst | core, vector, fulltext, codemode |
+| `dba-monitor` | Full Suite | DBA Monitoring | core, monitoring, performance, sysschema, optimization, codemode |
+| `dba-manage` | Full Suite | DBA Management | core, admin, backup, replication, partitioning, events, codemode |
+| `dba-secure` | Extensive | DBA Security | core, security, roles, transactions, codemode |
+| `dba-schema` | Extensive | DBA Schema | core, schema, introspection, migration, codemode |
+| `base-relational` | Extensive | Base Relational | core, transactions, text, schema, codemode |
+| `base-analytics` | Targeted | Base Analytics | stats, events, codemode |
+| `base-nosql` | Targeted | Base NoSQL | docstore, spatial, vector, codemode |
+| `ecosystem` | Full Suite | External Tools | cluster, proxysql, router, shell, codemode |
 
 ---
 
 ## 🛠️ Tool Groups
 
-| Group | Description | Tools |
-|---|---|---|
-| `codemode` | Code Mode (sandboxed code execution) 🌟 Recommended | 1 |
-| `core` | Read/write queries, tables, indexes | 12 |
-| `transactions` | BEGIN, COMMIT, ROLLBACK, savepoints | 7 |
-| `json` | JSON functions, merge, diff, stats | 17 |
-| `text` | REGEXP, LIKE, SOUNDEX | 6 |
-| `fulltext` | Natural language & boolean search | 5 |
-| `performance` | EXPLAIN, query analysis, anomaly detection | 11 |
-| `optimization` | Index hints, database-wide audits, EXPLAIN recommendations | 4 |
-| `admin` | OPTIMIZE, ANALYZE, CHECK, insights | 9 |
-| `monitoring` | PROCESSLIST, status variables | 7 |
-| `backup` | Export, import, mysqldump, audit backups | 7 |
-| `replication` | Master/slave, binlog | 5 |
-| `partitioning` | Partition management | 4 |
-| `schema` | Views, procedures, triggers, constraints | 10 |
-| `introspection` | Dependency graphs, cascade simulation, snapshots | 6 |
-| `migration` | Schema versioning, apply, rollback, history | 6 |
-| `shell` | MySQL Shell utilities | 10 |
-| `events` | Event Scheduler management | 6 |
-| `sysschema` | sys schema diagnostics | 8 |
-| `stats` | Statistical analysis, window functions, sampling | 20 |
-| `spatial` | Spatial/GIS operations | 12 |
-| `security` | Audit, SSL, encryption, masking | 9 |
-| `roles` | Role management | 8 |
-| `docstore` | Document Store collections | 9 |
-| `cluster` | Group Replication, InnoDB Cluster | 10 |
-| `proxysql` | ProxySQL management | 11 |
-| `router` | MySQL Router REST API | 9 |
-| `vector` | Vector embeddings, KNN search, hybrid search | 11 |
+| Group | Description |
+|---|---|
+| `codemode` | Code Mode (sandboxed code execution) 🌟 Recommended |
+| `core` | Read/write queries, tables, indexes |
+| `transactions` | BEGIN, COMMIT, ROLLBACK, savepoints |
+| `json` | JSON functions, merge, diff, stats |
+| `text` | REGEXP, LIKE, SOUNDEX |
+| `fulltext` | Natural language & boolean search |
+| `performance` | EXPLAIN, query analysis, anomaly detection |
+| `optimization` | Index hints, database-wide audits, EXPLAIN recommendations |
+| `admin` | OPTIMIZE, ANALYZE, CHECK, insights |
+| `monitoring` | PROCESSLIST, status variables |
+| `backup` | Export, import, mysqldump, audit backups |
+| `replication` | Master/slave, binlog |
+| `partitioning` | Partition management |
+| `schema` | Views, procedures, triggers, constraints |
+| `introspection` | Dependency graphs, cascade simulation, snapshots |
+| `migration` | Schema versioning, apply, rollback, history |
+| `shell` | MySQL Shell utilities |
+| `events` | Event Scheduler management |
+| `sysschema` | sys schema diagnostics |
+| `stats` | Statistical analysis, window functions, sampling |
+| `spatial` | Spatial/GIS operations |
+| `security` | Audit, SSL, encryption, masking |
+| `roles` | Role management |
+| `docstore` | Document Store collections |
+| `cluster` | Group Replication, InnoDB Cluster |
+| `proxysql` | ProxySQL management |
+| `router` | MySQL Router REST API |
+| `vector` | Vector embeddings, KNN search, hybrid search |
 
 ---
 
