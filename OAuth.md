@@ -1,12 +1,5 @@
 # Authorization & Identity Management
 
-![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
-![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
-<br>
-![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
-![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
 > **Secure your database ecosystem with fine-grained access controls. Our OAuth integration supports a zero-trust enterprise architecture, leveraging scope-based permissions to establish clear security boundaries for autonomous AI agents.** [Read the full value proposition](Home).

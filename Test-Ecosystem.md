@@ -1,12 +1,5 @@
 # Test Ecosystem Setup Guide
 
-![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
-![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
-<br>
-![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
-![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
 > **Certify your AI interactions within a secure, fully isolated integration environment. Easily simulate complex, production-scale deployments to verify zero-trust security boundaries, ensuring your autonomous orchestrations operate with high reliability before they ever reach production.** [Read the full value proposition](Home).
 

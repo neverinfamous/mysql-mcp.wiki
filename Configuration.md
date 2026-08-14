@@ -1,12 +1,5 @@
 # Configure Enterprise Deployments
 
-![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
-![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
-<br>
-![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
-![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
 > **Manage database integrations with flexible deployment options. Securely connect your environments using varied transport protocols to support scalable AI operations.** [Read the full value proposition](Home).
 
@@ -81,7 +74,7 @@ Secure and streamline enterprise deployments with our flexible configuration arc
         "MYSQL_DATABASE=database",
         "-e",
         "ALLOWED_IO_ROOTS=/data",
-        "writenotenow/mysql-mcp:latest",
+        "neverinfamous/mysql-mcp:latest",
         "--transport",
         "stdio"
       ]
@@ -92,7 +85,7 @@ Secure and streamline enterprise deployments with our flexible configuration arc
 
 > [!NOTE]
 > Use `host.docker.internal` to connect to MySQL running on your host machine from Docker.
-> Docker images use the `writenotenow` namespace. The GitHub repo and NPM package use `neverinfamous`.
+> Docker images use the `neverinfamous` namespace. The GitHub repo and NPM package use `neverinfamous`.
 
 ---
 
@@ -110,7 +103,7 @@ docker run -p 3000:3000 \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
-  writenotenow/mysql-mcp:latest \
+  neverinfamous/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3000 \

@@ -1,12 +1,5 @@
 # Token Optimization: Context-Aware Tooling
 
-![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
-![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
-<br>
-![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
-![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
 > **Maximize context window efficiency and significantly reduce LLM inference costs. Streamline autonomous workflows by delivering highly targeted capabilities—systematically filtering out irrelevant tools to equip your AI with the precise, focused context required for highly reliable execution.** [Read the full value proposition](Home).
@@ -100,7 +93,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
         "REDIS_URL=redis://host.docker.internal:6379",
         "-e",
         "ALLOWED_IO_ROOTS=/tmp/sandbox",
-        "writenotenow/mysql-mcp:<VERSION>",
+        "neverinfamous/mysql-mcp:<VERSION>",
         "--transport",
         "stdio",
         "--tool-filter",

@@ -58,7 +58,7 @@ docker run -p 3000:3000 \
   -e REDIS_URL=redis://host.docker.internal:6379 \
   -e MCP_RATE_LIMIT_MAX=100 \
   -e CODEMODE_RATE_LIMIT_MAX=60 \
-  writenotenow/mysql-mcp:latest \
+  neverinfamous/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3000 \
@@ -290,7 +290,7 @@ docker run -d \
   -e MCP_RATE_LIMIT_MAX=100 \
   -e CODEMODE_RATE_LIMIT_MAX=60 \
   -v mcp-data:/data \
-  writenotenow/mysql-mcp:latest \
+  neverinfamous/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3000 \
@@ -304,7 +304,7 @@ The following is a *minimal excerpt* for deploying the HTTP transport via `docke
 # Note: Always include a healthcheck when deploying HTTP transport
 services:
   mysql-mcp:
-    image: writenotenow/mysql-mcp:latest
+    image: neverinfamous/mysql-mcp:latest
     ports:
       - "3000:3000"
     command:
@@ -376,7 +376,7 @@ gcloud run deploy mysql-mcp \
 az container create \
   --resource-group myResourceGroup \
   --name mysql-mcp \
-  --image writenotenow/mysql-mcp:latest \
+  --image neverinfamous/mysql-mcp:latest \
   --ports 3000 \
   --environment-variables \
     MYSQL_HOST=... \

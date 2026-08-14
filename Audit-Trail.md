@@ -1,12 +1,5 @@
 # Secure Your Audit Trail
 
-![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
-![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
-<br>
-![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
-![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
 > **Support compliance and data governance with detailed audit tracking. Capture pre-mutation snapshots to maintain visibility into agent actions, balancing AI autonomy with organizational security requirements.** [Read the full value proposition](Home).
 
@@ -26,9 +19,9 @@ Configure by passing the following flags during server initialization:
 
 See the [Configuration](Configuration) guide for all audit options, including size limits and the redaction toggle.
 
-### Exporter Container Integration (`mysql-mcp-exporter` / `writenotenow/mysql-mcp`)
+### Exporter Container Integration (`mysql-mcp-exporter` / `neverinfamous/mysql-mcp`)
 
-When running the Prometheus metrics exporter in Docker (using the local `mysql-mcp-exporter` build or the remote `writenotenow/mysql-mcp` image), the container reads the IDE's audit log via a separate environment variable:
+When running the Prometheus metrics exporter in Docker (using the local `mysql-mcp-exporter` build or the remote `neverinfamous/mysql-mcp` image), the container reads the IDE's audit log via a separate environment variable:
 
 | Variable | Value | Purpose |
 |----------|-------|--------|

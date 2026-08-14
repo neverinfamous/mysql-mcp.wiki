@@ -1,12 +1,5 @@
 # ProxySQL: Traffic Orchestration
 
-![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
-![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
-<br>
-![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
-![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
 > **Orchestrate enterprise database traffic seamlessly. Integrating ProxySQL empowers autonomous AI agents to dynamically optimize connection pools, route queries intelligently, and surface real-time diagnostic insights for robust, high-availability deployments.** [Read the full value proposition](Home).

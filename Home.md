@@ -1,7 +1,6 @@
 # MySQL MCP Server
 
-[![npm version](https://img.shields.io/npm/v/@neverinfamous/mysql-mcp.svg)](https://npmjs.org/package/@neverinfamous/mysql-mcp) [![GitHub Release](https://img.shields.io/github/v/release/neverinfamous/mysql-mcp?color=green&label=version)](https://github.com/neverinfamous/mysql-mcp/releases/latest) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/) [![Model Context Protocol](https://img.shields.io/badge/MCP-Protocol-purple.svg)](https://modelcontextprotocol.io/) [![Docker Pulls](https://img.shields.io/docker/pulls/writenotenow/mysql-mcp)](https://hub.docker.com/r/writenotenow/mysql-mcp) [![GitHub](https://img.shields.io/badge/GitHub-neverinfamous/mysql--mcp-blue?logo=github)](https://github.com/neverinfamous/mysql-mcp)
-
+[
 _Production-Ready MySQL MCP Server with OAuth 2.0 / OIDC, Extensive Specialized Tool Library, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
 
 ---
@@ -42,7 +41,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
     -e MYSQL_PASSWORD=password \
     -e MYSQL_DATABASE=database \
     -e ALLOWED_IO_ROOTS=/data \
-    writenotenow/mysql-mcp:latest \
+    neverinfamous/mysql-mcp:latest \
     --transport stdio
   ```
 
@@ -118,7 +117,7 @@ Engineered for high-throughput operations, the server delivers microsecond-level
 ## Visit External Links
 
 - [GitHub Repository](https://github.com/neverinfamous/mysql-mcp)
-- [Docker Hub](https://hub.docker.com/r/writenotenow/mysql-mcp)
+- [Docker Hub](https://hub.docker.com/r/neverinfamous/mysql-mcp)
 - [Changelog](https://github.com/neverinfamous/mysql-mcp/blob/main/CHANGELOG.md)
 - [Security Policy](https://github.com/neverinfamous/mysql-mcp/blob/main/SECURITY.md)
 

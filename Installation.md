@@ -1,12 +1,5 @@
 # Installation
 
-![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
-![Resources](https://img.shields.io/badge/Resources-Available-green?style=for-the-badge)
-![Prompts](https://img.shields.io/badge/Prompts-Available-purple?style=for-the-badge)
-<br>
-![OAuth](https://img.shields.io/badge/OAuth-blue?style=for-the-badge)
-![Code Mode](https://img.shields.io/badge/Code-Mode-orange?style=for-the-badge)
-![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 > **Value Proposition**
 > **Deploy securely across diverse environments with flexible installation options, distributed rate limiting, and clear operational boundaries.** [Read the full value proposition](Home).
 
@@ -61,7 +54,7 @@ docker run -i --rm \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
   -e ALLOWED_IO_ROOTS=/data \
-  writenotenow/mysql-mcp:latest \
+  neverinfamous/mysql-mcp:latest \
   --transport stdio
 ```
 
@@ -70,9 +63,9 @@ docker run -i --rm \
 Run `docker compose up -d` from the repository root to spin up a minimal `mysql-mcp` stack, which does not include pre-loaded Grafana dashboards; you must build your own. For the Datadog test ecosystem and pre-loaded Grafana dashboards, deploy from the `test-server/infrastructure` directory.
 
 > [!NOTE]
-> The Docker image uses the `writenotenow` namespace, whereas the GitHub repo and NPM package use `neverinfamous`.
+> The Docker image uses the `neverinfamous` namespace, whereas the GitHub repo and NPM package use `neverinfamous`.
 
-For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/writenotenow/mysql-mcp).
+For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/neverinfamous/mysql-mcp).
 
 ## 🔍 Validate Deployment
 
