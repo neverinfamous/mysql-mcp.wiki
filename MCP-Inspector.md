@@ -18,9 +18,11 @@ Open **http://localhost:5173** in your browser.
 > [!NOTE]
 > Global install users can substitute `npx -y @neverinfamous/mysql-mcp` with `mysql-mcp`.
 
-### Differentiate Streamable vs Stateless HTTP Transport
+### Differentiate Transports
 
-The MCP Inspector requires Server-Sent Events (SSE). This is natively supported by the standard Streamable HTTP transport (`--transport http`), making it fully compatible with the Inspector.
+The MCP Inspector works seamlessly out-of-the-box with the default `stdio` transport.
+
+If you choose to test with the HTTP transport (`--transport http`), note that the Inspector requires Server-Sent Events (SSE). SSE is natively supported by the standard Streamable HTTP transport, making it fully compatible.
 
 However, the optional `--stateless` flag disables SSE, enabling the MCP v2 stateless architecture. To test the stateless HTTP endpoint, you cannot use the Inspector; you must use `curl` instead:
 

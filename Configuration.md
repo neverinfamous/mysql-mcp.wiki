@@ -5,11 +5,11 @@
 
 ---
 
-## 🔒 Secure Your Enterprise Environment
+## 🔒 Enterprise Environment Security
 
 Architect secure, scalable enterprise deployments with our flexible, robust configuration system designed to seamlessly adapt to your unique infrastructure. Confidently manage secrets via environment variables or .env files, and leverage the --config flag to inject comprehensive, easily maintainable JSON/YAML deployment settings.
 
-## 🤖 Integrate AI Agents Seamlessly
+## 🤖 AI Agent Integration
 
 ### Configure Cursor IDE
 
@@ -89,7 +89,7 @@ Architect secure, scalable enterprise deployments with our flexible, robust conf
 
 ---
 
-## ⚖️ Maximize Enterprise Throughput
+## ⚖️ Enterprise Throughput
 
 Support enterprise scalability by deploying `mysql-mcp` as an HTTP server for remote deployments instead of using stdio:
 
@@ -125,7 +125,7 @@ docker run -p 3000:3000 \
 
 ---
 
-## 🚩 Streamline Setup with Command-Line Configuration
+## 🚩 Command-Line Configuration
 
 | Option                    | Environment Variable    | Default | Description                                         |
 | ------------------------- | ----------------------- | ------- | --------------------------------------------------- |
@@ -187,7 +187,7 @@ docker run -p 3000:3000 \
 
 ---
 
-## 🔐 Secure Enterprise Deployment via Environment Variables
+## 🔐 Enterprise Deployment via Environment Variables
 
 For security, use environment variables instead of connection strings:
 
@@ -281,7 +281,7 @@ For security, use environment variables instead of connection strings:
 
 
 
-### Optimize Core Performance Parameters
+### Core Performance Parameters
 
 Fine-tune your deployment for peak performance by configuring these enterprise-grade core parameters.
 
@@ -296,7 +296,7 @@ Fine-tune your deployment for peak performance by configuring these enterprise-g
 > [!TIP]
 > Lower `METADATA_CACHE_TTL_MS` for development. Increase it for production databases with stable schemas.
 
-### Maximize Efficiency with Token-Optimized Payloads
+### Token-Optimized Payloads
 
 Many tools support optional parameters to reduce response size and token usage:
 

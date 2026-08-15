@@ -4,7 +4,7 @@
 > **Value Proposition**
 > **Equip AI agents with secure, high-fidelity real-time database telemetry. Our structured resource endpoints deliver context-optimized diagnostics and intelligent event-driven schema notifications. This empowers agents to continuously evaluate performance and seamlessly orchestrate responses to dynamic structural changes.** [Read the full value proposition](Home).
 
-## Empower Agents with Real-Time Diagnostics
+## Real-Time Diagnostics
 
 Agents can access real-time database telemetry directly within their context, enabling them to evaluate performance and respond to state changes:
 
@@ -24,7 +24,7 @@ Show me any locking issues
 
 ---
 
-## Orchestrate Event-Driven Subscriptions
+## Event-Driven Subscriptions
 
 The server integrates natively with the core MCP `resources/subscribe` protocol. Agents receive timely push notifications. These cover critical schema mutations and state changes.
 
@@ -47,7 +47,7 @@ The server integrates natively with the core MCP `resources/subscribe` protocol.
 
 ---
 
-## Reference Enterprise-Grade Resource Metrics
+## Reference Resource Metrics
 
 The server securely exposes detailed telemetry through standard MCP resources. Query the native MCP protocol to discover all available resources.
 

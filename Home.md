@@ -9,7 +9,7 @@ _Production-Ready MySQL MCP Server with OAuth 2.0 / OIDC, Extensive Specialized 
 
 ## Streamline Database Operations with Context-Aware AI
 
-mysql-mcp revolutionizes how autonomous AI agents securely interface with enterprise databases, bridging the gap between advanced reasoning and deterministic data operations. It provides comprehensive capabilities—from rapid schema discovery to secure, sandboxed operations—while delivering strict security and robust token efficiency.
+mysql-mcp optimizes how autonomous AI agents securely interface with enterprise databases, bridging the gap between advanced reasoning and deterministic data operations. It provides comprehensive capabilities—from rapid schema discovery to secure, sandboxed operations—while delivering strict security and robust token efficiency.
 
 ## Scale Autonomous Database Operations
 
@@ -26,7 +26,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 | [Code Mode](Code-Mode) | Sandboxed code execution (`mysql_execute_code`) (Substantial token savings) |
 | [Resources](Resources) | Database observability resources                |
 | [Observability & Telemetry](Observability) | System telemetry, Datadog, Prometheus, Grafana |
-| [Prompts](Prompts) | AI-powered multi-step workflows with sandboxed Code Mode and OAuth 2.0 / OIDC authentication |
+| [Prompts](Prompts) | AI-powered multi-step workflows with sandboxed Code Mode |
 | [Audit Trail](Audit-Trail) | JSONL forensic logging & token metrics          |
 
 ## Flexible Enterprise Deployment Options
@@ -60,7 +60,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 ### Execution & Operations
 - **Extensive Specialized Tool Library** across categories (including Code Mode)
 - **Native Sandbox Isolation** — Code Mode executes within a native isolated-vm V8 instance. Features include synchronous callbacks, enforced heap limits, and hard timeouts.
-- **AI-Powered Prompts** for guided multi-step workflows featuring sandboxed Code Mode and OAuth 2.0 / OIDC authentication
+- **AI-Powered Prompts** for guided multi-step workflows featuring sandboxed Code Mode
 - **Shortcuts** for rapid tool filtering
 - **Docker Deployment** with multi-arch images
 - **Ecosystem Integrations** for MySQL Router, ProxySQL, and MySQL Shell

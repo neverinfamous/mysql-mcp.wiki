@@ -1,9 +1,9 @@
-# Secure Your Audit Trail
+# Audit Trail
 
 > **Value Proposition**
 > **Support compliance and data governance with detailed audit tracking. Capture pre-mutation snapshots to maintain visibility into agent actions, balancing AI autonomy with organizational security requirements.** [Read the full value proposition](Home).
 
-## ⚙️ Automate Compliance & Governance
+## ⚙️ Compliance & Governance
 
 Ensure unwavering data governance and streamline enterprise compliance workflows with comprehensive, automated audit tracking. Ensure complete operational visibility across all AI database interactions by capturing granular pre-mutation snapshots, seamlessly bridging AI autonomy with rigorous organizational security requirements.
 

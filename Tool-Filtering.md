@@ -12,7 +12,7 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
 
 **Recommended Default:**
 
-*(Port topology: 3306 standalone, 3307 test cluster, 6033 proxysql)*
+*(Example port topology: 3306 standalone, 3307 test cluster, 6033 proxysql)*
 
 ```json
 {
@@ -87,7 +87,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
         "-e",
         "MYSQL_PORT=3307",
         "-e",
-        "MYSQL_USER=user",
+        "MYSQL_USER=root",
         "-e",
         "MYSQL_PASSWORD=<YOUR_PASSWORD>",
         "-e",
@@ -113,8 +113,10 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
 
 > [!NOTE]
 > Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group (e.g., `--tool-filter "starter,-codemode"`).
+>
+> **Code Mode Auto-Injection:** When using a whitelist (e.g., starting with a curated preset or standalone group), `codemode` is automatically injected into the resulting toolset to ensure advanced autonomous capabilities remain available by default. If you require a strict minimal footprint, you must explicitly use `-codemode` to exclude it.
 
-1. **Whitelist Mode (Recommended):** Precision control for optimal context window efficiency. Enforce strict capability boundaries by starting with a curated preset or standalone `group`. When using a whitelist, `codemode` is automatically injected into the resulting toolset to ensure advanced autonomous capabilities remain available by default. Use `-codemode` to explicitly exclude it.
+1. **Whitelist Mode (Recommended):** Precision control for optimal context window efficiency. Enforce strict capability boundaries by starting with a curated preset or standalone `group`.
    - `group` → Specify a group without a preset. Only tools in that group are enabled.
    - `starter` → Enables core, transactions, json, text, and codemode tools.
    - `core,+text` → Enables core AND text tools.
@@ -148,14 +150,14 @@ List individual tool names (without `+` prefix) to create a fully custom whiteli
 # Combine with a preset or group
 --tool-filter "core,+mysql_like_search,+mysql_json_stats"
 ```
-This helps automated clients needing minimal capabilities. Note: The `mysql_tool_index` prompt outputs a full structured markdown listing, not a query-based search. *Note: `codemode` IS automatically injected in whitelist mode, reiterate `-codemode` exclusion for a strict whitelist.*
+This helps automated clients needing minimal capabilities. Note: The `mysql_tool_index` prompt outputs a full structured markdown listing, not a query-based search.
 
 ---
 
 ## 📦 Accelerate with Predefined Bundles
 
 > [!NOTE]
-> `codemode` is automatically injected into all curated bundles in whitelist mode. If you require a strict minimal footprint, you must explicitly use `-codemode` to exclude it.
+> See the `Code Mode Auto-Injection` notice above regarding the automatic inclusion of `codemode` in curated bundles.
 
 | Shortcut | Scope | Use Case | What's Included |
 |---|---|---|---|

@@ -6,7 +6,7 @@
 
 ---
 
-## Orchestrating Workflows
+## Workflows
 
 The server provides context-aware prompts designed for context window efficiency. These prompts initialize complex tasks and streamline autonomous workflows, minimizing boilerplate code and preserving token budgets. Query the server via the MCP protocol for the current list of prompts. Note that the `mysql_tool_index` prompt merely dumps the complete list of available tools; it does not accept a `query` parameter for search, nor does it list resources or prompts.
 
@@ -19,7 +19,7 @@ The server provides context-aware prompts designed for context window efficiency
 
 ---
 
-## Orchestrating Prompt Workflows
+## Prompt Workflows
 
 In Claude Desktop or Cursor, you can invoke prompts directly:
 

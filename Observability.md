@@ -3,7 +3,7 @@
 
 
 > **Value Proposition**
-> **Gain authoritative visibility into mission-critical AI operations with continuous real-time telemetry. Integrate with observability platforms like Prometheus, Grafana, and Datadog for minimal-overhead metrics export and uncompromising forensic diagnostic auditing to monitor, measure, and securely optimize agent actions at scale.** [Read the full value proposition](Home).
+> **Gain clear visibility into mission-critical AI operations with continuous real-time telemetry. Integrate with observability platforms like Prometheus, Grafana, and Datadog for minimal-overhead metrics export and comprehensive diagnostic auditing to monitor, measure, and securely optimize agent actions at scale.** [Read the full value proposition](Home).
 
 
 
@@ -23,7 +23,7 @@ Establish a clear operational baseline. Differentiate between the two pillars of
 The server outputs structured internal logs based on your configured log level. Set this via the `--log-level` flag or by using the `LOG_LEVEL` environment variable.
 
 > [!NOTE]
-> The `LOG_LEVEL` environment variable does not use the `MCP_` prefix. This is also true for other database configuration variables like `MYSQL_POOL_SIZE` and `PROXYSQL_HOST`.
+> The `LOG_LEVEL` environment variable does not use the `MCP_` prefix. This is also true for other system configuration variables like `MYSQL_POOL_SIZE` and `PROXYSQL_HOST`.
 
 Supported levels:
 - `debug`: Verbose output, including payload serialization sizes and internal function traces.

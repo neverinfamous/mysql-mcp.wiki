@@ -1,6 +1,6 @@
 # MySQL MCP Documentation
 
-> **Enforce robust execution boundaries and maximize LLM context efficiency with a powerful, secure toolkit engineered for autonomous database interactions.**
+> **Secure toolkit engineered for autonomous database interactions and LLM context efficiency.**
 
 **[🏠 Home](Home)**
 

@@ -6,7 +6,7 @@
 
 ---
 
-## Master Architectural Overview
+## Architectural Overview
 
 Master the Redis architecture to ensure robust system design. Redis serves a single, focused purpose in the `mysql-mcp` architecture: **distributed fixed-window rate limiting for [Code Mode](Code-Mode)** (`mysql_execute_code`) and the **HTTP Transport layer**. It is an entirely optional dependency — the server operates identically without it, falling back to a local in-memory rate limiter.
 
@@ -62,7 +62,7 @@ Recovery is automatic — subsequent calls will attempt Redis again if the clien
 
 ---
 
-## Master Rate Limiting Mechanisms
+## Rate Limiting Mechanisms
 
 ### Fixed Window Algorithm
 
@@ -121,7 +121,7 @@ Each client gets an independent counter. Under MCP streamable HTTP transport (`N
 
 ---
 
-## Orchestrate Timeout & Fallback Behavior
+## Timeout & Fallback Behavior
 
 ### How Timeout is Detected
 
@@ -184,7 +184,7 @@ A `waitForKeyExpiry` polling utility validates the Lua script's timeout logic in
 
 ---
 
-## Master Monitoring & Observability
+## Monitoring & Observability
 
 ### Prometheus Metrics
 

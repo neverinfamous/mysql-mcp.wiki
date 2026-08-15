@@ -7,7 +7,7 @@
 
 ## Enterprise Prerequisites for Reliable Deployment
 
-Accelerate your path to production with flexible, reliable deployment options engineered to establish a resilient, high-performance foundation for AI orchestration.
+Streamline your path to production with flexible, reliable deployment options engineered to establish a resilient, high-performance foundation for AI orchestration.
 
 - **Current Node.js LTS version** - Required to run the MCP server and Inspector smoothly.
 - **A modern MySQL release** - Required for database connections. A recent major release is required for native vector embeddings.
@@ -83,7 +83,7 @@ echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":
 echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"<client-version>"}}}' | node dist/cli.js --transport stdio --allowed-io-roots "C:/temp,/tmp" --mysql mysql://user:password@localhost:3306/database
 ```
 
-**HTTP Transport (Standard MCP Stateless Architecture via `POST /mcp`):**
+**HTTP Transport (Standard MCP Architecture):**
 First, start the server:
 ```bash
 npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "C:/temp,/tmp" --mysql mysql://user:password@localhost:3306/database
