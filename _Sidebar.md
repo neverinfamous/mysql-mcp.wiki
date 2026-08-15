@@ -2,6 +2,15 @@
 
 > **Empowering autonomous AI agents with high-performance database orchestration.**
 
+## Value Proposition
+
+| Feature | Benefit |
+| :--- | :--- |
+| **Comprehensive Visibility** | Monitor infrastructure and apps effortlessly. |
+| **Rapid Resolution** | Detect and fix issues instantly. |
+| **Actionable Insights** | Analyze logs and traces quickly. |
+| **Proactive Alerts** | Create monitors to catch anomalies. |
+
 **[🏠 Home](Home)**
 
 ---
@@ -32,7 +41,7 @@
 
 ---
 
-### Security & Compliance
+### Enforce Security & Compliance
 
 - [Schema](Schema)
 - [OAuth](OAuth)

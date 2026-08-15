@@ -3,7 +3,7 @@
 > **Value Proposition**
 > **Enforce uncompromising data governance and zero-trust compliance with automated, high-fidelity audit tracking. Capture precise pre-mutation snapshots to maintain absolute visibility into agent operations, seamlessly balancing autonomous speed with strict organizational security.** [Read the full value proposition](Home).
 
-## ⚙️ Compliance & Governance
+## ⚙️ Enforce Compliance & Governance
 
 Enforce strict data governance and streamline enterprise compliance with comprehensive, automated audit tracking. Maintain complete operational visibility across all AI interactions by capturing granular pre-mutation snapshots, seamlessly bridging AI autonomy with rigorous organizational security.
 
@@ -16,12 +16,12 @@ Configure by passing the following flags during server initialization:
 - `--audit-reads`: Includes read-scope tool calls (like SELECTs) in the audit log.
 - `--audit-redact`: Automatically redacts sensitive parameters from the JSONL output.
 - `--audit-log-max-size`: Maximum size for the audit log file. Reaching this maximum triggers automatic log rotation (default: 10485760 bytes (10MB)).
-- `--audit-backup-data`: Includes the original row data in pre-mutation snapshots (up to a configured row limit).
+- `--audit-backup-data`: Includes the original row data in pre-mutation snapshots (up to a configured byte limit via `--audit-backup-max-size`).
 - `--audit-backup-max-size`: Maximum table size in bytes for data capture (default: 52428800 bytes (50MB)).
 
 See the [Configuration](Configuration) guide for all audit options, including size limits and the redaction toggle.
 
-### Zero-Contention Forensic Observability: Exporter Split-Path Architecture (`mysql-mcp-exporter` / `neverinfamous/mysql-mcp`)
+### Architect Zero-Contention Forensic Observability: Exporter Split-Path Architecture (`mysql-mcp-exporter` / `neverinfamous/mysql-mcp`)
 
 When running the Prometheus metrics exporter in Docker (using the local `mysql-mcp-exporter` build or the remote `neverinfamous/mysql-mcp` image), the system enforces strict read/write separation to avoid lock contention. 
 
@@ -33,7 +33,7 @@ The primary IDE application writes continuously to `mcp-audit.jsonl`. The export
 
 This Exporter Split-Path Architecture separates the **read path** (`AUDIT_LOG_PATH` reading `mcp-audit.jsonl`) from the **write path** (`--audit-log` writing to `exporter-audit.jsonl` for the exporter's own AuditLogger), preventing log rotation race conditions.
 
-### Observability Pipelines (Datadog & OpenTelemetry)
+### Integrate Observability Pipelines (Datadog & OpenTelemetry)
 
 To integrate the audit log into centralized observability platforms:
 

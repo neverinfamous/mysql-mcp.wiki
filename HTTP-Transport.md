@@ -98,14 +98,14 @@ The `Mcp-Session-Id` header manages sessions. The server returns a session ID du
 
 **Example — Initialize a session:**
 ```bash
-curl -k -X POST http://localhost:3000/mcp \
+curl -X POST http://localhost:3000/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"my-client","version":"<client-version>"}}}'
 ```
 **Example — List tools (with session):**
 ```bash
-curl -k -X POST http://localhost:3000/mcp \
+curl -X POST http://localhost:3000/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
   -H "Mcp-Session-Id: <session-id-from-initialize>" \
@@ -205,7 +205,7 @@ MYSQL_DATABASE=production
 | `--trust-proxy` | `TRUST_PROXY` | `false` | Trust X-Forwarded-For for client IP |
 | `--enable-hsts` | `MCP_ENABLE_HSTS` | `false` | Enable HTTP Strict Transport Security |
 | `--metrics-export` | `MCP_METRICS_EXPORT` | `disabled` | Enable Prometheus metrics endpoint `/metrics` (requires a string provider, e.g., `prometheus`) |
-| `--allowed-io-roots` | `ALLOWED_IO_ROOTS` | `-` | Explicitly authorize filesystem boundaries (Required for HTTP Transport) |
+| `-e ALLOWED_IO_ROOTS` | `ALLOWED_IO_ROOTS` | `-` | Explicitly authorize filesystem boundaries (Required for HTTP Transport) |
 | `--oauth-enabled`, `-o` | `OAUTH_ENABLED` | `false` | Enabling OAuth 2.1 authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `--oauth-issuer` | `OAUTH_ISSUER` | `-` | OAuth issuer URL |
 | `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth audience |
@@ -260,7 +260,7 @@ npx -y @modelcontextprotocol/inspector http://localhost:3000/mcp
 ```
 ### Health Check
 ```bash
-curl -k http://localhost:3000/health
+curl http://localhost:3000/health
 # {"status":"healthy","timestamp":"<ISO-8601-Timestamp>"}
 ```
 
@@ -283,6 +283,8 @@ docker run -d \
   -e REDIS_URL=redis://host.docker.internal:6379 \
   -e MCP_RATE_LIMIT_MAX=100 \
   -e CODEMODE_RATE_LIMIT_MAX=60 \
+  -e MYSQL_DATABASE=database \
+  -e ALLOWED_IO_ROOTS=/tmp,/data \
   -v mcp-data:/data \
   neverinfamous/mysql-mcp:latest \
   --transport http \
@@ -321,7 +323,7 @@ services:
       - mysql
       - redis
     healthcheck:
-      test: ["CMD", "curl", "-k", "-f", "http://localhost:3000/health"]
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -387,7 +389,7 @@ az container create \
 **Problem:** Client cannot connect to the server
 
 **Solutions:**
-- Verify server is running: `curl -k http://localhost:3000/health`
+- Verify server is running: `curl http://localhost:3000/health`
 - Check firewall rules allow port 3000
 - Ensure `--server-host 0.0.0.0` if connecting from another machine
 - Check Docker port mapping: `-p 3000:3000`

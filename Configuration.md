@@ -72,8 +72,6 @@ Deploy with a highly adaptable configuration framework. Securely orchestrate sca
         "MYSQL_PASSWORD=password",
         "-e",
         "MYSQL_DATABASE=database",
-        "-e",
-        "ALLOWED_IO_ROOTS=/tmp,/data",
         "neverinfamous/mysql-mcp:latest",
         "--transport",
         "stdio"
@@ -89,7 +87,7 @@ Deploy with a highly adaptable configuration framework. Securely orchestrate sca
 
 ---
 
-## ⚖️ Enterprise Throughput
+## ⚖️ Optimize Enterprise Throughput
 
 Support enterprise scalability by deploying `mysql-mcp` as an HTTP server for remote deployments instead of using stdio:
 
@@ -125,7 +123,7 @@ docker run -p 3000:3000 \
 
 ---
 
-## 🚩 Command-Line Configuration
+## 🚩 Configure via Command-Line
 
 | Option                    | Environment Variable    | Default | Description                                         |
 | ------------------------- | ----------------------- | ------- | --------------------------------------------------- |
@@ -190,7 +188,7 @@ docker run -p 3000:3000 \
 
 ---
 
-## 🔐 Enterprise Deployment via Environment Variables
+## 🔐 Deploy via Environment Variables
 
 For security, use environment variables instead of connection strings:
 
@@ -308,7 +306,7 @@ Many tools support optional parameters to reduce response size and token usage:
 
 ---
 
-## 🔌 Connect Databases
+## 🔌 Connect to Databases
 
 ### 🖥️ Local MySQL (Installed on Your Machine)
 
@@ -386,7 +384,7 @@ Securely connect autonomous workflows to managed cloud databases with ease.
 
 ---
 
-## 📊 Configure Observability & Telemetry
+## 📊 Integrate Observability & Telemetry
 
 Enable native Prometheus format metrics export via the `/metrics` endpoint. When using the `http` transport, the `/metrics` endpoint is natively exposed on the same server, whereas running under `stdio` spawns a separate standalone metrics server on port 3000. Use the `--metrics-export` CLI flag or the `MCP_METRICS_EXPORT=prometheus` environment variable.
 

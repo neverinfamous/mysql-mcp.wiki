@@ -55,7 +55,7 @@ docker run -i --rm \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
-  -e ALLOWED_IO_ROOTS="/tmp,/data" \
+  -e ALLOWED_IO_ROOTS=/tmp \
   neverinfamous/mysql-mcp:latest \
   --transport stdio
 ```
@@ -92,7 +92,9 @@ Then, initialize the session:
 ```bash
 curl -X POST http://localhost:3000/mcp \
   -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"<client-version>"}}}'
+  -H "Accept: application/json" \
+  -d '{
+    "jsonrpc": "2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"<client-version>"}}}'
 ```
 
 > [!WARNING]

@@ -57,7 +57,7 @@ Tool filters can use convenient, context-aware presets to instantly unlock speci
 ## JSON Operations
 
 > **CLI Group: `--tool-filter json`**
-> Deeply integrate with MySQL's native JSON capabilities to read, mutate, and validate documents with minimal overhead.
+> Deeply integrate with MySQL's native JSON capabilities to read, mutate, and analyze documents with minimal overhead.
 
 | Tool                       | Description                                |
 | -------------------------- | ------------------------------------------ |

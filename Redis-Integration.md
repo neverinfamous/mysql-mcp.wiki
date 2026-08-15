@@ -92,7 +92,7 @@ codemode:rl:${clientId}
 ```
 - **Prefix**: `codemode:rl:` — identifies this as a Code Mode rate limit key
 - **Suffix**: `${clientId}` — unique per MCP client connection
-- **TTL**: Configurable via `windowMs` (default: 60,000ms / 1 minute)
+- **TTL**: Internal constant `windowMs` (60,000ms / 1 minute)
 
 **HTTP Transport Rate Limiting:**
 ```
@@ -100,7 +100,7 @@ http:rl:${ipAddress}
 ```
 - **Prefix**: `http:rl:` — identifies this as an HTTP transport rate limit key
 - **Suffix**: `${ipAddress}` — client IP address
-- **TTL**: Configurable via `windowMs` (default: 60,000ms / 1 minute)
+- **TTL**: Internal constant `windowMs` (60,000ms / 1 minute)
 
 ### Multi-Client Behavior
 
