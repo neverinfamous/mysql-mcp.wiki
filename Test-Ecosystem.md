@@ -13,7 +13,7 @@
 
 ---
 
-## 1. 🚀 Quick Start: Accelerate Validation via Idempotent Deployments
+## 1. 🚀 Quick Start: Accelerate E2E Validation via Idempotent Deployments
 
 Ensure validation safety and accelerate your testing lifecycle with our fully automated teardown and deployment process. The scripts bootstrap Group Replication idempotently, allowing you to safely simulate production-grade environments and validate AI workflows in minutes.
 
@@ -32,7 +32,7 @@ This master script will:
 
 ---
 
-## 2. 🏛️ Replicate Production Scenarios with Realistic Topologies
+## 2. 🏛️ Architect Production-Grade Realistic Topologies
 
 This test ecosystem includes the core database architecture alongside a comprehensive observability stack to validate the `mysql-mcp` server:
 
@@ -78,7 +78,7 @@ This test ecosystem includes the core database architecture alongside a comprehe
 
 ---
 
-## 3. 🚑 Manage Disaster Recovery Operations
+## 3. 🚑 Orchestrate Disaster Recovery Operations
 
 ### 🔄 Reset Data (Re-seed E2E Test DB)
 Rapidly restore a pristine state. You may need to re-seed the testdb for E2E validation. This avoids the overhead of tearing down the entire cluster:
@@ -99,7 +99,7 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 
 ---
 
-## 4. 🔌 Analyze Network Configurations
+## 4. 🔌 Master Network Configurations
 
 ### 🐬 MySQL (via InnoDB Cluster)
 > [!NOTE]
@@ -125,7 +125,7 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 ### 📊 Observability & Tools
 | Property | URL |
 |---|---|
-| Datadog & OpenTelemetry | Internal to Docker Network. Use the included Datadog pup CLI script (`pup auth` for secure auth) to sync JSON dashboards like AI Efficiency, Token & Tool Metrics, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry. Adhere to OpenTelemetry guidelines (`gen_ai.*` semantic conventions, OTLP exporters with batch processors, and `traceparent` propagation). Enforce Datadog configuration hardening (OpenMetrics, inotify log tailing, duplicate autodiscovery prevention). |
+| Datadog & OpenTelemetry | Internal to Docker Network. Use the included Datadog pup CLI script (`pup auth` for secure auth) to sync JSON dashboards like AI Efficiency, Token & Tool Metrics, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry. Adhere to OpenTelemetry guidelines (`gen_ai.*` semantic conventions, OTLP exporters with batch processors, and `traceparent` propagation). Enforce Datadog configuration hardening (OpenMetrics, inotify log tailing targeting `AUDIT_LOG_PATH`, duplicate autodiscovery prevention). |
 | Prometheus | `http://localhost:9090` |
 | mysql-mcp-exporter | `http://localhost:3000` (Healthcheck: `wget --spider -q http://127.0.0.1:3000/metrics`) |
 | Loki | `http://localhost:3100` |
@@ -139,7 +139,7 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 
 ---
 
-## 5. ⚠️ Windows Development: WSL2 Guidance
+## 5. ⚠️ Windows Development: Master WSL2 Guidance
 
 While this ecosystem can be deployed on any standard Docker host, Windows users running **native `docker-ce` inside WSL2 Ubuntu** (without Docker Desktop) may encounter a known WSL2 idle timeout behavior. The distro may terminate without active Windows-side client sessions, stopping all containers.
 

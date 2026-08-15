@@ -103,7 +103,7 @@ Code Mode optimizes AI execution by consolidating sequential tool calls into a s
 
 > **Telemetry Note:** When using HTTP transport and the `--metrics-export` flag, metrics are exported via the Prometheus `/metrics` endpoint. This includes token usage, execution times, and sandbox telemetry.
 ---
-## Accelerate Workflows with Built-in Shortcuts
+## Accelerate Enterprise Workflows with Intelligent Presets
 
 The system automatically includes Code Mode in curated presets. When filtering by individual tool groups, Code Mode must be added explicitly.
 ---

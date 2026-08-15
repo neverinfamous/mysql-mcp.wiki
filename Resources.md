@@ -4,7 +4,7 @@
 > **Value Proposition**
 > **Equip AI agents with secure, high-fidelity real-time database telemetry. Our structured resource endpoints deliver context-optimized diagnostics and intelligent event-driven schema notifications. This empowers agents to continuously evaluate performance and seamlessly orchestrate responses to dynamic structural changes.** [Read the full value proposition](Home).
 
-## Empower Agents with Timely Diagnostics
+## Empower Agents with Real-Time Diagnostics
 
 Agents can access real-time database telemetry directly within their context, enabling them to evaluate performance and respond to state changes:
 
@@ -24,7 +24,7 @@ Show me any locking issues
 
 ---
 
-## React via Event-Driven Subscriptions
+## Orchestrate Event-Driven Subscriptions
 
 The server integrates natively with the core MCP `resources/subscribe` protocol. Agents receive timely push notifications. These cover critical schema mutations and state changes.
 
@@ -39,7 +39,7 @@ The server integrates natively with the core MCP `resources/subscribe` protocol.
 
 ---
 
-## Active Diagnostics
+## Surface Active Diagnostics
 
 - **Passive Telemetry:** System-level observability infrastructure aggregates large datasets in the background continuously (e.g., Prometheus, Grafana, Datadog, OpenTelemetry). See [Observability & Telemetry](Observability).
 - **Active Root Cause Analysis:** Empowers AI agents to autonomously query specialized MCP Resources, dynamically surfacing actionable insights to resolve complex bottlenecks faster.
@@ -47,7 +47,7 @@ The server integrates natively with the core MCP `resources/subscribe` protocol.
 
 ---
 
-## Reference Enterprise Resource Metrics
+## Reference Enterprise-Grade Resource Metrics
 
 The server securely exposes detailed telemetry through standard MCP resources. Query the native MCP protocol to discover all available resources.
 
@@ -75,7 +75,7 @@ The server securely exposes detailed telemetry through standard MCP resources. Q
 | `mysql://docstore` | Domain | Document Store collections |
 | `mysql://insights` | Observability | Active anomaly detection and deep system insights |
 | `mysql://metrics` | Observability | In-memory token usage, latency, and request metrics (Note: this is an MCP resource, distinct from the HTTP Prometheus `/metrics` endpoint) |
-| `mysql://audit` | Observability | Forensic trail and snapshot of system errors explicitly connected to file-based audit pipeline telemetry |
+| `mysql://audit` | Observability | Forensic trail and snapshot of system errors explicitly connected to file-based audit pipeline telemetry (persisted to `AUDIT_LOG_PATH` for Datadog ingestion) |
 | `mysql://help` | Documentation | Critical gotchas and high-level API reference |
 | `mysql://help/{group}` | Documentation | Dynamic group-specific tool reference (e.g., `core`, `codemode`) |
 

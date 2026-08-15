@@ -1,7 +1,7 @@
 # Installation
 
 > **Value Proposition**
-> **Deploy securely across diverse environments with flexible installation options, distributed rate limiting, and clear operational boundaries.** [Read the full value proposition](Home).
+> **Accelerate your path to production and scale with confidence. Deploy securely across diverse environments with flexible installation options, distributed rate limiting, and clear operational boundaries.** [Read the full value proposition](Home).
 
 ---
 
@@ -63,7 +63,7 @@ docker run -i --rm \
 Run `docker compose up -d` from the repository root to spin up a minimal `mysql-mcp` stack, which does not include pre-loaded Grafana dashboards; you must build your own. For the Datadog test ecosystem and pre-loaded Grafana dashboards, deploy from the `test-server/infrastructure` directory.
 
 > [!NOTE]
-> The Docker image uses the `neverinfamous` namespace, whereas the GitHub repo and NPM package use `neverinfamous`.
+> The Docker image, GitHub repo, and NPM package all use the `neverinfamous` namespace.
 
 For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/neverinfamous/mysql-mcp).
 

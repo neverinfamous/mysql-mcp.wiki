@@ -5,12 +5,12 @@
 
 ---
 
-## Tool Input Validation Schemas
+## Enforce Strict Validation Schemas
 
 Tool input validation enforces robust parameter checks at the boundary, ensuring seamless data integrity. This empowers autonomous workflows to operate with high reliability and predictable execution.
 
 
-## Boundary Validation
+## Secure the MCP Boundary
 
 The server strictly enforces these schemas at the MCP boundary for secure integrations:
 
@@ -19,12 +19,12 @@ The server strictly enforces these schemas at the MCP boundary for secure integr
 3. **Safe Parsing & Interoperability**: Tools use industry-standard validation libraries for deterministic safe parsing. This maximizes agent stability and resilience by supporting graceful type coercion while preserving robust JSON Schema compatibility.
 4. **Static Parameter Schemas**: Statically declared schemas ensure zero-overhead validation at the MCP boundary.
 
-## Operational Safeguards
+## Implement Operational Safeguards
 
 1. **Resilient Environment Validation**: The server validates environment variables at startup. This catches misconfigurations before reaching production.
 2. **Distributed Rate Limiting**: The server strictly limits MCP tool invocations (using `MCP_RATE_LIMIT_MAX` for the HTTP transport layer, not `stdio`) and Code Mode executions (which are governed by per-client rate limits). It uses Redis synchronization and in-memory fallbacks.
 
-## Enable Seamless, Type-Safe Integrations
+## Architect Seamless, Type-Safe Integrations
 
 See the repository source for schema definitions. Use Standard Schema-compliant validation methods (such as `schema['~standard'].validate()`) or best practices for Zod safe parsing (`.safeParse()`). This handles validation errors gracefully without exceptions, ensuring deterministic behavior and resilience.
 

@@ -89,7 +89,7 @@ Architect secure, scalable enterprise deployments with our flexible, robust conf
 
 ---
 
-## ⚖️ Improve Throughput
+## ⚖️ Maximize Enterprise Throughput
 
 Support enterprise scalability by deploying `mysql-mcp` as an HTTP server for remote deployments instead of using stdio:
 
@@ -131,7 +131,7 @@ docker run -p 3000:3000 \
 | ------------------------- | ----------------------- | ------- | --------------------------------------------------- |
 | `--config`, `-c`          | -                       | `-`       | Configuration file path (.yaml or .json)            |
 | `--dump-config`           | -                       | `-`       | Dump current configuration to stdout and exit       |
-| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio or http (MCP v2 stateless transport using NodeStreamableHTTPServerTransport at /mcp). |
+| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio or http (stateless transport using NodeStreamableHTTPServerTransport at /mcp). |
 | `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3000`  | HTTP port for HTTP transport (fallback alias: `PORT`) |
 | `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
 | `--mysql`, `-m`           | -                       | `-`       | MySQL connection string                             |
@@ -386,7 +386,7 @@ docker inspect mysql-container | grep IPAddress
 
 ## 📊 Configure Observability & Telemetry
 
-Enable native Prometheus format metrics export via the `/metrics` endpoint. This standalone metrics server is only spawned when the main MCP server is running under the `stdio` transport. Use the `--metrics-export` CLI flag or the `MCP_METRICS_EXPORT=prometheus` environment variable.
+Enable native Prometheus format metrics export via the `/metrics` endpoint. When using the `http` transport, the `/metrics` endpoint is natively exposed on the same server, whereas running under `stdio` spawns a separate standalone metrics server. Use the `--metrics-export` CLI flag or the `MCP_METRICS_EXPORT=prometheus` environment variable.
 
 ```json
 {
@@ -403,12 +403,14 @@ Deploy via `test-server/infrastructure`. Prometheus and Grafana are pre-configur
 
 ### Datadog Hardening
 When integrating with Datadog, ensure the following hardening measures are applied:
+- **Log Integration:** Configure the Datadog Agent to tail the audit log by adding a custom log integration in `conf.d/mysql-mcp.d/conf.yaml` pointing to your `AUDIT_LOG_PATH`.
 - **Pup Auth:** Configure secure authentication for the pup agent.
 - **WSL2 Config:** Ensure network bridging and DNS resolution are properly configured if running in WSL2.
 - **Timeouts:** Adjust scrape timeouts to accommodate potential latency spikes in large environments.
 
 ### OpenTelemetry Integration Rules
 For OpenTelemetry pipelines, adhere to these rules:
+- **Log Ingestion:** Configure an OpenTelemetry file log receiver to ingest events directly from your `AUDIT_LOG_PATH`.
 - **`gen_ai.*` Semantics:** Ensure custom spans and metrics adhere to the `gen_ai.*` semantic conventions for AI operations.
 - **Batch Processors:** Configure batch processors to avoid overwhelming the exporter and ensure reliable delivery.
 - **Context Propagation:** Maintain context propagation across service boundaries using standard `traceparent` and `tracestate` headers.

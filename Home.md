@@ -29,7 +29,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 | [Prompts](Prompts) | AI-powered multi-step workflows with sandboxed Code Mode and OAuth 2.0 / OIDC authentication |
 | [Audit Trail](Audit-Trail) | JSONL forensic logging & token metrics          |
 
-## Deployment Options
+## Flexible Enterprise Deployment Options
 
 - **PNPM**: `pnpm add -g @neverinfamous/mysql-mcp`
 - **Docker**:
@@ -44,7 +44,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
     --transport stdio
   ```
 
-## Core Capabilities
+## Enterprise Core Capabilities
 
 ### Performance & Optimization
 - **Token-Optimized Payloads** — Tools with large responses offer `summary`, `limit`, and `compact` flags. These flags significantly reduce token usage.
@@ -72,7 +72,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 - **Observability Resources** for database observability
 - **Prometheus Metrics Export (`/metrics`)** and Pre-configured Grafana Dashboard
 
-## Understand the Architecture
+## Understand the Enterprise Architecture
 
 `mysql-mcp` is designed as a secure, production-ready middleware layer. It bridges AI agents and MySQL infrastructure. It enforces strict data boundaries, provides distributed rate limiting, and supports high-throughput connection pooling. It offers multi-transport capabilities (STDIO and NodeStreamableHTTPServerTransport for MCP v2 stateless HTTP architecture) and native OAuth 2.0 / OIDC support. It integrates seamlessly into local development environments. It also supports complex cloud-native architectures. This ensures secure, autonomous database operations at scale.
 

@@ -16,10 +16,10 @@
 
 
 ---
-## Architect Your Deployment: Stdio vs. HTTP Transport
+## Architect Your Enterprise Deployment: Stdio vs. HTTP Transport
 
 > [!NOTE]
-> The http transport utilizes the MCP v2 stateless HTTP architecture via NodeStreamableHTTPServerTransport, exposing a unified POST endpoint at `/mcp` for JSON-RPC communication.
+> The http transport utilizes the stateless HTTP architecture via NodeStreamableHTTPServerTransport, exposing a unified POST endpoint at `/mcp` for JSON-RPC communication.
 
 **Use HTTP Transport to unlock enterprise-scale capabilities when:**
 - Deploying globally to remote or cloud environments
@@ -76,7 +76,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 ---
 ## Understand Transport Protocols
 
-The unified HTTP transport layer delivers a resilient, scalable foundation for enterprise network architectures. It utilizes the MCP v2 stateless architecture (`NodeStreamableHTTPServerTransport`) for standard POST requests.
+The unified HTTP transport layer delivers a resilient, scalable foundation for enterprise network architectures. It utilizes the stateless architecture (`NodeStreamableHTTPServerTransport`) for standard POST requests.
 
 ### Streamable HTTP (Recommended)
 
@@ -170,7 +170,7 @@ Two layers enforce request body size:
 
 The default maximum body size is 1MB. Configure this via the `MCP_MAX_BODY_SIZE` environment variable.
 ---
-## Configure Your Server
+## Engineer Your Enterprise Configuration
 
 ### Environment Variables
 
@@ -248,7 +248,7 @@ npx -y @neverinfamous/mysql-mcp \
 ```
 See the [OAuth](OAuth) page for complete setup instructions.
 ---
-## Connect Your Clients
+## Connect Your Enterprise Clients
 
 ### Using MCP Inspector
 
@@ -269,7 +269,7 @@ curl -k http://localhost:3000/health
 > **Exporter Healthcheck:** You can verify the exporter is running using `wget --spider -q http://127.0.0.1:3000/metrics`.
 
 ---
-## Deploy with Docker
+## Deploy Enterprise Workloads with Docker
 
 ### Basic Deployment
 ```bash

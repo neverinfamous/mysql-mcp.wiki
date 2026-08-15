@@ -103,7 +103,7 @@ Secure MySQL Router operations using OAuth validation. See the [Authorization & 
 | `MYSQL_ROUTER_URL` | `https://localhost:8443` | Router REST API base URL |
 | `MYSQL_ROUTER_USER` | - | Router API username |
 | `MYSQL_ROUTER_PASSWORD` | - | Router API password |
-| `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | API version path |
+| `MYSQL_ROUTER_API_VERSION` | `/api/<version>` | API version path |
 | `MYSQL_ROUTER_INSECURE` | `false` | Skip TLS verification (for self-signed certs) |
 
 > [!WARNING]

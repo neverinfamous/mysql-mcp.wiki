@@ -6,7 +6,7 @@
 
 ---
 
-## Streamline Operations with Context-Aware Tooling
+## Architect Operations with Context-Aware Tooling
 
 Filter easily using **whitelist mode**. Specify the desired preset or group. This automatically disables everything else.
 
@@ -85,6 +85,8 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
         "-e",
         "MYSQL_HOST=host.docker.internal",
         "-e",
+        "MYSQL_PORT=3307",
+        "-e",
         "MYSQL_USER=user",
         "-e",
         "MYSQL_PASSWORD=<YOUR_PASSWORD>",
@@ -94,7 +96,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
         "REDIS_URL=redis://host.docker.internal:6379",
         "-e",
         "ALLOWED_IO_ROOTS=/tmp/sandbox",
-        "neverinfamous/mysql-mcp:latest",
+        "neverinfamous/mysql-mcp",
         "--transport",
         "stdio",
         "--tool-filter",
@@ -107,7 +109,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
 
 ---
 
-## Context Window Optimization
+## Master Context Window Optimization
 
 > [!NOTE]
 > Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group (e.g., `--tool-filter "starter,-codemode"`).
@@ -132,7 +134,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
 | `-` | Tool | `-mysql_drop_table` | Disable one specific tool |
 | `+` | Tool | `+mysql_create_index` | Enable one specific tool |
 
-### 🛠️ Create Custom Toolchains
+### 🛠️ Architect Custom Toolchains
 
 List individual tool names (without `+` prefix) to create a fully custom whitelist. This enables only your specified tools:
 
@@ -150,7 +152,7 @@ This helps automated clients needing minimal capabilities. *Note: `codemode` IS 
 
 ---
 
-## 📦 Shortcuts (Predefined Bundles)
+## 📦 Accelerate with Predefined Bundles
 
 > [!NOTE]
 > Note: `codemode` IS automatically injected in whitelist mode, use `-codemode` to exclude.
@@ -176,7 +178,7 @@ This helps automated clients needing minimal capabilities. *Note: `codemode` IS 
 
 ---
 
-## 🛠️ Tool Groups
+## 🛠️ Master Tool Groups
 
 | Group | Description |
 |---|---|

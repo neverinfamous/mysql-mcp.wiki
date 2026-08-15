@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Optimize throughput and reduce latency across all database interactions with sub-millisecond execution path overhead. Empower your AI agents with enterprise-grade connection pooling, intelligent query batching, and comprehensive query diagnostics to ensure platform stability across multi-agent ecosystems.** [Read the full value proposition](Home).
+> **Optimize throughput and reduce latency across all database interactions with near-zero overhead. Empower your AI agents with enterprise-grade connection pooling, intelligent query batching, and comprehensive query diagnostics to ensure unparalleled stability across multi-agent ecosystems.** [Read the full value proposition](Home).
 
 ---
 

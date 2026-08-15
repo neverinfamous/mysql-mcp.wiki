@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Streamline workflows with context-aware automation prompts. Minimize boilerplate, preserve token budgets, and enable your AI agents to orchestrate complex database operations.** [Read the full value proposition](Home).
+> **Streamline workflows with context-aware automation prompts. Minimize boilerplate, maximize token efficiency, and enable your AI agents to execute flawless orchestration of complex database operations.** [Read the full value proposition](Home).
 
 ---
 

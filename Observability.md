@@ -3,7 +3,7 @@
 
 
 > **Value Proposition**
-> **Gain visibility into AI operations with continuous real-time telemetry. Integrate with observability platforms like Prometheus, Grafana, and Datadog for minimal-overhead metrics export and forensic diagnostic auditing to monitor, measure, and optimize agent actions.** [Read the full value proposition](Home).
+> **Gain authoritative visibility into mission-critical AI operations with continuous real-time telemetry. Integrate with observability platforms like Prometheus, Grafana, and Datadog for minimal-overhead metrics export and uncompromising forensic diagnostic auditing to monitor, measure, and securely optimize agent actions at scale.** [Read the full value proposition](Home).
 
 
 
@@ -98,7 +98,7 @@ When configuring Grafana Alloy to collect logs, enforce strict routing rules to 
 When implementing OpenTelemetry (OTel), adhere to the following tracing and instrumentation guidelines:
 - **Semantic Conventions**: Use the standard `gen_ai.*` semantic conventions for all LLM and agentic tracing.
 - **Trace Propagation**: Ensure standard `traceparent` headers are propagated across all service boundaries.
-- **OTLP Exporters**: Configure OTLP exporters over gRPC (`--exporter otlp-grpc`) for optimal performance.
+- **OTLP Exporters**: Configure OTLP exporters over gRPC using standard environment variables (e.g., `OTEL_TRACES_EXPORTER=otlp`) for optimal performance.
 - **Batch Processors**: Always use batch span processors to aggregate telemetry data before export, reducing network overhead.
 
 ---

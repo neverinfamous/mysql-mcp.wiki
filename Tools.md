@@ -17,7 +17,7 @@
 
 ---
 
-## Use Curated Presets
+## Accelerate with Curated Presets
 
 Tool filters can use convenient presets to unlock specific groups of tools. 
 
@@ -42,7 +42,7 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 
 ---
 
-## Execute Core Data Operations
+## Orchestrate Core Data Operations
 
 > **CLI Group: `--tool-filter core`**
 > Execute secure, high-performance data manipulation and schema queries with built-in parameterization and rigorous security controls.
@@ -58,7 +58,7 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 
 
 
-## Execute JSON Operations
+## Architect JSON Operations
 
 > **CLI Group: `--tool-filter json`**
 > Deeply integrate with MySQL's native JSON capabilities to read, mutate, and validate documents with minimal overhead.
@@ -75,7 +75,7 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 
 ---
 
-## Execute Text Operations
+## Orchestrate Text Operations
 
 > **CLI Group: `--tool-filter text`**
 > Perform highly efficient pattern matching and text operations directly within the database engine.
@@ -88,7 +88,7 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 
 ---
 
-## Run Code Mode Sandbox
+## Master the Code Mode Sandbox
 
 > **CLI Group: `--tool-filter codemode`**
 > Safely execute JavaScript in an isolated-vm V8 instance for improved token efficiency and security. Read [Code Mode](Code-Mode) for API documentation.
@@ -99,7 +99,7 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 
 ---
 
-## Analyze Performance Tuning
+## Master Performance Tuning
 
 > **CLI Group: `--tool-filter performance`**
 > Proactively analyze query execution plans and optimize database performance to resolve bottlenecks faster.
@@ -110,7 +110,7 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 
 ---
 
-## Execute Optimization
+## Architect Query Optimization
 
 > **CLI Group: `--tool-filter optimization`**
 > Apply index hints, run database-wide audits, and get EXPLAIN recommendations.
@@ -121,7 +121,20 @@ Tool filters can use convenient presets to unlock specific groups of tools.
 
 ---
 
-## Manage ProxySQL Operations
+## Orchestrate Administrative Operations
+
+> **CLI Group: `--tool-filter admin`**
+> Execute essential database administration tasks such as OPTIMIZE, ANALYZE, and CHECK to maintain database health.
+
+| Tool | Description |
+|---|---|
+| `mysql_optimize_table` | Optimize table storage space |
+| `mysql_analyze_table` | Analyze and store key distribution |
+| `mysql_check_table` | Check a table for errors |
+
+---
+
+## Orchestrate ProxySQL Operations
 
 > **CLI Group: `--tool-filter proxysql`**
 > Dynamically control ProxySQL routing rules and connection pooling to ensure highly available, read-scaled AI workflows.

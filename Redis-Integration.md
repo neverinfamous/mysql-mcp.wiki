@@ -6,7 +6,7 @@
 
 ---
 
-## Overview
+## Architectural Overview
 
 Redis serves a single, focused purpose in the `mysql-mcp` architecture: **distributed fixed-window rate limiting for [Code Mode](Code-Mode)** (`mysql_execute_code`) and the **HTTP Transport layer**. It is an entirely optional dependency — the server operates identically without it, falling back to a local in-memory rate limiter.
 
@@ -23,7 +23,7 @@ Redis serves a single, focused purpose in the `mysql-mcp` architecture: **distri
 
 ---
 
-## Architecture
+## Redis Architecture
 
 ### Connection Lifecycle
 
@@ -62,7 +62,7 @@ Recovery is automatic — subsequent calls will attempt Redis again if the clien
 
 ---
 
-## Rate Limiting Deep Dive
+## Master Rate Limiting Mechanisms
 
 ### Fixed Window Algorithm
 
@@ -108,7 +108,7 @@ Each client gets an independent counter. Under MCP streamable HTTP transport (`N
 
 ---
 
-## Configuration
+## Enforce Redis Configuration
 
 | Variable | Default | Description |
 |---|---|---|
@@ -121,7 +121,7 @@ Each client gets an independent counter. Under MCP streamable HTTP transport (`N
 
 ---
 
-## Timeout & Fallback Behavior
+## Orchestrate Timeout & Fallback Behavior
 
 ### How Timeout is Detected
 
@@ -146,7 +146,7 @@ The node-redis client includes automatic reconnection. When the connection is re
 
 ---
 
-## Test Isolation
+## Enforce Test Isolation
 
 Redis integration tests use a carefully designed isolation pattern to prevent cross-test contamination.
 
@@ -184,11 +184,14 @@ A `waitForKeyExpiry` polling utility validates the Lua script's timeout logic in
 
 ---
 
-## Monitoring & Observability
+## Master Monitoring & Observability
 
 ### Prometheus Metrics
 
 The following application-level Redis metrics are exported via the `/metrics` endpoint:
+
+> [!NOTE]
+> **Audit Trail:** Rate-limiting rejection events are also captured in the file-based audit trail at `AUDIT_LOG_PATH` for comprehensive security analysis.
 
 | Metric | Type | Description |
 |---|---|---|
@@ -222,7 +225,7 @@ See [Observability](Observability#enable-datadog-telemetry) for dashboard setup 
 
 ---
 
-## Troubleshooting
+## Resolve Troubleshooting Scenarios
 
 ### Redis Unreachable
 
