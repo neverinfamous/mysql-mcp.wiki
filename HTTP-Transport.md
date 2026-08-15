@@ -58,11 +58,15 @@ docker run -p 3000:3000 \
   -e REDIS_URL=redis://host.docker.internal:6379 \
   -e MCP_RATE_LIMIT_MAX=100 \
   -e CODEMODE_RATE_LIMIT_MAX=60 \
+  -e ALLOWED_IO_ROOTS=/data \
+  -e AUDIT_LOG_PATH=/tmp/mcp-audit.jsonl \
+  --label tags.datadoghq.com/env=production \
+  --label tags.datadoghq.com/service=mysql-mcp \
+  --label tags.datadoghq.com/version=latest \
   neverinfamous/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
-  --port 3000 \
-  --allowed-io-roots /data
+  --port 3000
 ```
 ### With Simple Bearer Auth
 ```bash
@@ -260,7 +264,7 @@ npx -y @modelcontextprotocol/inspector http://localhost:3000/mcp
 ```
 ### Health Check
 ```bash
-curl http://localhost:3000/health
+wget --spider -q http://127.0.0.1:3000/health || exit 1
 # {"status":"healthy","timestamp":"<ISO-8601-Timestamp>"}
 ```
 
@@ -283,14 +287,16 @@ docker run -d \
   -e REDIS_URL=redis://host.docker.internal:6379 \
   -e MCP_RATE_LIMIT_MAX=100 \
   -e CODEMODE_RATE_LIMIT_MAX=60 \
-  -e MYSQL_DATABASE=database \
   -e ALLOWED_IO_ROOTS=/tmp,/data \
+  -e AUDIT_LOG_PATH=/tmp/mcp-audit.jsonl \
+  --label tags.datadoghq.com/env=production \
+  --label tags.datadoghq.com/service=mysql-mcp \
+  --label tags.datadoghq.com/version=latest \
   -v mcp-data:/data \
   neverinfamous/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
-  --port 3000 \
-  --allowed-io-roots /data
+  --port 3000
 ```
 ### Docker Compose
 
@@ -323,7 +329,7 @@ services:
       - mysql
       - redis
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3000/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -378,7 +384,7 @@ az container create \
     MYSQL_HOST=... \
     MYSQL_USER=... \
     MYSQL_PASSWORD=... \
-  --command-line "node dist/cli.js --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots /data --stateless"
+  --command-line "npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots /data --stateless"
 ```
 
 ---
@@ -389,7 +395,7 @@ az container create \
 **Problem:** Client cannot connect to the server
 
 **Solutions:**
-- Verify server is running: `curl http://localhost:3000/health`
+- Verify server is running: `wget --spider -q http://127.0.0.1:3000/health || exit 1`
 - Check firewall rules allow port 3000
 - Ensure `--server-host 0.0.0.0` if connecting from another machine
 - Check Docker port mapping: `-p 3000:3000`

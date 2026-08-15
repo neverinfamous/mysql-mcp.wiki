@@ -19,7 +19,7 @@ Fine-tune the underlying connection pool configuration. This is a key setting. I
 | `queueLimit` | `--pool-queue-limit` | *(CLI / Config only)* | 0 (∞) | Max requests waiting in queue |
 
 > [!NOTE]
-> For execution limits, please note the distinction between `MYSQLSH_TIMEOUT` (shell operations) and `MCP_REQUEST_TIMEOUT` (global request timeout).
+> For execution limits, please note that `MYSQLSH_TIMEOUT` applies to shell operations. The server utilizes a hardcoded 120s HTTP request timeout.
 
 ### Guidance
 

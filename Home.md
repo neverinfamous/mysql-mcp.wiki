@@ -9,7 +9,7 @@ _Production-Ready MySQL MCP Server with OAuth 2.1, Extensive Specialized Tool Li
 
 ## Streamline Database Operations with Context-Aware AI
 
-mysql-mcp modernizes how autonomous AI agents interface with enterprise infrastructure, bridging the gap between intelligent reasoning and deterministic data execution. By combining advanced sandboxing with robust security boundaries and optimal token efficiency, it transforms your database into a high-performance, AI-ready engine. It provides comprehensive capabilities—from rapid schema discovery to secure, sandboxed operations—while delivering strict security and robust token efficiency.
+mysql-mcp modernizes how autonomous AI agents interface with enterprise infrastructure, bridging the gap between intelligent reasoning and deterministic data execution. By combining advanced sandboxing with robust security boundaries and optimal token efficiency, it transforms your database into a high-performance, AI-ready engine.
 
 ## Scale Autonomous Database Operations
 

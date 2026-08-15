@@ -34,7 +34,8 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
         "MYSQL_PASSWORD": "<YOUR_PASSWORD>",
         "MYSQL_DATABASE": "database",
         "REDIS_URL": "redis://localhost:6379",
-        "ALLOWED_IO_ROOTS": "/path/to/allowed/dir"
+        "ALLOWED_IO_ROOTS": "/path/to/allowed/dir",
+        "AUDIT_LOG_PATH": "/path/to/mcp-audit.jsonl"
       }
     }
   }
@@ -64,7 +65,8 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
         "MYSQL_PASSWORD": "<YOUR_PASSWORD>",
         "MYSQL_DATABASE": "database",
         "REDIS_URL": "redis://localhost:6379",
-        "ALLOWED_IO_ROOTS": "/path/to/allowed/dir"
+        "ALLOWED_IO_ROOTS": "/path/to/allowed/dir",
+        "AUDIT_LOG_PATH": "/path/to/mcp-audit.jsonl"
       }
     }
   }
@@ -96,6 +98,8 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
         "REDIS_URL=redis://host.docker.internal:6379",
         "-e",
         "ALLOWED_IO_ROOTS=/tmp/sandbox",
+        "-e",
+        "AUDIT_LOG_PATH=/tmp/mcp-audit.jsonl",
         "neverinfamous/mysql-mcp",
         "--transport",
         "stdio",

@@ -71,6 +71,10 @@ Diagnostics using the MySQL sys schema:
 - Check for full table scans
 - Investigate excessive locking
 
+### `mysql_performance_analysis`
+
+A diagnostic prompt to guide the analysis of query execution and performance metrics.
+
 ### `mysql_tool_index`
 
 Dynamic discoverability prompt that dumps the complete list of available tools to enable quick index-based tool selection (no `query` parameter accepted).

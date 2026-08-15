@@ -6,7 +6,7 @@
 ---
 ## Comprehensive API Access
 
-Execute complex, multi-step database operations safely within an isolated, high-performance V8 sandbox. It delivers unified execution with sub-millisecond overhead, enabling seamless orchestration of advanced data workflows without the penalty of network latency or repeated context roundtrips.
+Execute complex database operations safely within an isolated V8 sandbox. It minimizes network latency and repeated context roundtrips by batching multiple queries into a single execution.
 ---
 
 ## ⚡ Minimize Network Latency

@@ -57,6 +57,7 @@ The server securely exposes detailed telemetry through standard MCP resources. Q
 | --- | --- | --- |
 | `mysql://schema` | Core | Full database schema |
 | `mysql://tables` | Core | Table listing with metadata |
+| `mysql://table/{name}` | Core | Specific table schema |
 | `mysql://variables` | Core | Server configuration variables |
 | `mysql://status` | Core | Server status metrics |
 | `mysql://processlist` | Core | Active connections and queries |

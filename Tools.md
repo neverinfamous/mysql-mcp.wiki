@@ -138,6 +138,7 @@ Tool filters can use convenient, context-aware presets to instantly unlock speci
 | Tool Name | Description |
 |---|---|
 | `proxysql_status` | Retrieve global status variables |
+| `proxysql_process_list` | Get active sessions |
 | `proxysql_query_rules` | View configured query routing rules |
 
 > [!NOTE]
