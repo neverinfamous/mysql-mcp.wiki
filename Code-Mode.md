@@ -129,6 +129,7 @@ You can run with only Code Mode enabled. This unified tool provides access to an
         "MYSQL_USER": "your_user",
         "MYSQL_PASSWORD": "your_password",
         "MYSQL_DATABASE": "your_database",
+        "ALLOWED_IO_ROOTS": "/data",
         "CODEMODE_MAX_RESULT_SIZE": "102400",
         "CODEMODE_RATE_LIMIT_MAX": "60",
         "REDIS_URL": "redis://localhost:6379",

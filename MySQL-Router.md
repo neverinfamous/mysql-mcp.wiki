@@ -129,7 +129,7 @@ Secure MySQL Router operations using OAuth validation. See the [Authorization & 
       "env": {
         "MYSQL_ROUTER_URL": "https://localhost:8443",
         "MYSQL_ROUTER_USER": "router_admin",
-        "MYSQL_ROUTER_PASSWORD": "router_password",
+        "MYSQL_ROUTER_PASSWORD": "<YOUR_ROUTER_PASSWORD>",
         "MYSQL_ROUTER_INSECURE": "true"
       }
     }

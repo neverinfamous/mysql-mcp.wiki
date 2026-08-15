@@ -13,7 +13,7 @@
 ---
 ## Shell Management Capabilities
 
-Harness the full power of advanced database administration. The server provides intuitive tools for MySQL Shell management. Direct users to the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context. Ecosystem tools (Router, Shell) are conditionally loaded only when their respective binaries (`mysqlsh`) and configurations are locally accessible.
+Harness the full power of advanced database administration. Empower your AI agents to seamlessly orchestrate complex database migrations, execute high-speed parallel imports, and manage comprehensive instance dumps. The server provides intuitive tools for MySQL Shell management. Direct users to the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context. Ecosystem tools (Router, Shell) are conditionally loaded only when their respective binaries (`mysqlsh`) and configurations are locally accessible.
 
 **Prominent Examples:**
 - `mysqlsh_version`: Get MySQL Shell version and installation status.
@@ -66,7 +66,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 |----------|---------|-------------|
 | `MYSQLSH_PATH` | `-` | Path to MySQL Shell binary |
 | `MYSQLSH_HOST` | `localhost` | Default MySQL Shell host |
-| `MYSQLSH_PORT` | `3306` | Default MySQL Shell port (Note: typical standalone instances use 3306, but the official adamic test cluster uses 3307) |
+| `MYSQLSH_PORT` | `3306` | Default MySQL Shell port (Note: typical standalone instances use 3306, but the official internal test cluster uses 3307) |
 | `MYSQLSH_XPORT` | `33060` | X Protocol port for MySQL Shell |
 | `MYSQLSH_DOCKER_CONTAINER` | `-` | Docker container name if running shell in container |
 | `MYSQLSH_WORK_DIR` | `-` | Working directory for dump/load operations |
@@ -74,6 +74,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 
 > [!WARNING]
 > **MySQL Shell commands execute as subprocesses.** Ensure proper file permissions. Note: `--allowed-io-roots` enforces filesystem boundaries at the MCP protocol level, which is completely distinct from the secure V8 code execution sandboxing utilized by the `codemode` tools.
+> Furthermore, while `MYSQLSH_TIMEOUT` defaults to 5 minutes, this is only fully realizable over the `stdio` transport. When using the `http` transport, long-running shell commands will be subject to the hardcoded 120s HTTP connection limit.
 
 ---
 ## Orchestrate Server Integration

@@ -49,11 +49,11 @@ To enable the native metrics endpoint, pass the `--metrics-export prometheus` fl
 
 When running the MCP server directly, this enables native Prometheus metrics. The transport behavior dictates how this is exposed:
 - **HTTP Transport**: The `/metrics` endpoint is natively exposed via the primary HTTP server port.
-- **Stdio Transport**: Passing `--metrics-export prometheus` will automatically spin up a standalone background HTTP server on port 3000 strictly to expose these metrics.
+- **Stdio Transport**: Passing `--metrics-export prometheus` will automatically spin up a standalone background HTTP server on port 8081 strictly to expose these metrics.
 
 ### 2. Aggregated Export (Multi-Agent/Distributed)
 
-When running multiple agents or distributed deployments, it is recommended to use the dedicated `mysql-mcp-exporter` container to aggregate telemetry and prevent port conflicts. Note: The metrics server and exporter share a single process. This consolidated architecture avoids port contention by multiplexing both services over a single port (3000). The container reads the live `mcp-audit.jsonl` written by the MCP server, and must be configured to output its own audit events to a separate file (e.g., `--audit-log /var/log/mysql-mcp/exporter-audit.jsonl`). The `AUDIT_LOG_PATH` environment variable must also be explicitly set in the container (`/var/log/mysql-mcp/mcp-audit.jsonl`) so it knows where to find the MCP server's live JSONL file. 
+When running multiple agents or distributed deployments, it is recommended to use the dedicated `mysql-mcp-exporter` container to aggregate telemetry and prevent port conflicts. Note: The metrics server and exporter share a single process. This consolidated architecture avoids port contention by multiplexing both services over a single port (9090). The container reads the live `mcp-audit.jsonl` written by the MCP server, and must be configured to output its own audit events to a separate file (e.g., `--audit-log /var/log/mysql-mcp/exporter-audit.jsonl`). The `AUDIT_LOG_PATH` environment variable must also be explicitly set in the container (`/var/log/mysql-mcp/mcp-audit.jsonl`) so it knows where to find the MCP server's live JSONL file.  
 
 Metrics exposed include:
 - `mysql_mcp_tool_calls_total`: Total number of MCP tool invocations (filterable by tool).
@@ -73,7 +73,7 @@ Metrics exposed include:
 
 To verify the exporter is running correctly, use the following healthcheck command:
 ```bash
-wget --spider -q http://127.0.0.1:3000/metrics
+wget --spider -q http://127.0.0.1:9090/metrics
 ```
 
 ---
@@ -135,7 +135,7 @@ For observability, the project's source repository integrates with Datadog. This
 ## Datadog Configuration Hardening
 
 To ensure a resilient and accurate Datadog deployment, apply the following configuration hardening measures:
-- **CLI Authentication**: Use `pup auth` to securely authenticate the Datadog CLI without exposing raw API keys.
+- **CLI Authentication**: Use standard API/APP keys or `datadog-ci` to securely authenticate Datadog without exposing raw keys in logs.
 - **WSL2 Resource Limits**: In WSL2 environments, enforce strict container limits (e.g., `mem_limit: 1536m`, `stop_grace_period: 30s`, `timeout: 10s` for healthchecks).
 - **Performance Metrics**: Set `DD_EXTRA_PERFORMANCE_METRICS: false` to avoid high ingestion overhead from deprecated system profiling metrics.
 - **OpenMetrics Integrations**: Enable OpenMetrics scraping for Prometheus endpoints to seamlessly ingest custom telemetry.

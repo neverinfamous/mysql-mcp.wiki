@@ -107,7 +107,7 @@ Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8082`
 
 ### 3. Create Realm and Client (CLI)
 
-Open a new terminal and navigate to the `keycloak-[version]/bin` directory. (Note: On Windows, use `.\kcadm.bat` instead of `./kcadm.sh`).
+Navigate to the `keycloak-[version]/bin` directory. (Note: On Windows, use `.\kcadm.bat` instead of `./kcadm.sh`).
 
 ```bash
 # Login to admin CLI
