@@ -19,7 +19,7 @@
 ## Architect Your Enterprise Deployment: Stdio vs. HTTP Transport
 
 > [!NOTE]
-> The http transport utilizes a streamable (stateful) HTTP architecture via `NodeStreamableHTTPServerTransport` by default. It exposes a unified POST endpoint at `/mcp` for JSON-RPC communication and an SSE stream for continuous updates. An optional strictly stateless mode (`--stateless`) is available for serverless scaling.
+> The http transport utilizes a streamable (stateful) HTTP architecture via `SSEServerTransport` by default. It exposes a unified POST endpoint at `/mcp` for JSON-RPC communication and an SSE stream for continuous updates. An optional strictly stateless mode (`--stateless`) is available for serverless scaling.
 
 **Use HTTP Transport to unlock enterprise-scale capabilities when:**
 - Deploying globally to remote or cloud environments
@@ -80,7 +80,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 ---
 ## Understand Transport Protocols
 
-The unified HTTP transport layer delivers a resilient, scalable foundation for enterprise network architectures. It utilizes a streamable (stateful) architecture (`NodeStreamableHTTPServerTransport`) by default for standard JSON-RPC requests and Server-Sent Events.
+The unified HTTP transport layer delivers a resilient, scalable foundation for enterprise network architectures. It utilizes a streamable (stateful) architecture (`SSEServerTransport`) by default for standard JSON-RPC requests and Server-Sent Events.
 
 ### Streamable HTTP (Recommended)
 

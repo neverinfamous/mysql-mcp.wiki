@@ -6,7 +6,7 @@
 **This guide delivers a robust blueprint for deploying and managing a production-grade integrated test ecosystem featuring InnoDB Cluster, MySQL Router, and ProxySQL. Securely validate AI agents in a pristine, isolated sandbox prior to production, ensuring unparalleled reliability and operational confidence for MySQL 8.x and later deployments. The stack is configured with Enterprise-grade Observability via Datadog integrations, running alongside Prometheus and Grafana, to provide metrics observability and APM. See [Observability](Observability) for more details. Proper container healthchecks and standard Datadog labels (`tags.datadoghq.com/service`, etc.) are explicitly required for all node deployments.**
 
 > [!TIP]
-> **Looking for end-user templates?** This page documents the heavy internal E2E testing infrastructure. If you just want a clean, user-friendly Docker template for your own projects, check out the [`examples/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples) directory in the main repository!
+> **Looking for end-user templates?** This page documents the heavy internal E2E testing infrastructure. To deploy an optimized, end-user Docker template for isolated projects, utilize the [`examples/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples) directory in the main repository.
 
 > [!NOTE]
 > **Benchmarks:** This test ecosystem includes comprehensive VM sandbox lifecycle benchmarks to validate sandbox pool performance, security validation, and context creation overhead.

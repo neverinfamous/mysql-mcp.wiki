@@ -21,7 +21,7 @@ The server provides intelligent, context-aware prompts meticulously designed for
 
 ## Prompt Workflows
 
-In Claude Desktop or Cursor, you can invoke prompts directly:
+Leverage AI orchestration by invoking prompts directly in Claude Desktop or Cursor:
 
 ```
 Use the mysql_schema_design prompt to design a users table

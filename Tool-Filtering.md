@@ -25,7 +25,7 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
         "--transport",
         "stdio",
         "--tool-filter",
-        "starter"
+        "codemode"
       ],
       "env": {
         "MYSQL_HOST": "localhost",
@@ -104,7 +104,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
         "--transport",
         "stdio",
         "--tool-filter",
-        "starter"
+        "codemode"
       ]
     }
   }
@@ -116,7 +116,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
 ## Context Window Optimization
 
 > [!NOTE]
-> Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group (e.g., `--tool-filter "starter,-codemode"`).
+> Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group (e.g., `--tool-filter "codemode,-mysql_read_query"`).
 >
 > **Code Mode Auto-Injection:** When using a whitelist (e.g., starting with a curated preset or standalone group), `codemode` is automatically injected into the resulting toolset to ensure advanced autonomous capabilities remain available by default. If you require a strict minimal footprint, you must explicitly use `-codemode` to exclude it.
 

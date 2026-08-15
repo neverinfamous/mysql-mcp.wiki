@@ -23,7 +23,7 @@ The server provides tools for MySQL Router management. Direct users to the nativ
 **Prominent Examples:**
 - `mysql_router_status`: Get Router process status and version. ⚠️
 - `mysql_router_routes`: List all configured routes. ⚠️
-- `mysql_router_pool_status`: Connection pool statistics. (Note: `poolName` defaults to "main". Ensure `connection_sharing=1` is configured on your route definitions as a prerequisite.)
+- `mysql_router_pool_status`: Connection pool statistics. (Note: `poolName` defaults to "main". Ensure `connection_sharing=1` is configured on your route definitions as a prerequisite. This ensures high availability and transparent failover during agent execution.)
 
 > [!NOTE]
 > ⚠️ = Requires InnoDB Cluster. The `mysql_router_pool_status` tool requires no cluster and operates independently only when using standalone file-based authentication.

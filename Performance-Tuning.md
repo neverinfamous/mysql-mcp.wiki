@@ -45,11 +45,11 @@ Exposing the full tool library simultaneously can unnecessarily increase token o
 
 The `--tool-filter` CLI flag allows you to selectively mount tools, so you only expose what your specific workload demands.
 
-Avoid mounting the entire toolset simultaneously to prevent performance penalties. Leverage specialized presets like `starter` or `dba-monitor` to streamline your agent's context and improve token efficiency.
+Avoid mounting the entire toolset simultaneously to prevent performance penalties. Leverage specialized presets like `codemode` or `dba-monitor` to streamline your agent's context and improve token efficiency.
 
 ```bash
 # Mount only the tools your agent needs
-npx -y @neverinfamous/mysql-mcp --allowed-io-roots "C:/temp,/tmp" --tool-filter "starter"
+npx -y @neverinfamous/mysql-mcp --allowed-io-roots "C:/temp,/tmp" --tool-filter "codemode"
 ```
 
 *See [Tool Filtering](Tool-Filtering) for the complete list of groups and shortcuts.*

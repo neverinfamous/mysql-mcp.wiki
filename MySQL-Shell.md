@@ -21,7 +21,7 @@ The server provides tools for MySQL Shell management. Direct users to the native
 - `mysqlsh_load_dump`: Load MySQL Shell dump.
 
 > [!TIP]
-> Use the `mysql_setup_shell` prompt to securely configure and test MySQL Shell integrations.
+> Use the `mysql_setup_shell` prompt to securely configure and test MySQL Shell integrations. Note: The `mysqlsh` binary must be explicitly available in your system `PATH` for the prompt and integration to function correctly.
 
 ---
 ## Enforce Tool Requirements

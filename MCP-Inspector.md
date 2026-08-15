@@ -62,14 +62,14 @@ See [HTTP Transport](HTTP-Transport) and [Configuration](Configuration) for more
 
 ## Test Custom Tool Configurations
 
-Test with specific tool subsets (e.g., starter or dba-monitor):
+Test with specific tool subsets (e.g., codemode or dba-monitor):
 ```bash
-# Example: Test with starter tools only
+# Example: Test with codemode tools only
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
   --allowed-io-roots "C:/temp,/tmp" \
   --mysql mysql://user:password@localhost:3306/database \
-  --tool-filter "starter"
+  --tool-filter "codemode"
 
 # Example: Test with DBA Monitoring tools
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
