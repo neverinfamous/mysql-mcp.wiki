@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Manage autonomous workflows by deploying targeted toolsets that reduce hallucination vectors and enforce capability boundaries.** [Read the full value proposition](Home).
+> **Orchestrate highly efficient autonomous workflows by deploying precision-targeted toolsets that minimize context window overhead, reduce hallucination vectors, and strictly enforce capability boundaries.** [Read the full value proposition](Home).
 
 ---
 
@@ -122,7 +122,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
 
 1. **Whitelist Mode (Recommended):** Precision control for optimal context window efficiency. Enforce strict capability boundaries by starting with a curated preset or standalone `group`.
    - `group` → Specify a group without a preset. Only tools in that group are enabled.
-   - `starter` → Enables core, transactions, json, text, and codemode tools.
+   - `starter` → Enables core, transactions, json, and text tools (codemode is auto-injected).
    - `core,+text` → Enables core AND text tools.
 
 2. **Legacy/Exclusion Mode:** Start with `-group`.

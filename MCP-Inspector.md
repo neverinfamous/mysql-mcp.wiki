@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Accelerate AI prototyping and validate operational safety. The MCP Inspector provides an isolated environment to visually audit tool boundaries, debug complex workflows, and verify agent performance prior to production rollout.** [Read the full value proposition](Home).
+> **Streamline AI prototyping and validate operational boundaries. The MCP Inspector provides an isolated environment to visually audit tool boundaries, debug complex workflows, and verify agent performance prior to production rollout.** [Read the full value proposition](Home).
 
 ---
 ## Validate Agent Workflows
@@ -20,7 +20,7 @@ Open **http://localhost:5173** in your browser.
 
 ### Differentiate Transports
 
-Accelerate your diagnostic workflow. The MCP Inspector works seamlessly out-of-the-box with the default `stdio` transport, providing immediate visibility into your agent's operations.
+Simplify diagnostic workflows. The MCP Inspector works seamlessly out-of-the-box with the default `stdio` transport, providing immediate visibility into your agent's operations.
 
 If you choose to test with the HTTP transport (`--transport http`), note that the Inspector requires Server-Sent Events (SSE). SSE is natively supported by the standard Streamable HTTP transport, making it fully compatible.
 
@@ -34,7 +34,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --stateless --server-host 0.0.0
 curl -X POST http://localhost:3000/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
-  -d '{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "<protocol-version>", "capabilities": {}, "clientInfo": {"name": "test", "version": "<client-version>"}}}'
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"<client-version>"}}}'
 ```
 
 > [!WARNING]
@@ -62,7 +62,7 @@ See [HTTP Transport](HTTP-Transport) and [Configuration](Configuration) for more
 
 ## Test Custom Tool Configurations
 
-Test with specific tool subsets (e.g., codemode or dba-monitor):
+Test with specific tool subsets (e.g., codemode or monitoring):
 ```bash
 # Example: Test with codemode tools only
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
@@ -76,7 +76,7 @@ npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
   --allowed-io-roots "/data" \
   --mysql mysql://user:password@localhost:3306/database \
-  --tool-filter "dba-monitor"
+  --tool-filter "monitoring"
 ```
 
 ---

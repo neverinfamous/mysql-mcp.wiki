@@ -91,6 +91,7 @@ The modern protocol utilizes SSE (stateful streaming) by default:
 |----------|----------|--------------------------------------------------|
 | `POST`   | `/mcp`   | JSON-RPC requests (initialize, tools/list, etc.) |
 | `GET`    | `/sse`   | Server-Sent Events (SSE) connection stream       |
+| `POST`   | `/messages` | JSON-RPC requests for active SSE sessions        |
 | `GET`    | `/metrics` | Prometheus metrics export (when enabled)       |
 | `GET`    | `/health`| Health check bypass endpoint                     |
 

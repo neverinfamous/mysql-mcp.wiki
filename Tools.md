@@ -8,7 +8,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Execute secure, context-aware data operations. These tools minimize token overhead to enable agents to accomplish database tasks more efficiently.** [Read the full value proposition](Home).
+> **Drive autonomous workflows with secure, context-aware data operations. These curated tools are designed to minimize token overhead, empowering AI agents to accomplish database tasks with greater speed and reliability.** [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads. They use optional `summary`, `limit`, and `compact` parameters where applicable.
@@ -56,6 +56,7 @@ Leverage context-aware presets to instantly deploy specialized toolchains tailor
 
 
 
+---
 ## JSON Operations
 
 > **CLI Group: `--tool-filter json`**

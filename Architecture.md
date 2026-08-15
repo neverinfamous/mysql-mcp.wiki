@@ -1,7 +1,7 @@
 # Scalable Architecture & Resilience
 
 > **Value Proposition**
-> **Designed for high-performance database operations, this architecture provides reliable execution for AI workflows through integrated telemetry, distributed rate limiting, and strict security boundaries.** [Read the full value proposition](Home).
+> **Architected for high-performance enterprise database operations, this framework ensures reliable, secure execution for AI workflows through deep observability telemetry, distributed rate limiting, and strictly enforced execution boundaries.** [Read the full value proposition](Home).
 
 ## 🏢 Core System Capabilities
 - **Database Operations:** Accelerate database operations with reliable, context-aware execution of CRUD tasks and advanced health monitoring. Built on robust connection pooling, it ensures strict reliability while actively optimizing AI token consumption.
@@ -11,7 +11,7 @@
 ## 📈 Scale Infrastructure for High-Demand AI Environments
 - **Code Mode (`mysql_execute_code`):** Securely execute complex data manipulations within a native V8 isolate directly on the MCP server. This minimizes network round trips, reducing latency and operational costs. It features configurable payload thresholds and Redis-backed rate limiting with in-memory fallbacks.
 - **Supported Transports & Auto-Scaling:** Switch smoothly between standard `stdio` and `http` transports per the MCP spec. The `http` transport utilizes a streamable architecture supporting `/mcp`, `/sse`, and `/messages`. It also supports an optional strict stateless mode via `--stateless` that disables streaming to natively support auto-scaling cloud environments, exposing a unified POST endpoint at `/mcp` for JSON-RPC communication.
-- **Observability Architecture:** The system employs a dual-path observability architecture. The MCP server writes a continuous audit stream to `mcp-audit.jsonl` (write-path). An independent sidecar container (`mysql-mcp-exporter`) tails this log via the `AUDIT_LOG_PATH` configuration (read-path). This decoupled design ensures high performance. The primary MCP server runs on port `3000`, while the dedicated metrics exporter exposes native Prometheus `/metrics` on port `3001`.
+- **Observability Architecture:** The system employs a dual-path observability architecture. The MCP server writes a continuous audit stream to `mcp-audit.jsonl` (write-path). An independent sidecar container (`mysql-mcp-exporter`) tails this log via the `AUDIT_LOG_PATH` configuration (read-path). This decoupled design ensures high performance. The primary MCP server runs on port `3000` (for HTTP transport) or uses standard I/O. The dedicated metrics exporter natively exposes Prometheus `/metrics` on the same port `3000` (when using HTTP) or on a standalone port `3000` (when using stdio).
 - **Authentication:** Secure deployments with Simple Bearer Tokens, or utilize OAuth 2.1 authentication integrated with standard Identity Providers.
 
 ## 🛡️ Engineered for Resilience

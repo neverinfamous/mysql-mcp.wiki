@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Supercharge AI agents with parallel imports and full instance dumps. Establish robust administrative boundaries and securely orchestrate complex database scripts with native MySQL Shell integration.** [Read the full value proposition](Home).
+> **Enhance AI agents with parallel imports and full instance dumps. Establish robust administrative boundaries and securely orchestrate complex database scripts with native MySQL Shell integration.** [Read the full value proposition](Home).
 
 ---
 ## Prerequisites
@@ -13,7 +13,7 @@
 ---
 ## Shell Management Capabilities
 
-Empower your AI agents to seamlessly orchestrate database migrations, execute parallel imports, and manage instance dumps. The server provides robust tools for MySQL Shell management. Leverage the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context. MySQL Shell tools are conditionally loaded only when the `mysqlsh` binary is locally accessible. (Note: MySQL Router tools operate via its REST API and do not require a local binary).
+Enable AI agents to seamlessly orchestrate database migrations, execute parallel imports, and manage instance dumps. The server provides robust tools for MySQL Shell management. Leverage the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context. MySQL Shell tools are conditionally loaded only when the `mysqlsh` binary is locally accessible. (Note: MySQL Router tools operate via its REST API and do not require a local binary).
 
 **Prominent Examples:**
 - `mysqlsh_version`: Get MySQL Shell version and installation status.
@@ -64,7 +64,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `MYSQLSH_PATH` | `-` | Path to MySQL Shell binary |
+| `MYSQLSH_PATH` | `mysqlsh` | Path to MySQL Shell binary |
 | `MYSQLSH_HOST` | `localhost` | Default MySQL Shell host |
 | `MYSQLSH_XPORT` | `33060` | X Protocol port for MySQL Shell |
 | `MYSQLSH_DOCKER_CONTAINER` | `-` | Docker container name if running shell in container |

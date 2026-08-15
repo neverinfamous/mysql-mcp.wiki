@@ -1,10 +1,10 @@
 # MySQL MCP Documentation
 
-> **Empowering autonomous AI agents with high-performance database orchestration.**
+> **Empowering autonomous AI agents with high-performance, precision-engineered database orchestration.**
 
 ## Value Proposition
 
-**A robust, production-ready MySQL MCP server for AI agents. Features sandboxed Code Mode execution, precise schema boundaries, and native OAuth authentication to support reliable and secure database operations.**
+**An enterprise-grade, production-ready MySQL MCP server designed for AI agents. Features highly optimized sandboxed Code Mode execution, strict schema enforcement, and native OAuth authentication to guarantee reliable and secure database operations.**
 
 **[🏠 Home](Home)**
 

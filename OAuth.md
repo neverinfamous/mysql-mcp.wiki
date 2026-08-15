@@ -13,11 +13,7 @@
 Secure your deployments and enforce access boundaries. Enable enterprise OAuth 2.1 via standard CLI arguments:
 
 ```bash
-npx -y @neverinfamous/mysql-mcp --mysql mysql://user:password@localhost:3306/database \
-          --transport http \
-          --port 3000 \
-          --server-host 0.0.0.0 \
-          --allowed-io-roots "/data" \
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database \
           --oauth-enabled \
           --oauth-issuer http://localhost:8082/realms/mysql-mcp \
           --oauth-audience mysql-mcp-client

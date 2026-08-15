@@ -1,7 +1,7 @@
 # Installation
 
 > **Value Proposition**
-> **Accelerate your path to production and scale with confidence. Deploy securely across diverse environments with flexible installation options, distributed rate limiting, and clear operational boundaries.** [Read the full value proposition](Home).
+> **Accelerate deployment and manage AI infrastructure reliably. Deploy securely across diverse environments with flexible installation options, distributed rate limiting, and clear operational boundaries.** [Read the full value proposition](Home).
 
 ---
 
@@ -16,7 +16,7 @@ Streamline your path to production with flexible, reliable deployment options en
 
 ## 🏗️ Flexible Deployment Strategies
 
-Accelerate integration with our highly adaptable, enterprise-ready deployment architectures.
+Support integration with adaptable, enterprise-ready deployment architectures.
 
 > **Note:** Connection configuration is supported both via the CLI flag (`--mysql`) and Environment Variables.
 

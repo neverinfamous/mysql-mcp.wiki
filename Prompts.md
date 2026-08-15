@@ -2,13 +2,13 @@
 
 
 > **Value Proposition**
-> **Streamline workflows with context-aware automation prompts. Minimize boilerplate, maximize token efficiency, and enable your AI agents to execute flawless orchestration of complex database operations with enhanced autonomous intelligence.** [Read the full value proposition](Home).
+> **Streamline workflows with context-aware automation prompts. Minimize boilerplate, maximize token efficiency, and enable your AI agents to execute reliable orchestration of complex database operations with improved autonomy.** [Read the full value proposition](Home).
 
 ---
 
 ## Workflows
 
-The server provides intelligent, context-aware prompts meticulously designed for maximum context window efficiency. These prompts instantly initialize complex tasks and streamline autonomous workflows, eliminating boilerplate code while preserving your critical token budget. Query the server via the MCP protocol for the current list of prompts. Note that the `mysql_tool_index` prompt merely dumps the complete structured markdown listing of available tools.
+The server provides intelligent, context-aware prompts meticulously designed for maximum context window efficiency. These prompts quickly initialize tasks and streamline autonomous workflows, eliminating boilerplate code while preserving your critical token budget. Query the server via the MCP protocol for the current list of prompts. Note that the `mysql_tool_index` prompt merely dumps the complete structured markdown listing of available tools.
 
 ### Explore Prominent Categories
 

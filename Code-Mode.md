@@ -1,12 +1,12 @@
 # Code Mode: Advanced Multi-Step Autonomous Execution
 
 > **Value Proposition**
-> **Orchestrate complex, multi-step database operations safely within a unified, high-performance execution context. Dramatically reduce network latency and maximize LLM token efficiency to accelerate autonomous AI workflows.** [Read the full value proposition](Home).
+> **Orchestrate multi-step database operations securely within a unified, high-performance V8 execution context. Minimize network latency and maximize LLM token efficiency to significantly accelerate autonomous AI workflows.** [Read the full value proposition](Home).
 
 ---
 ## Comprehensive API Access
 
-Execute complex database operations safely within an isolated V8 sandbox. It minimizes network latency and repeated context roundtrips by batching multiple queries into a single execution.
+Execute sophisticated database operations securely within an isolated V8 sandbox. Code Mode minimizes network latency and eliminates redundant context roundtrips by consolidating multiple queries into a single, high-performance execution.
 ---
 
 ## ⚡ Minimize Network Latency
@@ -26,7 +26,7 @@ return {
 
 ## API Reference
 
-The `mysql` object exposes all other tool groups via the API. Use `mysql.help()` in Code Mode. This lists all available tools and categories:
+The `mysql` object natively exposes all available tool capabilities through a cohesive, unified API. Developers and agents can invoke `mysql.help()` within Code Mode to dynamically discover capabilities:
 
 | Group | Methods | Example |
 |-------|---------|---------|
