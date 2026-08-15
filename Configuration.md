@@ -148,7 +148,8 @@ docker run -p 3000:3000 \
 | `--stateless`             | -                       | `false` | Enable stateless HTTP mode for serverless and auto-scaling cloud deployments. *Note: CLI-only flag, no direct env var equivalent.* |
 | `--trust-proxy`           | `TRUST_PROXY`           | `false` | Trust X-Forwarded-For for client IP                 |
 | `--enable-hsts`           | `MCP_ENABLE_HSTS`       | `false` | Enable HTTP Strict Transport Security               |
-| `--metrics-export`        | `MCP_METRICS_EXPORT`    | `disabled` | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus'). *(Starts a standalone server in stdio mode)* |
+| `--metrics-export`        | `MCP_METRICS_EXPORT`    | `disabled` | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus'). *(Starts a standalone server on port 3000 in stdio mode)* |
+| `[ENV Only]`              | `MCP_MAX_BODY_SIZE`     | `1048576` | Max HTTP body size in bytes (default 1MB)           |
 | `--log-level`             | `LOG_LEVEL`             | `info`  | Log level: debug, info, warn, error                 |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | `-`       | Explicitly authorize filesystem boundaries *(Required when using HTTP transport; emits warning for stdio)* |
 | `--audit-log`             | `AUDIT_LOG`             | `-`       | Path to the audit log file                          |
@@ -239,7 +240,8 @@ For security, use environment variables instead of connection strings:
 | `REDIS_URL`          | `-`           | Redis URL for distributed rate limiting                        |
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
 | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |
-| `MCP_METRICS_EXPORT` | `disabled`     | Enable Prometheus format metrics endpoint `/metrics` (requires a string provider, e.g., 'prometheus'). *(Starts a standalone server in stdio mode)* |
+| `MCP_MAX_BODY_SIZE`  | `1048576`   | Max HTTP request body size in bytes (default 1MB)              |
+| `MCP_METRICS_EXPORT` | `disabled`     | Enable Prometheus format metrics endpoint `/metrics` (requires a string provider, e.g., 'prometheus'). *(Starts a standalone server on port 3000 in stdio mode)* |
 | `MYSQL_ROUTER_URL`   | `https://localhost:8443` | URL for MySQL Router REST API                                  |
 | `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | MySQL Router REST API path structure (e.g., `/api/20190715`), not a software version |
 | `MYSQL_ROUTER_USER`  | `-`           | Username for MySQL Router REST API                             |
@@ -387,7 +389,7 @@ docker inspect mysql-container | grep IPAddress
 
 ## 📊 Configure Observability & Telemetry
 
-Enable native Prometheus format metrics export via the `/metrics` endpoint. When using the `http` transport, the `/metrics` endpoint is natively exposed on the same server, whereas running under `stdio` spawns a separate standalone metrics server. Use the `--metrics-export` CLI flag or the `MCP_METRICS_EXPORT=prometheus` environment variable.
+Enable native Prometheus format metrics export via the `/metrics` endpoint. When using the `http` transport, the `/metrics` endpoint is natively exposed on the same server, whereas running under `stdio` spawns a separate standalone metrics server on port 3000. Use the `--metrics-export` CLI flag or the `MCP_METRICS_EXPORT=prometheus` environment variable.
 
 ```json
 {

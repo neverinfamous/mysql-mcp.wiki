@@ -114,7 +114,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
 > [!NOTE]
 > Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group (e.g., `--tool-filter "starter,-codemode"`).
 
-1. **Whitelist Mode (Recommended):** Precision control for optimal context window efficiency. Enforce strict capability boundaries by starting with a curated preset or standalone `group`.
+1. **Whitelist Mode (Recommended):** Precision control for optimal context window efficiency. Enforce strict capability boundaries by starting with a curated preset or standalone `group`. When using a whitelist, `codemode` is automatically injected into the resulting toolset to ensure advanced autonomous capabilities remain available by default. Use `-codemode` to explicitly exclude it.
    - `group` → Specify a group without a preset. Only tools in that group are enabled.
    - `starter` → Enables core, transactions, json, text, and codemode tools.
    - `core,+text` → Enables core AND text tools.
@@ -155,7 +155,7 @@ This helps automated clients needing minimal capabilities. Note: The `mysql_tool
 ## 📦 Accelerate with Predefined Bundles
 
 > [!NOTE]
-> Note: `codemode` IS automatically injected in whitelist mode, use `-codemode` to exclude.
+> `codemode` is automatically injected into all curated bundles in whitelist mode. If you require a strict minimal footprint, you must explicitly use `-codemode` to exclude it.
 
 | Shortcut | Scope | Use Case | What's Included |
 |---|---|---|---|

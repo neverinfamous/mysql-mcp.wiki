@@ -14,7 +14,9 @@ Accelerate your path to production with flexible, reliable deployment options en
 - **Redis (Optional)** - Required for distributed rate limiting.
 - **pnpm** - Package manager
 
-## Flexible Deployment Architectures
+## 🏗️ Architect Flexible Deployment Strategies
+
+Accelerate integration with our highly adaptable, enterprise-ready deployment architectures.
 
 > **Note:** Connection configuration is supported both via the CLI flag (`--mysql`) and Environment Variables.
 
@@ -60,7 +62,7 @@ docker run -i --rm \
 
 ### 🐋 Install via Docker Compose
 
-Navigate to an example directory and run `docker compose up -d` to spin up a `mysql-mcp` stack. The repository root does not contain a docker compose file. For the Datadog test ecosystem and pre-loaded Grafana dashboards, deploy from the `examples/basic-mysql-datadog` or `examples/full-observability-ecosystem` directory.
+Navigate to the test server infrastructure directory and run `docker compose up -d` to spin up a `mysql-mcp` stack. The repository root does not contain a docker compose file. For the Datadog test ecosystem and pre-loaded Grafana dashboards, deploy from the `test-server/infrastructure` directory.
 
 > [!NOTE]
 > The Docker image, GitHub repo, and NPM package all use the `neverinfamous` namespace.
@@ -81,10 +83,10 @@ echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":
 echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"<client-version>"}}}' | node dist/cli.js --transport stdio --allowed-io-roots "C:/temp,/tmp" --mysql mysql://user:password@localhost:3306/database
 ```
 
-**HTTP Transport (MCP v2 Stateless via `POST /mcp`):**
+**HTTP Transport (Standard MCP Stateless Architecture via `POST /mcp`):**
 First, start the server:
 ```bash
-npx -y @neverinfamous/mysql-mcp --transport http --port 3000 --allowed-io-roots "C:/temp,/tmp" --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "C:/temp,/tmp" --mysql mysql://user:password@localhost:3306/database
 ```
 Then, initialize the session:
 ```bash

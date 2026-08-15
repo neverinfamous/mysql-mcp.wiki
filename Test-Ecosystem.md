@@ -15,7 +15,7 @@
 
 ## 1. 🚀 Quick Start: Accelerate E2E Validation via Idempotent Deployments
 
-Ensure validation safety and accelerate your testing lifecycle with our fully automated teardown and deployment process. The scripts bootstrap Group Replication idempotently, allowing you to safely simulate production-grade environments and validate AI workflows in minutes.
+Master validation safety and accelerate your testing lifecycle with our fully automated teardown and deployment process. The scripts bootstrap Group Replication idempotently, allowing you to securely simulate production-grade environments and orchestrate AI workflows in minutes.
 
 ```bash
 cd test-server/infrastructure
@@ -51,7 +51,7 @@ This test ecosystem includes the core database architecture alongside a comprehe
 │         ▼            ▼                                                       │
 │ ┌───────────────────┐┌─────────────────────────┐    ┌──────────────┐  ┌──────────────┐ │
 │ │mysql-async-replica││       MySQL Router      │    │   ProxySQL   │  │ redis-server │ │
-│ │     Cls: 3310     ││ RW: 6446 RO: 6447, 6448 │    │ Admin: 6032  │  │  Port: 6379  │ │
+│ │     Cls: 3310     ││ RW:6446/6449 RO:6447/48 │    │ Admin: 6032  │  │  Port: 6379  │ │
 │ │     X: 33064      ││     REST API: 8443      │    │ Data:  6033  │  │              │ │
 │ └───────────────────┘└─────────────────────────┴────┴──────────────┘  └──────────────┘ │
 │                                                                              │
@@ -120,7 +120,7 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 | REST API URL | `https://localhost:8443` |
 | REST API User | `rest_api` |
 | REST API Password | `router_api` |
-| RW Routing Port | `6446` (→ PRIMARY) |
+| RW Routing Port | `6446` (Classic), `6449` (X-Protocol) (→ PRIMARY) |
 | RO Routing Port | `6447` (Classic), `6448` (X-Protocol) (→ SECONDARY) |
 
 ### 📊 Observability & Tools
@@ -128,7 +128,7 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 |---|---|
 | Datadog & OpenTelemetry | Ports: 8125/udp, 4318 (OTLP).<br><ul><li>**JSON Dashboards:** Use `pup auth` to sync AI Efficiency, Token & Tool Metrics, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry.</li><li>**Semantic Conventions:** Adhere to `gen_ai.*` semantic conventions and ensure `traceparent` propagation.</li><li>**OTLP Receiver:** Configure OTLP exporters with batch processors.</li><li>**OpenMetrics Scraping:** Ensure Prometheus endpoint scraping is enabled.</li><li>**WSL2 Resource Limits:** Set `mem_limit: 1536m` to avoid instability.</li><li>**inotify Tailing:** Configure log tailing targeting `AUDIT_LOG_PATH`.</li><li>**Avoid Duplicate Integrations:** Prevent duplicate Docker autodiscovery.</li></ul> |
 | Prometheus | `http://localhost:9090` |
-| mysql-mcp-exporter | `http://localhost:3000` (Healthcheck: `wget --spider -q http://127.0.0.1:3000/metrics`) |
+| mysql-mcp-exporter | `http://localhost:3000` (Standalone metrics server. Healthcheck: `wget --spider -q http://127.0.0.1:3000/metrics`) |
 | Loki | `http://localhost:3100` |
 | Grafana Alloy | `http://localhost:12345` (internal HTTP status). Ensure strict routing rules (e.g., `mcp-audit.jsonl` strictly to Loki). |
 | Grafana | `http://localhost:3001` (admin/admin) |

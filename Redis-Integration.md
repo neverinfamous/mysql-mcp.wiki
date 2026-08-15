@@ -6,9 +6,9 @@
 
 ---
 
-## Architectural Overview
+## Master Architectural Overview
 
-Redis serves a single, focused purpose in the `mysql-mcp` architecture: **distributed fixed-window rate limiting for [Code Mode](Code-Mode)** (`mysql_execute_code`) and the **HTTP Transport layer**. It is an entirely optional dependency — the server operates identically without it, falling back to a local in-memory rate limiter.
+Master the Redis architecture to ensure robust system design. Redis serves a single, focused purpose in the `mysql-mcp` architecture: **distributed fixed-window rate limiting for [Code Mode](Code-Mode)** (`mysql_execute_code`) and the **HTTP Transport layer**. It is an entirely optional dependency — the server operates identically without it, falling back to a local in-memory rate limiter.
 
 | Aspect | Detail |
 |---|---|
@@ -56,7 +56,7 @@ If the Redis client throws an error during a rate limit check (network timeout, 
 1. **Logs the failure** as a structured warning
 2. **Falls through** to the in-memory `Map`-based rate limiter
 3. **Continues enforcing limits** locally without interruption
-4. **Emits a `redis_fallback_to_memory` metric** for monitoring
+4. **Emits a `mysql_mcp_redis_fallback_to_memory_total` metric** for monitoring
 
 Recovery is automatic — subsequent calls will attempt Redis again if the client reconnects.
 
@@ -114,7 +114,7 @@ Each client gets an independent counter. Under MCP streamable HTTP transport (`N
 |---|---|---|
 | `REDIS_URL` | *(none)* | Redis connection URL (e.g., `redis://localhost:6379`). If unset, rate limiting uses in-memory only. |
 | `CODEMODE_RATE_LIMIT_MAX` | `60` | Maximum Code Mode executions per client per window |
-| `MCP_RATE_LIMIT_MAX` | `100` | Maximum HTTP requests per client per window (HTTP Transport only) |
+| `MCP_RATE_LIMIT_MAX` | `100` | Maximum HTTP requests per IP address per window (HTTP Transport only) |
 
 > [!IMPORTANT]
 > The `stdio` transport is **not** subject to HTTP transport rate limits (`MCP_RATE_LIMIT_MAX`). However, Code Mode execution (`mysql_execute_code`) is always subject to `CODEMODE_RATE_LIMIT_MAX` regardless of transport — enforced globally via Redis or locally in-memory.

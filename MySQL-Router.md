@@ -5,7 +5,7 @@
 > **Maintain database reliability with advanced MySQL Router integrations. Gain real-time observability into InnoDB clusters, connection pools, and traffic routing to dynamically optimize performance and ensure high availability.** [Read the full value proposition](Home).
 
 ---
-## High-Availability Prerequisites
+## Establish High-Availability Prerequisites
 
 - **A recent version of MySQL Router with REST API enabled.**
 - Router REST API credentials (username/password)
@@ -16,13 +16,13 @@
 > Router REST API typically authenticates against the InnoDB Cluster. Authentication fails with 401 errors if the cluster is down.
 
 ---
-## Router Management Capabilities
+## Master Router Management Capabilities
 
 The server provides tools for MySQL Router management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of capabilities.
 
 **Prominent Examples:**
-- `mysql_router_status`: Get Router process status and version.
-- `mysql_router_routes`: List all configured routes.
+- `mysql_router_status`: Get Router process status and version. ⚠️
+- `mysql_router_routes`: List all configured routes. ⚠️
 - `mysql_router_pool_status`: Connection pool statistics. (Note: `poolName` defaults to "main". Ensure `connection_sharing=1` is configured on your route definitions as a prerequisite.)
 
 > [!NOTE]
@@ -34,7 +34,7 @@ The server provides tools for MySQL Router management. Direct users to the nativ
 **Note:** All Router tools operate safely under the `read` OAuth scope and benefit from strict Standard Schema validation to ensure payload safety.
 
 ---
-## Authentication Configuration
+## Enforce Authentication Configuration
 
 ### Authenticate via InnoDB Cluster (Recommended)
 
@@ -96,7 +96,7 @@ mysqlrouter_passwd set /path/to/mysqlrouter.pwd router_admin
 Secure MySQL Router operations using OAuth validation. See the [Authorization & Identity Management](OAuth) page for setup instructions.
 
 ---
-## Environment Configuration
+## Enforce Environment Configuration
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -110,7 +110,7 @@ Secure MySQL Router operations using OAuth validation. See the [Authorization & 
 > Never commit Router credentials to version control. Use environment variables or secure secrets management.
 
 ---
-## Server Integration
+## Orchestrate Server Integration
 ```json
 {
   "mcpServers": {
@@ -143,7 +143,7 @@ Secure MySQL Router operations using OAuth validation. See the [Authorization & 
 > If plaintext credentials (like `MYSQL_ROUTER_PASSWORD`) are kept in the `mcp.json` config file, that file MUST be strictly excluded from version control.
 
 ---
-## Workload Isolation
+## Enforce Workload Isolation
 
 For environments requiring workload isolation:
 ```json
@@ -173,7 +173,7 @@ This exposes only the Router management tools.
 > OAuth requires the `http` transport. Desktop clients (such as Claude Desktop and Cursor) using `mcp.json` and `stdio` cannot natively use OAuth. See [Authorization & Identity Management](OAuth) for details.
 
 ---
-## Troubleshooting
+## Resolve Troubleshooting Scenarios
 
 ### Resolve "fetch failed" Error
 

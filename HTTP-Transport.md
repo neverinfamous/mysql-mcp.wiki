@@ -128,12 +128,12 @@ All HTTP responses include the following headers:
 | `Referrer-Policy`           | `no-referrer`                                |
 | `Strict-Transport-Security` | Opt-in via the `--enable-hsts` CLI flag or `MCP_ENABLE_HSTS` environment variable |
 
-### Configure Server Timeouts (Slowloris Protection)
+### 🛡️ Defend Against DoS Attacks with Enterprise Timeouts
 
 > [!WARNING]
 > **Load Balancer Trap:** Set your proxy's idle timeout lower than the server's `keepAliveTimeout` (65000 ms). Otherwise, the proxy might close active connections, which causes 502 Bad Gateway errors.
 
-The HTTP server applies three timeout layers to prevent slow-connection DoS attacks. These are internal hardcoded defaults rather than configurable environment variables:
+The HTTP server proactively applies three aggressive timeout layers to neutralize slow-connection DoS attacks (like Slowloris). These are robust, hardcoded internal defaults designed to protect your enterprise infrastructure:
 
 | Timeout            | Value      | Purpose                                         |
 |--------------------|------------|-------------------------------------------------|

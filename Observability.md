@@ -47,7 +47,7 @@ Supported levels:
 The server exports Prometheus metrics via the `/metrics` endpoint. 
 
 > [!IMPORTANT]
-> **Transport Requirement**: The `/metrics` endpoint is exposed via the MCP v2 streamable HTTP transport (`--transport http` / `NodeStreamableHTTPServerTransport`). In `stdio` mode, passing `--metrics-export prometheus` will automatically spin up a standalone background HTTP server on port 3000 to expose the metrics.
+> **Transport Behavior**: The `/metrics` endpoint is exposed via the MCP streamable HTTP transport (`--transport http` / `NodeStreamableHTTPServerTransport`). In `stdio` mode, passing `--metrics-export prometheus` will automatically spin up a standalone background HTTP server on port 3000 to expose the metrics.
 
 To enable the metrics endpoint, pass the `--metrics-export prometheus` flag or set `MCP_METRICS_EXPORT=prometheus`. 
 
@@ -77,16 +77,16 @@ The project's source repository includes pre-configured Grafana dashboards for b
 - **Location**: The JSON definitions for the dashboards are located in the `examples/full-observability-ecosystem/config/grafana/dashboards/` directory.
 - **Access**: Run the full ecosystem via `docker compose up -d` from the `examples/full-observability-ecosystem` directory. Grafana is then available at `http://localhost:3001` (login: `admin` / `admin`). The dashboards are pre-loaded.
 
-### Token & Tool Metrics
+## Token & Tool Metrics
 ![Grafana Core Dashboard](assets/grafana-dashboard.png)
 
-### AI Efficiency
+## AI Efficiency
 ![Grafana AI Efficiency Dashboard](assets/grafana-ai-dashboard.png)
 
-### MySQL-MCP Logs (Loki)
+## MySQL-MCP Logs (Loki)
 ![Grafana Logs Dashboard](assets/grafana-logs.png)
 
-### Grafana Alloy Routing
+## Grafana Alloy Routing
 
 When configuring Grafana Alloy to collect logs, enforce strict routing rules to ensure the audit trail is properly processed:
 - Route both the `mcp-audit.jsonl` and `agent-issues.jsonl` streams strictly to Loki.
@@ -122,7 +122,7 @@ For observability, the project's source repository integrates with Datadog. This
 > [!NOTE]
 > **WSL2 UDP Routing**: To route UDP telemetry across the Windows-WSL boundary, use `wsl -c "nc -u"` to bridge the UDP packets.
 
-### Datadog Configuration Hardening
+## Datadog Configuration Hardening
 
 To ensure a resilient and accurate Datadog deployment, apply the following configuration hardening measures:
 - **CLI Authentication**: Use `pup auth` to securely authenticate the Datadog CLI without exposing raw API keys.
@@ -131,19 +131,19 @@ To ensure a resilient and accurate Datadog deployment, apply the following confi
 - **Inotify Log Tailing**: Configure the agent to use `inotify` for efficient file tailing of the audit log.
 - **Duplicate Autodiscovery Warning**: Ensure that multiple Docker integration endpoints are not configured simultaneously to prevent duplicate autodiscovery metrics.
 
-### Token & Tool Metrics
+## Token & Tool Metrics
 ![Datadog Core Dashboard](assets/datadog-dashboard.png)
 
-### AI Efficiency
+## AI Efficiency
 ![Datadog AI Efficiency Dashboard](assets/datadog-ai-dashboard.png)
 
-### MySQL Cluster Telemetry
+## MySQL Cluster Telemetry
 ![Datadog MySQL Telemetry Dashboard](assets/datadog-mysql.png)
 
-### Redis Telemetry
+## Redis Telemetry
 ![Datadog Redis Telemetry Dashboard](assets/datadog-redis.png)
 
-### Infrastructure Templates
+## Infrastructure Templates
 
 We provide production-ready Docker Compose templates in the [`examples/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples) directory of the repository. These templates include full Datadog observability out-of-the-box:
 
@@ -153,7 +153,7 @@ We provide production-ready Docker Compose templates in the [`examples/`](https:
 
 See the README files in those directories for quick start instructions.
 
-### Stack Resilience
+## Stack Resilience
 
 All observability containers (including Prometheus, Grafana Alloy, Exporter, and Datadog) are configured with `restart: unless-stopped` to gracefully survive host laptop reboots and Docker daemon restarts without manual intervention.
 

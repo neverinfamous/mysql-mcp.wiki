@@ -10,9 +10,9 @@
 > [!TIP]
 > Set `--pool-size` based on concurrent AI tool calls. The pool size is fully configurable for your single-agent or multi-agent setup.
 
-## 2. ⚡ Schema Caching
+## 2. ⚡ Intelligent Schema Caching
 
-The server's intelligent schema metadata caching eliminates redundant introspection, significantly accelerating AI execution and enabling seamless, high-throughput concurrent operations.
+The server's **intelligent schema metadata caching** aggressively eliminates redundant introspection, significantly accelerating AI execution and enabling seamless, high-throughput concurrent operations.
 
 - **Default TTL:** Configurable via `METADATA_CACHE_TTL_MS` (defaults to `30000` ms).
 - **Footprint:** Moderate schema metadata consumes minimal memory (e.g., a few megabytes).

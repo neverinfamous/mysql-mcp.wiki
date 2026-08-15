@@ -7,7 +7,7 @@
 
 ## Enforce Validation Schemas
 
-Tool input validation enforces parameter checks at the boundary, ensuring data integrity. This helps workflows to operate with high reliability and predictable execution.
+Tool input validation strictly enforces parameter checks at the boundary before execution, ensuring data integrity. This proactive validation helps autonomous workflows to operate with high reliability and predictable execution.
 
 
 ## Secure the MCP Boundary
@@ -15,7 +15,7 @@ Tool input validation enforces parameter checks at the boundary, ensuring data i
 The server strictly enforces these schemas at the MCP boundary for secure integrations:
 
 1. **Strict Error Responses**: Failing tools return a structured `MySQLMcpError` object. This empowers autonomous workflows to recover gracefully from failures.
-2. **Deterministic Table Queries**: Table queries return a structured `TABLE_NOT_FOUND` error object with a descriptive message and error code for missing tables. This enables graceful fallback handling in AI workflows.
+2. **Deterministic Table Queries**: Table queries return a structured `MySQLMcpError` object with the `TABLE_NOT_FOUND` error code and a descriptive message for missing tables. This enables graceful fallback handling in AI workflows.
 3. **Safe Parsing & Interoperability**: Tools use industry-standard validation libraries explicitly promoting Standard Schema (`schema['~standard'].validate()`) for deterministic safe parsing and Zod safe parsing (`.safeParse()`). This maximizes agent stability and resilience by supporting graceful type coercion while preserving robust JSON Schema compatibility.
 4. **Static Parameter Schemas**: Statically declared schemas ensure zero-overhead validation at the MCP boundary.
 

@@ -19,7 +19,7 @@
 
 ## Accelerate with Curated Presets
 
-Tool filters can use convenient presets to unlock specific groups of tools. 
+Tool filters can use convenient, context-aware presets to instantly unlock specific groups of capabilities tailored for targeted execution. 
 
 | Shortcut | Scope | Use Case | What's Included |
 |---|---|---|---|

@@ -6,9 +6,9 @@
 
 ---
 
-## Automating Workflows
+## Orchestrating Workflows
 
-The server provides context-aware prompts designed for context window efficiency. These prompts initialize complex tasks and streamline autonomous workflows, minimizing boilerplate code and preserving token budgets. Query the server via the MCP protocol for the current list of prompts. Note that the `mysql_tool_index` prompt lists only available tools. It does not list resources or prompts.
+The server provides context-aware prompts designed for context window efficiency. These prompts initialize complex tasks and streamline autonomous workflows, minimizing boilerplate code and preserving token budgets. Query the server via the MCP protocol for the current list of prompts. Note that the `mysql_tool_index` prompt merely dumps the complete list of available tools; it does not accept a `query` parameter for search, nor does it list resources or prompts.
 
 ### Explore Prominent Categories
 
@@ -19,7 +19,7 @@ The server provides context-aware prompts designed for context window efficiency
 
 ---
 
-## Executing Prompt Workflows
+## Orchestrating Prompt Workflows
 
 In Claude Desktop or Cursor, you can invoke prompts directly:
 
@@ -73,14 +73,14 @@ Diagnostics using the MySQL sys schema:
 
 ### `mysql_tool_index`
 
-Dynamic discoverability prompt that searches for specific tools and enables quick index-based tool selection.
+Dynamic discoverability prompt that dumps the complete list of available tools to enable quick index-based tool selection (no `query` parameter accepted).
 
 **Parameter Summaries:**
 - `mysql_database_health_check`: Optional `focus` (e.g., 'performance', 'storage').
 - `mysql_backup_strategy`: Optional `rpo`, `rto`, and `data_size`.
 - `mysql_index_tuning`: Optional `table` to focus on a specific table.
 - `mysql_sys_schema_guide`: No parameters required.
-- `mysql_tool_index`: No parameters required.
+- `mysql_tool_index`: No parameters required (does not accept a `query` string).
 
 ### Configure Setup Prompts
 

@@ -5,13 +5,13 @@
 > **Enable AI agents to perform parallel imports and full instance dumps. Establish robust administrative boundaries and securely orchestrate complex database scripts.** [Read the full value proposition](Home).
 
 ---
-## Prerequisites
+## Establish Prerequisites
 
 - MySQL Shell binary accessible (in PATH or via environment variable)
 - **Version Compatibility**: MySQL Shell version should match your MySQL Server version.
 
 ---
-## Shell Management Capabilities
+## Master Shell Management Capabilities
 
 The server provides tools for MySQL Shell management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of available tools. Ecosystem tools (Router, Shell) are conditionally loaded only when their respective binaries and credentials are detected.
 
@@ -20,8 +20,11 @@ The server provides tools for MySQL Shell management. Direct users to the native
 - `mysqlsh_dump_instance`: Dump entire MySQL instance.
 - `mysqlsh_load_dump`: Load MySQL Shell dump.
 
+> [!TIP]
+> Use the `mysql_setup_shell` prompt to securely configure and test MySQL Shell integrations.
+
 ---
-## Tool Requirements
+## Enforce Tool Requirements
 
 | Tool | Requirements |
 |------|--------------|
@@ -33,7 +36,7 @@ The server provides tools for MySQL Shell management. Direct users to the native
 | `mysqlsh_*` | Operates under standard execution boundaries. When OAuth is enabled, the shell tools require the `admin` scope. |
 
 ---
-## Operational Baselines
+## Establish Operational Baselines
 
 Ensure execution of database migrations by verifying your environment against these operational baselines:
 
@@ -57,7 +60,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 ```
 
 ---
-## Environment Configuration
+## Enforce Environment Configuration
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -76,7 +79,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 > **MySQL Shell commands execute as subprocesses.** Ensure proper file permissions. Configure `--allowed-io-roots` to permit sandbox access.
 
 ---
-## Server Integration
+## Orchestrate Server Integration
 ```json
 {
   "mcpServers": {
@@ -88,7 +91,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
         "--transport",
         "stdio",
         "--mysql",
-        "mysql://user:password@localhost:3306/database",
+        "mysql://user:password@localhost:3307/database",
         "--allowed-io-roots",
         "C:/temp,/tmp"
       ],
@@ -105,7 +108,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 > Global install users can substitute `npx -y @neverinfamous/mysql-mcp` with `mysql-mcp`.
 
 ---
-## Workload Isolation
+## Enforce Workload Isolation
 
 For environments requiring workload isolation:
 ```json
@@ -119,7 +122,7 @@ For environments requiring workload isolation:
         "--transport",
         "stdio",
         "--mysql",
-        "mysql://user:password@localhost:3306/database",
+        "mysql://user:password@localhost:3307/database",
         "--allowed-io-roots",
         "C:/temp,/tmp",
         "--tool-filter",
@@ -138,7 +141,7 @@ This exposes only the MySQL Shell management tools.
 > OAuth requires the `http` transport. Desktop clients (such as Claude Desktop and Cursor) using `mcp.json` and `stdio` cannot natively use OAuth. See [Authorization & Identity Management](OAuth) for details.
 
 ---
-## Validation & Safeguards
+## Enforce Validation & Safeguards
 
 The MCP server automatically validates all tool parameters before execution using Zod for Standard Schema validation and safe parsing best practices. This ensures reliable operations and prevents invalid arguments from reaching MySQL Shell by gracefully rejecting hallucinated payloads.
 
