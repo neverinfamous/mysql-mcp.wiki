@@ -40,7 +40,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
     -e MYSQL_PASSWORD=password \
     -e MYSQL_DATABASE=database \
     -e ALLOWED_IO_ROOTS="/tmp,/data" \
-    neverinfamous/mysql-mcp:v1.x \
+    neverinfamous/mysql-mcp:latest \
     --transport stdio
   ```
 

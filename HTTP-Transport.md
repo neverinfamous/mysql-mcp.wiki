@@ -58,7 +58,7 @@ docker run -p 3000:3000 \
   -e REDIS_URL=redis://host.docker.internal:6379 \
   -e MCP_RATE_LIMIT_MAX=100 \
   -e CODEMODE_RATE_LIMIT_MAX=60 \
-  neverinfamous/mysql-mcp:v1.x \
+  neverinfamous/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3000 \
@@ -159,7 +159,7 @@ Enable `trustProxy` behind reverse proxies. This reads the client IP from `X-For
 
 ### Enforce Distributed Rate Limiting for Resiliency
 
-Default per-IP request throttling prevents abuse. The Transport Rate limiter uses a sliding window with deterministic cleanup. Redis distributes rate limiting across deployments via `REDIS_URL`. An in-memory fallback exists for all rate limits.
+Default per-IP request throttling prevents abuse. The Transport Rate limiter uses a fixed window algorithm implemented as an atomic Lua script. Redis distributes rate limiting across deployments via `REDIS_URL`. An in-memory fallback exists for all rate limits.
 - **`/health` bypass** — The server processes health checks before rate limiting. This ensures monitoring probes always succeed.
 - **`Retry-After` header** — Rate-limited responses include a `Retry-After` header. It indicates the seconds remaining until the window resets.
 - **Environment override** — Set `MCP_RATE_LIMIT_MAX` to customize the HTTP request limit. Set `CODEMODE_RATE_LIMIT_MAX` to customize the Code Mode execution limit.
@@ -286,7 +286,7 @@ docker run -d \
   -e MCP_RATE_LIMIT_MAX=100 \
   -e CODEMODE_RATE_LIMIT_MAX=60 \
   -v mcp-data:/data \
-  neverinfamous/mysql-mcp:v1.x \
+  neverinfamous/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3000 \
@@ -300,7 +300,7 @@ The following is a *minimal excerpt* for deploying the HTTP transport via `docke
 # Note: Always include a healthcheck when deploying HTTP transport
 services:
   mysql-mcp:
-    image: neverinfamous/mysql-mcp:v1.x
+    image: neverinfamous/mysql-mcp:latest
     ports:
       - "3000:3000"
     command:

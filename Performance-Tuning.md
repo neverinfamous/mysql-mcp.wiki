@@ -71,7 +71,7 @@ Code Mode (`mysql_execute_code`) accelerates agent operations, reducing token ov
 
 > *Rule of Thumb: Use Code Mode if a question requires more than two sequential queries.*
 
-## Diagnosing Performance Bottlenecks
+## AI-Driven Root Cause Analysis: Diagnosing Performance Bottlenecks
 
 Diagnose slow queries and optimize execution plans using our comprehensive diagnostic prompts rather than relying on standalone tools. These prompts guide the entire analysis process.
 

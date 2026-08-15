@@ -56,13 +56,13 @@ docker run -i --rm \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
   -e ALLOWED_IO_ROOTS="/tmp,/data" \
-  neverinfamous/mysql-mcp:v1.x \
+  neverinfamous/mysql-mcp:latest \
   --transport stdio
 ```
 
 ### 🐋 Install via Docker Compose
 
-Navigate to the test server infrastructure directory and run `docker compose up -d` to spin up a `mysql-mcp` stack. The repository root does not contain a docker compose file. For the Datadog test ecosystem and pre-loaded Grafana dashboards, deploy from the `test-server/infrastructure` directory.
+Achieve production-ready observability out-of-the-box. Navigate to the `examples/` directory and use the provided Docker Compose templates to deploy your AI database stack. The repository root does not contain a docker compose file.
 
 > [!NOTE]
 > The Docker image, GitHub repo, and NPM package all use the `neverinfamous` namespace.

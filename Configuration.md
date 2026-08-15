@@ -74,7 +74,7 @@ Empower your enterprise with a highly adaptable configuration framework. Seamles
         "MYSQL_DATABASE=database",
         "-e",
         "ALLOWED_IO_ROOTS=/tmp,/data",
-        "neverinfamous/mysql-mcp:v1.x",
+        "neverinfamous/mysql-mcp:latest",
         "--transport",
         "stdio"
       ]
@@ -103,7 +103,7 @@ docker run -p 3000:3000 \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
-  neverinfamous/mysql-mcp:v1.x \
+  neverinfamous/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3000 \
@@ -165,16 +165,17 @@ docker run -p 3000:3000 \
 | `[ENV Only]`              | `MYSQL_ROUTER_USER`     | `-`       | Username for MySQL Router REST API                  |
 | `[ENV Only]`              | `MYSQL_ROUTER_PASSWORD` | `-`       | Password for MySQL Router REST API                  |
 | `[ENV Only]`              | `MYSQL_ROUTER_INSECURE` | `false` | Allow insecure connections to MySQL Router          |
-| `[ENV Only]`              | `PROXYSQL_HOST`         | `localhost` | ProxySQL admin interface hostname                   |
+| `[ENV Only]`              | `PROXYSQL_HOST`         | `127.0.0.1` | ProxySQL admin interface hostname                   |
 | `[ENV Only]`              | `PROXYSQL_PORT`         | `6032`  | ProxySQL admin interface port                       |
 | `[ENV Only]`              | `PROXYSQL_USER`         | `admin` | ProxySQL admin username                             |
 | `[ENV Only]`              | `PROXYSQL_PASSWORD`     | `admin` | ProxySQL admin password                             |
 | `[ENV Only]`              | `MYSQLSH_PATH`          | `-`       | Path to mysqlsh executable                          |
-| `[ENV Only]`              | `MYSQLSH_PORT`          | `3307`  | Port used for MySQL Shell connections               |
+| `[ENV Only]`              | `MYSQLSH_PORT`          | `3306`  | Port used for MySQL Shell connections               |
 | `[ENV Only]`              | `MYSQLSH_HOST`          | `localhost` | Default MySQL Shell host                                       |
 | `[ENV Only]`              | `MYSQLSH_DOCKER_CONTAINER`| `-`       | Docker container name if running shell in container            |
 | `[ENV Only]`              | `MYSQLSH_WORK_DIR`      | `-`         | Working directory for dump/load operations                     |
 | `[ENV Only]`              | `MYSQLSH_TIMEOUT`       | `300000`  | Command timeout in milliseconds (5 min)                        |
+| `[ENV Only]`              | `MCP_REQUEST_TIMEOUT`   | `30000`   | Timeout for the MCP protocol request                           |
 | `[ENV Only]`              | `MYSQLSH_XPORT`         | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
 | `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | `false` | Enable OAuth 2.0 / OIDC authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `--oauth-issuer`          | `OAUTH_ISSUER`          | `-`       | OAuth issuer URL |
@@ -251,17 +252,18 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_ROUTER_USER`  | `-`           | Username for MySQL Router REST API                             |
 | `MYSQL_ROUTER_PASSWORD` | `-`        | Password for MySQL Router REST API                             |
 | `MYSQL_ROUTER_INSECURE` | `false`  | Allow insecure connections to MySQL Router                     |
-| `PROXYSQL_HOST`      | `localhost` | ProxySQL admin interface hostname                              |
+| `PROXYSQL_HOST`      | `127.0.0.1` | ProxySQL admin interface hostname                              |
 | `PROXYSQL_PORT`      | `6032`      | ProxySQL admin interface port                                  |
 | `PROXYSQL_USER`      | `admin`     | ProxySQL admin username                                        |
 | `PROXYSQL_PASSWORD`  | `admin`     | ProxySQL admin password                                        |
 | `MYSQLSH_PATH`       | `-`           | Path to mysqlsh executable                                     |
-| `MYSQLSH_PORT`       | `3307`      | Port used for MySQL Shell connections                          |
+| `MYSQLSH_PORT`       | `3306`      | Port used for MySQL Shell connections                          |
 | `MYSQLSH_XPORT`      | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
 | `MYSQLSH_HOST`       | `localhost` | Default MySQL Shell host                                       |
 | `MYSQLSH_DOCKER_CONTAINER`| `-`    | Docker container name if running shell in container            |
 | `MYSQLSH_WORK_DIR`   | `-`         | Working directory for dump/load operations                     |
 | `MYSQLSH_TIMEOUT`    | `300000`    | Command timeout in milliseconds (5 min)                        |
+| `MCP_REQUEST_TIMEOUT`| `30000`     | Timeout for the MCP protocol request                           |
 | `ALLOWED_IO_ROOTS`   | `-`            | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
 | `CODEMODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 
@@ -366,7 +368,9 @@ docker inspect mysql-container | grep IPAddress
 }
 ```
 
-### ☁️ Remote MySQL (Cloud/RDS)
+### ☁️ Seamless Cloud-Native Orchestration: Remote MySQL (Cloud/RDS)
+
+Securely connect autonomous workflows to managed cloud databases with ease.
 
 ```json
 {
@@ -465,12 +469,12 @@ For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
     "MYSQL_ROUTER_USER": "rest_api",
     "MYSQL_ROUTER_PASSWORD": "router_password",
     "MYSQL_ROUTER_INSECURE": "true",
-    "PROXYSQL_HOST": "localhost",
+    "PROXYSQL_HOST": "127.0.0.1",
     "PROXYSQL_PORT": "6032",
     "PROXYSQL_USER": "admin",
     "PROXYSQL_PASSWORD": "admin",
     "MYSQLSH_PATH": "/usr/local/bin/mysqlsh",
-    "MYSQLSH_PORT": "3307"
+    "MYSQLSH_PORT": "3306"
   }
 }
 ```

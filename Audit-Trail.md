@@ -16,12 +16,12 @@ Configure by passing the following flags during server initialization:
 - `--audit-reads`: Includes read-scope tool calls (like SELECTs) in the audit log (Env: `AUDIT_READS`).
 - `--audit-redact`: Automatically redacts sensitive parameters from the JSONL output (Env: `AUDIT_REDACT`).
 - `--audit-log-max-size`: Maximum size for the audit log file. Reaching this maximum triggers automatic log rotation (default: 10MB, Env: `AUDIT_LOG_MAX_SIZE`).
-- `--audit-backup-data`: Includes the original row data in pre-mutation snapshots (limited to 100 rows) (Env: `AUDIT_BACKUP_DATA`).
+- `--audit-backup-data`: Includes the original row data in pre-mutation snapshots (up to a configured row limit) (Env: `AUDIT_BACKUP_DATA`).
 - `--audit-backup-max-size`: Maximum table size in bytes for data capture (default: 50MB, Env: `AUDIT_BACKUP_MAX_SIZE`).
 
 See the [Configuration](Configuration) guide for all audit options, including size limits and the redaction toggle.
 
-### Exporter Split-Path Architecture (`mysql-mcp-exporter` / `neverinfamous/mysql-mcp`)
+### Zero-Contention Forensic Observability: Exporter Split-Path Architecture (`mysql-mcp-exporter` / `neverinfamous/mysql-mcp`)
 
 When running the Prometheus metrics exporter in Docker (using the local `mysql-mcp-exporter` build or the remote `neverinfamous/mysql-mcp` image), the system enforces strict read/write separation to avoid lock contention. 
 
