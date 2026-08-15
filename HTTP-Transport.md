@@ -12,7 +12,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Scale your deployments securely with the HTTP transport. Designed for cloud environments, it features OAuth 2.0 / OIDC security, robust connection pooling, and supports concurrent agent access for intensive workloads.** [Read the full value proposition](Home).
+> **Scale your deployments securely with the HTTP transport. Designed for cloud environments, it features OAuth 2.1 security, robust connection pooling, and supports concurrent agent access for intensive workloads.** [Read the full value proposition](Home).
 
 
 ---
@@ -24,7 +24,7 @@
 **Use HTTP Transport to unlock enterprise-scale capabilities when:**
 - Deploying globally to remote or cloud environments
 - Facilitating concurrent multi-agent access to a centralized server instance
-- Enforcing strict enterprise security via native OAuth 2.0 / OIDC
+- Enforcing strict enterprise security via native OAuth 2.1
 - Running the server as a standalone network service
 - Serverless/stateless deployments (`--stateless`)
 - Horizontally scalable, stateless execution
@@ -208,7 +208,7 @@ MYSQL_DATABASE=production
 | `--enable-hsts` | `MCP_ENABLE_HSTS` | `false` | Enable HTTP Strict Transport Security |
 | `--metrics-export` | `MCP_METRICS_EXPORT` | `disabled` | Enable Prometheus metrics endpoint `/metrics` (requires a string provider, e.g., `prometheus`) |
 | `--allowed-io-roots` | `ALLOWED_IO_ROOTS` | `-` | Explicitly authorize filesystem boundaries (Required for HTTP Transport) |
-| `--oauth-enabled`, `-o` | `OAUTH_ENABLED` | `false` | Enable OAuth 2.0 / OIDC authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
+| `--oauth-enabled`, `-o` | `OAUTH_ENABLED` | `false` | Enabling OAuth 2.1 authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `--oauth-issuer` | `OAUTH_ISSUER` | `-` | OAuth issuer URL |
 | `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth audience |
 | `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | `-` | JWKS URI (auto-discovered) |
@@ -234,9 +234,9 @@ MYSQL_DATABASE=production
 > [!NOTE]
 > The `--stateless` configuration lacks an environment variable equivalent. Standard `MYSQL_*` environment variables are natively parsed. Note that the `--mysql` CLI flag only overrides connection-specific variables (Host, Port, User, Password, DB), not all `MYSQL_*` variables.
 ---
-## Secure Deployments with OAuth 2.0
+## Secure Deployments with OAuth 2.1
 
-HTTP Transport supports OAuth 2.0 / OIDC authentication for enterprise deployments:
+HTTP Transport supports OAuth 2.1 authentication for enterprise deployments:
 ```bash
 npx -y @neverinfamous/mysql-mcp \
   --transport http \
@@ -429,7 +429,7 @@ Engineered for high-throughput operations, the server delivers microsecond-level
 
 ## Explore Related Topics
 - [Configuration](Configuration) - General configuration options
-- [OAuth](OAuth) - OAuth 2.0 / OIDC authentication setup
+- [OAuth](OAuth) - OAuth 2.1 authentication setup
 - [MCP Inspector](MCP-Inspector) - Testing with MCP Inspector
 - [MCP Protocol Specification](https://modelcontextprotocol.io/docs/specification) - Official MCP docs
 

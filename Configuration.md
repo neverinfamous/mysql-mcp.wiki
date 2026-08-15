@@ -114,7 +114,7 @@ docker run -p 3000:3000 \
 
 - Deploying to cloud platforms (AWS, GCP, Azure)
 - Multiple AI clients connecting to one database
-- Enabling OAuth 2.0 / OIDC authentication
+- Enabling OAuth 2.1 authentication
 - Running as a standalone network service
 - Serverless/stateless deployments (--stateless)
 - Exposing Prometheus metrics (/metrics) for telemetry
@@ -132,7 +132,7 @@ docker run -p 3000:3000 \
 | `--config`, `-c`          | -                       | `-`       | Configuration file path (.yaml or .json)            |
 | `--dump-config`           | -                       | `-`       | Dump current configuration to stdout and exit       |
 | `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio or http (stateless transport using NodeStreamableHTTPServerTransport at /mcp). |
-| `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3000`  | HTTP port for HTTP transport. The HTTP transport inherently includes the `/metrics` endpoint. Note: The `stdio` transport can spawn a standalone background metrics server, which is hardcoded to port 3000. (fallback alias: `PORT`) |
+| `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3000`  | HTTP port for HTTP transport. The HTTP transport inherently includes the `/metrics` endpoint. Note: The `stdio` transport can spawn a standalone background metrics server, which defaults to port 3000 but natively honors the `--port` or `PORT` configuration. (fallback alias: `PORT`) |
 | `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
 | `--mysql`, `-m`           | -                       | `-`       | MySQL connection string                             |
 | `--mysql-host`            | `MYSQL_HOST`            | `-`       | MySQL host                                          |
@@ -141,25 +141,24 @@ docker run -p 3000:3000 \
 | `--mysql-password`        | `MYSQL_PASSWORD`        | `-`       | MySQL password                                      |
 | `--mysql-database`        | `MYSQL_DATABASE`        | `-`       | MySQL database name                                 |
 | `--pool-size`             | `MYSQL_POOL_SIZE`       | `10`    | Connection pool size                                |
-| `--pool-timeout`          | `MYSQL_POOL_TIMEOUT`    | `30000` | Connection acquire timeout in ms                    |
-| `--pool-queue-limit`      | `MYSQL_POOL_QUEUE_LIMIT`| `0`     | Queue limit for waiting requests                    |
+| `--pool-timeout`          | `-`                     | `30000` | Connection acquire timeout in ms                    |
+| `--pool-queue-limit`      | `-`                     | `0`     | Queue limit for waiting requests                    |
 | `--tool-filter`, `-f`     | `TOOL_FILTER`           | `-`       | Tool filter string                                  |
 | `--auth-token`            | `MCP_AUTH_TOKEN`        | `-`       | Simple bearer token for HTTP authentication         |
 | `--stateless`             | -                       | `false` | Enable stateless HTTP mode for serverless and auto-scaling cloud deployments. *Note: CLI-only flag, no direct env var equivalent.* |
 | `--trust-proxy`           | `TRUST_PROXY`           | `false` | Trust X-Forwarded-For for client IP                 |
 | `--enable-hsts`           | `MCP_ENABLE_HSTS`       | `false` | Enable HTTP Strict Transport Security               |
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | `disabled` | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus'). *(Starts a standalone server on port 3000 in stdio mode)* |
-| `[ENV Only]`              | `MCP_MAX_BODY_SIZE`     | `1048576` | Max HTTP body size in bytes (default 1MB)           |
 | `--log-level`             | `LOG_LEVEL`             | `info`  | Log level: debug, info, warn, error                 |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | `-`       | Explicitly authorize filesystem boundaries *(Required when using HTTP transport; emits warning for stdio)* |
-| `--audit-log`             | `AUDIT_LOG`             | `-`       | Path to the audit log file                          |
+| `--audit-log`             | `-`                     | `-`       | Path to the audit log file                          |
 | `[ENV Only]`              | `AUDIT_LOG_PATH`        | `-`       | Read-only path to audit JSONL used by Prometheus metrics exporter / fallback reader |
-| `--audit-backup`          | `AUDIT_BACKUP`          | `false` | Enable pre-mutation snapshots for destructive DDL and schema maintenance operations |
-| `--audit-reads`           | `AUDIT_READS`           | `false` | Include read-scope tool calls in the audit log      |
-| `--audit-redact`          | `AUDIT_REDACT`          | `false` | Redact sensitive arguments in the audit log         |
-| `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | `10485760` | Max file size before rotation (bytes)               |
-| `--audit-backup-data`     | `AUDIT_BACKUP_DATA`     | `false` | Include original row data in pre-mutation snapshots |
-| `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | `52428800` | Max table size in bytes for data capture            |
+| `--audit-backup`          | `-`                     | `false` | Enable pre-mutation snapshots for destructive DDL and schema maintenance operations |
+| `--audit-reads`           | `-`                     | `false` | Include read-scope tool calls in the audit log      |
+| `--audit-redact`          | `-`                     | `false` | Redact sensitive arguments in the audit log         |
+| `--audit-log-max-size`    | `-`                     | `10485760` | Max file size before rotation (bytes)               |
+| `--audit-backup-data`     | `-`                     | `false` | Include original row data in pre-mutation snapshots |
+| `--audit-backup-max-size` | `-`                     | `52428800` | Max table size in bytes for data capture            |
 | `[ENV Only]`              | `MYSQL_ROUTER_URL`      | `https://localhost:8443` | URL for MySQL Router REST API                       |
 | `[ENV Only]`              | `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | MySQL Router REST API path structure (e.g., `/api/20190715`), not a software version |
 | `[ENV Only]`              | `MYSQL_ROUTER_USER`     | `-`       | Username for MySQL Router REST API                  |
@@ -175,9 +174,8 @@ docker run -p 3000:3000 \
 | `[ENV Only]`              | `MYSQLSH_DOCKER_CONTAINER`| `-`       | Docker container name if running shell in container            |
 | `[ENV Only]`              | `MYSQLSH_WORK_DIR`      | `-`         | Working directory for dump/load operations                     |
 | `[ENV Only]`              | `MYSQLSH_TIMEOUT`       | `300000`  | Command timeout in milliseconds (5 min)                        |
-| `[ENV Only]`              | `MCP_REQUEST_TIMEOUT`   | `30000`   | Timeout for the MCP protocol request                           |
 | `[ENV Only]`              | `MYSQLSH_XPORT`         | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
-| `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | `false` | Enable OAuth 2.0 / OIDC authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
+| `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | `false` | Enable OAuth 2.1 authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `--oauth-issuer`          | `OAUTH_ISSUER`          | `-`       | OAuth issuer URL |
 | `--oauth-audience`        | `OAUTH_AUDIENCE`        | `mysql-mcp-client` | OAuth audience                                      |
 | `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | `-`       | JWKS URI (auto-discovered)                          |
@@ -225,8 +223,6 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_PASSWORD`     | `-`           | MySQL password                                                 |
 | `MYSQL_DATABASE`     | `-`           | Default database                                               |
 | `MYSQL_POOL_SIZE`    | `10`        | Max connections in pool                                        |
-| `MYSQL_POOL_TIMEOUT` | `30000`     | Connection timeout (ms)                                        |
-| `MYSQL_POOL_QUEUE_LIMIT` | `0`         | Queue limit for waiting requests                               |
 
 
 #### Tool Filtering
@@ -238,14 +234,13 @@ For security, use environment variables instead of connection strings:
 | Parameter            | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to (Alias: `HOST`)                 |
-| `MYSQLMCP_PORT`      | `3000`      | HTTP port for HTTP transport. Note: The stdio metrics server relies on its own hardcoded port 3000. (fallback alias: `PORT`) |
+| `MYSQLMCP_PORT`      | `3000`      | HTTP port for HTTP transport. Note: The stdio metrics server defaults to port 3000 but natively honors this configuration. (fallback alias: `PORT`) |
 | `MCP_AUTH_TOKEN`     | `-`           | Simple bearer token for HTTP authentication                    |
 | `MCP_RATE_LIMIT_MAX` | `100`       | Max HTTP requests per minute per IP address. Requires REDIS_URL for distributed tracking. Falls back to in-memory. |
 | `CODEMODE_RATE_LIMIT_MAX` | `60`       | Code Mode executions per minute per IP address. Requires REDIS_URL for distributed tracking. Falls back to in-memory. |
 | `REDIS_URL`          | `-`           | Redis URL for distributed rate limiting                        |
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
 | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |
-| `MCP_MAX_BODY_SIZE`  | `1048576`   | Max HTTP request body size in bytes (default 1MB)              |
 | `MCP_METRICS_EXPORT` | `disabled`     | Enable Prometheus format metrics endpoint `/metrics` (requires a string provider, e.g., 'prometheus'). *(Starts a standalone server on port 3000 in stdio mode)* |
 | `MYSQL_ROUTER_URL`   | `https://localhost:8443` | URL for MySQL Router REST API                                  |
 | `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | MySQL Router REST API path structure (e.g., `/api/20190715`), not a software version |
@@ -263,27 +258,19 @@ For security, use environment variables instead of connection strings:
 | `MYSQLSH_DOCKER_CONTAINER`| `-`    | Docker container name if running shell in container            |
 | `MYSQLSH_WORK_DIR`   | `-`         | Working directory for dump/load operations                     |
 | `MYSQLSH_TIMEOUT`    | `300000`    | Command timeout in milliseconds (5 min)                        |
-| `MCP_REQUEST_TIMEOUT`| `30000`     | Timeout for the MCP protocol request                           |
 | `ALLOWED_IO_ROOTS`   | `-`            | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
 | `CODEMODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 
 #### Audit Trail
 | Parameter            | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `AUDIT_LOG`          | `-`           | Path to the audit log file                                     |
 | `AUDIT_LOG_PATH` | `-` | Path to audit log file used by the metrics JSONL fallback reader (overrides `--audit-log` for read path) |
-| `AUDIT_BACKUP`       | `false`     | Enable pre-mutation snapshots for destructive DDL and schema maintenance operations |
-| `AUDIT_READS`        | `false`     | Include read-scope tool calls in the audit log                 |
-| `AUDIT_REDACT`       | `false`     | Redact sensitive arguments in the audit log                    |
-| `AUDIT_LOG_MAX_SIZE` | `10485760`  | Max file size before rotation (bytes)                          |
-| `AUDIT_BACKUP_DATA`  | `false`     | Include sample data in pre-mutation snapshots                  |
-| `AUDIT_BACKUP_MAX_SIZE` | `52428800` | Max table size in bytes for data capture                       |
 
 
 #### OAuth
 | Parameter            | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.0 / OIDC authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
+| `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.1 authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `OAUTH_ISSUER`       | `-` | OAuth issuer URL                   |
 | `OAUTH_AUDIENCE`     | `mysql-mcp-client` | OAuth audience                                                 |
 | `OAUTH_JWKS_URI`     | `-`           | JWKS URI (auto-discovered)                                     |
@@ -487,7 +474,7 @@ For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
 ## 🌐 Explore Related Topics
 
 - [HTTP Transport](HTTP-Transport) - HTTP transport deployment
-- [OAuth](OAuth) - OAuth 2.0 / OIDC authentication setup
+- [OAuth](OAuth) - OAuth 2.1 authentication setup
 - [Tool Filtering](Tool-Filtering) - Reduce tool count for IDE limits
 - [MySQL Router](MySQL-Router) - Configure Router tool access
 - [ProxySQL](ProxySQL) - Configure ProxySQL tool access

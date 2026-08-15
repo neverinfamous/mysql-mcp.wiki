@@ -154,7 +154,7 @@ Redis integration tests use a carefully designed isolation pattern to prevent cr
 
 Each test generates a unique namespace:
 ```typescript
-const prefix = `test:codemode:${randomUUID()}:`;
+const prefix = getRedisTestPrefix(suiteName);
 ```
 
 This ensures parallel test runs never interfere with each other.
