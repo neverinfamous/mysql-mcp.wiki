@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Unlock unparalleled context window efficiency and slash LLM inference costs. Architect highly reliable, focused autonomous workflows by deploying precision-targeted toolsets that eliminate hallucination vectors and guarantee deterministic execution.** [Read the full value proposition](Home).
+> **Architect highly reliable, focused autonomous workflows by deploying precision-targeted toolsets that eliminate hallucination vectors and guarantee deterministic execution.** [Read the full value proposition](Home).
 
 ---
 

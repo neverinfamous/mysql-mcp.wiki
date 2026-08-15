@@ -8,7 +8,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Execute secure, highly context-aware data operations. Our specialized tools are engineered to maximize operational efficiency while minimizing token overhead, empowering AI agents to accomplish complex database tasks faster and more cost-effectively.** [Read the full value proposition](Home).
+> **Execute secure, highly context-aware data operations. Our specialized tools are engineered to minimize token overhead, empowering AI agents to accomplish complex database tasks faster and more cost-effectively.** [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads. They use optional `summary`, `limit`, and `compact` parameters where applicable.
@@ -54,6 +54,20 @@ Tool filters can use convenient, context-aware presets to instantly unlock speci
 | `mysql_describe_table`     | Get column definitions                     |
 | `mysql_create_index`       | Create an index on a table                 |
 | `mysql_create_table`       | Create a new table                         |
+
+---
+
+## Transactions
+
+> **CLI Group: `--tool-filter transactions`**
+> Execute transactions including BEGIN, COMMIT, ROLLBACK, and savepoints.
+
+| Tool                       | Description                                |
+| -------------------------- | ------------------------------------------ |
+| `mysql_begin_transaction`  | Start a new transaction (BEGIN)            |
+| `mysql_commit`             | Commit the current transaction             |
+| `mysql_rollback`           | Rollback the current transaction           |
+| `mysql_savepoint`          | Create or rollback to savepoints           |
 
 
 

@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Empower your AI agents with absolute operational clarity. Our structured observability resources deliver high-fidelity diagnostics and real-time schema intelligence, enabling agents to dynamically adapt to structural shifts and autonomously maintain peak performance.** [Read the full value proposition](Home).
+> **Empower your AI agents with structured observability resources. They deliver high-fidelity diagnostics and real-time schema intelligence, enabling agents to dynamically adapt to structural shifts.** [Read the full value proposition](Home).
 
 ## Real-Time Diagnostics
 
@@ -42,7 +42,7 @@ The server integrates natively with the core MCP `resources/subscribe` protocol.
 ## Surface Active Diagnostics
 
 - **Passive Telemetry:** System-level observability infrastructure aggregates large datasets in the background continuously (e.g., Prometheus, Grafana, Datadog, OpenTelemetry). See [Observability & Telemetry](Observability).
-- **Active Root Cause Analysis:** Empowers AI agents to autonomously query specialized, high-fidelity MCP Resources, dynamically surfacing actionable insights to resolve complex performance anomalies and bottlenecks faster.
+- **Active Root Cause Analysis:** Empowers AI agents to query specialized MCP Resources, surfacing actionable insights to resolve performance anomalies and bottlenecks.
 
 
 ---

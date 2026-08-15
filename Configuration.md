@@ -405,7 +405,7 @@ Deploy via `test-server/infrastructure`. Prometheus and Grafana are pre-configur
 
 ### Datadog Hardening
 When integrating with Datadog, ensure the following hardening measures are applied:
-- **Log Integration:** Configure the Datadog Agent to tail the audit log by adding a custom log integration in `conf.d/mysql-mcp.d/conf.yaml` pointing to the physical file path (e.g., `/var/log/mysql-mcp/mcp-audit.jsonl`), not the `AUDIT_LOG_PATH` environment variable.
+- **Log Integration:** Configure the Datadog Agent to tail the audit log by adding a custom log integration in `conf.d/mysql_mcp_logs.d/conf.yaml` pointing to the physical file path (e.g., `/var/log/mysql-mcp/mcp-audit.jsonl`), not the `AUDIT_LOG_PATH` environment variable.
 - **Pup Auth:** Configure secure authentication for the pup agent.
 - **WSL2 Config:** Ensure network bridging and DNS resolution are properly configured if running in WSL2.
 - **Timeouts:** Adjust scrape timeouts to accommodate potential latency spikes in large environments.

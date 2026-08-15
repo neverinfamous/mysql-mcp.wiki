@@ -167,8 +167,6 @@ Default per-IP request throttling prevents abuse. The Transport Rate limiter use
 ### Enforce Body Size Limits
 
 The HTTP transport enforces strict body size limits through a single-layer `Content-Length` validation mechanism, rejecting oversized requests immediately.
-
-The default maximum body size is 1MB. Configure this via the `MCP_MAX_BODY_SIZE` environment variable.
 ---
 ## Engineer Your Enterprise Configuration
 
@@ -213,17 +211,17 @@ MYSQL_DATABASE=production
 | `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth audience |
 | `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | `-` | JWKS URI (auto-discovered) |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | `60` | Clock tolerance in seconds |
-| `--audit-log` | `AUDIT_LOG` | `-` | Path to the audit log file (enables forensic logging) |
+| `--audit-log` | `-` | `-` | Path to the audit log file (enables forensic logging) |
 | `[ENV Only]` | `AUDIT_LOG_PATH` | `-` | Read-only path to audit JSONL used by Prometheus metrics exporter / fallback reader |
-| `--audit-backup` | `AUDIT_BACKUP` | `false` | Enable pre-mutation snapshots for destructive DDL and schema maintenance operations |
-| `--audit-reads` | `AUDIT_READS` | `false` | Include read-scope tool calls in audit log |
-| `--audit-redact` | `AUDIT_REDACT` | `false` | Redact sensitive arguments in audit log |
+| `--audit-backup` | `-` | `false` | Enable pre-mutation snapshots for destructive DDL and schema maintenance operations |
+| `--audit-reads` | `-` | `false` | Include read-scope tool calls in audit log |
+| `--audit-redact` | `-` | `false` | Redact sensitive arguments in audit log |
 | `--audit-log-max-size` | `AUDIT_LOG_MAX_SIZE` | `10485760` | Max file size before rotation (bytes) |
 | `--audit-backup-data` | `AUDIT_BACKUP_DATA` | `false` | Include sample data in pre-mutation snaps |
 | `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | `52428800` | Max table size in bytes for data capture |
 | `--pool-size` | `MYSQL_POOL_SIZE` | `10` | Maximum connection pool size |
-| `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | `30000` | Connection pool timeout in ms |
-| `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | `0` | Connection pool queue limit |
+| `--pool-timeout` | `-` | `30000` | Connection pool timeout in ms |
+| `--pool-queue-limit` | `-` | `0` | Connection pool queue limit |
 | `[ENV Only]` | `CODEMODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 | `[ENV Only]` | `CODEMODE_ISOLATION` | `isolate` | Sandbox mode (only native `isolate` is supported) |
 | `[ENV Only]` | `REDIS_URL` | `-` | Redis connection URL (used for rate limiting) |
@@ -294,7 +292,7 @@ docker run -d \
 ```
 ### Docker Compose
 
-The following is a *minimal excerpt* for deploying the HTTP transport via `docker-compose.yml`. See the [Observability & Telemetry](Observability) page for the full Datadog test ecosystem. It is located in `test-server/infrastructure`. Metrics can be seamlessly ingested into Datadog or OpenTelemetry-compatible observability pipelines via standard Prometheus scraping.
+The following is a *minimal excerpt* for deploying the HTTP transport via `docker-compose.yml`. See the [Observability & Telemetry](Observability) page for the full Datadog test ecosystem. `examples/` contains Docker Compose templates, while `test-server/infrastructure/` contains the core test ecosystem. Metrics can be seamlessly ingested into Datadog or OpenTelemetry-compatible observability pipelines via standard Prometheus scraping.
 
 ```yaml
 # Note: Always include a healthcheck when deploying HTTP transport

@@ -1,13 +1,13 @@
 # Strict Schema Enforcement & Boundary Validation
 
 > **Value Proposition**
-> **Establish a security perimeter with strict schema enforcement. Validating operations at the MCP boundary ensures deterministic orchestration, enforces data integrity, and safeguards databases against malformed AI operations.** [Read the full value proposition](Home).
+> **Establish strict schema enforcement. Validating operations at the MCP boundary ensures deterministic orchestration, enforces data integrity, and safeguards databases against malformed AI operations.** [Read the full value proposition](Home).
 
 ---
 
 ## Validation Schemas
 
-Establish an unbreakable security perimeter. Strict tool input validation ruthlessly enforces parameter checks at the MCP boundary before execution, guaranteeing bulletproof data integrity and empowering autonomous workflows to operate with absolute reliability.
+Strict tool input validation enforces parameter checks at the MCP boundary before execution, guaranteeing data integrity and empowering autonomous workflows to operate reliably.
 
 
 ## MCP Boundary Security

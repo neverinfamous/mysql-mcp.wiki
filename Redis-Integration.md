@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Fortify your multi-agent architecture with enterprise-grade distributed rate limiting. By integrating Redis, you guarantee atomic enforcement, bulletproof isolation, and resilient high availability across your entire AI ecosystem.** [Read the full value proposition](Home).
+> **Fortify your multi-agent architecture with enterprise-grade distributed rate limiting. By integrating Redis, you ensure resilient high availability across your entire AI ecosystem.** [Read the full value proposition](Home).
 
 ---
 

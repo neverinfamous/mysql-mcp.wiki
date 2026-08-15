@@ -24,7 +24,7 @@ The server provides a suite of tools for ProxySQL management. Leverage the nativ
 - `proxysql_process_list`: Get active sessions.
 
 > [!NOTE]
-> **Database Privileges:** ProxySQL operations use the read-only user for status and monitoring tools, and the admin user for command and configuration tools.
+> **Database Privileges:** ProxySQL tools enforce security via OAuth scopes: the `read` scope for status and monitoring tools, and the `admin` scope for command and configuration tools.
 
 > [!TIP]
 > **Performance:** ProxySQL operations are comprehensively benchmarked via the E2E ecosystem payload contracts to guarantee deterministic routing validation.

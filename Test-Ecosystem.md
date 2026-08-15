@@ -1,7 +1,7 @@
 # Test Ecosystem Setup Guide
 
 > **Value Proposition**
-> **Validate your AI agents with uncompromising confidence. Our fully isolated, production-grade test ecosystem meticulously replicates complex deployments, empowering you to rigorously verify zero-trust boundaries and guarantee flawless execution before production rollout.** [Read the full value proposition](Home).
+> **Validate your AI agents in a fully isolated, production-grade test ecosystem. It meticulously replicates complex deployments, empowering you to rigorously verify zero-trust boundaries before production rollout.** [Read the full value proposition](Home).
 
 **This guide provides the blueprint to deploy, manage, and troubleshoot an integrated test ecosystem featuring InnoDB Cluster, MySQL Router, and ProxySQL. Validate AI agents in an isolated environment before entering production. The stack is configured with Datadog integrations, running alongside Prometheus and Grafana, to provide metrics observability and APM. See [Observability](Observability) for more details.**
 
