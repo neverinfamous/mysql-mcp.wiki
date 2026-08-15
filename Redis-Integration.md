@@ -208,7 +208,7 @@ The Redis Telemetry dashboard provides infrastructure-level monitoring including
 - Network I/O throughput
 - Replication health
 
-See [Observability](Observability#enable-datadog-telemetry) for dashboard setup instructions, and the [OpenTelemetry guidelines](Observability) for further details.
+See [Observability](Observability#enable-datadog-telemetry) for dashboard setup instructions, and the [OpenTelemetry guidelines](Observability#opentelemetry-guidelines) for further details on ensuring standard `traceparent` headers are propagated across all service boundaries for dashboard telemetry.
 
 ### Key Metrics to Watch
 

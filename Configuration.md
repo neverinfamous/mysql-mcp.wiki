@@ -7,7 +7,7 @@
 
 ## 🔒 Secure Your Enterprise Environment
 
-Secure and streamline enterprise deployments with our flexible configuration architecture. Confidently manage secrets via environment variables or .env files, and leverage the --config flag to inject comprehensive, easily maintainable JSON/YAML deployment settings.
+Architect secure, scalable enterprise deployments with our flexible, robust configuration system designed to seamlessly adapt to your unique infrastructure. Confidently manage secrets via environment variables or .env files, and leverage the --config flag to inject comprehensive, easily maintainable JSON/YAML deployment settings.
 
 ## 🤖 Integrate AI Agents Seamlessly
 
@@ -386,7 +386,7 @@ docker inspect mysql-container | grep IPAddress
 
 ## 📊 Configure Observability & Telemetry
 
-Enable native Prometheus format metrics export via the `/metrics` endpoint. This can start a standalone server in stdio mode. Use the `--metrics-export` CLI flag or the `MCP_METRICS_EXPORT=prometheus` environment variable.
+Enable native Prometheus format metrics export via the `/metrics` endpoint. This standalone metrics server is only spawned when the main MCP server is running under the `stdio` transport. Use the `--metrics-export` CLI flag or the `MCP_METRICS_EXPORT=prometheus` environment variable.
 
 ```json
 {
@@ -397,6 +397,21 @@ Enable native Prometheus format metrics export via the `/metrics` endpoint. This
 ```
 
 Deploy via `test-server/infrastructure`. Prometheus and Grafana are pre-configured. They scrape this endpoint and display metrics instantly. Metrics can be seamlessly ingested into Datadog or OpenTelemetry-compatible observability pipelines via standard Prometheus scraping.
+
+> [!TIP]
+> **Exporter Healthcheck:** You can verify the exporter is running using `wget --spider -q http://127.0.0.1:3000/metrics`.
+
+### Datadog Hardening
+When integrating with Datadog, ensure the following hardening measures are applied:
+- **Pup Auth:** Configure secure authentication for the pup agent.
+- **WSL2 Config:** Ensure network bridging and DNS resolution are properly configured if running in WSL2.
+- **Timeouts:** Adjust scrape timeouts to accommodate potential latency spikes in large environments.
+
+### OpenTelemetry Integration Rules
+For OpenTelemetry pipelines, adhere to these rules:
+- **`gen_ai.*` Semantics:** Ensure custom spans and metrics adhere to the `gen_ai.*` semantic conventions for AI operations.
+- **Batch Processors:** Configure batch processors to avoid overwhelming the exporter and ensure reliable delivery.
+- **Context Propagation:** Maintain context propagation across service boundaries using standard `traceparent` and `tracestate` headers.
 
 ---
 

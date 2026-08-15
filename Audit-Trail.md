@@ -5,7 +5,7 @@
 
 ## ⚙️ Automate Compliance & Governance
 
-Deliver strict data governance and streamline compliance workflows with our robust, automated audit tracking. Ensure complete operational visibility across all AI database interactions by capturing granular pre-mutation snapshots, seamlessly bridging AI autonomy with rigorous organizational security requirements.
+Ensure unwavering data governance and streamline enterprise compliance workflows with comprehensive, automated audit tracking. Ensure complete operational visibility across all AI database interactions by capturing granular pre-mutation snapshots, seamlessly bridging AI autonomy with rigorous organizational security requirements.
 
 Configure by passing the following flags during server initialization:
 
@@ -21,13 +21,16 @@ See the [Configuration](Configuration) guide for all audit options, including si
 
 ### Exporter Container Integration (`mysql-mcp-exporter` / `neverinfamous/mysql-mcp`)
 
-When running the Prometheus metrics exporter in Docker (using the local `mysql-mcp-exporter` build or the remote `neverinfamous/mysql-mcp` image), the container reads the IDE's audit log via a separate environment variable:
+When running the Prometheus metrics exporter in Docker (using the local `mysql-mcp-exporter` build or the remote `neverinfamous/mysql-mcp` image), the container reads the IDE's audit log via a separate environment variable (`AUDIT_LOG_PATH` targeting `mcp-audit.jsonl`), while its internal logs are written to `exporter-audit.jsonl` to avoid file locking conflicts:
 
 | Variable | Value | Purpose |
 |----------|-------|--------|
 | `AUDIT_LOG_PATH` | `/var/log/mysql-mcp/mcp-audit.jsonl` | Read-only path to the IDE's live audit JSONL, mounted from your host's local log directory (e.g., `./logs` or `../../logs` depending on your deployment directory) |
 
-This separates the **read path** (metrics aggregation) from the **write path** (`--audit-log` for the exporter's own AuditLogger), preventing log rotation race conditions.
+This separates the **read path** (`AUDIT_LOG_PATH` is `mcp-audit.jsonl`) from the **write path** (`--audit-log` writes to `exporter-audit.jsonl` for the exporter's own AuditLogger), preventing log rotation race conditions.
+
+> [!WARNING]
+> When using **Grafana Alloy** to forward audit logs to Loki, ensure strict routing is configured to prevent multi-line JSON fragmentation.
 
 > [!NOTE]
 > V8 isolate internal data mutations (Code Mode) are not captured by the audit log; only database queries executed from the isolate are logged.

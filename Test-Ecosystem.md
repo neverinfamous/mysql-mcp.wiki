@@ -125,11 +125,11 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 ### 📊 Observability & Tools
 | Property | URL |
 |---|---|
-| Datadog & OpenTelemetry | Internal to Docker Network. Use the included Datadog pup CLI script to sync JSON dashboards like AI Efficiency, Token & Tool Metrics, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry. |
+| Datadog & OpenTelemetry | Internal to Docker Network. Use the included Datadog pup CLI script (`pup auth` for secure auth) to sync JSON dashboards like AI Efficiency, Token & Tool Metrics, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry. Adhere to OpenTelemetry guidelines (`gen_ai.*` semantic conventions, OTLP exporters with batch processors, and `traceparent` propagation). Enforce Datadog configuration hardening (OpenMetrics, inotify log tailing, duplicate autodiscovery prevention). |
 | Prometheus | `http://localhost:9090` |
-| mysql-mcp-exporter | `http://localhost:3000` |
+| mysql-mcp-exporter | `http://localhost:3000` (Healthcheck: `wget --spider -q http://127.0.0.1:3000/metrics`) |
 | Loki | `http://localhost:3100` |
-| Grafana Alloy | `http://localhost:12345` (internal HTTP status) |
+| Grafana Alloy | `http://localhost:12345` (internal HTTP status). Ensure strict routing rules (e.g., `mcp-audit.jsonl` strictly to Loki). |
 | Grafana | `http://localhost:3001` (admin/admin) |
 | Dozzle (Logs) | `http://localhost:8080` |
 | Adminer (DB UI) | `http://localhost:8081` (Server: `mysql-node1` (uses internal Docker network port 3306), User: `root`, Pass: `root`) |
@@ -151,6 +151,7 @@ A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It is automatical
 
 ### 📡 UDP Telemetry Bridging
 When running Datadog Agent or other UDP-based telemetry in a Windows-WSL environment, UDP packets must be explicitly routed across the Windows-WSL boundary. You can achieve this packet bridging using `wsl -c "nc -u"`.
+In WSL2 environments, you must also enforce strict container resource limits for the Datadog Agent (`mem_limit: 1536m`, `stop_grace_period: 30s`, `timeout: 10s`).
 
 ### 🩺 Diagnose Crashes
 If containers are cycling (green → red → green repeatedly):

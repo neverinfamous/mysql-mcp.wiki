@@ -4,7 +4,7 @@
 > **Designed for high-performance database operations, this architecture provides reliable execution for AI workflows through integrated telemetry, distributed rate limiting, and strict security boundaries.** [Read the full value proposition](Home).
 
 ## 🏢 Core System Capabilities
-- **Database Operations:** Execute fundamental CRUD tasks and advanced system health monitoring, ensuring strict reliability while optimizing AI token consumption.
+- **Database Operations:** Accelerate database operations with reliable, context-aware execution of CRUD tasks and advanced health monitoring, ensuring strict reliability while optimizing AI token consumption.
 - **Contextual Tool Filtering:** Precision-tailor operational capabilities to your unique workflows, providing AI agents with focused execution contexts.
 - **Observability Resources and AI-Powered Prompts:** Accelerate agent workflows with deep diagnostic insights.
 

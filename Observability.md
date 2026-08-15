@@ -61,6 +61,11 @@ Metrics exposed include:
 - `mysql_mcp_resource_reads_total`: Total number of resource reads.
 - `mysql_mcp_uptime_seconds`: Server uptime.
 
+To verify the exporter is running correctly, use the following healthcheck command:
+```bash
+wget --spider -q http://127.0.0.1:3000/metrics
+```
+
 ---
 
 ## Visualize with Grafana
@@ -80,6 +85,21 @@ The project's source repository includes pre-configured Grafana dashboards for b
 
 ### MySQL-MCP Logs (Loki)
 ![Grafana Logs Dashboard](assets/grafana-logs.png)
+
+### Grafana Alloy Routing
+
+When configuring Grafana Alloy to collect logs, enforce strict routing rules to ensure the audit trail is properly processed:
+- Route the `mcp-audit.jsonl` stream strictly to Loki.
+
+---
+
+## OpenTelemetry Guidelines
+
+When implementing OpenTelemetry (OTel), adhere to the following tracing and instrumentation guidelines:
+- **Semantic Conventions**: Use the standard `gen_ai.*` semantic conventions for all LLM and agentic tracing.
+- **Trace Propagation**: Ensure standard `traceparent` headers are propagated across all service boundaries.
+- **OTLP Exporters**: Configure OTLP exporters over gRPC (`--exporter otlp-grpc`) for optimal performance.
+- **Batch Processors**: Always use batch span processors to aggregate telemetry data before export, reducing network overhead.
 
 ---
 
@@ -101,6 +121,15 @@ For observability, the project's source repository integrates with Datadog. This
 
 > [!NOTE]
 > **WSL2 UDP Routing**: To route UDP telemetry across the Windows-WSL boundary, use `wsl -c "nc -u"` to bridge the UDP packets.
+
+### Datadog Configuration Hardening
+
+To ensure a resilient and accurate Datadog deployment, apply the following configuration hardening measures:
+- **CLI Authentication**: Use `pup auth` to securely authenticate the Datadog CLI without exposing raw API keys.
+- **WSL2 Resource Limits**: In WSL2 environments, enforce strict container limits (e.g., `mem_limit: 1536m`, `stop_grace_period: 30s`, `timeout: 10s` for healthchecks).
+- **OpenMetrics Integrations**: Enable OpenMetrics scraping for Prometheus endpoints to seamlessly ingest custom telemetry.
+- **Inotify Log Tailing**: Configure the agent to use `inotify` for efficient file tailing of the audit log.
+- **Duplicate Autodiscovery Warning**: Ensure that multiple Docker integration endpoints are not configured simultaneously to prevent duplicate autodiscovery metrics.
 
 ### Token & Tool Metrics
 ![Datadog Core Dashboard](assets/datadog-dashboard.png)

@@ -76,7 +76,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 ---
 ## Understand Transport Protocols
 
-The unified HTTP transport layer serves endpoints on the specified port. It utilizes the MCP v2 stateless architecture (`NodeStreamableHTTPServerTransport`) for standard POST requests.
+The unified HTTP transport layer delivers a resilient, scalable foundation for enterprise network architectures. It utilizes the MCP v2 stateless architecture (`NodeStreamableHTTPServerTransport`) for standard POST requests.
 
 ### Streamable HTTP (Recommended)
 
@@ -264,6 +264,9 @@ npx -y @modelcontextprotocol/inspector http://localhost:3000/mcp
 curl -k http://localhost:3000/health
 # {"status":"healthy","timestamp":"<ISO-8601-Timestamp>"}
 ```
+
+> [!TIP]
+> **Exporter Healthcheck:** You can verify the exporter is running using `wget --spider -q http://127.0.0.1:3000/metrics`.
 
 ---
 ## Deploy with Docker

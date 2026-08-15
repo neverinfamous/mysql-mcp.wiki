@@ -7,7 +7,7 @@
 
 ## Enterprise Prerequisites for Reliable Deployment
 
-Deploy reliably and efficiently, laying a resilient foundation for your AI-driven database operations.
+Accelerate your path to production with flexible, reliable deployment options engineered to establish a resilient, high-performance foundation for AI orchestration.
 
 - **Current Node.js LTS version** - Required to run the MCP server and Inspector smoothly.
 - **A modern MySQL release** - Required for database connections. A recent major release is required for native vector embeddings.

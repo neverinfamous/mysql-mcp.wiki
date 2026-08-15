@@ -84,7 +84,7 @@ const waitStats = await mysql.sys.waitSummary({ limit: 5 });
 
 ### Token Efficiency
 
-Code Mode replaces multiple sequential tool calls with one execution:
+Code Mode optimizes AI execution by consolidating sequential tool calls into a single, high-performance sandbox execution, dramatically reducing token overhead and network latency.
 
 | Approach | Tool Calls | Typical Tokens |
 |----------|------------|----------------|
