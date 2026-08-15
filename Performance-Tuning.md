@@ -104,7 +104,7 @@ For full setup instructions, see [Observability & Telemetry](Observability).
 
 ## Verify Performance Characteristics
 
-Our internal benchmarks consistently demonstrate exceptional sub-millisecond overhead on critical execution paths. *(Note: The following metrics reflect point-in-time reference benchmarks and may vary based on hardware, environment, and specific version implementations.)*
+Our internal benchmarks consistently demonstrate sub-millisecond overhead on critical execution paths. *(Note: The following metrics reflect point-in-time reference benchmarks and may vary based on hardware, environment, and specific version implementations.)*
 
 | Metric | Performance Range (Reference) |
 | ------ | ----------- |

@@ -36,12 +36,6 @@ Supported levels:
 
 ---
 
-## Telemetry Persistence with Local Storage
-
-`mysql-mcp` persists telemetry and agent activities to a local SQLite SystemDb. This provides audit trails, token usage tracking, and AI efficiency metrics out-of-the-box.
-
----
-
 ## Export Prometheus Metrics
 
 The server exports Prometheus metrics via the `/metrics` endpoint. 
@@ -89,7 +83,7 @@ wget --spider -q http://127.0.0.1:3000/metrics
 Transform raw telemetry into actionable insights. The project's source repository includes pre-configured Grafana dashboards for both metrics and logs.
 
 - **Metrics**: Visualizes Prometheus metrics exposing `mysql-mcp` tool usage, latencies, and resource reads.
-- **Logs**: The **MySQL-MCP Logs (Loki)** dashboard visualizes the structured `mcp-audit.jsonl` stream, aggregated natively by **Grafana Alloy** (replaces EOL Promtail).
+- **Logs**: The **MySQL-MCP Logs (Loki)** dashboard visualizes the structured `mcp-audit.jsonl` stream, aggregated natively by **Grafana Alloy**.
 - **Location**: The JSON definitions for the dashboards are located in the `examples/full-observability-ecosystem/config/grafana/dashboards/` directory.
 - **Access**: Run the full ecosystem via `docker compose up -d` from the `examples/full-observability-ecosystem` directory. Grafana is then available at `http://localhost:3001` (login: `admin` / `admin`). The dashboards are pre-loaded.
 
