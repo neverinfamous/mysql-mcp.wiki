@@ -24,7 +24,7 @@ Deploy with a highly adaptable configuration framework. Securely orchestrate sca
         "--transport",
         "stdio",
         "--allowed-io-roots",
-        "C:/temp,/tmp",
+        "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch",
         "--mysql",
         "mysql://user:password@localhost:3306/database",
         "--tool-filter",
@@ -48,7 +48,7 @@ Deploy with a highly adaptable configuration framework. Securely orchestrate sca
         "--transport",
         "stdio",
         "--allowed-io-roots",
-        "C:/temp,/tmp",
+        "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch",
         "--mysql",
         "mysql://user:password@localhost:3306/database"
       ]
@@ -77,7 +77,7 @@ Deploy with a highly adaptable configuration framework. Securely orchestrate sca
         "-e",
         "MYSQL_DATABASE=database",
         "-e",
-        "ALLOWED_IO_ROOTS=/tmp,/data",
+        "ALLOWED_IO_ROOTS=/data",
         "neverinfamous/mysql-mcp:latest",
         "--transport",
         "stdio"
@@ -99,7 +99,7 @@ Support enterprise scalability by deploying `mysql-mcp` as an HTTP server for re
 
 ```bash
 # Local installation
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "C:/temp,/tmp" --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch" --mysql mysql://user:password@localhost:3306/database
 
 # Docker with port mapping
 docker run -p 3000:3000 \
@@ -111,7 +111,7 @@ docker run -p 3000:3000 \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3000 \
-  --allowed-io-roots "/tmp,/data"
+  --allowed-io-roots "/data"
 ```
 
 **When to use HTTP mode:**

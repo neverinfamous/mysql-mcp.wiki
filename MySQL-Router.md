@@ -122,7 +122,7 @@ Secure MySQL Router operations using OAuth validation. See the [Authorization & 
         "--transport",
         "stdio",
         "--allowed-io-roots",
-        "C:/temp,/tmp",
+        "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch",
         "--mysql",
         "mysql://user:password@localhost:3306/database"
       ],
@@ -157,7 +157,7 @@ For environments requiring workload isolation:
         "--transport",
         "stdio",
         "--allowed-io-roots",
-        "C:/temp,/tmp",
+        "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch",
         "--mysql",
         "mysql://user:password@localhost:3306/database",
         "--tool-filter",

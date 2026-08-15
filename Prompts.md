@@ -84,7 +84,7 @@ Dynamic discoverability prompt that dumps the complete list of available tools t
 - `mysql_backup_strategy`: Optional `rpo`, `rto`, and `data_size`.
 - `mysql_index_tuning`: Optional `table` to focus on a specific table.
 - `mysql_sys_schema_guide`: No parameters required.
-- `mysql_performance_analysis`: Optional `focus` to target specific performance areas.
+- `mysql_performance_analysis`: Required `query` (the slow query string to analyze) and optional `context` (table schema and data volume).
 - `mysql_tool_index`: No parameters required (does not accept a `query` string).
 
 ### Configure Setup Prompts

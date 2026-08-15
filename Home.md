@@ -39,7 +39,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
     -e MYSQL_USER=user \
     -e MYSQL_PASSWORD=password \
     -e MYSQL_DATABASE=database \
-    -e ALLOWED_IO_ROOTS="/tmp,/data" \
+    -e ALLOWED_IO_ROOTS="/data" \
     neverinfamous/mysql-mcp:latest \
     --transport stdio
   ```

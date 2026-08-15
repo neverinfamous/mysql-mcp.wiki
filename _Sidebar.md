@@ -4,12 +4,7 @@
 
 ## Value Proposition
 
-| Feature | Benefit |
-| :--- | :--- |
-| **Comprehensive Visibility** | Monitor infrastructure and apps effortlessly. |
-| **Rapid Resolution** | Detect and fix issues instantly. |
-| **Actionable Insights** | Analyze logs and traces quickly. |
-| **Proactive Alerts** | Create monitors to catch anomalies. |
+**A robust, production-ready MySQL MCP server for AI agents. Features sandboxed Code Mode execution, precise schema boundaries, and native OAuth 2.1 authentication to support reliable and secure database operations.**
 
 **[🏠 Home](Home)**
 

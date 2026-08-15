@@ -16,7 +16,7 @@ The server strictly enforces these schemas at the MCP boundary for secure integr
 
 1. **Strict Error Responses**: Failing tools return a standard `CallToolResult` object containing the error details. This empowers autonomous workflows to recover gracefully from failures.
 2. **Deterministic Table Queries**: Table queries return a standard `CallToolResult` object with the `TABLE_NOT_FOUND` error code and a descriptive message for missing tables. This enables graceful fallback handling in AI workflows.
-3. **Safe Parsing & Interoperability**: Tools use industry-standard validation libraries explicitly promoting Standard Schema definitions for deterministic safe parsing (`.safeParse()`) and static type inference. This maximizes agent stability and resilience by supporting graceful type coercion while preserving robust Schema compatibility.
+3. **Safe Parsing & Interoperability**: Tools use Zod explicitly for deterministic safe parsing (`.safeParse()`) and static type inference. This maximizes agent stability and resilience by supporting graceful type coercion while preserving robust schema compatibility.
 4. **Static Parameter Schemas**: Statically declared schemas ensure highly optimized, low-overhead runtime validation at the MCP boundary.
 
 ## Operational Safeguards

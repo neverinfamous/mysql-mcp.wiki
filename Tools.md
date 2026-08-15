@@ -47,10 +47,10 @@ Tool filters can use convenient, context-aware presets to instantly unlock speci
 
 | Tool                       | Description                                |
 | -------------------------- | ------------------------------------------ |
-| `mysql_begin_transaction`  | Start a new transaction (BEGIN)            |
-| `mysql_commit`             | Commit the current transaction             |
-| `mysql_rollback`           | Rollback the current transaction           |
-| `mysql_savepoint`          | Create or rollback to savepoints           |
+| `mysql_transaction_begin`  | Start a new transaction (BEGIN)            |
+| `mysql_transaction_commit` | Commit the current transaction             |
+| `mysql_transaction_rollback` | Rollback the current transaction           |
+| `mysql_transaction_savepoint`| Create or rollback to savepoints           |
 
 
 

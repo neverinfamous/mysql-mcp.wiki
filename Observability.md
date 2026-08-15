@@ -62,11 +62,16 @@ When running the MCP server directly, this enables native Prometheus metrics. Th
 When running multiple agents or distributed deployments, it is recommended to use the dedicated `mysql-mcp-exporter` container to aggregate telemetry and prevent port conflicts. Note: The metrics server and exporter share a single process. Both operate on port 3000. This prevents port contention. The container reads the live `mcp-audit.jsonl` written by the MCP server, and must be configured to output its own audit events to a separate file (e.g., `--audit-log /var/log/mysql-mcp/exporter-audit.jsonl`). The `AUDIT_LOG_PATH` environment variable must also be explicitly set in the container (`/var/log/mysql-mcp/mcp-audit.jsonl`) so it knows where to find the MCP server's live JSONL file. 
 
 Metrics exposed include:
-- `mysql_mcp_tool_calls_total`: Total number of MCP tool invocations.
-- `mysql_mcp_tool_errors_total`: Total number of tool errors.
-- `mysql_mcp_tool_latency_ms_p50`: Median tool execution latency.
-- `mysql_mcp_pool_queries_total`: Total number of connection pool queries.
-- `mysql_mcp_resource_reads_total`: Total number of resource reads.
+- `mysql_mcp_tool_calls_total`: Total number of MCP tool invocations (filterable by tool).
+- `mysql_mcp_tool_errors_total`: Total number of tool errors (filterable by tool and error_type).
+- `mysql_mcp_tool_errors_by_category_total`: Tool errors categorized by root cause.
+- `gen_ai_usage_prompt_tokens_total`: Total tokens estimated across tool calls (GenAI semantic convention).
+- `gen_ai_usage_prompt_tokens_per_call`: Derived gauge for average token overhead per call.
+- `mysql_mcp_tool_latency_ms_p50`, `_p95`, `_p99`: Tool execution latency percentiles.
+- `mysql_mcp_pool_queries_total`, `mysql_mcp_pool_connections_total`, `mysql_mcp_pool_utilization_ratio`: Connection pool telemetry.
+- `mysql_mcp_resource_reads_total`: Total resource reads (filterable by resource URI).
+- `mysql_mcp_cache_hits_total`, `mysql_mcp_cache_misses_total`: Metadata cache efficiency.
+- `mysql_mcp_redis_rate_limit_exceeded_total`, `mysql_mcp_redis_fallback_to_memory_total`: Distributed rate limiter health.
 - `mysql_mcp_uptime_seconds`: Server uptime.
 
 To verify the exporter is running correctly, use the following healthcheck command:
@@ -135,9 +140,10 @@ For observability, the project's source repository integrates with Datadog. This
 To ensure a resilient and accurate Datadog deployment, apply the following configuration hardening measures:
 - **CLI Authentication**: Use `pup auth` to securely authenticate the Datadog CLI without exposing raw API keys.
 - **WSL2 Resource Limits**: In WSL2 environments, enforce strict container limits (e.g., `mem_limit: 1536m`, `stop_grace_period: 30s`, `timeout: 10s` for healthchecks).
+- **Performance Metrics**: Set `DD_EXTRA_PERFORMANCE_METRICS: false` to avoid high ingestion overhead from deprecated system profiling metrics.
 - **OpenMetrics Integrations**: Enable OpenMetrics scraping for Prometheus endpoints to seamlessly ingest custom telemetry.
-- **Inotify Log Tailing**: Configure the agent to use `inotify` for efficient file tailing of the audit log.
-- **Duplicate Autodiscovery Warning**: Ensure that multiple Docker integration endpoints are not configured simultaneously to prevent duplicate autodiscovery metrics.
+- **Inotify Log Tailing & WSL2 Warning**: While `inotify` is recommended for native Linux environments, volume bind-mounts from Windows to WSL2 do not trigger inotify events over the 9P filesystem. In mixed host environments, run the server inside WSL2 or restart the Datadog Agent container (`docker restart datadog-unified`) if file modification events freeze.
+- **Duplicate Autodiscovery Anti-Pattern**: NEVER combine static `conf.yaml` check files with Docker Autodiscovery labels (`com.datadoghq.ad.*`) for containerized services; reserve static `conf.yaml` strictly for host-level checks to prevent duplicate check runs.
 
 ## Token & Tool Metrics
 ![Datadog Core Dashboard](assets/datadog-dashboard.png)

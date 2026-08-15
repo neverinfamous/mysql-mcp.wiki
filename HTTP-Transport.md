@@ -287,7 +287,7 @@ docker run -d \
   -e REDIS_URL=redis://host.docker.internal:6379 \
   -e MCP_RATE_LIMIT_MAX=100 \
   -e CODEMODE_RATE_LIMIT_MAX=60 \
-  -e ALLOWED_IO_ROOTS=/tmp,/data \
+  -e ALLOWED_IO_ROOTS=/data \
   -e AUDIT_LOG_PATH=/tmp/mcp-audit.jsonl \
   --label tags.datadoghq.com/env=production \
   --label tags.datadoghq.com/service=mysql-mcp \

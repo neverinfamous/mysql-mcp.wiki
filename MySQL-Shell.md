@@ -90,7 +90,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
         "--mysql",
         "mysql://user:password@localhost:3307/database",
         "--allowed-io-roots",
-        "C:/temp,/tmp"
+        "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch"
       ],
       "env": {
         "MYSQLSH_PATH": "mysqlsh",
@@ -121,7 +121,7 @@ For environments requiring workload isolation:
         "--mysql",
         "mysql://user:password@localhost:3307/database",
         "--allowed-io-roots",
-        "C:/temp,/tmp",
+        "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch",
         "--tool-filter",
         "shell,-codemode"
       ],
