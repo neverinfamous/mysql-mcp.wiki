@@ -98,7 +98,7 @@ Leverage these diagnostic prompts to systematically pinpoint slow queries, analy
 
 Telemetry can be monitored in real-time via the Prometheus `/metrics` endpoint. Visualize them in the Grafana dashboard.
 > [!IMPORTANT]
-> The `/metrics` endpoint requires the HTTP transport (`--transport http`) and the metrics export flag (`--metrics-export prometheus`) or the `MCP_METRICS_EXPORT=prometheus` environment variable.
+> The `/metrics` endpoint requires the metrics export flag (`--metrics-export prometheus`) or the `MCP_METRICS_EXPORT=prometheus` environment variable. It can be exported natively under the HTTP transport (`--transport http`) or as a standalone background server when using the `stdio` transport.
 
 For full setup instructions, see [Observability & Telemetry](Observability).
 

@@ -18,9 +18,11 @@ Open **http://localhost:5173** in your browser.
 > [!NOTE]
 > Global install users can substitute `npx -y @neverinfamous/mysql-mcp` with `mysql-mcp`.
 
-### Test HTTP Transport (MCP v2 Stateless)
+### Differentiate Streamable vs Stateless HTTP Transport
 
-The MCP Inspector requires Server-Sent Events (SSE), which is natively supported by the standard HTTP transport. However, it is specifically the `--stateless` flag that disables it. To test the stateless HTTP endpoint, use `curl` instead:
+The MCP Inspector requires Server-Sent Events (SSE). This is natively supported by the standard Streamable HTTP transport (`--transport http`), making it fully compatible with the Inspector.
+
+However, the optional `--stateless` flag disables SSE, enabling the MCP v2 stateless architecture. To test the stateless HTTP endpoint, you cannot use the Inspector; you must use `curl` instead:
 
 ```bash
 # Start the HTTP server in one terminal:
@@ -34,12 +36,14 @@ curl -X POST http://localhost:3000/mcp \
 ```
 
 > [!WARNING]
-> Testing HTTP Transport involves the MCP v2 stateless HTTP architecture on `/mcp`. Ensure your configuration supports the stateless constraints and test the unified POST endpoint.
+> Testing the optional stateless HTTP Transport involves the MCP v2 stateless architecture on `/mcp`. Ensure your configuration supports the stateless constraints and test the unified POST endpoint.
 > 
 > **Stateless Limitations:** When using HTTP Transport (`--transport http`) **with the `--stateless` flag**, the server operates in a stateless mode. Resource subscriptions and progress notifications are completely disabled. Server-Sent Events (SSE) will not function. Do not use this mode if your AI requires long-running task updates.
 
 > [!NOTE]
 > The HTTP transport exposes the `/metrics` endpoint. Prometheus can scrape this endpoint. To enable the metrics endpoint, pass the `--metrics-export prometheus` flag.
+
+See [HTTP Transport](HTTP-Transport) and [Configuration](Configuration) for more details.
 
 ---
 

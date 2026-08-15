@@ -202,6 +202,13 @@ The following application-level Redis metrics are exported via the `/metrics` en
 
 ### Datadog & OpenTelemetry Dashboards
 
+Sync the following JSON Dashboards via `pup auth` to ensure complete visibility:
+- AI Efficiency
+- Token & Tool Metrics
+- MySQL Cluster Telemetry
+- Redis Telemetry
+- Agent Execution Telemetry
+
 The Redis Telemetry dashboard provides infrastructure-level monitoring including:
 - Memory usage and fragmentation ratio
 - Keyspace metrics (total keys, expires, evictions)
@@ -211,7 +218,14 @@ The Redis Telemetry dashboard provides infrastructure-level monitoring including
 - Network I/O throughput
 - Replication health
 
-See [Observability](Observability#enable-datadog-telemetry) for dashboard setup instructions, and the [OpenTelemetry guidelines](Observability#opentelemetry-guidelines) for further details on ensuring standard `traceparent` headers are propagated across all service boundaries for dashboard telemetry.
+**OpenTelemetry Tracing Rules:**
+To integrate successfully, ensure your OpenTelemetry configuration adheres to the following rules:
+- Utilize `gen_ai.*` semantic telemetry conventions.
+- Configure the OTLP exporter securely.
+- Ensure standard `traceparent` headers are propagated across all service boundaries.
+- Utilize a batch span processor for optimal export performance.
+
+See [Observability](Observability#enable-datadog-telemetry) for dashboard setup instructions.
 
 ### Key Metrics to Watch
 

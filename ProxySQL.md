@@ -55,7 +55,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 | ------------------- | ----------- | ------------------------------------------------ |
 | `PROXYSQL_HOST`     | `127.0.0.1` | ProxySQL admin interface host (forces TCP)       |
 | `PROXYSQL_PORT`     | `6032`      | ProxySQL admin port                              |
-| `PROXYSQL_USER`     | `admin`     | Admin username (Note: `radmin` is the remote default for ProxySQL) |
+| `PROXYSQL_USER`     | `admin`     | Admin username (Note: `admin` is the local admin, while `radmin` is the remote Datadog monitoring user) |
 | `PROXYSQL_PASSWORD` | `admin`     | Admin password                                   |
 
 > [!NOTE]
@@ -125,7 +125,7 @@ Isolate administrative capabilities to streamline the agent's context window and
 }
 ```
 
-This exposes only the ProxySQL tools, explicitly preserving access to standalone tools like `proxysql_status` within the filtered context.
+This exposes only the ProxySQL tools, explicitly preserving access to standalone tools like `proxysql_status` within the filtered context. Note that `codemode` is injected automatically by default in whitelist filters unless explicitly excluded (e.g., `-codemode`).
 
 ---
 

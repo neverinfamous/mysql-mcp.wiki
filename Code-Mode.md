@@ -101,7 +101,7 @@ Code Mode optimizes AI execution by consolidating sequential tool calls into a s
 >
 > MCP clients automatically receive server instructions during initialization. Your client might lack native MCP instruction support. If so, point your agents to the [Tools](Tools) wiki page. This ensures optimal Code Mode usage.
 
-> **Telemetry Note:** When using HTTP transport and the `--metrics-export` flag, metrics are exported via the Prometheus `/metrics` endpoint. This includes token usage, execution times, and sandbox telemetry.
+> **Telemetry Note:** When using HTTP transport and the `--metrics-export` flag, metrics are exported via the Prometheus `/metrics` endpoint. This includes token usage, execution times, and sandbox telemetry. Include `gen_ai.*` semantic telemetry conventions to properly track system prompts and token metrics across traces. Code Mode latency metrics will automatically reflect V8 sandbox overhead.
 ---
 ## Accelerate Enterprise Workflows with Intelligent Presets
 
@@ -129,7 +129,10 @@ You can run with only Code Mode enabled. This unified tool provides access to an
         "MYSQL_USER": "your_user",
         "MYSQL_PASSWORD": "your_password",
         "MYSQL_DATABASE": "your_database",
-        "CODEMODE_MAX_RESULT_SIZE": "102400"
+        "CODEMODE_MAX_RESULT_SIZE": "102400",
+        "CODEMODE_RATE_LIMIT_MAX": "60",
+        "REDIS_URL": "redis://localhost:6379",
+        "CODEMODE_ISOLATION": "strict"
       }
     }
   }

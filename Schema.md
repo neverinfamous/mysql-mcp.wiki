@@ -1,13 +1,13 @@
 # Strict Schema Enforcement & Boundary Validation
 
 > **Value Proposition**
-> **Establish a robust zero-trust security perimeter with strict schema enforcement. Validating operations at the MCP boundary ensures deterministic agent orchestration, enforces strict data integrity, and proactively safeguards your databases against malformed or erroneous AI operations.** [Read the full value proposition](Home).
+> **Establish a security perimeter with strict schema enforcement. Validating operations at the MCP boundary ensures deterministic orchestration, enforces data integrity, and safeguards databases against malformed AI operations.** [Read the full value proposition](Home).
 
 ---
 
-## Enforce Strict Validation Schemas
+## Enforce Validation Schemas
 
-Tool input validation enforces robust parameter checks at the boundary, ensuring seamless data integrity. This empowers autonomous workflows to operate with high reliability and predictable execution.
+Tool input validation enforces parameter checks at the boundary, ensuring data integrity. This helps workflows to operate with high reliability and predictable execution.
 
 
 ## Secure the MCP Boundary
@@ -16,17 +16,17 @@ The server strictly enforces these schemas at the MCP boundary for secure integr
 
 1. **Strict Error Responses**: Failing tools return a structured `MySQLMcpError` object. This empowers autonomous workflows to recover gracefully from failures.
 2. **Deterministic Table Queries**: Table queries return a structured `TABLE_NOT_FOUND` error object with a descriptive message and error code for missing tables. This enables graceful fallback handling in AI workflows.
-3. **Safe Parsing & Interoperability**: Tools use industry-standard validation libraries for deterministic safe parsing. This maximizes agent stability and resilience by supporting graceful type coercion while preserving robust JSON Schema compatibility.
+3. **Safe Parsing & Interoperability**: Tools use industry-standard validation libraries explicitly promoting Standard Schema (`schema['~standard'].validate()`) for deterministic safe parsing and Zod safe parsing (`.safeParse()`). This maximizes agent stability and resilience by supporting graceful type coercion while preserving robust JSON Schema compatibility.
 4. **Static Parameter Schemas**: Statically declared schemas ensure zero-overhead validation at the MCP boundary.
 
 ## Implement Operational Safeguards
 
-1. **Resilient Environment Validation**: The server validates environment variables at startup. This catches misconfigurations before reaching production.
-2. **Distributed Rate Limiting**: The server strictly limits MCP tool invocations (using `MCP_RATE_LIMIT_MAX` for the HTTP transport layer, not `stdio`) and Code Mode executions (which are governed by per-client rate limits). It uses Redis synchronization and in-memory fallbacks.
+1. **Environment Validation**: The server validates environment variables at startup. This catches misconfigurations early.
+2. **Distributed Rate Limiting**: The server strictly limits MCP tool invocations (using `MCP_RATE_LIMIT_MAX` for the HTTP transport layer, not `stdio`) and Code Mode executions (which are governed by `CODEMODE_RATE_LIMIT_MAX`). It uses Redis synchronization and in-memory fallbacks.
 
-## Architect Seamless, Type-Safe Integrations
+## Type-Safe Integrations
 
-See the repository source for schema definitions. Use Standard Schema-compliant validation methods (such as `schema['~standard'].validate()`) or best practices for Zod safe parsing (`.safeParse()`). This handles validation errors gracefully without exceptions, ensuring deterministic behavior and resilience.
+See the repository source for schema definitions. To explicitly promote Standard Schema, use methods such as `schema['~standard'].validate()` or Zod safe parsing (`.safeParse()`). This handles validation errors gracefully without exceptions, ensuring deterministic behavior.
 
 For runtime schema introspection, see the [Code Mode](Code-Mode) documentation. It lets you discover API parameters programmatically using the `.help()` introspection method.
 

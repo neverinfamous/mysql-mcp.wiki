@@ -152,7 +152,8 @@ docker run -p 3000:3000 \
 | `--log-level`             | `LOG_LEVEL`             | `info`  | Log level: debug, info, warn, error                 |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | `-`       | Explicitly authorize filesystem boundaries *(Required when using HTTP transport; emits warning for stdio)* |
 | `--audit-log`             | `AUDIT_LOG`             | `-`       | Path to the audit log file                          |
-| `--audit-backup`          | `AUDIT_BACKUP`          | `false` | Enable pre-mutation snapshots for DML changes       |
+| `[ENV Only]`              | `AUDIT_LOG_PATH`        | `-`       | Read-only path to audit JSONL used by Prometheus metrics exporter / fallback reader |
+| `--audit-backup`          | `AUDIT_BACKUP`          | `false` | Enable pre-mutation snapshots for destructive DDL and schema maintenance operations |
 | `--audit-reads`           | `AUDIT_READS`           | `false` | Include read-scope tool calls in the audit log      |
 | `--audit-redact`          | `AUDIT_REDACT`          | `false` | Redact sensitive arguments in the audit log         |
 | `--audit-log-max-size`    | `AUDIT_LOG_MAX_SIZE`    | `10485760` | Max file size before rotation (bytes)               |
@@ -259,7 +260,7 @@ For security, use environment variables instead of connection strings:
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `AUDIT_LOG`          | `-`           | Path to the audit log file                                     |
 | `AUDIT_LOG_PATH` | `-` | Path to audit log file used by the metrics JSONL fallback reader (overrides `--audit-log` for read path) |
-| `AUDIT_BACKUP`       | `false`     | Enable pre-mutation snapshots for DML changes                  |
+| `AUDIT_BACKUP`       | `false`     | Enable pre-mutation snapshots for destructive DDL and schema maintenance operations |
 | `AUDIT_READS`        | `false`     | Include read-scope tool calls in the audit log                 |
 | `AUDIT_REDACT`       | `false`     | Redact sensitive arguments in the audit log                    |
 | `AUDIT_LOG_MAX_SIZE` | `10485760`  | Max file size before rotation (bytes)                          |

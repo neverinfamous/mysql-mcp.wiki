@@ -19,15 +19,24 @@ Configure by passing the following flags during server initialization:
 
 See the [Configuration](Configuration) guide for all audit options, including size limits and the redaction toggle.
 
-### Exporter Container Integration (`mysql-mcp-exporter` / `neverinfamous/mysql-mcp`)
+### Exporter Split-Path Architecture (`mysql-mcp-exporter` / `neverinfamous/mysql-mcp`)
 
-When running the Prometheus metrics exporter in Docker (using the local `mysql-mcp-exporter` build or the remote `neverinfamous/mysql-mcp` image), the container reads the IDE's audit log via a separate environment variable (`AUDIT_LOG_PATH` targeting `mcp-audit.jsonl`), while its internal logs are written to `exporter-audit.jsonl` to avoid file locking conflicts:
+When running the Prometheus metrics exporter in Docker (using the local `mysql-mcp-exporter` build or the remote `neverinfamous/mysql-mcp` image), the system enforces strict read/write separation to avoid lock contention. 
+
+The primary IDE application writes continuously to `mcp-audit.jsonl`. The exporter container reads the IDE's audit log via a separate environment variable (`AUDIT_LOG_PATH`), while its internal logs are written to a distinct file (`exporter-audit.jsonl`):
 
 | Variable | Value | Purpose |
 |----------|-------|--------|
 | `AUDIT_LOG_PATH` | `/var/log/mysql-mcp/mcp-audit.jsonl` | Read-only path to the IDE's live audit JSONL, mounted from your host's local log directory (e.g., `./logs` or `../../logs` depending on your deployment directory) |
 
-This separates the **read path** (`AUDIT_LOG_PATH` is `mcp-audit.jsonl`) from the **write path** (`--audit-log` writes to `exporter-audit.jsonl` for the exporter's own AuditLogger), preventing log rotation race conditions.
+This Exporter Split-Path Architecture separates the **read path** (`AUDIT_LOG_PATH` reading `mcp-audit.jsonl`) from the **write path** (`--audit-log` writing to `exporter-audit.jsonl` for the exporter's own AuditLogger), preventing log rotation race conditions.
+
+### Observability Pipelines (Datadog & OpenTelemetry)
+
+To integrate the audit log into centralized observability platforms:
+
+- **Datadog Agent:** Configure the agent to tail `mcp-audit.jsonl` using `inotify`. Ensure the configuration points correctly to the mounted log directory and avoids duplicate autodiscovery.
+- **OpenTelemetry:** Use the OTel Collector `filelog` receiver to ingest, parse, and forward the JSONL structured logs securely.
 
 > [!WARNING]
 > When using **Grafana Alloy** to forward audit logs to Loki, ensure strict routing is configured to prevent multi-line JSON fragmentation.

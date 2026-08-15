@@ -47,7 +47,7 @@ Supported levels:
 The server exports Prometheus metrics via the `/metrics` endpoint. 
 
 > [!IMPORTANT]
-> **Transport Requirement**: The `/metrics` endpoint is exposed via the MCP v2 streamable HTTP transport (`--transport http` / `NodeStreamableHTTPServerTransport`) and remains disabled in `stdio` mode (stdio clients cannot scrape HTTP endpoints).
+> **Transport Requirement**: The `/metrics` endpoint is exposed via the MCP v2 streamable HTTP transport (`--transport http` / `NodeStreamableHTTPServerTransport`). In `stdio` mode, passing `--metrics-export prometheus` will automatically spin up a standalone background HTTP server on port 3000 to expose the metrics.
 
 To enable the metrics endpoint, pass the `--metrics-export prometheus` flag or set `MCP_METRICS_EXPORT=prometheus`. 
 
@@ -89,7 +89,7 @@ The project's source repository includes pre-configured Grafana dashboards for b
 ### Grafana Alloy Routing
 
 When configuring Grafana Alloy to collect logs, enforce strict routing rules to ensure the audit trail is properly processed:
-- Route the `mcp-audit.jsonl` stream strictly to Loki.
+- Route both the `mcp-audit.jsonl` and `agent-issues.jsonl` streams strictly to Loki.
 
 ---
 
@@ -98,7 +98,7 @@ When configuring Grafana Alloy to collect logs, enforce strict routing rules to 
 When implementing OpenTelemetry (OTel), adhere to the following tracing and instrumentation guidelines:
 - **Semantic Conventions**: Use the standard `gen_ai.*` semantic conventions for all LLM and agentic tracing.
 - **Trace Propagation**: Ensure standard `traceparent` headers are propagated across all service boundaries.
-- **OTLP Exporters**: Configure OTLP exporters over gRPC using standard environment variables (e.g., `OTEL_TRACES_EXPORTER=otlp`) for optimal performance.
+- **OTLP Exporters**: Configure OTLP exporters over gRPC (4317) or HTTP (4318) using standard environment variables (e.g., `OTEL_TRACES_EXPORTER=otlp`) for optimal performance.
 - **Batch Processors**: Always use batch span processors to aggregate telemetry data before export, reducing network overhead.
 
 ---
@@ -111,7 +111,7 @@ For observability, the project's source repository integrates with Datadog. This
 - **eBPF System Probe**: Captures deep kernel-level network performance metrics.
 - **APM Tracing**: Enabled for application containers to trace requests across boundaries.
 - **Live Processes**: Tracks host and container processes.
-- **Custom Dashboards**: We include pre-configured `datadog-tool-performance.json` for Token and Tool Metrics (including the live **MySQL-MCP Audit Log** stream), `datadog-ai-efficiency.json` for AI Efficiency, `datadog-mysql.json` for MySQL Cluster Telemetry, `datadog-redis.json` for Redis Telemetry, and `lib-agent-exec.json` for Agent Execution Telemetry. These dashboard JSON files reside in the [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/dashboards) directory.
+- **Custom Dashboards**: We include pre-configured `datadog-tool-performance.json` for Token and Tool Metrics (including the live **MySQL-MCP Audit Log** stream), `datadog-ai-efficiency.json` for AI Efficiency, `datadog-mysql.json` for MySQL Cluster Telemetry, `datadog-redis.json` for Redis Telemetry, `lib-agent-exec.json` for Agent Execution Telemetry, `datadog-infrastructure.json` for Infrastructure Telemetry, and `datadog-logs.json` for Logs. These dashboard JSON files reside in the [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/dashboards) directory.
 
 > [!NOTE]
 > **Audit Log Configuration**: The Audit Log widget dynamically queries `source:mysql_mcp log_type:mcp_audit` to capture detailed agent activity. By default, `mysql-mcp` intelligently omits `read` scope tool payloads (like `mysql_read_query`) to protect sensitive enterprise data and optimize bandwidth. To actively stream read queries into Datadog, simply append the `--audit-reads` argument to your server's args array in your MCP client configuration file.

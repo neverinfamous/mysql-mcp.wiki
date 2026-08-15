@@ -149,7 +149,7 @@ The HTTP transport enforces strict session lifecycle management to prevent memor
 
 ### Configure CORS
 
-We hardcode CORS to allow all origins (`*`). This permissiveness defaults to internal routing for seamless orchestrator integration. Secure CORS at the reverse proxy in production. We do not yet support restricting origins via CLI flags.
+CORS is hardcoded to allow all origins (`*`). This permissiveness defaults to internal routing for seamless orchestrator integration. Secure CORS at the reverse proxy in production. Restricting origins via CLI flags is not currently supported.
 
 ### Enable Trust Proxy
 
@@ -214,7 +214,8 @@ MYSQL_DATABASE=production
 | `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | `-` | JWKS URI (auto-discovered) |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | `60` | Clock tolerance in seconds |
 | `--audit-log` | `AUDIT_LOG` | `-` | Path to the audit log file (enables forensic logging) |
-| `--audit-backup` | `AUDIT_BACKUP` | `false` | Enable pre-mutation snapshots for DML changes |
+| `[ENV Only]` | `AUDIT_LOG_PATH` | `-` | Read-only path to audit JSONL used by Prometheus metrics exporter / fallback reader |
+| `--audit-backup` | `AUDIT_BACKUP` | `false` | Enable pre-mutation snapshots for destructive DDL and schema maintenance operations |
 | `--audit-reads` | `AUDIT_READS` | `false` | Include read-scope tool calls in audit log |
 | `--audit-redact` | `AUDIT_REDACT` | `false` | Redact sensitive arguments in audit log |
 | `--audit-log-max-size` | `AUDIT_LOG_MAX_SIZE` | `10485760` | Max file size before rotation (bytes) |

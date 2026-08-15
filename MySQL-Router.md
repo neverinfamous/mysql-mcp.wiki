@@ -23,7 +23,7 @@ The server provides tools for MySQL Router management. Direct users to the nativ
 **Prominent Examples:**
 - `mysql_router_status`: Get Router process status and version. ⚠️
 - `mysql_router_routes`: List all configured routes. ⚠️
-- `mysql_router_pool_status`: Connection pool statistics.
+- `mysql_router_pool_status`: Connection pool statistics. (Note: `poolName` defaults to "main". Ensure `connection_sharing=1` is configured on your route definitions as a prerequisite.)
 
 > [!NOTE]
 > ⚠️ = Requires InnoDB Cluster. The `mysql_router_pool_status` tool requires no cluster and operates independently only when using standalone file-based authentication.
@@ -103,7 +103,7 @@ Secure MySQL Router operations using OAuth validation. See the [Authorization & 
 | `MYSQL_ROUTER_URL` | `https://localhost:8443` | Router REST API base URL |
 | `MYSQL_ROUTER_USER` | - | Router API username |
 | `MYSQL_ROUTER_PASSWORD` | - | Router API password |
-| `MYSQL_ROUTER_API_VERSION` | `/api/<version>` | API version path |
+| `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | API version path (represents standard REST API version) |
 | `MYSQL_ROUTER_INSECURE` | `false` | Skip TLS verification (for self-signed certs) |
 
 > [!WARNING]

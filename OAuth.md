@@ -67,7 +67,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 | `write` | Data modification | core (write), transactions, docstore, vector, migration |
 | `admin` | Administrative operations | admin, backup, roles, codemode, shell, proxysql (mutations), events, security, replication, partitioning |
 
-**Note:** The scope mapping table above is illustrative and omits major meta-groups (e.g., `vector`, `spatial`, etc.). To maintain a strict security boundary, highly privileged operations like Code Mode (`mysql_execute_code`) and the `shell` group explicitly require the `admin` scope.
+**Note:** The scope mapping table above is illustrative and omits major meta-groups (e.g., `vector`, `spatial`, `optimizer`, `sysschema`, `diagnostics`). To maintain a strict security boundary, highly privileged operations like Code Mode (`mysql_execute_code`) and the `shell` group explicitly require the `admin` scope.
 
 ### Pattern Scopes
 
@@ -105,7 +105,7 @@ Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8081`
 
 ### 3. Create Realm and Client (CLI)
 
-Open a new terminal and navigate to the `keycloak-<version>/bin` directory.
+Open a new terminal and navigate to the `keycloak-<version>/bin` directory. (Note: On Windows, use `.\kcadm.bat` instead of `./kcadm.sh`).
 
 ```bash
 # Login to admin CLI

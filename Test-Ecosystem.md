@@ -43,16 +43,17 @@ This test ecosystem includes the core database architecture alongside a comprehe
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐                       │
 │  │ mysql-node1  │  │ mysql-node2  │  │ mysql-node3  │                       │
 │  │   PRIMARY    │  │  SECONDARY   │  │  SECONDARY   │                       │
-│  │  Port: 3307  │  │  Port: 3308  │  │  Port: 3309  │                       │
+│  │  Cls: 3307   │  │  Cls: 3308   │  │  Cls: 3309   │                       │
+│  │  X: 33061    │  │  X: 33062    │  │  X: 33063    │                       │
 │  └──────┬───────┘  └──────┬───────┘  └──────┬───────┘                       │
 │         │                 │                 │                                │
 │         ├────────────┬────┴─────────────────┘                                │
 │         ▼            ▼                                                       │
 │ ┌───────────────────┐┌─────────────────────────┐    ┌──────────────┐  ┌──────────────┐ │
 │ │mysql-async-replica││       MySQL Router      │    │   ProxySQL   │  │ redis-server │ │
-│ │    Port: 3310     ││ RW: 6446 RO: 6447, 6448 │    │ Admin: 6032  │  │  Port: 6379  │ │
-│ └───────────────────┘│     REST API: 8443      │    │ Data:  6033  │  │              │ │
-│                      └─────────────────────────┴────┴──────────────┘  └──────────────┘ │
+│ │     Cls: 3310     ││ RW: 6446 RO: 6447, 6448 │    │ Admin: 6032  │  │  Port: 6379  │ │
+│ │     X: 33064      ││     REST API: 8443      │    │ Data:  6033  │  │              │ │
+│ └───────────────────┘└─────────────────────────┴────┴──────────────┘  └──────────────┘ │
 │                                                                              │
 │            ┌──────────────────┐           ┌──────────────┐  ┌──────────────┐ │
 │            │    Prometheus    │           │   Grafana    │  │   Adminer    │ │
@@ -62,13 +63,13 @@ This test ecosystem includes the core database architecture alongside a comprehe
 │            ┌──────────────────┐           ┌──────────────┐                   │
 │            │       Loki       │           │  Grafana     │                   │
 │            │   Port: 3100     │           │  Alloy       │                   │
-│            └──────────────────┘           └──────────────┘                   │
-│                                                                              │
+│            └──────────────────┘           │ Port: 12345  │                   │
+│                                           └──────────────┘                   │
 │            ┌──────────────────┐           ┌──────────────┐                   │
 │            │      Dozzle      │           │   Datadog    │                   │
-│            │    Port: 8080    │           │  (Internal)  │                   │
-│            └──────────────────┘           └──────────────┘                   │
-│                                                                              │
+│            │    Port: 8080    │           │ Ports: 8125/ │                   │
+│            └──────────────────┘           │   udp, 4318  │                   │
+│                                           └──────────────┘                   │
 │            ┌──────────────────┐                                              │
 │            │mysql-mcp-exporter│                                              │
 │            │    Port: 3000    │                                              │
@@ -107,9 +108,9 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 
 | Property | Value |
 |---|---|
-| Primary (R/W) | `tcp://localhost:3307` |
-| Read Replicas (R/O) | `tcp://localhost:3308`, `tcp://localhost:3309` |
-| Async Replica (R/O) | `tcp://localhost:3310` |
+| Primary (R/W) | `tcp://localhost:3307` (Classic), `tcp://localhost:33061` (X-Protocol) |
+| Read Replicas (R/O) | `tcp://localhost:3308`, `tcp://localhost:3309` (Classic), `tcp://localhost:33062`, `tcp://localhost:33063` (X-Protocol) |
+| Async Replica (R/O) | `tcp://localhost:3310` (Classic), `tcp://localhost:33064` (X-Protocol) |
 | User | `root` |
 | Password | `root` |
 
@@ -125,7 +126,7 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 ### 📊 Observability & Tools
 | Property | URL |
 |---|---|
-| Datadog & OpenTelemetry | Internal to Docker Network. Use the included Datadog pup CLI script (`pup auth` for secure auth) to sync JSON dashboards like AI Efficiency, Token & Tool Metrics, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry. Adhere to OpenTelemetry guidelines (`gen_ai.*` semantic conventions, OTLP exporters with batch processors, and `traceparent` propagation). Enforce Datadog configuration hardening (OpenMetrics, inotify log tailing targeting `AUDIT_LOG_PATH`, duplicate autodiscovery prevention). |
+| Datadog & OpenTelemetry | Ports: 8125/udp, 4318 (OTLP).<br><ul><li>**JSON Dashboards:** Use `pup auth` to sync AI Efficiency, Token & Tool Metrics, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry.</li><li>**Semantic Conventions:** Adhere to `gen_ai.*` semantic conventions and ensure `traceparent` propagation.</li><li>**OTLP Receiver:** Configure OTLP exporters with batch processors.</li><li>**OpenMetrics Scraping:** Ensure Prometheus endpoint scraping is enabled.</li><li>**WSL2 Resource Limits:** Set `mem_limit: 1536m` to avoid instability.</li><li>**inotify Tailing:** Configure log tailing targeting `AUDIT_LOG_PATH`.</li><li>**Avoid Duplicate Integrations:** Prevent duplicate Docker autodiscovery.</li></ul> |
 | Prometheus | `http://localhost:9090` |
 | mysql-mcp-exporter | `http://localhost:3000` (Healthcheck: `wget --spider -q http://127.0.0.1:3000/metrics`) |
 | Loki | `http://localhost:3100` |

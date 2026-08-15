@@ -69,7 +69,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 - **Resource Subscriptions** — Native MCP subscriptions deliver real-time schema and status update notifications.
 - **Progress Tracking** — The system emits real-time progress notifications for long-running administrative operations.
 - **Audit Trail** — JSONL forensic logging with pre-mutation snapshots and token metrics
-- **Observability Resources** for database observability
+- **Observability Resources** for database observability, including Datadog and OpenTelemetry pipeline integrations
 - **Prometheus Metrics Export (`/metrics`)** and Pre-configured Grafana Dashboard
 
 ## Understand the Enterprise Architecture

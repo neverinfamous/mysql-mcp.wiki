@@ -149,3 +149,4 @@ The MCP server automatically validates all tool parameters before execution usin
 - [Tools](Tools) - Curated overview of available tools
 - [Tool Filtering](Tool-Filtering) - Custom tool filtering
 - [Configuration](Configuration) - General configuration
+- [OAuth](OAuth) - Authorization & Identity Management

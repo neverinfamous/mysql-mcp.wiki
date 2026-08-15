@@ -60,7 +60,7 @@ docker run -i --rm \
 
 ### 🐋 Install via Docker Compose
 
-Run `docker compose up -d` from the repository root to spin up a minimal `mysql-mcp` stack, which does not include pre-loaded Grafana dashboards; you must build your own. For the Datadog test ecosystem and pre-loaded Grafana dashboards, deploy from the `test-server/infrastructure` directory.
+Run `docker compose up -d` from the repository root to spin up a minimal `mysql-mcp` stack, which does not include pre-loaded Grafana dashboards; you must build your own. For the Datadog test ecosystem and pre-loaded Grafana dashboards, deploy from the `examples/basic-mysql-datadog` or `examples/full-observability-ecosystem` directory.
 
 > [!NOTE]
 > The Docker image, GitHub repo, and NPM package all use the `neverinfamous` namespace.
@@ -82,6 +82,11 @@ echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":
 ```
 
 **HTTP Transport (MCP v2 Stateless via `POST /mcp`):**
+First, start the server:
+```bash
+npx -y @neverinfamous/mysql-mcp --transport http --port 3000 --allowed-io-roots "C:/temp,/tmp" --mysql mysql://user:password@localhost:3306/database
+```
+Then, initialize the session:
 ```bash
 curl -k -X POST http://localhost:3000/mcp \
   -H "Content-Type: application/json" \

@@ -76,11 +76,11 @@ Diagnostics using the MySQL sys schema:
 Dynamic discoverability prompt that searches for specific tools and enables quick index-based tool selection.
 
 **Parameter Summaries:**
-- `mysql_database_health_check`: No parameters required.
-- `mysql_backup_strategy`: No parameters required.
-- `mysql_index_tuning`: No parameters required.
+- `mysql_database_health_check`: Optional `focus` (e.g., 'performance', 'storage').
+- `mysql_backup_strategy`: Optional `rpo`, `rto`, and `data_size`.
+- `mysql_index_tuning`: Optional `table` to focus on a specific table.
 - `mysql_sys_schema_guide`: No parameters required.
-- `mysql_tool_index`: Requires `query` (search term).
+- `mysql_tool_index`: No parameters required.
 
 ### Configure Setup Prompts
 
