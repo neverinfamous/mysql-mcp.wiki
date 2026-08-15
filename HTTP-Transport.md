@@ -12,7 +12,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Scale your deployments securely with the HTTP transport. Designed for cloud environments, it features OAuth 2.1 security, robust connection pooling, and supports concurrent agent access for intensive workloads.** [Read the full value proposition](Home).
+> **Scale your enterprise deployments securely with the streamable HTTP transport. Purpose-built for cloud-native environments, it delivers OAuth 2.1 security, robust connection pooling, and resilient concurrent agent access for data-intensive AI workflows.** [Read the full value proposition](Home).
 
 
 ---
@@ -135,7 +135,7 @@ All HTTP responses include the following headers:
 > [!WARNING]
 > **Load Balancer Trap:** Set your proxy's idle timeout lower than the server's `keepAliveTimeout` (65000 ms). Otherwise, the proxy might close active connections, which causes 502 Bad Gateway errors.
 
-The HTTP server proactively applies three aggressive timeout layers to neutralize slow-connection DoS attacks (like Slowloris). These are robust, hardcoded internal defaults designed to protect your enterprise infrastructure:
+The HTTP server applies three layered timeouts to mitigate slow-connection DoS attacks (e.g., Slowloris). These robust, hardcoded defaults are designed to protect enterprise infrastructure:
 
 | Timeout            | Value      | Purpose                                         |
 |--------------------|------------|-------------------------------------------------|

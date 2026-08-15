@@ -11,7 +11,7 @@
 
 ## Establish Visibility
 
-Establish a clear operational baseline. Differentiate between the two pillars of the observability architecture:
+Establish a comprehensive operational baseline to ensure peak reliability and transparent operations. Clearly distinguish between the two complementary pillars of the observability architecture:
 
 - **MCP Resources:** These are robust database-specific endpoints seamlessly exposed to the AI agent. Examples include `mysql://schema`, `mysql://insights`, `mysql://performance`, and `mysql://metrics`. They also include `mysql://sysschema` for comprehensive wait events and I/O summaries. They empower the AI to proactively evaluate database state, performance metrics, and schema definitions with comprehensive clarity. See [Resources](Resources) for more details.
 - **System Telemetry:** This refers to passive metrics and logs. The server exports these to external monitoring tools. Examples include Prometheus, Grafana, and Datadog. This page focuses on setting up and using System Telemetry.

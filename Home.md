@@ -9,7 +9,7 @@ _Production-Ready MySQL MCP Server with OAuth 2.1, Extensive Specialized Tool Li
 
 ## Streamline Database Operations with Context-Aware AI
 
-mysql-mcp revolutionizes how autonomous AI agents interface with enterprise infrastructure, bridging the gap between intelligent reasoning and deterministic data execution. By combining advanced sandboxing with uncompromising security and optimal token efficiency, it transforms your database into a high-performance, AI-ready engine. It provides comprehensive capabilities—from rapid schema discovery to secure, sandboxed operations—while delivering strict security and robust token efficiency.
+mysql-mcp modernizes how autonomous AI agents interface with enterprise infrastructure, bridging the gap between intelligent reasoning and deterministic data execution. By combining advanced sandboxing with robust security boundaries and optimal token efficiency, it transforms your database into a high-performance, AI-ready engine. It provides comprehensive capabilities—from rapid schema discovery to secure, sandboxed operations—while delivering strict security and robust token efficiency.
 
 ## Scale Autonomous Database Operations
 
@@ -23,7 +23,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 | [Configuration](Configuration) | Environment variables, MCP client configs       |
 | [Tool Filtering](Tool-Filtering) | Reduce tool count for IDE limits                |
 | [Tools](Tools) | Complete list of all available tools                  |
-| [Code Mode](Code-Mode) | Sandboxed code execution (`mysql_execute_code`) (Substantial token savings) |
+| [Code Mode](Code-Mode) | Sandboxed code execution (`mysql_execute_code`) |
 | [Resources](Resources) | Database observability resources                |
 | [Observability & Telemetry](Observability) | System telemetry, token metrics, Datadog, Prometheus, Grafana |
 | [Prompts](Prompts) | AI-powered multi-step workflows with sandboxed Code Mode |

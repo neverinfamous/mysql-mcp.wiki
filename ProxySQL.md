@@ -45,7 +45,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 ```
 
 > [!TIP]
-> We use `127.0.0.1` intentionally in the bash example. This forces a TCP connection for manual verification, differentiating it from `MYSQL_HOST` or the standard mysql client socket default, rather than implying it defaults to `localhost`.
+> We use `127.0.0.1` intentionally in the bash example to force a TCP connection for the `mysql` CLI client, as using the application default `localhost` would cause the CLI to attempt a local socket connection.
 
 ---
 
@@ -53,7 +53,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 
 | Variable            | Default     | Description                                      |
 | ------------------- | ----------- | ------------------------------------------------ |
-| `PROXYSQL_HOST`     | `localhost` | ProxySQL admin interface host (forces TCP)       |
+| `PROXYSQL_HOST`     | `localhost` | ProxySQL admin interface host                    |
 | `PROXYSQL_PORT`     | `6032`      | ProxySQL admin port                              |
 | `PROXYSQL_USER`     | `admin`     | Admin username (Note: `admin` is the local admin, while `radmin` is the remote Datadog monitoring user) |
 | `PROXYSQL_PASSWORD` | `admin`     | Admin password                                   |

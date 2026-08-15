@@ -156,27 +156,26 @@ This helps automated clients needing minimal capabilities. Note: The `mysql_tool
 
 ## 📦 Accelerate with Predefined Bundles
 
-> [!NOTE]
-> See the `Code Mode Auto-Injection` notice above regarding the automatic inclusion of `codemode` in curated bundles.
+> [!NOTE] Code Mode is seamlessly auto-injected into all predefined bundles to ensure advanced capabilities remain available by default.
 
 | Shortcut | Scope | Use Case | What's Included |
 |---|---|---|---|
-| `starter` | Core Set | Standard Package | core, json, transactions, text, codemode |
-| `essential` | Minimal | Minimal footprint | core, transactions, codemode |
-| `dev-power` | Full Suite | Power Developer | core, schema, performance, fulltext, transactions, codemode |
-| `dev-analytics` | Extensive | Developer Analytics | core, stats, performance, codemode |
-| `ai-data-nosql` | Extensive | AI Data NoSQL | core, json, docstore, codemode |
-| `ai-search` | Targeted | AI Search | core, text, fulltext, vector, codemode |
-| `ai-spatial` | Targeted | AI Spatial Analyst | core, spatial, transactions, codemode |
-| `ai-vector` | Targeted | AI Vector Analyst | core, vector, fulltext, codemode |
-| `dba-monitor` | Full Suite | DBA Monitoring | core, monitoring, performance, sysschema, optimization, codemode |
-| `dba-manage` | Full Suite | DBA Management | core, admin, backup, replication, partitioning, events, codemode |
-| `dba-secure` | Extensive | DBA Security | core, security, roles, transactions, codemode |
-| `dba-schema` | Extensive | DBA Schema | core, schema, introspection, migration, codemode |
-| `base-relational` | Extensive | Base Relational | core, transactions, text, schema, codemode |
-| `base-analytics` | Targeted | Base Analytics | stats, events, codemode |
-| `base-nosql` | Targeted | Base NoSQL | docstore, spatial, vector, codemode |
-| `ecosystem` | Full Suite | External Tools | cluster, proxysql, router, shell, codemode |
+| `starter` | Core Set | Standard Package | core, json, transactions, text |
+| `essential` | Minimal | Minimal footprint | core, transactions |
+| `dev-power` | Full Suite | Power Developer | core, schema, performance, fulltext, transactions |
+| `dev-analytics` | Extensive | Developer Analytics | core, stats, performance |
+| `ai-data-nosql` | Extensive | AI Data NoSQL | core, json, docstore |
+| `ai-search` | Targeted | AI Search | core, text, fulltext, vector |
+| `ai-spatial` | Targeted | AI Spatial Analyst | core, spatial, transactions |
+| `ai-vector` | Targeted | AI Vector Analyst | core, vector, fulltext |
+| `dba-monitor` | Full Suite | DBA Monitoring | core, monitoring, performance, sysschema, optimization |
+| `dba-manage` | Full Suite | DBA Management | core, admin, backup, replication, partitioning, events |
+| `dba-secure` | Extensive | DBA Security | core, security, roles, transactions |
+| `dba-schema` | Extensive | DBA Schema | core, schema, introspection, migration |
+| `base-relational` | Extensive | Base Relational | core, transactions, text, schema |
+| `base-analytics` | Targeted | Base Analytics | stats, events |
+| `base-nosql` | Targeted | Base NoSQL | docstore, spatial, vector |
+| `ecosystem` | Full Suite | External Tools | cluster, proxysql, router, shell |
 
 ---
 

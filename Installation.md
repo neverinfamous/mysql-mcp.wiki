@@ -90,7 +90,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --stateless --server-host 0.0.0
 ```
 Then, initialize the session:
 ```bash
-curl -k -X POST http://localhost:3000/mcp \
+curl -X POST http://localhost:3000/mcp \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"<client-version>"}}}'
 ```

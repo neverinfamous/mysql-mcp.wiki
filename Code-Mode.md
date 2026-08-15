@@ -1,7 +1,7 @@
 # Code Mode: Advanced Multi-Step Autonomous Execution
 
 > **Value Proposition**
-> **Orchestrate complex, multi-step database operations within a unified, high-performance execution context. Reduce network latency and maximize token efficiency.** [Read the full value proposition](Home).
+> **Orchestrate complex, multi-step database operations safely within a unified, high-performance execution context. Dramatically reduce network latency and maximize LLM token efficiency to accelerate autonomous AI workflows.** [Read the full value proposition](Home).
 
 ---
 ## Comprehensive API Access
@@ -84,7 +84,7 @@ const waitStats = await mysql.sys.waitSummary({ limit: 5 });
 
 ### Token Efficiency
 
-Maximize AI ROI and significantly reduce LLM inference costs. Code Mode optimizes AI execution by consolidating sequential tool calls into a single, high-performance sandbox execution, significantly cutting token overhead and network latency.
+Optimize AI ROI and reduce LLM inference costs. Code Mode streamlines execution by consolidating sequential tool calls into a single, high-performance sandbox execution, minimizing token overhead and network latency.
 
 | Approach | Tool Calls | Typical Tokens |
 |----------|------------|----------------|

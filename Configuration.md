@@ -7,7 +7,7 @@
 
 ## 🔒 Enterprise Environment Security
 
-Empower your enterprise with a highly adaptable configuration framework. Seamlessly orchestrate secure, scalable deployments across any environment, leveraging granular controls to integrate effortlessly with your existing infrastructure and identity providers. Confidently manage secrets via environment variables or .env files, and leverage the --config flag to inject comprehensive, easily maintainable JSON/YAML deployment settings.
+Deploy with a highly adaptable configuration framework. Securely orchestrate scalable deployments across any environment, utilizing granular controls to integrate with existing infrastructure and identity providers. Manage secrets securely via environment variables or .env files, and use the --config flag to inject comprehensive JSON/YAML settings.
 
 ## 🤖 AI Agent Integration
 

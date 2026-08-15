@@ -6,7 +6,7 @@
 
 ## Real-Time Diagnostics
 
-Agents can access real-time database telemetry directly within their context, enabling them to evaluate performance and respond to state changes:
+Empower agents with direct access to real-time database telemetry directly within their execution context. This continuous stream of intelligence enables them to proactively evaluate performance anomalies and instantly adapt to critical state changes:
 
 ```
 Show me the database health status

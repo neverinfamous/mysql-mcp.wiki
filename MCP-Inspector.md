@@ -24,7 +24,7 @@ The MCP Inspector works seamlessly out-of-the-box with the default `stdio` trans
 
 If you choose to test with the HTTP transport (`--transport http`), note that the Inspector requires Server-Sent Events (SSE). SSE is natively supported by the standard Streamable HTTP transport, making it fully compatible.
 
-However, the optional `--stateless` flag disables SSE, enabling the MCP v2 stateless architecture. To test the stateless HTTP endpoint, you cannot use the Inspector; you must use `curl` instead:
+However, the optional `--stateless` flag disables SSE, enabling the MCP stateless architecture. To test the stateless HTTP endpoint, you cannot use the Inspector; you must use `curl` instead:
 
 ```bash
 # Start the HTTP server in one terminal:
@@ -34,11 +34,11 @@ npx -y @neverinfamous/mysql-mcp --transport http --stateless --server-host 0.0.0
 curl -X POST http://localhost:3000/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
-  -d '{"jsonrpc": "2.0", "method": "tools/list", "id": 1}'
+  -d '{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "test", "version": "1.0.0"}}}'
 ```
 
 > [!WARNING]
-> Testing the optional stateless HTTP Transport involves the MCP v2 stateless architecture on `/mcp`. Ensure your configuration supports the stateless constraints and test the unified POST endpoint.
+> Testing the optional stateless HTTP Transport involves the MCP stateless architecture on `/mcp`. Ensure your configuration supports the stateless constraints and test the unified POST endpoint.
 > 
 > **Stateless Limitations:** When using HTTP Transport (`--transport http`) **with the `--stateless` flag**, the server operates in a stateless mode. Resource subscriptions and progress notifications are completely disabled. Server-Sent Events (SSE) will not function. Do not use this mode if your AI requires long-running task updates.
 
@@ -114,7 +114,7 @@ npx -y @modelcontextprotocol/inspector node dist/cli.js \
 
 ## Performance Benchmarks
 
-Please refer to the [Verify Performance Characteristics](Performance-Tuning#verify-performance-characteristics) section in the Performance Tuning documentation.
+Engineered for high-throughput operations, the server delivers microsecond-level latency across schema parsing, rate limiting, and Code Mode sandbox initialization. For comprehensive benchmark data, refer to [Performance Tuning](Performance-Tuning).
 
 ## Explore Related Topics
 
