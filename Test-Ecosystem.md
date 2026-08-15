@@ -38,7 +38,7 @@ This test ecosystem includes the core database architecture alongside a comprehe
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                    Docker Network: infrastructure_default                    │
+│               Docker Network: unified-database-ecosystem-net                │
 │                                                                              │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐                       │
 │  │ mysql-node1  │  │ mysql-node2  │  │ mysql-node3  │                       │
@@ -70,10 +70,10 @@ This test ecosystem includes the core database architecture alongside a comprehe
 │            │    Port: 8080    │           │ Ports: 8125/ │                   │
 │            └──────────────────┘           │   udp, 4318  │                   │
 │                                           └──────────────┘                   │
-│            ┌──────────────────┐                                              │
-│            │mysql-mcp-exporter│                                              │
-│            │    Port: 3000    │                                              │
-│            └──────────────────┘                                              │
+│            ┌──────────────────┐           ┌────────────────────────┐         │
+│            │mysql-mcp-exporter│           │ mysql-router-telemetry │         │
+│            │    Port: 3000    │           │                        │         │
+│            └──────────────────┘           └────────────────────────┘         │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -129,6 +129,7 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 | Datadog & OpenTelemetry | Ports: 8125/udp, 4318 (OTLP).<br><ul><li>**JSON Dashboards:** Use `pup auth` to sync AI Efficiency, Token & Tool Metrics, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry.</li><li>**Semantic Conventions:** Adhere to `gen_ai.*` semantic conventions and ensure `traceparent` propagation.</li><li>**OTLP Receiver:** Configure OTLP exporters with batch processors.</li><li>**OpenMetrics Scraping:** Ensure Prometheus endpoint scraping is enabled.</li><li>**WSL2 Resource Limits:** Set `mem_limit: 1536m` to avoid instability.</li><li>**inotify Tailing:** Configure log tailing targeting `AUDIT_LOG_PATH`.</li><li>**Avoid Duplicate Integrations:** Prevent duplicate Docker autodiscovery.</li></ul> |
 | Prometheus | `http://localhost:9090` |
 | mysql-mcp-exporter | `http://localhost:3000` (Standalone metrics server. Healthcheck: `wget --spider -q http://127.0.0.1:3000/metrics`) |
+| mysql-router-telemetry | (Background metrics scraper for MySQL Router) |
 | Loki | `http://localhost:3100` |
 | Grafana Alloy | `http://localhost:12345` (internal HTTP status). Ensure strict routing rules (e.g., `mcp-audit.jsonl` strictly to Loki). |
 | Grafana | `http://localhost:3001` (admin/admin) |
