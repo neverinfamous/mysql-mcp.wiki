@@ -84,7 +84,7 @@ const waitStats = await mysql.sys.waitSummary({ limit: 5 });
 
 ### Token Efficiency
 
-Maximize AI ROI and dramatically reduce LLM inference costs. Code Mode optimizes AI execution by consolidating sequential tool calls into a single, high-performance sandbox execution, drastically cutting token overhead and network latency.
+Maximize AI ROI and significantly reduce LLM inference costs. Code Mode optimizes AI execution by consolidating sequential tool calls into a single, high-performance sandbox execution, significantly cutting token overhead and network latency.
 
 | Approach | Tool Calls | Typical Tokens |
 |----------|------------|----------------|

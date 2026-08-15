@@ -83,7 +83,7 @@ The server securely exposes detailed telemetry through standard MCP resources. Q
 
 ## Explore Related Topics
 
-- [Tools](Tools) - Complete tool list
+- [Tools](Tools) - Curated overview of available tools
 - [Tool Filtering](Tool-Filtering) - Custom tool filtering
 - [Configuration](Configuration) - General configuration
 - [Code Mode](Code-Mode) - Code Mode API documentation

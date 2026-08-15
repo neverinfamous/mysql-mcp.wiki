@@ -8,7 +8,7 @@
 
 ## Architectural Overview
 
-Understand the Redis architecture to ensure robust system design. Redis serves a single, focused purpose in the `mysql-mcp` architecture: **distributed fixed-window rate limiting for [Code Mode](Code-Mode)** (`mysql_execute_code`) and the **HTTP Transport layer**. It is an entirely optional dependency — the server operates identically without it, falling back to a local in-memory rate limiter.
+Understand the Redis architecture to ensure robust system design. Redis serves a single, focused purpose in the `mysql-mcp` architecture: **distributed fixed-window rate limiting for [Code Mode](Code-Mode)** (`mysql_execute_code`) and the **HTTP Transport layer**. It establishes a reliable, highly available operational boundary, ensuring consistent performance even under heavy multi-agent workloads. It is an entirely optional dependency — the server operates identically without it, falling back to a local in-memory rate limiter.
 
 | Aspect | Detail |
 |---|---|

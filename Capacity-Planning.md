@@ -12,7 +12,7 @@
 
 ## 2. ⚡ Intelligent Schema Caching
 
-The server's **intelligent schema metadata caching** aggressively eliminates redundant introspection, significantly accelerating AI execution and enabling seamless, high-throughput concurrent operations.
+The server's **intelligent schema metadata caching** proactively eliminates redundant introspection, significantly accelerating AI execution and enabling seamless, high-throughput concurrent operations.
 
 - **Default TTL:** Configurable via `METADATA_CACHE_TTL_MS` (defaults to `30000` ms).
 - **Footprint:** Moderate schema metadata consumes minimal memory (e.g., a few megabytes).

@@ -1,7 +1,7 @@
 # Audit Trail
 
 > **Value Proposition**
-> **Enforce uncompromising data governance and zero-trust compliance with automated, high-fidelity audit tracking. Capture precise pre-mutation snapshots to maintain absolute visibility into agent operations, seamlessly balancing autonomous speed with unbreakable organizational security.** [Read the full value proposition](Home).
+> **Enforce uncompromising data governance and zero-trust compliance with automated, high-fidelity audit tracking. Capture precise pre-mutation snapshots to maintain absolute visibility into agent operations, seamlessly balancing autonomous speed with strict organizational security.** [Read the full value proposition](Home).
 
 ## ⚙️ Compliance & Governance
 
@@ -15,9 +15,9 @@ Configure by passing the following flags during server initialization:
 - `--audit-backup`: Enables pre-mutation snapshots for destructive DDL changes.
 - `--audit-reads`: Includes read-scope tool calls (like SELECTs) in the audit log.
 - `--audit-redact`: Automatically redacts sensitive parameters from the JSONL output.
-- `--audit-log-max-size`: Maximum size for the audit log file. Reaching this maximum triggers automatic log rotation (default: 10MB).
+- `--audit-log-max-size`: Maximum size for the audit log file. Reaching this maximum triggers automatic log rotation (default: 10485760 bytes (10MB)).
 - `--audit-backup-data`: Includes the original row data in pre-mutation snapshots (up to a configured row limit).
-- `--audit-backup-max-size`: Maximum table size in bytes for data capture (default: 50MB).
+- `--audit-backup-max-size`: Maximum table size in bytes for data capture (default: 52428800 bytes (50MB)).
 
 See the [Configuration](Configuration) guide for all audit options, including size limits and the redaction toggle.
 

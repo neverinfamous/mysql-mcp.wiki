@@ -7,7 +7,7 @@
 
 ## Validation Schemas
 
-Strict tool input validation enforces parameter checks at the MCP boundary before execution, guaranteeing data integrity and empowering autonomous workflows to operate reliably.
+Strict tool input validation enforces parameter checks at the MCP boundary before execution. This robust validation layer guarantees data integrity, empowering autonomous workflows to operate securely and fostering trust in automated database operations.
 
 
 ## MCP Boundary Security

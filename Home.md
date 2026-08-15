@@ -25,9 +25,9 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 | [Tools](Tools) | Complete list of all available tools                  |
 | [Code Mode](Code-Mode) | Sandboxed code execution (`mysql_execute_code`) (Substantial token savings) |
 | [Resources](Resources) | Database observability resources                |
-| [Observability & Telemetry](Observability) | System telemetry, Datadog, Prometheus, Grafana |
+| [Observability & Telemetry](Observability) | System telemetry, token metrics, Datadog, Prometheus, Grafana |
 | [Prompts](Prompts) | AI-powered multi-step workflows with sandboxed Code Mode |
-| [Audit Trail](Audit-Trail) | JSONL forensic logging & token metrics          |
+| [Audit Trail](Audit-Trail) | JSONL forensic logging          |
 
 ## Flexible Enterprise Deployment Options
 

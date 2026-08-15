@@ -158,7 +158,7 @@ Tool filters can use convenient, context-aware presets to instantly unlock speci
 | `proxysql_query_rules` | View configured query routing rules |
 
 > [!NOTE]
-> **Disclaimer:** The tools listed on this page are non-exhaustive examples. For a complete list of tools and their respective groups, please refer to the [Tool Filtering](Tool-Filtering) page.
+> **Disclaimer:** The tools listed on this page are non-exhaustive examples. To discover the complete tool catalog dynamically, leverage the `mysql_tool_index` prompt or query the native MCP resources (e.g., `mysql://help/{group}`).
 
 ---
 
