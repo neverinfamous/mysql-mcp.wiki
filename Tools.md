@@ -8,7 +8,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Execute secure, highly context-aware data operations. Our specialized tools are engineered to minimize token overhead, empowering AI agents to accomplish complex database tasks faster and more cost-effectively.** [Read the full value proposition](Home).
+> **Execute secure, context-aware data operations. These tools minimize token overhead to enable agents to accomplish database tasks more efficiently.** [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads. They use optional `summary`, `limit`, and `compact` parameters where applicable.
@@ -16,7 +16,7 @@
 
 ---
 
-## Accelerate with Curated Presets
+## Curated Presets
 
 Tool filters can use convenient, context-aware presets to instantly unlock specific groups of capabilities tailored for targeted execution. 
 

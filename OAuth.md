@@ -92,7 +92,7 @@ Download Keycloak from [keycloak.org](https://www.keycloak.org/downloads) and ex
 ### 1. Start Keycloak
 
 ```bash
-cd keycloak-<version>/bin
+cd keycloak-[version]/bin
 ./kc.sh start-dev --http-port 8082
 ```
 
@@ -105,7 +105,7 @@ Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8082`
 
 ### 3. Create Realm and Client (CLI)
 
-Open a new terminal and navigate to the `keycloak-<version>/bin` directory. (Note: On Windows, use `.\kcadm.bat` instead of `./kcadm.sh`).
+Open a new terminal and navigate to the `keycloak-[version]/bin` directory. (Note: On Windows, use `.\kcadm.bat` instead of `./kcadm.sh`).
 
 ```bash
 # Login to admin CLI

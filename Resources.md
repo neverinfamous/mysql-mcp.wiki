@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Empower your AI agents with structured observability resources. They deliver high-fidelity diagnostics and real-time schema intelligence, enabling agents to dynamically adapt to structural shifts.** [Read the full value proposition](Home).
+> **Provide AI agents with structured observability resources. These endpoints deliver diagnostics and real-time schema intelligence, enabling agents to adapt to structural changes.** [Read the full value proposition](Home).
 
 ## Real-Time Diagnostics
 
@@ -61,7 +61,7 @@ The server securely exposes detailed telemetry through standard MCP resources. Q
 | `mysql://status` | Core | Server status metrics |
 | `mysql://processlist` | Core | Active connections and queries |
 | `mysql://pool` | Core | Connection pool statistics |
-| `mysql://capabilities` | Extended | Server version, features, and tool categories |
+| `mysql://capabilities` | Extended | Server version, features, and tool groups |
 | `mysql://health` | Extended | Comprehensive database health status |
 | `mysql://performance` | Extended | Query performance metrics |
 | `mysql://indexes` | Extended | Index usage and statistics |

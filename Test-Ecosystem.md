@@ -1,7 +1,7 @@
 # Test Ecosystem Setup Guide
 
 > **Value Proposition**
-> **Validate your AI agents in a fully isolated, production-grade test ecosystem. It meticulously replicates complex deployments, empowering you to rigorously verify zero-trust boundaries before production rollout.** [Read the full value proposition](Home).
+> **Validate AI agents in an isolated test ecosystem. It replicates deployment topologies to verify boundaries and operations before production.** [Read the full value proposition](Home).
 
 **This guide provides the blueprint to deploy, manage, and troubleshoot an integrated test ecosystem featuring InnoDB Cluster, MySQL Router, and ProxySQL. Validate AI agents in an isolated environment before entering production. The stack is configured with Datadog integrations, running alongside Prometheus and Grafana, to provide metrics observability and APM. See [Observability](Observability) for more details.**
 
@@ -15,7 +15,7 @@
 
 ## 1. 🚀 Quick Start: E2E Validation via Idempotent Deployments
 
-Master validation safety and accelerate your testing lifecycle with our fully automated teardown and deployment process. The scripts bootstrap Group Replication idempotently, allowing you to securely simulate production-grade environments and orchestrate AI workflows in minutes.
+Automate the deployment process for E2E validation. The scripts bootstrap Group Replication idempotently to simulate environments and orchestrate AI workflows.
 
 ```bash
 cd test-server/infrastructure

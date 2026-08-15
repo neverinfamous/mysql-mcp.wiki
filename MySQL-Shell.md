@@ -11,9 +11,9 @@
 - **Version Compatibility**: MySQL Shell version should match your MySQL Server version.
 
 ---
-## Master Shell Management Capabilities
+## Shell Management Capabilities
 
-The server provides tools for MySQL Shell management. Direct users to the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context. Ecosystem tools (Router, Shell) are conditionally loaded only when their respective binaries and credentials are detected.
+The server provides tools for MySQL Shell management. Direct users to the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context. Ecosystem tools (Router, Shell) are conditionally loaded only when their respective binaries (`mysqlsh`) and configurations are locally accessible.
 
 **Prominent Examples:**
 - `mysqlsh_version`: Get MySQL Shell version and installation status.
@@ -123,7 +123,7 @@ For environments requiring workload isolation:
         "--allowed-io-roots",
         "C:/temp,/tmp",
         "--tool-filter",
-        "shell"
+        "shell,-codemode"
       ],
       "env": {
         "MYSQLSH_PORT": "3307"

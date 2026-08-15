@@ -45,7 +45,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 ```
 
 > [!TIP]
-> We use `127.0.0.1` intentionally in the bash example. This forces a TCP connection. This differentiates it from `MYSQL_HOST` or the standard mysql client socket default, rather than implying it defaults to `localhost`.
+> We use `127.0.0.1` intentionally in the bash example. This forces a TCP connection for manual verification, differentiating it from `MYSQL_HOST` or the standard mysql client socket default, rather than implying it defaults to `localhost`.
 
 ---
 
@@ -83,7 +83,9 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
         "-y",
         "@neverinfamous/mysql-mcp",
         "--transport",
-        "stdio"
+        "stdio",
+        "--allowed-io-roots",
+        "C:/temp,/tmp"
       ],
       "env": {
         "MYSQL_HOST": "127.0.0.1",
@@ -118,7 +120,7 @@ Isolate administrative capabilities to streamline the agent's context window and
         "--transport",
         "stdio",
         "--tool-filter",
-        "proxysql"
+        "proxysql,-codemode"
       ]
     }
   }

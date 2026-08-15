@@ -16,7 +16,7 @@
 > Router REST API typically authenticates against the InnoDB Cluster. Authentication fails with 401 errors if the cluster is down.
 
 ---
-## Master Router Management Capabilities
+## Router Management Capabilities
 
 The server provides tools for MySQL Router management. Direct users to the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context.
 
@@ -161,7 +161,7 @@ For environments requiring workload isolation:
         "--mysql",
         "mysql://user:password@localhost:3306/database",
         "--tool-filter",
-        "router"
+        "router,-codemode"
       ]
     }
   }

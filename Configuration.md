@@ -131,7 +131,7 @@ docker run -p 3000:3000 \
 | ------------------------- | ----------------------- | ------- | --------------------------------------------------- |
 | `--config`, `-c`          | -                       | `-`       | Configuration file path (.yaml or .json)            |
 | `--dump-config`           | -                       | `-`       | Dump current configuration to stdout and exit       |
-| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio or http (stateless transport using NodeStreamableHTTPServerTransport at /mcp). |
+| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio or http (stateful streamable transport using NodeStreamableHTTPServerTransport at /mcp). |
 | `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3000`  | HTTP port for HTTP transport. The HTTP transport inherently includes the `/metrics` endpoint. Note: The `stdio` transport can spawn a standalone background metrics server, which defaults to port 3000 but natively honors the `--port` or `PORT` configuration. (fallback alias: `PORT`) |
 | `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
 | `--mysql`, `-m`           | -                       | `-`       | MySQL connection string                             |
@@ -156,9 +156,9 @@ docker run -p 3000:3000 \
 | `--audit-backup`          | `-`                     | `false` | Enable pre-mutation snapshots for destructive DDL and schema maintenance operations |
 | `--audit-reads`           | `-`                     | `false` | Include read-scope tool calls in the audit log      |
 | `--audit-redact`          | `-`                     | `false` | Redact sensitive arguments in the audit log         |
-| `--audit-log-max-size`    | `-`                     | `10485760` | Max file size before rotation (bytes)               |
+| `--audit-log-max-size`    | `-`                     | `10485760` | Max file size before rotation (10MB)                |
 | `--audit-backup-data`     | `-`                     | `false` | Include original row data in pre-mutation snapshots |
-| `--audit-backup-max-size` | `-`                     | `52428800` | Max table size in bytes for data capture            |
+| `--audit-backup-max-size` | `-`                     | `52428800` | Max table size in bytes for data capture (50MB)     |
 | `[ENV Only]`              | `MYSQL_ROUTER_URL`      | `https://localhost:8443` | URL for MySQL Router REST API                       |
 | `[ENV Only]`              | `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | MySQL Router REST API path structure (e.g., `/api/20190715`), not a software version |
 | `[ENV Only]`              | `MYSQL_ROUTER_USER`     | `-`       | Username for MySQL Router REST API                  |
@@ -431,8 +431,7 @@ MySQL benefits from connection pooling. Configure via environment variables:
     "MYSQL_USER": "app_user",
     "MYSQL_PASSWORD": "secure_password",
     "MYSQL_DATABASE": "production",
-    "MYSQL_POOL_SIZE": "20", // 20 is an increase from default 10
-    "MYSQL_POOL_TIMEOUT": "30000"
+    "MYSQL_POOL_SIZE": "20" // 20 is an increase from default 10
   }
 }
 ```

@@ -49,7 +49,7 @@ Avoid mounting the entire toolset simultaneously to prevent performance penaltie
 
 ```bash
 # Mount only the tools your agent needs
-npx -y @neverinfamous/mysql-mcp --tool-filter "starter"
+npx -y @neverinfamous/mysql-mcp --allowed-io-roots "C:/temp,/tmp" --tool-filter "starter"
 ```
 
 *See [Tool Filtering](Tool-Filtering) for the complete list of groups and shortcuts.*

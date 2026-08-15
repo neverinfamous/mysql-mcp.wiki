@@ -216,9 +216,9 @@ MYSQL_DATABASE=production
 | `--audit-backup` | `-` | `false` | Enable pre-mutation snapshots for destructive DDL and schema maintenance operations |
 | `--audit-reads` | `-` | `false` | Include read-scope tool calls in audit log |
 | `--audit-redact` | `-` | `false` | Redact sensitive arguments in audit log |
-| `--audit-log-max-size` | `AUDIT_LOG_MAX_SIZE` | `10485760` | Max file size before rotation (bytes) |
-| `--audit-backup-data` | `AUDIT_BACKUP_DATA` | `false` | Include sample data in pre-mutation snaps |
-| `--audit-backup-max-size` | `AUDIT_BACKUP_MAX_SIZE` | `52428800` | Max table size in bytes for data capture |
+| `--audit-log-max-size` | `-` | `10485760` | Max file size before rotation (bytes) |
+| `--audit-backup-data` | `-` | `false` | Include sample data in pre-mutation snaps |
+| `--audit-backup-max-size` | `-` | `52428800` | Max table size in bytes for data capture |
 | `--pool-size` | `MYSQL_POOL_SIZE` | `10` | Maximum connection pool size |
 | `--pool-timeout` | `-` | `30000` | Connection pool timeout in ms |
 | `--pool-queue-limit` | `-` | `0` | Connection pool queue limit |
@@ -370,7 +370,7 @@ gcloud run deploy mysql-mcp \
 az container create \
   --resource-group myResourceGroup \
   --name mysql-mcp \
-  --image neverinfamous/mysql-mcp:v1.x \
+  --image neverinfamous/mysql-mcp:latest \
   --ports 3000 \
   --environment-variables \
     MYSQL_HOST=... \

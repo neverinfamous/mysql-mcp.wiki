@@ -2,11 +2,11 @@
 
 
 > **Value Proposition**
-> **Architect highly reliable, focused autonomous workflows by deploying precision-targeted toolsets that eliminate hallucination vectors and guarantee deterministic execution.** [Read the full value proposition](Home).
+> **Manage autonomous workflows by deploying targeted toolsets that reduce hallucination vectors and enforce capability boundaries.** [Read the full value proposition](Home).
 
 ---
 
-## Architect Operations with Context-Aware Tooling
+## Configure Context-Aware Tooling
 
 Filter easily using **whitelist mode**. Specify the desired preset or group. This automatically disables everything else.
 
@@ -109,7 +109,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
 
 ---
 
-## Master Context Window Optimization
+## Context Window Optimization
 
 > [!NOTE]
 > Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group (e.g., `--tool-filter "starter,-codemode"`).
@@ -136,7 +136,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
 | `-` | Tool | `-mysql_drop_table` | Disable one specific tool |
 | `+` | Tool | `+mysql_create_index` | Enable one specific tool |
 
-### 🛠️ Architect Custom Toolchains
+### 🛠️ Custom Toolchains
 
 List individual tool names (without `+` prefix) to create a fully custom whitelist. This enables only your specified tools:
 

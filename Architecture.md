@@ -19,7 +19,7 @@
 - **Optimized Payload Delivery:** Manage LLM token consumption efficiently by enforcing explicit filters for high-cardinality operations.
 
 ## 🔒 Robust Security Boundaries
-- **Robust Validation Architecture**: Robust Standard Schema-compatible validation (such as Zod) provides transparent visibility, rigorous payload parsing, and deterministic execution boundaries. It intercepts and rejects invalid or unexpected AI payloads, protecting system stability.
+- **Robust Validation Architecture**: Robust Standard Schema validation provides transparent visibility, rigorous payload parsing (`.safeParse()`), and deterministic execution boundaries. It intercepts and rejects invalid or unexpected AI payloads, protecting system stability.
 
 ---
 ## Explore Related Topics
