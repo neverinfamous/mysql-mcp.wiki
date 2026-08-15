@@ -43,7 +43,7 @@ curl -X POST http://localhost:3000/mcp \
 > **Stateless Limitations:** When using HTTP Transport (`--transport http`) **with the `--stateless` flag**, the server operates in a stateless mode. Resource subscriptions and progress notifications are completely disabled. Server-Sent Events (SSE) will not function. Do not use this mode if your AI requires long-running task updates.
 
 > [!NOTE]
-> The `/metrics` endpoint can be enabled by passing the `--metrics-export prometheus` CLI flag or setting the `MCP_METRICS_EXPORT=prometheus` environment variable. When using HTTP transport, it is exposed natively. When using `stdio` transport, it will spawn a standalone background HTTP server on port 8081 to expose the metrics.
+> The `/metrics` endpoint can be enabled by passing the `--metrics-export prometheus` CLI flag or setting the `MCP_METRICS_EXPORT=prometheus` environment variable. When using HTTP transport, it is exposed natively. When using `stdio` transport, it will spawn a standalone background HTTP server on port 3000 to expose the metrics.
 
 See [HTTP Transport](HTTP-Transport) and [Configuration](Configuration) for more details.
 

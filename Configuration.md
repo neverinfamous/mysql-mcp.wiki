@@ -418,7 +418,7 @@ When integrating with Datadog, ensure the following hardening measures are appli
 - **Log Integration:** Configure the Datadog Agent to tail the audit log by adding a custom log integration in `conf.d/mysql_mcp_logs.d/conf.yaml` pointing to the physical file path.
 - **Pup Auth:** Configure secure authentication for the pup agent.
 - **WSL2 Config:** Ensure network bridging and DNS resolution are properly configured if running in WSL2.
-- **Timeouts:** Adjust scrape timeouts to accommodate potential latency spikes in large environments.
+- **Timeouts:** Adjust scrape timeouts to accommodate potential latency spikes in large environments (e.g., explicitly setting `timeout: 10s` in OpenMetrics configs).
 
 ### OpenTelemetry Integration Rules
 For OpenTelemetry pipelines, adhere to these rules:

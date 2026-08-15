@@ -49,7 +49,7 @@ To enable the native metrics endpoint, pass the `--metrics-export prometheus` fl
 
 When running the MCP server directly, this enables native Prometheus metrics. The transport behavior dictates how this is exposed:
 - **HTTP Transport**: The `/metrics` endpoint is natively exposed via the primary HTTP server port.
-- **Stdio Transport**: Passing `--metrics-export prometheus` will automatically spin up a standalone background HTTP server on port 8081 strictly to expose these metrics.
+- **Stdio Transport**: Passing `--metrics-export prometheus` will automatically spin up a standalone background HTTP server on port 3000 strictly to expose these metrics.
 
 ### 2. Aggregated Export (Multi-Agent/Distributed)
 

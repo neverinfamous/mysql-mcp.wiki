@@ -62,7 +62,7 @@ docker run -p 3000:3000 \
   --label tags.datadoghq.com/env=production \
   --label tags.datadoghq.com/service=mysql-mcp \
   --label tags.datadoghq.com/version=latest \
-  -v mcp-log:/var/log/mysql-mcp \
+  -v ./logs:/var/log/mysql-mcp \
   neverinfamous/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
@@ -293,7 +293,7 @@ docker run -d \
   --label tags.datadoghq.com/service=mysql-mcp \
   --label tags.datadoghq.com/version=latest \
   -v mcp-data:/data \
-  -v mcp-log:/var/log/mysql-mcp \
+  -v ./logs:/var/log/mysql-mcp \
   neverinfamous/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \

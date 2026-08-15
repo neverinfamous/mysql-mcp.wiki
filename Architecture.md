@@ -4,9 +4,9 @@
 > **Designed for high-performance database operations, this architecture provides reliable execution for AI workflows through integrated telemetry, distributed rate limiting, and strict security boundaries.** [Read the full value proposition](Home).
 
 ## 🏢 Core System Capabilities
-- **Database Operations:** Accelerate database operations with reliable, context-aware execution of CRUD tasks and advanced health monitoring, ensuring strict reliability while optimizing AI token consumption.
-- **Contextual Tool Filtering:** Precision-tailor operational capabilities to your unique workflows, providing AI agents with focused execution contexts.
-- **Observability Resources and AI-Powered Prompts:** Accelerate agent workflows with deep diagnostic insights.
+- **Database Operations:** Accelerate database operations with reliable, context-aware execution of CRUD tasks and advanced health monitoring. Built on robust connection pooling, it ensures strict reliability while actively optimizing AI token consumption.
+- **Contextual Tool Filtering:** Precision-tailor operational capabilities to your unique workflows, providing AI agents with focused, noise-free execution contexts.
+- **Observability Resources and AI-Powered Prompts:** Accelerate agent workflows with deep diagnostic insights, structured logs, and real-time observability telemetry.
 
 ## 📈 Scale Infrastructure for High-Demand AI Environments
 - **Code Mode (`mysql_execute_code`):** Securely execute complex data manipulations within a native V8 isolate directly on the MCP server. This minimizes network round trips, reducing latency and operational costs. It features configurable payload thresholds and Redis-backed rate limiting with in-memory fallbacks.

@@ -9,11 +9,11 @@ _Production-Ready MySQL MCP Server with OAuth 2.0, Extensive Specialized Tool Li
 
 ## Streamline Database Operations with Context-Aware AI
 
-mysql-mcp modernizes how autonomous AI agents interface with enterprise infrastructure, bridging the gap between intelligent reasoning and deterministic data execution. By combining advanced sandboxing with robust security boundaries and optimal token efficiency, it transforms your database into a high-performance, AI-ready engine.
+mysql-mcp modernizes how autonomous AI agents interface with enterprise infrastructure, bridging the gap between intelligent reasoning and deterministic data execution. By combining advanced native V8 sandboxing, deterministic schema validation, and rigorous connection pooling, it transforms your database into a high-performance, AI-ready engine built for the enterprise.
 
 ## Scale Autonomous Database Operations
 
-Minimize token overhead and safely execute complex, multi-step operations via the sandboxed Code Mode. Lock down your infrastructure with robust OAuth 2.0 authentication. This server modernizes database operations, empowering AI agents to perform securely at any scale.
+Minimize token overhead and safely execute complex, multi-step operations via the sandboxed Code Mode. Lock down your infrastructure with robust OAuth 2.1 authentication and strict execution boundaries. This server modernizes database operations, empowering AI agents to perform securely at any scale.
 
 ## NPX Quick Start
 ```bash
