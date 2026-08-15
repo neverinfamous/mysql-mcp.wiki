@@ -16,7 +16,7 @@
 
 ## Orchestrate ProxySQL Tools
 
-The server provides a suite of tools for ProxySQL management. Leverage the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context.
+Master your database traffic at scale. The server provides a comprehensive suite of tools for ProxySQL management. Leverage the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context.
 
 **Prominent Examples:**
 - `proxysql_status`: Get ProxySQL version, uptime, and runtime stats.

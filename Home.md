@@ -5,7 +5,7 @@ _Production-Ready MySQL MCP Server with OAuth 2.1, Extensive Specialized Tool Li
 ---
 
 > **Value Proposition**
-> **A robust, production-ready MySQL MCP server for AI agents. Features sandboxed Code Mode execution, precise schema boundaries, and native OAuth 2.1 authentication to support reliable and secure database operations.**
+> **An enterprise-grade MySQL MCP server engineered for autonomous AI workflows. It seamlessly unites high-performance Code Mode sandboxing, deterministic schema boundaries, and native OAuth 2.1 authentication to guarantee secure, resilient database operations at scale.**
 
 ## Streamline Database Operations with Context-Aware AI
 

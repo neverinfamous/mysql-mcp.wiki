@@ -82,6 +82,8 @@ Fine-grained access with pattern scopes:
 
 ## Configure Keycloak Identity Brokering
 
+Centralize your security posture. Easily integrate with enterprise identity providers like Keycloak to broker zero-trust agent access.
+
 ### Verify Prerequisites
 
 Download Keycloak from [keycloak.org](https://www.keycloak.org/downloads) and extract it.

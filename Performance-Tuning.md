@@ -8,7 +8,7 @@
 
 ## Optimizing Connection Pooling
 
-Fine-tune the underlying connection pool configuration. This is a key setting. It directly dictates the ceiling of concurrent tool execution. It impacts overall agent responsiveness.
+Maximize agent responsiveness and database throughput by fine-tuning the underlying connection pool configuration. This is a key setting. It directly dictates the ceiling of concurrent tool execution. It impacts overall agent responsiveness.
 
 ### Key Parameters
 

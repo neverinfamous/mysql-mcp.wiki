@@ -20,7 +20,7 @@ Open **http://localhost:5173** in your browser.
 
 ### Differentiate Transports
 
-The MCP Inspector works seamlessly out-of-the-box with the default `stdio` transport.
+Accelerate your diagnostic workflow. The MCP Inspector works seamlessly out-of-the-box with the default `stdio` transport, providing immediate visibility into your agent's operations.
 
 If you choose to test with the HTTP transport (`--transport http`), note that the Inspector requires Server-Sent Events (SSE). SSE is natively supported by the standard Streamable HTTP transport, making it fully compatible.
 

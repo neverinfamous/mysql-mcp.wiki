@@ -226,7 +226,7 @@ The Redis Telemetry dashboard provides infrastructure-level monitoring including
 To integrate successfully, ensure your OpenTelemetry configuration adheres to the following rules:
 - Utilize `gen_ai.*` semantic telemetry conventions.
 - Configure the OTLP exporter securely.
-- Ensure standard `traceparent` headers are propagated across all service boundaries.
+- Ensure standard `traceparent` and `tracestate` headers are propagated across all service boundaries.
 - Utilize a batch span processor for optimal export performance.
 
 See [Observability](Observability#enable-datadog-telemetry) for dashboard setup instructions.

@@ -126,7 +126,7 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 ### 📊 Observability & Tools
 | Property | URL |
 |---|---|
-| Datadog & OpenTelemetry | Ports: 8125/udp, 4318 (OTLP HTTP).<br><ul><li>**JSON Dashboards:** Use your Datadog provisioning tool (e.g., pup, Terraform, or API) to sync AI Efficiency, Token & Tool Metrics, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry.</li><li>**Semantic Conventions:** Adhere to `gen_ai.*` semantic conventions and ensure `traceparent` propagation.</li><li>**OTLP Receiver:** Configure OTLP exporters with batch processors.</li><li>**OpenMetrics Scraping:** Ensure Prometheus endpoint scraping is enabled.</li><li>**WSL2 Resource Limits:** Set `mem_limit: 1536m` to avoid instability.</li><li>**inotify Tailing:** Configure log tailing targeting `AUDIT_LOG_PATH`.</li><li>**Avoid Duplicate Integrations:** Prevent duplicate Docker autodiscovery.</li></ul> |
+| Datadog & OpenTelemetry | Ports: 8125/udp, 4318 (OTLP HTTP).<br><ul><li>**JSON Dashboards:** Use your Datadog provisioning tool (e.g., pup, Terraform, or API) to sync AI Efficiency, Token & Tool Metrics, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry.</li><li>**Semantic Conventions:** Adhere to `gen_ai.*` semantic conventions and ensure `traceparent` propagation.</li><li>**OTLP Receiver:** Configure OTLP exporters with batch processors.</li><li>**OpenMetrics Scraping:** Ensure Prometheus endpoint scraping is enabled.</li><li>**WSL2 Resource Limits:** Set `mem_limit: 1536m` to avoid instability.</li><li>**MySQL Node Limits:** Ensure `mysql-router` and `proxysql` utilize `stop_grace_period: 30s` to prevent abrupt terminations during Datadog agent shutdowns.</li><li>**Datadog Configs:** Ensure `DD_EXTRA_PERFORMANCE_METRICS: false`, `cgroup: host`, and `reported_hostname` are configured correctly.</li><li>**inotify Tailing:** Configure log tailing targeting `AUDIT_LOG_PATH`.</li><li>**Avoid Duplicate Integrations:** Prevent duplicate Docker autodiscovery.</li></ul> |
 | Prometheus | `http://localhost:9090` |
 | mysql-mcp-exporter | `http://localhost:3000` (Standalone metrics server. Healthcheck: `wget --spider -q http://127.0.0.1:3000/metrics`) |
 | mysql-router-telemetry | (Background metrics scraper for MySQL Router) |
@@ -153,7 +153,7 @@ A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It is automatical
 
 ### 📡 UDP Telemetry Bridging
 When running Datadog Agent or other UDP-based telemetry in a Windows-WSL environment, UDP packets must be explicitly routed across the Windows-WSL boundary. You can achieve this packet bridging using `wsl -c "nc -u"`.
-In WSL2 environments, you must also enforce strict container resource limits for the Datadog Agent (`mem_limit: 1536m`, `stop_grace_period: 30s`, `timeout: 10s`).
+In WSL2 environments, you must also enforce strict container resource limits for the Datadog Agent (`mem_limit: 1536m`).
 
 ### 🩺 Diagnose Crashes
 If containers are cycling (green → red → green repeatedly):
