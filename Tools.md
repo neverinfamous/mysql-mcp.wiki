@@ -13,6 +13,9 @@
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads. They use optional `summary`, `limit`, and `compact` parameters where applicable.
 
+> [!NOTE]
+> **Disclaimer:** The tools listed on this page are non-exhaustive examples. To discover the complete tool catalog dynamically, leverage the `mysql_tool_index` prompt or query the native MCP resources (e.g., `mysql://help/{group}`).
+
 
 ---
 
@@ -142,7 +145,7 @@ Leverage context-aware presets to instantly deploy specialized toolchains tailor
 | `proxysql_query_rules` | View configured query routing rules |
 
 > [!NOTE]
-> **Disclaimer:** The tools listed on this page are non-exhaustive examples. To discover the complete tool catalog dynamically, leverage the `mysql_tool_index` prompt or query the native MCP resources (e.g., `mysql://help/{group}`).
+> See the top of this page for dynamic tool discovery instructions.
 
 ---
 

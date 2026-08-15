@@ -118,7 +118,7 @@ Engineered for high-throughput operations, the server delivers microsecond-level
 
 ## Explore Related Topics
 
-- [Tools](Tools) - Curated overview of available tools
+- [Tools](Tools) - Curated Tool Showcase
 - [Code Mode](Code-Mode) - Code Mode documentation
 
 ### Access External Resources

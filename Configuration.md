@@ -7,7 +7,10 @@
 
 ## 🔒 Enterprise Environment Security
 
-Deploy with a highly adaptable configuration framework. Securely orchestrate scalable deployments across any environment, utilizing granular controls to integrate with existing infrastructure and identity providers. Manage secrets securely via environment variables or .env files, and use the --config flag to inject comprehensive JSON/YAML settings.
+Deploy with a highly adaptable configuration framework. Securely orchestrate scalable deployments across any environment, utilizing granular controls to integrate with existing infrastructure and identity providers. Manage secrets securely via environment variables or .env files, and use the `--config` flag to inject comprehensive JSON/YAML settings.
+
+> [!WARNING]
+> JSON/YAML config files support strict server properties but do NOT support camelCase mapping for environment-specific variables (e.g., `redisUrl`). Use standard environment variables or CLI flags for those settings.
 
 ## 🤖 AI Agent Integration
 
@@ -154,8 +157,8 @@ docker run -p 3000:3000 \
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | `disabled` | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus'). *(Starts a standalone server on port 3000 in stdio mode)* |
 | `--log-level`             | `LOG_LEVEL`             | `info`  | Log level: debug, info, warn, error                 |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | `-`       | Explicitly authorize filesystem boundaries *(Required when using HTTP transport; emits warning for stdio)* |
-| `--audit-log`             | `-`                     | `-`       | Path to the audit log file                          |
-| `[ENV Only]`              | `AUDIT_LOG_PATH`        | `-`       | Read-only path to audit JSONL used by Prometheus metrics exporter / fallback reader |
+| `--audit-log`             | `-`                     | `-`       | Write path for the server's forensic audit log file |
+| `[ENV Only]`              | `AUDIT_LOG_PATH`        | `-`       | Read-only path to audit JSONL used strictly by Prometheus metrics exporter |
 | `--audit-backup`          | `-`                     | `false` | Enable pre-mutation snapshots for destructive DDL and schema maintenance operations |
 | `--audit-reads`           | `-`                     | `false` | Include read-scope tool calls in the audit log      |
 | `--audit-redact`          | `-`                     | `false` | Redact sensitive arguments in the audit log         |
@@ -268,7 +271,7 @@ For security, use environment variables instead of connection strings:
 #### Audit Trail
 | Parameter            | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `AUDIT_LOG_PATH` | `-` | Path to audit log file used by the metrics JSONL fallback reader (overrides `--audit-log` for read path) |
+| `AUDIT_LOG_PATH` | `-` | Read-only path to audit JSONL used strictly by the Prometheus metrics JSONL fallback reader (overrides `--audit-log` for read path, does NOT enable audit logging) |
 
 
 #### OAuth

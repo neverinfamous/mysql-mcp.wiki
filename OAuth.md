@@ -153,6 +153,6 @@ mysql-mcp implements:
 
 ## Explore Related Topics
 
-- [Tools](Tools) - Complete tool list
+- [Tools](Tools) - Curated Tool Showcase
 - [Tool Filtering](Tool-Filtering) - Custom tool filtering
 - [Configuration](Configuration) - General configuration

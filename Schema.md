@@ -36,5 +36,5 @@ For runtime schema introspection, see the [Code Mode](Code-Mode) documentation. 
 
 - [Code Mode](Code-Mode) - Code Mode API documentation
 - [Configuration](Configuration) - MCP client configuration
-- [Tools](Tools) - Curated overview of available tools
+- [Tools](Tools) - Curated Tool Showcase
 - [Tool Filtering](Tool-Filtering) - Custom tool filtering

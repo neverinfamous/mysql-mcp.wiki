@@ -160,7 +160,7 @@ This helps automated clients needing minimal capabilities.
 
 ## 📦 Accelerate with Predefined Bundles
 
-> [!NOTE] Code Mode is seamlessly auto-injected into all predefined bundles to ensure advanced capabilities remain available by default.
+> [!NOTE] Code Mode is seamlessly auto-injected into all custom whitelists and predefined bundles to ensure advanced capabilities remain available by default (unless explicitly excluded with `-codemode`).
 
 | Shortcut | Scope | Use Case | What's Included |
 |---|---|---|---|
@@ -220,6 +220,6 @@ This helps automated clients needing minimal capabilities.
 
 ## Explore Related Topics
 
-- [Tools](Tools) - Curated overview of available tools
+- [Tools](Tools) - Curated Tool Showcase
 - [Code Mode](Code-Mode) - Code Mode API documentation
 - [Configuration](Configuration) - MCP client configuration

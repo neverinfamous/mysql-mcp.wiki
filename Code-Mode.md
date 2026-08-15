@@ -105,7 +105,7 @@ Optimize AI ROI and reduce LLM inference costs. Code Mode streamlines execution 
 ---
 ## Intelligent Presets
 
-The system automatically includes Code Mode in curated presets. When filtering by individual tool groups, Code Mode must be added explicitly.
+The system automatically includes Code Mode dynamically in all custom whitelists and curated presets unless explicitly excluded with `-codemode`.
 ---
 ## Deploying Code Mode Only
 
@@ -143,7 +143,7 @@ This streamlines the interface by exposing exclusively the mysql_execute_code ca
 ## Explore Related Topics
 
 - [Tool Filtering](Tool-Filtering) — Presets and custom tool filtering
-- [Tools](Tools) — Complete tool list
+- [Tools](Tools) — Curated Tool Showcase
 - [Configuration](Configuration) — MCP client configuration
 - [Performance Tuning](Performance-Tuning) — Performance tuning options
 - [Capacity Planning](Capacity-Planning) — Capacity planning details

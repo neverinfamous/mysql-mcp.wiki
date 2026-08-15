@@ -7,7 +7,8 @@
 
 Enforce strict data governance and streamline enterprise compliance with comprehensive, automated audit tracking. Maintain complete operational visibility across all AI interactions by capturing granular pre-mutation snapshots, seamlessly bridging AI autonomy with rigorous organizational security.
 
-**Zero-Contention Observability Architecture: guarantees high-throughput agent operations are never bottlenecked by forensic logging I/O.**
+> [!NOTE]
+> **Zero-Contention Observability Architecture:** Guarantees high-throughput agent operations are never bottlenecked by forensic logging I/O.
 
 Configure by passing the following flags during server initialization:
 
@@ -21,7 +22,7 @@ Configure by passing the following flags during server initialization:
 
 See the [Configuration](Configuration) guide for all audit options, including size limits and the redaction toggle.
 
-### Architect Zero-Contention Forensic Observability: Exporter Split-Path Architecture (`mysql-mcp-exporter` / `neverinfamous/mysql-mcp`)
+### Exporter Split-Path Architecture
 
 When running the Prometheus metrics exporter in Docker (using the local `mysql-mcp-exporter` build or the remote `neverinfamous/mysql-mcp` image), the system enforces strict read/write separation to avoid lock contention. 
 
@@ -49,5 +50,5 @@ To integrate the audit log into centralized observability platforms:
 
 - **[Resources](Resources)** — `mysql://audit` resource details
 - **[Code Mode](Code-Mode)** — Native V8 isolate
-- **[Tools](Tools)** — Full tool list with scope groups
+- **[Tools](Tools)** — Curated Tool Showcase
 - **[Configuration](Configuration)** — Configuration options

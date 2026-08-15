@@ -156,7 +156,7 @@ The HTTP transport enforces strict session lifecycle management to prevent memor
 
 ### Configure CORS
 
-CORS is hardcoded to allow all origins (`*`). This permissiveness defaults to internal routing for seamless orchestrator integration. Secure CORS at the reverse proxy in production. Restricting origins via CLI flags is not currently supported.
+CORS is hardcoded to allow all origins (`["*"]`) in `mcp-server.ts`. This permissiveness defaults to internal routing for seamless orchestrator integration. Secure CORS at the reverse proxy in production. (Note: Restricting origins via JSON config files is an advanced preview feature).
 
 ### Enable Trust Proxy
 

@@ -27,7 +27,7 @@ npx -y @neverinfamous/mysql-mcp --transport stdio --allowed-io-roots "/data" --m
 | [Installation](Installation) | Prerequisites and setup guide                   |
 | [Configuration](Configuration) | Environment variables, MCP client configs       |
 | [Tool Filtering](Tool-Filtering) | Reduce tool count for IDE limits                |
-| [Tools](Tools) | Complete list of all available tools                  |
+| [Tools](Tools) | Curated Tool Showcase                  |
 | [Code Mode](Code-Mode) | Sandboxed code execution (`mysql_execute_code`) |
 | [Resources](Resources) | Database observability resources                |
 | [Observability & Telemetry](Observability) | System telemetry, token metrics, Datadog, Prometheus, Grafana |

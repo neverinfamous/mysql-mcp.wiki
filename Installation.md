@@ -121,7 +121,7 @@ Engineered for high-throughput operations, the server delivers microsecond-level
 ## Explore Related Topics
 
 - [Configuration](Configuration) - Configure MCP clients and environment variables
-- [Tools](Tools) - Complete tool list
+- [Tools](Tools) - Curated Tool Showcase
 - [Tool Filtering](Tool-Filtering) - Reduce tool count for IDE limits
 - [OAuth](OAuth) - Configure OAuth authentication
 - [Performance Tuning](Performance-Tuning) - Tune connection pooling and metadata caching
