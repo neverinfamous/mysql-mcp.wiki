@@ -127,7 +127,7 @@ Open a new terminal and navigate to the `keycloak-[version]/bin` directory. (Not
 ### 4. Verify Token Endpoint
 
 ```bash
-curl -k -X POST http://localhost:8082/realms/mysql-mcp/protocol/openid-connect/token \
+curl -X POST http://localhost:8082/realms/mysql-mcp/protocol/openid-connect/token \
   -d "client_id=mysql-mcp-client" \
   -d "client_secret=test-secret" \
   -d "grant_type=client_credentials"

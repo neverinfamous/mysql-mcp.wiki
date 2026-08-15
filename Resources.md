@@ -76,7 +76,7 @@ The server securely exposes detailed telemetry through standard MCP resources. Q
 | `mysql://docstore` | Domain | Document Store collections |
 | `mysql://insights` | Analytics | Active anomaly detection and deep system insights |
 | `mysql://metrics` | Observability | In-memory token usage, latency, and request metrics (Note: this is an MCP resource, distinct from the HTTP Prometheus `/metrics` endpoint) |
-| `mysql://audit` | Observability | Forensic trail and snapshot of system errors explicitly connected to file-based audit pipeline telemetry (persisted to `AUDIT_LOG_PATH` for Datadog ingestion) |
+| `mysql://audit` | Observability | Forensic trail and snapshot of system errors explicitly connected to file-based audit pipeline telemetry (persisted to `AUDIT_LOG_PATH` for log aggregation platforms like Datadog or Loki) |
 | `mysql://help` | Documentation | Critical gotchas and high-level API reference |
 | `mysql://help/{group}` | Documentation | Dynamic group-specific tool reference (e.g., `core`, `codemode`) |
 

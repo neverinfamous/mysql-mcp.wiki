@@ -83,20 +83,18 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
         "-y",
         "@neverinfamous/mysql-mcp",
         "--transport",
-        "stdio"
+        "stdio",
+        "--allowed-io-roots",
+        "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch",
+        "--mysql",
+        "mysql://user:password@localhost:3306/database"
       ],
       "env": {
-        "MYSQL_HOST": "127.0.0.1",
         "MYSQL_PORT": "6033",
-        "MYSQL_USER": "user",
-        "MYSQL_PASSWORD": "<YOUR_PASSWORD>",
-        "MYSQL_DATABASE": "database",
         "PROXYSQL_HOST": "127.0.0.1",
         "PROXYSQL_PORT": "6032",
         "PROXYSQL_USER": "admin",
-        "PROXYSQL_PASSWORD": "<YOUR_ADMIN_PASSWORD>",
-        "ALLOWED_IO_ROOTS": "C:/temp,/tmp",
-        "AUDIT_LOG_PATH": "/tmp/mcp-audit.jsonl"
+        "PROXYSQL_PASSWORD": "<YOUR_ADMIN_PASSWORD>"
       }
     }
   }

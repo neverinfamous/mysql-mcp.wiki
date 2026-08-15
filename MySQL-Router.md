@@ -103,7 +103,7 @@ Secure MySQL Router operations using OAuth validation. See the [Authorization & 
 | `MYSQL_ROUTER_URL` | `https://localhost:8443` | Router REST API base URL |
 | `MYSQL_ROUTER_USER` | - | Router API username |
 | `MYSQL_ROUTER_PASSWORD` | - | Router API password |
-| `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | API version path (represents standard REST API version) |
+| `MYSQL_ROUTER_API_VERSION` | `/api/<version>` | API version path (represents standard REST API version) |
 | `MYSQL_ROUTER_INSECURE` | `false` | Skip TLS verification (for self-signed certs) |
 
 > [!WARNING]
@@ -180,7 +180,7 @@ This exposes only the Router management tools.
 **Cause:** Router REST API is unreachable or TLS handshake failed.
 
 **Solutions:**
-1. Verify Router is running: `docker ps | grep router`
+1. Verify Router is running: `docker ps --filter "name=router"`
 2. Check Router logs: `docker logs mysql-router`
 3. Test API manually: `curl -k -u router_admin:router_password https://localhost:8443/api/<api-version>/router/status`
 4. Ensure `MYSQL_ROUTER_INSECURE=true` is set for self-signed certificates

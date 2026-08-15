@@ -4,7 +4,7 @@
 
 ## Value Proposition
 
-**A robust, production-ready MySQL MCP server for AI agents. Features sandboxed Code Mode execution, precise schema boundaries, and native OAuth 2.1 authentication to support reliable and secure database operations.**
+**A robust, production-ready MySQL MCP server for AI agents. Features sandboxed Code Mode execution, precise schema boundaries, and native OAuth authentication to support reliable and secure database operations.**
 
 **[🏠 Home](Home)**
 
