@@ -85,9 +85,9 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
         "--transport",
         "stdio",
         "--allowed-io-roots",
-        "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch",
+        "/data",
         "--mysql",
-        "mysql://user:password@localhost:3306/database"
+        "mysql://user:password@localhost:6033/database"
       ],
       "env": {
         "MYSQL_PORT": "6033",

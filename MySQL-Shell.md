@@ -66,14 +66,14 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 |----------|---------|-------------|
 | `MYSQLSH_PATH` | `-` | Path to MySQL Shell binary |
 | `MYSQLSH_HOST` | `localhost` | Default MySQL Shell host |
-| `MYSQLSH_PORT` | `3306` | Default MySQL Shell port (Note: typical HA targets may use 3307) |
+| `MYSQLSH_PORT` | `3306` | Default MySQL Shell port (Note: typical standalone instances use 3306, but the official adamic test cluster uses 3307) |
 | `MYSQLSH_XPORT` | `33060` | X Protocol port for MySQL Shell |
 | `MYSQLSH_DOCKER_CONTAINER` | *(none)* | Docker container name if running shell in container |
 | `MYSQLSH_WORK_DIR` | Current directory | Working directory for dump/load operations |
 | `MYSQLSH_TIMEOUT` | `300000` | Command timeout in milliseconds (5 min) |
 
 > [!WARNING]
-> **MySQL Shell commands execute as subprocesses.** Ensure proper file permissions. Configure `--allowed-io-roots` to permit sandbox access.
+> **MySQL Shell commands execute as subprocesses.** Ensure proper file permissions. Note: `--allowed-io-roots` enforces filesystem boundaries at the MCP protocol level, which is completely distinct from the secure V8 code execution sandboxing utilized by the `codemode` tools.
 
 ---
 ## Orchestrate Server Integration
@@ -90,7 +90,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
         "--mysql",
         "mysql://user:password@localhost:3307/database",
         "--allowed-io-roots",
-        "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch"
+        "/data"
       ],
       "env": {
         "MYSQLSH_PATH": "mysqlsh",
@@ -121,7 +121,7 @@ For environments requiring workload isolation:
         "--mysql",
         "mysql://user:password@localhost:3307/database",
         "--allowed-io-roots",
-        "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch",
+        "/data",
         "--tool-filter",
         "shell,-codemode"
       ],

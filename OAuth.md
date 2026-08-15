@@ -17,7 +17,7 @@ npx -y @neverinfamous/mysql-mcp --mysql mysql://user:password@localhost:3306/dat
           --transport http \
           --port 3000 \
           --server-host 0.0.0.0 \
-          --allowed-io-roots "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch" \
+          --allowed-io-roots "/data" \
           --oauth-enabled \
           --oauth-issuer http://localhost:8082/realms/mysql-mcp \
           --oauth-audience mysql-mcp-client
@@ -38,7 +38,7 @@ export MYSQL_USER=user
 export MYSQL_PASSWORD=password
 export MYSQL_DATABASE=database
 
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch"
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "/data"
 ```
 
 > **Note:** The `--mysql <uri>` argument is supported in addition to environment variables.

@@ -39,7 +39,7 @@
 ### Enforce Security & Compliance
 
 - [Schema](Schema)
-- [OAuth](OAuth)
+- [OAuth 2.1](OAuth)
 - [Audit Trail](Audit-Trail)
 
 ---

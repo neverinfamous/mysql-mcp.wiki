@@ -15,6 +15,11 @@ mysql-mcp modernizes how autonomous AI agents interface with enterprise infrastr
 
 Minimize token overhead and safely execute complex, multi-step operations via the sandboxed Code Mode. Lock down your infrastructure with robust OAuth 2.1 authentication. This server modernizes database operations, empowering AI agents to perform securely at any scale.
 
+## NPX Quick Start
+```bash
+npx -y @neverinfamous/mysql-mcp --transport stdio --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
+```
+
 ## Access Quick Links
 
 | Resource           | Description                                     |
@@ -74,7 +79,7 @@ Minimize token overhead and safely execute complex, multi-step operations via th
 
 ## Understand the Enterprise Architecture
 
-`mysql-mcp` is designed as a secure, production-ready middleware layer. It bridges AI agents and MySQL infrastructure. It enforces strict data boundaries, provides distributed rate limiting, and supports high-throughput connection pooling. It offers multi-transport capabilities (STDIO and SSEServerTransport for MCP HTTP architecture) and native OAuth 2.1 support. It integrates seamlessly into local development environments. It also supports complex cloud-native architectures. This ensures secure, autonomous database operations at scale.
+`mysql-mcp` is designed as a secure, production-ready middleware layer. It bridges AI agents and MySQL infrastructure. It enforces strict data boundaries, provides distributed rate limiting, and supports high-throughput connection pooling. It offers multi-transport capabilities (STDIO and streamable HTTP architecture) and native OAuth 2.1 support. It integrates seamlessly into local development environments. It also supports complex cloud-native architectures. This ensures secure, autonomous database operations at scale.
 
 ## Explore Tool Categories
 

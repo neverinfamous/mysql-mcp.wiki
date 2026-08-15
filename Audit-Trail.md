@@ -11,7 +11,7 @@ Enforce strict data governance and streamline enterprise compliance with compreh
 
 Configure by passing the following flags during server initialization:
 
-- `--audit-log <path>`: Enables the audit log and specifies the file path (e.g., `--audit-log logs/mcp-audit.jsonl`).
+- `--audit-log <path>`: Enables the audit log and specifies the file path (e.g., `--audit-log logs/mcp-audit.jsonl`). Set to `stderr` to stream directly to standard error.
 - `--audit-backup`: Enables pre-mutation snapshots for destructive DDL changes.
 - `--audit-reads`: Includes read-scope tool calls (like SELECTs) in the audit log.
 - `--audit-redact`: Automatically redacts sensitive parameters from the JSONL output.

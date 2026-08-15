@@ -210,6 +210,8 @@ Sync the following JSON Dashboards via your Datadog provisioning tool (e.g., pup
 - MySQL Cluster Telemetry
 - Redis Telemetry
 - Agent Execution Telemetry
+- Infrastructure Telemetry
+- Logs
 
 The Redis Telemetry dashboard provides infrastructure-level monitoring including:
 - Memory usage and fragmentation ratio

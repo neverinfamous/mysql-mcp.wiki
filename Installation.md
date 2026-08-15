@@ -24,7 +24,7 @@ Accelerate integration with our highly adaptable, enterprise-ready deployment ar
 
 ```bash
 # Run directly without installation
-npx -y @neverinfamous/mysql-mcp --transport stdio --allowed-io-roots "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch" --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport stdio --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
 
 ```
 
@@ -44,7 +44,7 @@ pnpm install
 pnpm run build
 
 # Run the server
-node dist/cli.js --transport stdio --allowed-io-roots "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch" --mysql mysql://user:password@localhost:3306/database
+node dist/cli.js --transport stdio --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
 ```
 
 ### 🐳 Install via Docker
@@ -75,18 +75,25 @@ Test the server responds to MCP initialization:
 
 **Using NPX (`npx -y @neverinfamous/mysql-mcp`):**
 ```bash
-echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"<client-version>"}}}' | npx -y @neverinfamous/mysql-mcp --transport stdio --allowed-io-roots "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch" --mysql mysql://user:password@localhost:3306/database
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"<client-version>"}}}' | npx -y @neverinfamous/mysql-mcp --transport stdio --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
 ```
 
 **Local Installation (`node dist/cli.js`):**
 ```bash
-echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"<client-version>"}}}' | node dist/cli.js --transport stdio --allowed-io-roots "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch" --mysql mysql://user:password@localhost:3306/database
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"<client-version>"}}}' | node dist/cli.js --transport stdio --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
 ```
+
+**HTTP Transport (Streamable Mode):**
+First, start the server:
+```bash
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
+```
+Then, connect your client to the SSE endpoint: `http://localhost:3000/sse`.
 
 **HTTP Transport (Stateless Mode):**
 First, start the server:
 ```bash
-npx -y @neverinfamous/mysql-mcp --transport http --stateless --server-host 0.0.0.0 --port 3000 --allowed-io-roots "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch" --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --stateless --server-host 0.0.0.0 --port 3000 --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
 ```
 Then, initialize the session:
 ```bash

@@ -24,7 +24,7 @@ Deploy with a highly adaptable configuration framework. Securely orchestrate sca
         "--transport",
         "stdio",
         "--allowed-io-roots",
-        "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch",
+        "/data",
         "--mysql",
         "mysql://user:password@localhost:3306/database",
         "--tool-filter",
@@ -48,7 +48,7 @@ Deploy with a highly adaptable configuration framework. Securely orchestrate sca
         "--transport",
         "stdio",
         "--allowed-io-roots",
-        "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch",
+        "/data",
         "--mysql",
         "mysql://user:password@localhost:3306/database"
       ]
@@ -99,7 +99,7 @@ Support enterprise scalability by deploying `mysql-mcp` as an HTTP server for re
 
 ```bash
 # Local installation
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch" --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
 
 # Docker with port mapping
 docker run -p 3000:3000 \
@@ -134,12 +134,13 @@ docker run -p 3000:3000 \
 | Option                    | Environment Variable    | Default | Description                                         |
 | ------------------------- | ----------------------- | ------- | --------------------------------------------------- |
 | `--config`, `-c`          | -                       | `-`       | Configuration file path (.yaml or .json)            |
+| `--name`, `-n`            | -                       | `mysql-mcp` | Set the MCP server name identifier                  |
 | `--dump-config`           | -                       | `-`       | Dump current configuration to stdout and exit       |
-| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio or http (stateful streamable transport using SSEServerTransport at /mcp). |
+| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio or http (stateful streamable HTTP transport at /mcp). |
 | `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3000`  | HTTP port for HTTP transport. The HTTP transport inherently includes the `/metrics` endpoint. Note: The `stdio` transport can spawn a standalone background metrics server, which defaults to port 3000 but natively honors the `--port` or `PORT` configuration. (fallback alias: `PORT`) |
 | `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
 | `--mysql`, `-m`           | -                       | `-`       | MySQL connection string                             |
-| `--mysql-host`            | `MYSQL_HOST`            | `-`       | MySQL host                                          |
+| `--mysql-host`            | `MYSQL_HOST`            | `localhost`       | MySQL host                                          |
 | `--mysql-port`            | `MYSQL_PORT`            | `3306`  | MySQL port                                          |
 | `--mysql-user`            | `MYSQL_USER`            | `-`       | MySQL username                                      |
 | `--mysql-password`        | `MYSQL_PASSWORD`        | `-`       | MySQL password                                      |
@@ -439,7 +440,7 @@ MySQL benefits from connection pooling. Configure via environment variables:
     "MYSQL_USER": "app_user",
     "MYSQL_PASSWORD": "secure_password",
     "MYSQL_DATABASE": "production",
-    "MYSQL_POOL_SIZE": "20" // 20 is an increase from default 10
+    "MYSQL_POOL_SIZE": "20"
   }
 }
 ```

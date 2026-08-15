@@ -116,7 +116,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
 ## Context Window Optimization
 
 > [!NOTE]
-> Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group (e.g., `--tool-filter "codemode,-mysql_read_query"`).
+> Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group (e.g., `--tool-filter "starter,-mysql_read_query"`).
 >
 > **Code Mode Auto-Injection:** When using a whitelist (e.g., starting with a curated preset or standalone group), `codemode` is automatically injected into the resulting toolset to ensure advanced autonomous capabilities remain available by default. If you require a strict minimal footprint, you must explicitly use `-codemode` to exclude it.
 
@@ -164,20 +164,20 @@ This helps automated clients needing minimal capabilities. Note: The `mysql_tool
 
 | Shortcut | Scope | Use Case | What's Included |
 |---|---|---|---|
-| `starter` | Core Set | Standard Package | core, json, transactions, text |
-| `essential` | Minimal | Minimal footprint | core, transactions |
-| `dev-power` | Full Suite | Power Developer | core, schema, performance, fulltext, transactions |
-| `dev-analytics` | Extensive | Developer Analytics | core, stats, performance |
-| `ai-data-nosql` | Extensive | AI Data NoSQL | core, json, docstore |
-| `ai-search` | Targeted | AI Search | core, text, fulltext, vector |
-| `ai-spatial` | Targeted | AI Spatial Analyst | core, spatial, transactions |
-| `ai-vector` | Targeted | AI Vector Analyst | core, vector, fulltext |
-| `dba-monitor` | Full Suite | DBA Monitoring | core, monitoring, performance, sysschema, optimization |
-| `dba-manage` | Full Suite | DBA Management | core, admin, backup, replication, partitioning, events |
-| `dba-secure` | Extensive | DBA Security | core, security, roles, transactions |
-| `dba-schema` | Extensive | DBA Schema | core, schema, introspection, migration |
-| `base-relational` | Extensive | Base Relational | core, transactions, text, schema |
-| `base-analytics` | Targeted | Base Analytics | stats, events |
+| `starter` | Core Set | Standard Package | codemode, core, json, transactions, text |
+| `essential` | Minimal | Minimal footprint | codemode, core, transactions |
+| `dev-power` | Full Suite | Power Developer | codemode, core, schema, performance, fulltext, transactions |
+| `dev-analytics` | Extensive | Developer Analytics | codemode, core, stats, performance |
+| `ai-data-nosql` | Extensive | AI Data NoSQL | codemode, core, json, docstore |
+| `ai-search` | Targeted | AI Search | codemode, core, text, fulltext, vector |
+| `ai-spatial` | Targeted | AI Spatial Analyst | codemode, core, spatial, transactions |
+| `ai-vector` | Targeted | AI Vector Analyst | codemode, core, vector, fulltext |
+| `dba-monitor` | Full Suite | DBA Monitoring | codemode, core, monitoring, performance, sysschema, optimization |
+| `dba-manage` | Full Suite | DBA Management | codemode, core, admin, backup, replication, partitioning, events |
+| `dba-secure` | Extensive | DBA Security | codemode, core, security, roles, transactions |
+| `dba-schema` | Extensive | DBA Schema | codemode, core, schema, introspection, migration |
+| `base-relational` | Extensive | Base Relational | codemode, core, transactions, text, schema |
+| `base-analytics` | Targeted | Base Analytics | codemode, stats, events |
 | `base-nosql` | Targeted | Base NoSQL | docstore, spatial, vector |
 | `ecosystem` | Full Suite | External Tools | cluster, proxysql, router, shell |
 

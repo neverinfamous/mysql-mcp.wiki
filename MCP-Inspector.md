@@ -10,7 +10,7 @@
 # Launch Inspector
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
-  --allowed-io-roots "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch" \
+  --allowed-io-roots "/data" \
   --mysql mysql://user:password@localhost:3306/database
 ```
 Open **http://localhost:5173** in your browser.
@@ -28,7 +28,7 @@ However, the optional `--stateless` flag disables SSE, enabling the MCP stateles
 
 ```bash
 # Start the HTTP server in one terminal:
-npx -y @neverinfamous/mysql-mcp --transport http --stateless --server-host 0.0.0.0 --port 3000 --allowed-io-roots "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch" --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --stateless --server-host 0.0.0.0 --port 3000 --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
 
 # In a separate terminal, test the unified POST endpoint using curl:
 curl -X POST http://localhost:3000/mcp \
@@ -67,14 +67,14 @@ Test with specific tool subsets (e.g., codemode or dba-monitor):
 # Example: Test with codemode tools only
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
-  --allowed-io-roots "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch" \
+  --allowed-io-roots "/data" \
   --mysql mysql://user:password@localhost:3306/database \
   --tool-filter "codemode"
 
 # Example: Test with DBA Monitoring tools
 npx -y @modelcontextprotocol/inspector npx -y @neverinfamous/mysql-mcp \
   --transport stdio \
-  --allowed-io-roots "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch" \
+  --allowed-io-roots "/data" \
   --mysql mysql://user:password@localhost:3306/database \
   --tool-filter "dba-monitor"
 ```
@@ -108,7 +108,7 @@ cd /path/to/mysql-mcp
 pnpm run build
 npx -y @modelcontextprotocol/inspector node dist/cli.js \
   --transport stdio \
-  --allowed-io-roots "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch" \
+  --allowed-io-roots "/data" \
   --mysql mysql://user:password@localhost:3306/database
 ```
 

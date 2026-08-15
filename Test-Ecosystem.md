@@ -135,8 +135,8 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 | Grafana | `http://localhost:3001` (admin/admin) |
 | Dozzle (Logs) | `http://localhost:8080` |
 | Adminer (DB UI) | `http://localhost:8081` (Server: `mysql-node1` (uses internal Docker network port 3306), User: `root`, Pass: `root`) |
-| ProxySQL Admin | `tcp://localhost:6032` |
-| ProxySQL Data | `tcp://localhost:6033` |
+| ProxySQL Admin | `tcp://127.0.0.1:6032` |
+| ProxySQL Data | `tcp://127.0.0.1:6033` |
 | Redis | `tcp://localhost:6379` |
 
 ---

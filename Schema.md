@@ -22,7 +22,7 @@ The server strictly enforces these schemas at the MCP boundary for secure integr
 ## Operational Safeguards
 
 1. **Environment Validation**: The server validates environment variables at startup. This catches misconfigurations early.
-2. **Distributed Rate Limiting**: The server strictly limits MCP tool invocations (using `MCP_RATE_LIMIT_MAX` for the HTTP transport layer, not `stdio`) and Code Mode executions (which are governed by `CODEMODE_RATE_LIMIT_MAX`). It uses Redis synchronization and in-memory fallbacks.
+2. **Distributed Rate Limiting**: The server strictly limits MCP tool invocations (using `MCP_RATE_LIMIT_MAX` for the HTTP transport layer, not `stdio`) and Code Mode executions (which are governed by `CODEMODE_RATE_LIMIT_MAX`) over a fixed 1-minute window. It uses Redis synchronization and in-memory fallbacks.
 
 ## Type-Safe Integrations
 

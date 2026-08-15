@@ -122,7 +122,7 @@ Secure MySQL Router operations using OAuth validation. See the [Authorization & 
         "--transport",
         "stdio",
         "--allowed-io-roots",
-        "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch",
+        "/data",
         "--mysql",
         "mysql://user:password@localhost:3306/database"
       ],
@@ -157,7 +157,7 @@ For environments requiring workload isolation:
         "--transport",
         "stdio",
         "--allowed-io-roots",
-        "C:/Users/chris/Desktop/mysql-mcp/.agents/scratch",
+        "/data",
         "--mysql",
         "mysql://user:password@localhost:3306/database",
         "--tool-filter",
@@ -217,3 +217,5 @@ mysqlsh --uri cluster_admin:password@localhost:3307 --js \
 - [Tools](Tools) - Curated overview of available tools
 - [Tool Filtering](Tool-Filtering) - Custom tool filtering
 - [Configuration](Configuration) - General configuration
+- [Authorization & Identity Management](OAuth) - OAuth configuration
+- [MySQL Shell](MySQL-Shell) - Manage InnoDB Clusters with MySQL Shell

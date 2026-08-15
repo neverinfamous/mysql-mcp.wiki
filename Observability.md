@@ -72,6 +72,9 @@ Metrics exposed include:
 - `mysql_mcp_resource_reads_total`: Total resource reads (filterable by resource URI).
 - `mysql_mcp_cache_hits_total`, `mysql_mcp_cache_misses_total`: Metadata cache efficiency.
 - `mysql_mcp_redis_rate_limit_exceeded_total`, `mysql_mcp_redis_fallback_to_memory_total`: Distributed rate limiter health.
+- `mysql_mcp_redis_pool_connections_total`, `mysql_mcp_redis_pool_utilization_ratio`: Redis connection pool telemetry.
+- `mysql_mcp_redis_circuit_breaker_trips_total`: Redis circuit breaker telemetry.
+- `mysql_mcp_http_requests_total`, `mysql_mcp_http_bytes_received_total`, `mysql_mcp_http_bytes_sent_total`, `mysql_mcp_http_connection_errors_total`: HTTP transport layer throughput and resilience.
 - `mysql_mcp_uptime_seconds`: Server uptime.
 
 To verify the exporter is running correctly, use the following healthcheck command:

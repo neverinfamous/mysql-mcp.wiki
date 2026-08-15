@@ -19,7 +19,7 @@
 ## Architect Your Enterprise Deployment: Stdio vs. HTTP Transport
 
 > [!NOTE]
-> The http transport utilizes a streamable (stateful) HTTP architecture via `SSEServerTransport` by default. It exposes a unified POST endpoint at `/mcp` for JSON-RPC communication and an SSE stream for continuous updates. An optional strictly stateless mode (`--stateless`) is available for serverless scaling.
+> The http transport utilizes a streamable HTTP architecture by default. It exposes a unified POST endpoint at `/mcp` for JSON-RPC communication and an SSE stream for continuous updates. An optional strictly stateless mode (`--stateless`) is available for serverless scaling.
 
 **Use HTTP Transport to unlock enterprise-scale capabilities when:**
 - Deploying globally to remote or cloud environments
@@ -59,14 +59,15 @@ docker run -p 3000:3000 \
   -e MCP_RATE_LIMIT_MAX=100 \
   -e CODEMODE_RATE_LIMIT_MAX=60 \
   -e ALLOWED_IO_ROOTS=/data \
-  -e AUDIT_LOG_PATH=/tmp/mcp-audit.jsonl \
   --label tags.datadoghq.com/env=production \
   --label tags.datadoghq.com/service=mysql-mcp \
   --label tags.datadoghq.com/version=latest \
+  -v mcp-log:/var/log/mysql-mcp \
   neverinfamous/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
-  --port 3000
+  --port 3000 \
+  --audit-log /var/log/mysql-mcp/mcp-audit.jsonl
 ```
 ### With Simple Bearer Auth
 ```bash
@@ -80,7 +81,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 ---
 ## Understand Transport Protocols
 
-The unified HTTP transport layer delivers a resilient, scalable foundation for enterprise network architectures. It utilizes a streamable (stateful) architecture (`SSEServerTransport`) by default for standard JSON-RPC requests and Server-Sent Events.
+The unified HTTP transport layer delivers a resilient, scalable foundation for enterprise network architectures. It utilizes a streamable architecture by default for standard JSON-RPC requests and Server-Sent Events.
 
 ### Streamable HTTP (Recommended)
 
@@ -209,7 +210,7 @@ MYSQL_DATABASE=production
 | `--trust-proxy` | `TRUST_PROXY` | `false` | Trust X-Forwarded-For for client IP |
 | `--enable-hsts` | `MCP_ENABLE_HSTS` | `false` | Enable HTTP Strict Transport Security |
 | `--metrics-export` | `MCP_METRICS_EXPORT` | `disabled` | Enable Prometheus metrics endpoint `/metrics` (requires a string provider, e.g., `prometheus`) |
-| `-e ALLOWED_IO_ROOTS` | `ALLOWED_IO_ROOTS` | `-` | Explicitly authorize filesystem boundaries (Required for HTTP Transport) |
+| `--allowed-io-roots` | `ALLOWED_IO_ROOTS` | `-` | Explicitly authorize filesystem boundaries (Required for HTTP Transport) |
 | `--oauth-enabled`, `-o` | `OAUTH_ENABLED` | `false` | Enabling OAuth 2.1 authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `--oauth-issuer` | `OAUTH_ISSUER` | `-` | OAuth issuer URL |
 | `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth audience |
@@ -288,15 +289,16 @@ docker run -d \
   -e MCP_RATE_LIMIT_MAX=100 \
   -e CODEMODE_RATE_LIMIT_MAX=60 \
   -e ALLOWED_IO_ROOTS=/data \
-  -e AUDIT_LOG_PATH=/tmp/mcp-audit.jsonl \
   --label tags.datadoghq.com/env=production \
   --label tags.datadoghq.com/service=mysql-mcp \
   --label tags.datadoghq.com/version=latest \
   -v mcp-data:/data \
+  -v mcp-log:/var/log/mysql-mcp \
   neverinfamous/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
-  --port 3000
+  --port 3000 \
+  --audit-log /var/log/mysql-mcp/mcp-audit.jsonl
 ```
 ### Docker Compose
 
