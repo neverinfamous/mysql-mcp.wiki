@@ -62,7 +62,10 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `MYSQLSH_PATH` | `mysqlsh` | Path to MySQL Shell binary |
-| `MYSQLSH_PORT` | `3307` | Default MySQL Shell port |
+| `MYSQLSH_HOST` | `localhost` | Default MySQL Shell host |
+| `MYSQLSH_PORT` | `3306` | Default MySQL Shell port |
+| `MYSQLSH_XPORT` | `33060` | X Protocol port for MySQL Shell |
+| `MYSQLSH_DOCKER_CONTAINER` | *(none)* | Docker container name if running shell in container |
 | `MYSQLSH_WORK_DIR` | Current directory | Working directory for dump/load operations |
 | `MYSQLSH_TIMEOUT` | `300000` | Command timeout in milliseconds (5 min) |
 | `MYSQL_XPORT` | `33060` | X Protocol port (for `mysqlsh_import_json`). Intentionally used instead of the standard `MYSQLX_PORT`. |

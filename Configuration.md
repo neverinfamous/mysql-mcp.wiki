@@ -148,7 +148,7 @@ docker run -p 3000:3000 \
 | `--stateless`             | -                       | `false` | Enable stateless HTTP mode for serverless and auto-scaling cloud deployments. *Note: CLI-only flag, no direct env var equivalent.* |
 | `--trust-proxy`           | `TRUST_PROXY`           | `false` | Trust X-Forwarded-For for client IP                 |
 | `--enable-hsts`           | `MCP_ENABLE_HSTS`       | `false` | Enable HTTP Strict Transport Security               |
-| `--metrics-export`        | `MCP_METRICS_EXPORT`    | `disabled` | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus'). *(Requires HTTP transport)* |
+| `--metrics-export`        | `MCP_METRICS_EXPORT`    | `disabled` | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus'). *(Starts a standalone server in stdio mode)* |
 | `--log-level`             | `LOG_LEVEL`             | `info`  | Log level: debug, info, warn, error                 |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | `-`       | Explicitly authorize filesystem boundaries *(Required when using HTTP transport; emits warning for stdio)* |
 | `--audit-log`             | `AUDIT_LOG`             | `-`       | Path to the audit log file                          |
@@ -181,14 +181,6 @@ docker run -p 3000:3000 \
 | `[ENV Only]`              | `MCP_RATE_LIMIT_MAX`    | `100`   | Max HTTP requests per minute per IP                 |
 | `[ENV Only]`              | `CODEMODE_RATE_LIMIT_MAX`| `60`    | Max Code Mode executions per minute per IP          |
 | `[ENV Only]`              | `REDIS_URL`             | `-`     | Redis URL for distributed rate limiting             |
-| `[ENV Only]`              | `CODEMODE_TIMEOUT_MS`   | `30000` | Code mode execution timeout in ms                   |
-| `[ENV Only]`              | `MCP_MAX_BODY_SIZE`     | `1048576`| Maximum request body size in bytes                  |
-| `[ENV Only]`              | `MCP_REQUEST_TIMEOUT`   | `120000`| Global request timeout in ms                        |
-| `[ENV Only]`              | `MCP_HEADERS_TIMEOUT`   | `66000` | Global headers timeout in ms                        |
-| `[ENV Only]`              | `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms                            |
-| `[ENV Only]`              | `MCP_IDLE_TIMEOUT`      | `300000`| Idle session timeout in ms                          |
-| `[ENV Only]`              | `MCP_ABSOLUTE_TIMEOUT`  | `3600000`| Absolute session timeout in ms                      |
-| `[ENV Only]`              | `MCP_REAPER_INTERVAL`   | `60000` | Session reaper interval in ms                       |
 
 
 ---
@@ -246,7 +238,7 @@ For security, use environment variables instead of connection strings:
 | `REDIS_URL`          | `-`           | Redis URL for distributed rate limiting                        |
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
 | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |
-| `MCP_METRICS_EXPORT` | `disabled`     | Enable Prometheus format metrics endpoint `/metrics` (requires a string provider, e.g., 'prometheus'). *(Requires HTTP transport)* |
+| `MCP_METRICS_EXPORT` | `disabled`     | Enable Prometheus format metrics endpoint `/metrics` (requires a string provider, e.g., 'prometheus'). *(Starts a standalone server in stdio mode)* |
 | `MYSQL_ROUTER_URL`   | `https://localhost:8443` | URL for MySQL Router REST API                                  |
 | `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | MySQL Router REST API path structure (e.g., `/api/20190715`), not a software version |
 | `MYSQL_ROUTER_USER`  | `-`           | Username for MySQL Router REST API                             |
@@ -261,14 +253,6 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
 | `ALLOWED_IO_ROOTS`   | `-`            | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
 | `CODEMODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
-| `CODEMODE_TIMEOUT_MS` | `30000` | Code mode execution timeout in ms |
-| `MCP_MAX_BODY_SIZE` | `1048576` | Maximum request body size in bytes |
-| `MCP_REQUEST_TIMEOUT` | `120000` | Global request timeout in ms |
-| `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
-| `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms |
-| `MCP_IDLE_TIMEOUT` | `300000` | Idle session timeout in ms |
-| `MCP_ABSOLUTE_TIMEOUT` | `3600000` | Absolute session timeout in ms |
-| `MCP_REAPER_INTERVAL` | `60000` | Session reaper interval in ms |
 
 #### Audit Trail
 | Parameter            | Default     | Description                                                    |
@@ -402,7 +386,7 @@ docker inspect mysql-container | grep IPAddress
 
 ## 📊 Configure Observability & Telemetry
 
-Enable native Prometheus format metrics export via the `/metrics` endpoint. This is available exclusively on the HTTP transport. Use the `--metrics-export` CLI flag or the `MCP_METRICS_EXPORT=prometheus` environment variable.
+Enable native Prometheus format metrics export via the `/metrics` endpoint. This can start a standalone server in stdio mode. Use the `--metrics-export` CLI flag or the `MCP_METRICS_EXPORT=prometheus` environment variable.
 
 ```json
 {

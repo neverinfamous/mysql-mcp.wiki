@@ -68,7 +68,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 > Use the `mysql_setup_proxysql` prompt as an integrated way to initialize configurations.
 
 > [!NOTE]
-> **Agent Routing:** To dynamically route data traffic, agents should configure the `MYSQL_PORT` to use the ProxySQL data port (typically `6033`).
+> **Agent Routing:** To dynamically route data traffic, agents should configure the `MYSQL_PORT` to use the ProxySQL data port (typically `6033`). *(Port topology: 3306 standalone, 3307 test cluster, 6033 proxysql)*
 
 ---
 

@@ -15,8 +15,8 @@ Fine-tune the underlying connection pool configuration. This is a key setting. I
 | Configuration | CLI Flag | Environment Variable | Default | Description |
 | --- | --- | --- | --- | --- |
 | `connectionLimit` | `--pool-size` | `MYSQL_POOL_SIZE` | 10 | Max simultaneous connections |
-| `acquireTimeout` | `--pool-timeout` | `MYSQL_POOL_TIMEOUT` | 30000 | How long to wait for a free connection |
-| `queueLimit` | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | 0 (∞) | Max requests waiting in queue |
+| `acquireTimeout` | `--pool-timeout` | *(CLI / Config only)* | 30000 | How long to wait for a free connection |
+| `queueLimit` | `--pool-queue-limit` | *(CLI / Config only)* | 0 (∞) | Max requests waiting in queue |
 
 > [!NOTE]
 > For execution limits, please note the distinction between `MYSQLSH_TIMEOUT` (shell operations) and `MCP_REQUEST_TIMEOUT` (global request timeout).

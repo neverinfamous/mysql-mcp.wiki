@@ -31,6 +31,8 @@ The server integrates natively with the core MCP `resources/subscribe` protocol.
 **Prominent Subscribable URIs:**
 - `mysql://schema`: Awareness of any DDL change across the database.
 - `mysql://health`: Periodic, high-fidelity health status updates.
+- `mysql://tables`: Notifications for table creation, deletion, or alteration.
+- `mysql://table/{name}`: Notifications for specific table schema changes.
 
 > [!TIP]
 > The MCP server automatically and deterministically synchronizes state changes triggered by local tool executions. External architectural modifications may experience minor notification delays. These delays are bounded by the configured polling cycle. Resource routing and matching is highly optimized.

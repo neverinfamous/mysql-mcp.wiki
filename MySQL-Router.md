@@ -28,6 +28,9 @@ The server provides tools for MySQL Router management. Direct users to the nativ
 > [!NOTE]
 > ⚠️ = Requires InnoDB Cluster. The `mysql_router_pool_status` tool requires no cluster and operates independently only when using standalone file-based authentication.
 
+> [!TIP]
+> Use the `mysql_setup_router` prompt to securely configure and test MySQL Router REST API integrations.
+
 **Note:** All Router tools operate safely under the `read` OAuth scope and benefit from strict Standard Schema validation to ensure payload safety.
 
 ---

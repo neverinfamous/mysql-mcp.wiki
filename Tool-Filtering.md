@@ -12,6 +12,8 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
 
 **Recommended Default:**
 
+*(Port topology: 3306 standalone, 3307 test cluster, 6033 proxysql)*
+
 ```json
 {
   "mcpServers": {
@@ -26,7 +28,6 @@ Filter easily using **whitelist mode**. Specify the desired preset or group. Thi
         "starter"
       ],
       "env": {
-        // Local testing requires port 3307 and root
         "MYSQL_HOST": "localhost",
         "MYSQL_PORT": "3307",
         "MYSQL_USER": "root",
@@ -93,7 +94,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
         "REDIS_URL=redis://host.docker.internal:6379",
         "-e",
         "ALLOWED_IO_ROOTS=/tmp/sandbox",
-        "neverinfamous/mysql-mcp:<VERSION>",
+        "neverinfamous/mysql-mcp:latest",
         "--transport",
         "stdio",
         "--tool-filter",
@@ -145,14 +146,14 @@ List individual tool names (without `+` prefix) to create a fully custom whiteli
 # Combine with a preset or group
 --tool-filter "core,+mysql_like_search,+mysql_json_stats"
 ```
-This helps automated clients needing minimal capabilities. *Note: `codemode` is included in the `starter` preset. It is not globally auto-injected.*
+This helps automated clients needing minimal capabilities. *Note: `codemode` IS automatically injected in whitelist mode, use `-codemode` to exclude.*
 
 ---
 
 ## 📦 Shortcuts (Predefined Bundles)
 
 > [!NOTE]
-> Note: `codemode` is included in the `starter` preset and these shortcuts, but it is not globally auto-injected.
+> Note: `codemode` IS automatically injected in whitelist mode, use `-codemode` to exclude.
 
 | Shortcut | Scope | Use Case | What's Included |
 |---|---|---|---|

@@ -71,9 +71,16 @@ Diagnostics using the MySQL sys schema:
 - Check for full table scans
 - Investigate excessive locking
 
-### mysql_tool_index
+### `mysql_tool_index`
 
 Dynamic discoverability prompt that searches for specific tools and enables quick index-based tool selection.
+
+**Parameter Summaries:**
+- `mysql_database_health_check`: No parameters required.
+- `mysql_backup_strategy`: No parameters required.
+- `mysql_index_tuning`: No parameters required.
+- `mysql_sys_schema_guide`: No parameters required.
+- `mysql_tool_index`: Requires `query` (search term).
 
 ### Configure Setup Prompts
 

@@ -39,18 +39,18 @@ As AI agents intelligently orchestrate high-volume data operations, proactive ma
 Because InnoDB does not automatically reclaim disk space from deleted rows, optimize your storage footprint by using OPTIMIZE TABLE to rebuild tables and indexes, defragmenting your data files.
 
 - **When to use:** After large bulk deletes, archival operations, or significant churn.
-- **How:** Use the `mysql_execute_code` tool.
+- **How:** Use the `mysql_optimize_table` tool.
 - **Note:** `OPTIMIZE TABLE` locks the table. It remains I/O-intensive. Schedule this during low-traffic windows.
 
 ### `ANALYZE TABLE`
 
 - **When to use:** After bulk loads that change data distribution significantly. Stale statistics cause the query optimizer to choose suboptimal indexes.
-- **How:** Use the `mysql_execute_code` tool.
+- **How:** Use the `mysql_analyze_table` tool.
 - **Note:** For newer MySQL environments, consider using histogram statistics. Use `ANALYZE TABLE ... UPDATE HISTOGRAM ON ...`. Do this for columns with skewed distributions.
 
 ### Partitioned Tables
 
-Consider range partitioning for large tables or time-series segments. Use the `mysql_execute_code` tool to manage them. Benefits:
+Consider range partitioning for large tables or time-series segments. Use the `mysql_partition_add` tool to manage them. Benefits:
 - Partition pruning reduces scan scope for time-bounded queries.
 - `ALTER TABLE ... DROP PARTITION` is instant. This is compared to `DELETE FROM ... WHERE date < X`.
 
@@ -58,9 +58,9 @@ Consider range partitioning for large tables or time-series segments. Use the `m
 
 The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impacts query performance and supports enterprise-scale AI data operations.
 
-- **Monitoring:** Use `mysql_sys_host_summary` / `mysql_sys_memory_summary` or the `mysql://innodb` resource to query performance metrics. Inspect hit rates, dirty page ratios, and free buffers.
+- **Monitoring:** Use `mysql_sys_host_summary` / `mysql_sys_memory_summary` or the `mysql_buffer_pool_stats` / `mysql_innodb_status` tools to query performance metrics. Inspect hit rates, dirty page ratios, and free buffers.
 - **Sizing rule of thumb:** Set `innodb_buffer_pool_size` to 70–80% of available RAM on a dedicated MySQL server.
-- **Hit rate target:** A hit rate below 99% indicates a pool too small for the working set. Use `mysql_sys_host_summary` / `mysql_sys_memory_summary` or the `mysql://innodb` resource to review this metric.
+- **Hit rate target:** A hit rate below 99% indicates a pool too small for the working set. Use `mysql_sys_host_summary` / `mysql_sys_memory_summary` or the `mysql_buffer_pool_stats` / `mysql_innodb_status` tools to review this metric.
 
 > [!NOTE]
 > Administrators should use the pre-configured Grafana dashboard. This aids ongoing capacity planning. It visualizes buffer pool stats. This reduces constant manual polling.

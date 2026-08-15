@@ -1,6 +1,6 @@
-# Ensure Data Integrity
+# Strict Schema Enforcement & Boundary Validation
 
-
+> **Value Proposition**
 > **Establish a robust zero-trust security perimeter with strict schema enforcement. Validating operations at the MCP boundary ensures deterministic agent orchestration, enforces strict data integrity, and proactively safeguards your databases against malformed or erroneous AI operations.** [Read the full value proposition](Home).
 
 ---

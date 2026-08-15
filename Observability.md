@@ -47,7 +47,7 @@ Supported levels:
 The server exports Prometheus metrics via the `/metrics` endpoint. 
 
 > [!IMPORTANT]
-> **Transport Requirement**: The `/metrics` endpoint is exposed via the MCP v2 streamable HTTP transport (`--transport http` / `NodeStreamableHTTPServerTransport`) and remains disabled in `stdio` mode.
+> **Transport Requirement**: The `/metrics` endpoint is exposed via the MCP v2 streamable HTTP transport (`--transport http` / `NodeStreamableHTTPServerTransport`) and remains disabled in `stdio` mode (stdio clients cannot scrape HTTP endpoints).
 
 To enable the metrics endpoint, pass the `--metrics-export prometheus` flag or set `MCP_METRICS_EXPORT=prometheus`. 
 
@@ -55,6 +55,7 @@ When running the exporter container to aggregate telemetry, you must isolate its
 
 Metrics exposed include:
 - `mysql_mcp_tool_calls_total`: Total number of MCP tool invocations.
+- `mysql_mcp_tool_errors_total`: Total number of tool errors.
 - `mysql_mcp_tool_latency_ms_p50`: Median tool execution latency.
 - `mysql_mcp_pool_queries_total`: Total number of connection pool queries.
 - `mysql_mcp_resource_reads_total`: Total number of resource reads.
@@ -68,7 +69,7 @@ The project's source repository includes pre-configured Grafana dashboards for b
 
 - **Metrics**: Visualizes Prometheus metrics exposing `mysql-mcp` tool usage, latencies, and resource reads.
 - **Logs**: The **MySQL-MCP Logs (Loki)** dashboard visualizes structured `mcp-audit.jsonl` and `agent-issues.jsonl` streams, aggregated natively by **Grafana Alloy** (replaces EOL Promtail).
-- **Location**: The JSON definitions for the dashboards are located in the `examples/dashboards/` directory.
+- **Location**: The JSON definitions for the dashboards are located in the `examples/full-observability-ecosystem/config/grafana/dashboards/` directory.
 - **Access**: Run the full ecosystem via `docker compose up -d` from the `test-server/infrastructure` directory. Grafana is then available at `http://localhost:3001` (login: `admin` / `admin`). The dashboards are pre-loaded.
 
 ### Token & Tool Metrics

@@ -10,11 +10,11 @@ Deliver strict data governance and streamline compliance workflows with our robu
 Configure by passing the following flags during server initialization:
 
 - `--audit-log <path>`: Enables the audit log and specifies the file path (e.g., `--audit-log logs/mcp-audit.jsonl`, Env: `AUDIT_LOG`).
-- `--audit-backup`: Enables pre-mutation snapshots for DML changes (Env: `AUDIT_BACKUP`).
+- `--audit-backup`: Enables pre-mutation snapshots for destructive DDL changes (Env: `AUDIT_BACKUP`).
 - `--audit-reads`: Includes read-scope tool calls (like SELECTs) in the audit log (Env: `AUDIT_READS`).
 - `--audit-redact`: Automatically redacts sensitive parameters from the JSONL output (Env: `AUDIT_REDACT`).
 - `--audit-log-max-size`: Maximum size for the audit log file. Reaching this maximum triggers automatic log rotation (default: 10MB, Env: `AUDIT_LOG_MAX_SIZE`).
-- `--audit-backup-data`: Includes the original row data in pre-mutation snapshots (Env: `AUDIT_BACKUP_DATA`).
+- `--audit-backup-data`: Includes the original row data in pre-mutation snapshots (limited to 100 rows) (Env: `AUDIT_BACKUP_DATA`).
 - `--audit-backup-max-size`: Maximum table size in bytes for data capture (default: 50MB, Env: `AUDIT_BACKUP_MAX_SIZE`).
 
 See the [Configuration](Configuration) guide for all audit options, including size limits and the redaction toggle.

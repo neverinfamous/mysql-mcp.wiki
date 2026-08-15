@@ -1,6 +1,5 @@
 # MySQL MCP Server
 
-[
 _Production-Ready MySQL MCP Server with OAuth 2.0 / OIDC, Extensive Specialized Tool Library, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
 
 ---
@@ -116,8 +115,11 @@ Engineered for high-throughput operations, the server delivers microsecond-level
 
 ## Visit External Links
 
+- [🔍 AI Wiki Search](https://search.adamic.tech)
 - [GitHub Repository](https://github.com/neverinfamous/mysql-mcp)
 - [Docker Hub](https://hub.docker.com/r/neverinfamous/mysql-mcp)
+- [npm/pnpm Package](https://www.npmjs.com/package/@neverinfamous/mysql-mcp)
+- [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.neverinfamous/mysql-mcp)
 - [Changelog](https://github.com/neverinfamous/mysql-mcp/blob/main/CHANGELOG.md)
 - [Security Policy](https://github.com/neverinfamous/mysql-mcp/blob/main/SECURITY.md)
 

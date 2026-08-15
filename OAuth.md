@@ -64,8 +64,8 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 |-------|------------|---------------------|
 | `full` | All operations | All tool groups |
 | `read` | Read-only operations | core (read), schema, json, stats, monitoring, router, proxysql |
-| `write` | Data modification | core (write), transactions, docstore |
-| `admin` | Administrative operations | admin, backup, roles, codemode, shell, proxysql |
+| `write` | Data modification | core (write), transactions, docstore, vector, migration |
+| `admin` | Administrative operations | admin, backup, roles, codemode, shell, proxysql (mutations), events, security, replication, partitioning |
 
 **Note:** The scope mapping table above is illustrative and omits major meta-groups (e.g., `vector`, `spatial`, etc.). To maintain a strict security boundary, highly privileged operations like Code Mode (`mysql_execute_code`) and the `shell` group explicitly require the `admin` scope.
 

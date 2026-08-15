@@ -39,7 +39,7 @@
 ## Get Started Quickly
 
 > [!IMPORTANT]
-> You must set `--allowed-io-roots` to explicitly authorize filesystem access for Code Mode. It is strictly required for HTTP transport (will fail to start), but only emits a warning for `stdio` (filesystem tools will be blocked, but the server will start).
+> You must set `--allowed-io-roots` to explicitly authorize filesystem access for backup/export tools, not codemode. It is strictly required for HTTP transport (will fail to start), but only emits a warning for `stdio` (filesystem tools will be blocked, but the server will start).
 
 ### Local Installation
 ```bash
@@ -143,8 +143,8 @@ The HTTP server applies three timeout layers to prevent slow-connection DoS atta
 
 ### Manage Session Timeouts
 The HTTP transport enforces strict session lifecycle management to prevent memory leaks:
-- **Idle TTL:** Configurable via environment variables with sensible defaults. The server terminates idle sessions.
-- **Absolute TTL:** Configurable via environment variables with sensible defaults. Hard limit for any session duration.
+- **Idle TTL:** Defaults to 30 minutes (30min idle). The server terminates idle sessions.
+- **Absolute TTL:** Defaults to 24 hours (24hr absolute). Hard limit for any session duration.
 - **Reaper Interval:** Configurable via environment variables with sensible defaults. A background sweep cleans up orphaned sessions. In-flight requests protect active sessions from early termination.
 
 ### Configure CORS
@@ -225,17 +225,9 @@ MYSQL_DATABASE=production
 | `--pool-queue-limit` | `MYSQL_POOL_QUEUE_LIMIT` | `0` | Connection pool queue limit |
 | `[ENV Only]` | `CODEMODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 | `[ENV Only]` | `CODEMODE_ISOLATION` | `isolate` | Sandbox mode (only native `isolate` is supported) |
-| `[ENV Only]` | `CODEMODE_TIMEOUT_MS` | `30000` | Code mode execution timeout in ms |
 | `[ENV Only]` | `REDIS_URL` | `-` | Redis connection URL (used for rate limiting) |
 | `[ENV Only]` | `MCP_RATE_LIMIT_MAX` | `100` | Custom HTTP request rate limit |
 | `[ENV Only]` | `CODEMODE_RATE_LIMIT_MAX` | `60` | Custom Code Mode execution rate limit |
-| `[ENV Only]` | `MCP_MAX_BODY_SIZE` | `1048576` | Maximum request body size in bytes |
-| `[ENV Only]` | `MCP_REQUEST_TIMEOUT` | `120000` | Global request timeout in ms |
-| `[ENV Only]` | `MCP_HEADERS_TIMEOUT` | `66000` | Global headers timeout in ms |
-| `[ENV Only]` | `MCP_KEEPALIVE_TIMEOUT` | `65000` | Keep-alive timeout in ms |
-| `[ENV Only]` | `MCP_IDLE_TIMEOUT` | `300000` | Idle session timeout in ms |
-| `[ENV Only]` | `MCP_ABSOLUTE_TIMEOUT` | `3600000` | Absolute session timeout in ms |
-| `[ENV Only]` | `MCP_REAPER_INTERVAL` | `60000` | Session reaper interval in ms |
 | `[ENV Only]` | `METADATA_CACHE_TTL_MS` | `30000` | Cache TTL for schema metadata in ms |
 
 > [!NOTE]

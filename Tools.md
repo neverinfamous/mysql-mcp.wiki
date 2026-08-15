@@ -21,9 +21,24 @@
 
 Tool filters can use convenient presets to unlock specific groups of tools. 
 
-| Preset | Tool Groups Unlocked |
-|---|---|
-| `starter` | `core`, `transactions`, `json`, `text`, `codemode` |
+| Shortcut | Scope | Use Case | What's Included |
+|---|---|---|---|
+| `starter` | Core Set | Standard Package | core, json, transactions, text, codemode |
+| `essential` | Minimal | Minimal footprint | core, transactions, codemode |
+| `dev-power` | Full Suite | Power Developer | core, schema, performance, fulltext, transactions, codemode |
+| `dev-analytics` | Extensive | Developer Analytics | core, stats, performance, codemode |
+| `ai-data-nosql` | Extensive | AI Data NoSQL | core, json, docstore, codemode |
+| `ai-search` | Targeted | AI Search | core, text, fulltext, vector, codemode |
+| `ai-spatial` | Targeted | AI Spatial Analyst | core, spatial, transactions, codemode |
+| `ai-vector` | Targeted | AI Vector Analyst | core, vector, fulltext, codemode |
+| `dba-monitor` | Full Suite | DBA Monitoring | core, monitoring, performance, sysschema, optimization, codemode |
+| `dba-manage` | Full Suite | DBA Management | core, admin, backup, replication, partitioning, events, codemode |
+| `dba-secure` | Extensive | DBA Security | core, security, roles, transactions, codemode |
+| `dba-schema` | Extensive | DBA Schema | core, schema, introspection, migration, codemode |
+| `base-relational` | Extensive | Base Relational | core, transactions, text, schema, codemode |
+| `base-analytics` | Targeted | Base Analytics | stats, events, codemode |
+| `base-nosql` | Targeted | Base NoSQL | docstore, spatial, vector, codemode |
+| `ecosystem` | Full Suite | External Tools | cluster, proxysql, router, shell, codemode |
 
 ---
 

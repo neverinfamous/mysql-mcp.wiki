@@ -29,6 +29,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --stateless --server-host 0.0.0
 # In a separate terminal, test the unified POST endpoint using curl:
 curl -X POST http://localhost:3000/mcp \
   -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc": "2.0", "method": "tools/list", "id": 1}'
 ```
 
@@ -85,7 +86,7 @@ This makes configuring clients like Cursor or Claude Desktop easy.
 
 ```bash
 # Start Inspector in Docker
-docker run --rm -p 5173:5173 ghcr.io/modelcontextprotocol/inspector:<version>
+docker run --rm -p 5173:5173 ghcr.io/modelcontextprotocol/inspector:latest
 # Then configure it to connect to your mysql-mcp instance
 ```
 
