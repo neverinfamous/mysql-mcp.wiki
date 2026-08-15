@@ -104,7 +104,7 @@ http:rl:${ipAddress}
 
 ### Multi-Client Behavior
 
-Each client gets an independent counter. Under MCP streamable HTTP transport (`NodeStreamableHTTPServerTransport`) with multiple agents, Code Mode execution limits (`CODEMODE_RATE_LIMIT_MAX`) are enforced globally per client session (`clientId`) via atomic Redis Lua scripts. In contrast, HTTP transport rate limits (`MCP_RATE_LIMIT_MAX`) are strictly enforced globally per IP address. An agent cannot circumvent limits by reconnecting.
+Each client gets an independent counter. Under MCP streamable HTTP transport (`SSE (Server-Sent Events) Transport`) with multiple agents, Code Mode execution limits (`CODEMODE_RATE_LIMIT_MAX`) are enforced globally per user/IP address via atomic Redis Lua scripts. In contrast, HTTP transport rate limits (`MCP_RATE_LIMIT_MAX`) are strictly enforced globally per IP address. An agent cannot circumvent limits by reconnecting.
 
 ---
 

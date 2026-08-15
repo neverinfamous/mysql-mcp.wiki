@@ -8,7 +8,7 @@
 
 ## Workflows
 
-The server provides intelligent, context-aware prompts meticulously designed for maximum context window efficiency. These prompts instantly initialize complex tasks and streamline autonomous workflows, eliminating boilerplate code while preserving your critical token budget. Query the server via the MCP protocol for the current list of prompts. Note that the `mysql_tool_index` prompt merely dumps the complete structured markdown listing of available tools; it does not accept a `query` parameter for search, nor does it list resources or prompts.
+The server provides intelligent, context-aware prompts meticulously designed for maximum context window efficiency. These prompts instantly initialize complex tasks and streamline autonomous workflows, eliminating boilerplate code while preserving your critical token budget. Query the server via the MCP protocol for the current list of prompts. Note that the `mysql_tool_index` prompt merely dumps the complete structured markdown listing of available tools.
 
 ### Explore Prominent Categories
 

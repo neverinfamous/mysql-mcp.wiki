@@ -73,7 +73,7 @@ Metrics exposed include:
 
 To verify the exporter is running correctly, use the following healthcheck command:
 ```bash
-wget --spider -q http://127.0.0.1:3000/metrics
+curl -f http://127.0.0.1:3000/metrics || exit 1
 ```
 
 ---

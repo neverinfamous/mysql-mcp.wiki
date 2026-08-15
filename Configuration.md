@@ -23,8 +23,6 @@ Deploy with a highly adaptable configuration framework. Securely orchestrate sca
         "@neverinfamous/mysql-mcp",
         "--transport",
         "stdio",
-        "--allowed-io-roots",
-        "/data",
         "--mysql",
         "mysql://user:password@localhost:3306/database",
         "--tool-filter",

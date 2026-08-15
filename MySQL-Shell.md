@@ -5,7 +5,7 @@
 > **Enable AI agents to perform parallel imports and full instance dumps. Establish robust administrative boundaries and securely orchestrate complex database scripts.** [Read the full value proposition](Home).
 
 ---
-## Establish Prerequisites
+## Prerequisites
 
 - MySQL Shell binary accessible (in PATH or via environment variable)
 - **Version Compatibility**: MySQL Shell version should match your MySQL Server version.

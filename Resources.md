@@ -6,7 +6,7 @@
 
 ## Real-Time Diagnostics
 
-Empower agents with direct access to real-time database telemetry directly within their execution context. This continuous stream of intelligence enables them to proactively evaluate performance anomalies and instantly adapt to critical state changes:
+Provide AI agents with real-time database telemetry natively within their execution context. This continuous stream of intelligence enables them to proactively evaluate performance anomalies and instantly adapt to critical state changes:
 
 ```
 Show me the database health status

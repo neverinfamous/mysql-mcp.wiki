@@ -1,11 +1,11 @@
 # MySQL MCP Server
 
-_Production-Ready MySQL MCP Server with OAuth 2.0, Extensive Specialized Tool Library, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
+_Production-Ready MySQL MCP Server with OAuth 2.1, Extensive Specialized Tool Library, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
 
 ---
 
 > **Value Proposition**
-> **An enterprise-grade MySQL MCP server engineered for autonomous AI workflows. It seamlessly unites high-performance Code Mode sandboxing, deterministic schema boundaries, and native OAuth 2.0 authentication to guarantee secure, resilient database operations at scale.**
+> **An enterprise-grade MySQL MCP server engineered for autonomous AI workflows. It seamlessly unites high-performance Code Mode sandboxing, deterministic schema boundaries, and native OAuth 2.1 authentication to guarantee secure, resilient database operations at scale.**
 
 ## Streamline Database Operations with Context-Aware AI
 
@@ -57,7 +57,7 @@ npx -y @neverinfamous/mysql-mcp --transport stdio --allowed-io-roots "/data" --m
 - **Connection Pooling** via mysql2
 
 ### Security & Reliability
-- **OAuth 2.0** standard authentication support
+- **OAuth 2.1** standard authentication support
 - **Advanced Encryption** (TLS/SSL, masking, compliance tools)
 - **Deterministic Error Handling** — All system errors are rigorously managed. Returns enriched, actionable ErrorResponse payloads. This ensures resilient execution.
 - **Distributed Rate Limiting** — Redis backs both HTTP Transport and Code Mode. Automatic in-memory fallback supports high-availability environments.
@@ -79,7 +79,7 @@ npx -y @neverinfamous/mysql-mcp --transport stdio --allowed-io-roots "/data" --m
 
 ## Understand the Enterprise Architecture
 
-`mysql-mcp` is designed as a secure, production-ready middleware layer. It bridges AI agents and MySQL infrastructure. It enforces strict data boundaries, provides distributed rate limiting, and supports high-throughput connection pooling. It offers multi-transport capabilities (STDIO and streamable HTTP architecture) and native OAuth 2.0 support. It integrates seamlessly into local development environments. It also supports complex cloud-native architectures. This ensures secure, autonomous database operations at scale.
+`mysql-mcp` is designed as a secure, production-ready middleware layer. It bridges AI agents and MySQL infrastructure. It enforces strict data boundaries, provides distributed rate limiting, and supports high-throughput connection pooling. It offers multi-transport capabilities (STDIO and streamable HTTP architecture) and native OAuth 2.1 support. It integrates seamlessly into local development environments. It also supports complex cloud-native architectures. This ensures secure, autonomous database operations at scale.
 
 ## Explore Tool Categories
 
@@ -93,11 +93,11 @@ Discover a comprehensive suite of tools carefully designed to elevate your datab
 | **Advanced Data** | Vector embeddings, JSON document store |
 | **Code Mode** | Sandboxed TypeScript/JavaScript execution (`mysql_execute_code`) |
 
-## Master Advanced Topics
+## Advanced Topics
 
 | Topic              | Description                          |
 | ------------------ | ------------------------------------ |
-| [OAuth](OAuth) | OAuth 2.0 authentication  |
+| [OAuth](OAuth) | OAuth 2.1 authentication  |
 | [HTTP Transport](HTTP-Transport) | Enterprise HTTP transport deployment guide |
 | [Test Ecosystem](Test-Ecosystem) | Validate and test external integrations |
 | [Schema](Schema) | Strict schema boundaries and introspection |
@@ -112,7 +112,7 @@ Discover a comprehensive suite of tools carefully designed to elevate your datab
 Engineered for high-throughput operations, the server delivers microsecond-level latency across schema parsing, rate limiting, and Code Mode sandbox initialization. For comprehensive benchmark data, refer to [Performance Tuning](Performance-Tuning).
 
 ### Security Features
-- **Strict Security Standards**: Implements OAuth 2.0 validator middleware for secure integrations.
+- **Strict Security Standards**: Implements OAuth 2.1 validator middleware for secure integrations.
 
 ### Core Architecture Capabilities
 - **Native Standard Schema**: Tools leverage Zod's Standard Schema implementation. This supports sophisticated aliases and type coercion. It preserves standard JSON Schema generation. It accelerates agent integrations.

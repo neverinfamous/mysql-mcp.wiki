@@ -5,7 +5,7 @@
 
 ---
 
-## Enterprise Prerequisites for Reliable Deployment
+## Prerequisites
 
 Streamline your path to production with flexible, reliable deployment options engineered to establish a resilient, high-performance foundation for AI orchestration.
 

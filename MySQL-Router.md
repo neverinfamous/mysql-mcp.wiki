@@ -5,7 +5,7 @@
 > **Maintain database reliability with advanced MySQL Router integrations. Gain real-time observability into InnoDB clusters, connection pools, and traffic routing to dynamically optimize performance and ensure high availability.** [Read the full value proposition](Home).
 
 ---
-## Establish High-Availability Prerequisites
+## Prerequisites
 
 - **A recent version of MySQL Router with REST API enabled.**
 - Router REST API credentials (username/password)

@@ -118,7 +118,7 @@ curl -X POST http://localhost:3000/mcp \
 ```
 
 > [!IMPORTANT]
-> Streamable HTTP requests must include `Accept: application/json, text/event-stream`.
+> SSE HTTP requests must include `Accept: application/json, text/event-stream`. Stateless mode only requires `Accept: application/json`.
 
 
 ### Review Security Headers

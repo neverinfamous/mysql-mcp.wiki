@@ -118,7 +118,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
 > [!NOTE]
 > Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group (e.g., `--tool-filter "starter,-mysql_read_query"`).
 >
-> **Code Mode Auto-Injection:** When using a whitelist (e.g., starting with a curated preset or standalone group), `codemode` is automatically injected into the resulting toolset to ensure advanced autonomous capabilities remain available by default. If you require a strict minimal footprint, you must explicitly use `-codemode` to exclude it.
+> **Code Mode Auto-Injection:** When using a whitelist (e.g., starting with a curated preset or standalone group), `codemode` is automatically injected into the resulting toolset to ensure advanced autonomous capabilities remain available by default. If you require a strict minimal footprint, explicitly using `-codemode` disables it, whereas explicitly defining `"codemode"` as the ONLY argument isolates it as the exclusive group.
 
 1. **Whitelist Mode (Recommended):** Precision control for optimal context window efficiency. Enforce strict capability boundaries by starting with a curated preset or standalone `group`.
    - `group` → Specify a group without a preset. Only tools in that group are enabled.
