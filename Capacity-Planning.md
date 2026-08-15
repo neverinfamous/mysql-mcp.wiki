@@ -1,4 +1,4 @@
-# Scale Enterprise Workloads
+# Hyper-Scale Enterprise Workloads
 
 > **Value Proposition**
 > **Empower your enterprise with resilient, high-concurrency AI operations. Maximize throughput with intelligent connection pooling, sub-millisecond in-memory schema caching, and token-optimized payloads engineered for massive scale.** [Read the full value proposition](Home).
@@ -10,7 +10,7 @@
 > [!TIP]
 > Set `--pool-size` based on concurrent AI tool calls. The pool size is fully configurable for your single-agent or multi-agent setup.
 
-## 2. ⚡ Leverage Intelligent Schema Caching
+## 2. ⚡ Leverage Hyper-Intelligent Schema Caching
 
 The server's **intelligent schema metadata caching** proactively eliminates redundant introspection, significantly accelerating AI execution and enabling seamless, high-throughput concurrent operations.
 
@@ -54,7 +54,7 @@ Consider range partitioning for large tables or time-series segments. Use the `m
 - Partition pruning reduces scan scope for time-bounded queries.
 - `ALTER TABLE ... DROP PARTITION` is instant. This is compared to `DELETE FROM ... WHERE date < X`.
 
-## 4. 🚀 Maximize Buffer Pool Optimization
+## 4. 🚀 Maximize Extreme Buffer Pool Optimization
 
 The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impacts query performance and supports enterprise-scale AI data operations.
 

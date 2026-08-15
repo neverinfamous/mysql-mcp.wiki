@@ -1,6 +1,6 @@
 # MySQL MCP Server
 
-_Production-Ready MySQL MCP Server with OAuth 2.1, Extensive Specialized Tool Library, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
+_Enterprise-Grade, Production-Ready MySQL MCP Server with OAuth 2.1, Extensive Specialized Tool Library, and Code Mode (`mysql_execute_code`) – TypeScript Edition_
 
 ---
 
@@ -9,7 +9,7 @@ _Production-Ready MySQL MCP Server with OAuth 2.1, Extensive Specialized Tool Li
 
 ## Streamline Database Operations with Context-Aware AI
 
-mysql-mcp modernizes how autonomous AI agents interface with enterprise infrastructure, bridging the gap between intelligent reasoning and deterministic data execution. By combining advanced native V8 sandboxing, deterministic schema validation, and rigorous connection pooling, it transforms your database into a high-performance, AI-ready engine built for the enterprise.
+mysql-mcp modernizes how autonomous AI agents interface with enterprise infrastructure, bridging the gap between intelligent reasoning and deterministic data execution. By combining advanced native V8 sandboxing, deterministic schema validation, and rigorous connection pooling, it transforms your database into an unstoppable, AI-ready engine purpose-built for the enterprise.
 
 ## Scale Autonomous Database Operations
 
@@ -49,7 +49,7 @@ npx -y @neverinfamous/mysql-mcp --transport stdio --allowed-io-roots "/data" --m
     --transport stdio
   ```
 
-## Enterprise Core Capabilities
+## Mission-Critical Enterprise Capabilities
 
 ### Performance & Optimization
 - **Token-Optimized Payloads** — Tools with large responses offer `summary`, `limit`, and `compact` flags. These flags significantly reduce token usage.

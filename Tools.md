@@ -20,7 +20,7 @@
 
 ## Curated Presets
 
-Leverage context-aware presets to instantly deploy specialized toolchains tailored for specific database operations. 
+Leverage context-aware presets to instantly deploy highly specialized, precision toolchains tailored for complex database operations. 
 
 [View Predefined Bundles in Tool Filtering](Tool-Filtering#accelerate-with-predefined-bundles)
 

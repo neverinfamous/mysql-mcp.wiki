@@ -8,7 +8,7 @@
 
 ## Configure Context-Aware Tooling
 
-Accelerate autonomous agent integrations using **whitelist mode**. Specify the desired preset or group to establish strict execution boundaries, optimize context windows, and disable all extraneous tools.
+Accelerate autonomous agent integrations by deploying precision **whitelist mode**. Specify the desired preset or group to establish strict execution boundaries, optimize context windows, and disable all extraneous tools.
 
 **Recommended Default:**
 

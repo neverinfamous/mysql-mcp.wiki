@@ -1,4 +1,4 @@
-# Installation
+# Enterprise Installation & Deployment
 
 > **Value Proposition**
 > **Accelerate deployment and manage AI infrastructure reliably. Deploy securely across diverse environments with flexible installation options, distributed rate limiting, and clear operational boundaries.** [Read the full value proposition](Home).
@@ -7,7 +7,7 @@
 
 ## Prerequisites
 
-Streamline your path to production with flexible, reliable deployment options engineered to establish a resilient, high-performance foundation for AI orchestration.
+Accelerate your path to production with infinitely scalable deployment options engineered to establish an unbreakable, high-performance foundation for AI orchestration.
 
 - **Current Node.js LTS version** - Required to run the MCP server and Inspector smoothly.
 - **A modern MySQL release** - Required for database connections. A recent major release is required for native vector embeddings.

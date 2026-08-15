@@ -26,7 +26,7 @@ Show me any locking issues
 
 ## Event-Driven Subscriptions
 
-The server integrates natively with the core MCP `resources/subscribe` protocol. Agents receive timely push notifications. These cover critical schema mutations and state changes.
+The server integrates seamlessly with the core MCP `resources/subscribe` protocol. Agents receive instantaneous, push-based notifications, delivering real-time awareness of critical schema mutations and state changes.
 
 **Prominent Subscribable URIs:**
 - `mysql://schema`: Awareness of any DDL change across the database.
@@ -58,6 +58,8 @@ The server securely exposes detailed telemetry through standard MCP resources. Q
 | `mysql://schema` | Core | Full database schema |
 | `mysql://tables` | Core | Table listing with metadata |
 | `mysql://table/{name}` | Core | Specific table schema |
+| `mysql://locks` | Diagnostic | Real-time locking issues and deadlocks |
+| `mysql://help/{group}` | Tooling | Dynamic tool catalog and descriptions |
 | `mysql://status` | Core | Server status metrics |
 | `mysql://pool` | Core | Connection pool statistics |
 | `mysql://health` | Extended | Comprehensive database health status |

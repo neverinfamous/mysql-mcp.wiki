@@ -101,7 +101,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 ```
 
 > [!NOTE]
-> Global install users can replace the `"command": "npx"` and corresponding `"args"` with `"command": "mysql-mcp"`.
+> Global install users can replace `"command": "npx"` with `"command": "mysql-mcp"` and remove the npx-related arguments ("-y", "@neverinfamous/mysql-mcp") from the "args" array.
 
 ---
 ## Enforce Workload Isolation

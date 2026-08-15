@@ -3,8 +3,8 @@
 > **Value Proposition**
 > **Architected for high-performance enterprise database operations, this framework ensures reliable, secure execution for AI workflows through deep observability telemetry, distributed rate limiting, and strictly enforced execution boundaries.** [Read the full value proposition](Home).
 
-## 🏢 Core System Capabilities
-- **Database Operations:** Accelerate database operations with reliable, context-aware execution of CRUD tasks and advanced health monitoring. Built on robust connection pooling, it ensures strict reliability while actively optimizing AI token consumption.
+## 🏢 Enterprise-Grade System Capabilities
+- **Database Operations:** Accelerate massive-scale database operations with uncompromising reliability, context-aware execution of CRUD tasks and advanced health monitoring. Built on robust connection pooling, it ensures strict reliability while actively optimizing AI token consumption.
 - **Contextual Tool Filtering:** Precision-tailor operational capabilities to your unique workflows, providing AI agents with focused, noise-free execution contexts.
 - **Observability Resources and AI-Powered Prompts:** Accelerate agent workflows with deep diagnostic insights, structured logs, and real-time observability telemetry.
 
@@ -18,7 +18,7 @@
 - **Strict Execution Boundaries:** Enforce execution boundaries by validating all parameters and query shapes at the MCP layer strictly prior to database execution.
 - **Optimized Payload Delivery:** Manage LLM token consumption efficiently by enforcing explicit filters for high-cardinality operations.
 
-## 🔒 Robust Security Boundaries
+## 🔒 Zero-Trust Security Boundaries
 - **Standard Schema Validation**: Robust schema validation provides transparent visibility, rigorous payload parsing (`.safeParse()`), and deterministic execution boundaries. It intercepts and rejects invalid or unexpected AI payloads, protecting system stability.
 
 ---

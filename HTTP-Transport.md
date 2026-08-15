@@ -1,5 +1,5 @@
 
-# Enterprise HTTP Transport
+# Mission-Critical HTTP Transport
 
 ![Tools](https://img.shields.io/badge/Tools-Extensive-blue?style=for-the-badge)
 
@@ -81,7 +81,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 ---
 ## Understand Transport Protocols
 
-The unified HTTP transport layer delivers a resilient, scalable foundation for enterprise network architectures. It utilizes a streamable architecture by default for standard JSON-RPC requests and Server-Sent Events.
+The unified HTTP transport layer delivers a bulletproof, infinitely scalable foundation for mission-critical enterprise network architectures. It utilizes a streamable architecture by default for standard JSON-RPC requests and Server-Sent Events.
 
 ### Streamable HTTP (Recommended)
 
@@ -136,7 +136,7 @@ All HTTP responses include the following headers:
 | `Referrer-Policy`           | `no-referrer`                                |
 | `Strict-Transport-Security` | Opt-in via the `--enable-hsts` CLI flag or `MCP_ENABLE_HSTS` environment variable |
 
-### 🛡️ Defend Against DoS Attacks with Enterprise Timeouts
+### 🛡️ Neutralize DoS Attacks with Hardened Enterprise Timeouts
 
 > [!WARNING]
 > **Load Balancer Trap:** Set your proxy's idle timeout lower than the server's `keepAliveTimeout` (65000 ms). Otherwise, the proxy might close active connections, which causes 502 Bad Gateway errors.
@@ -211,7 +211,7 @@ MYSQL_DATABASE=production
 | `--trust-proxy` | `TRUST_PROXY` | `false` | Trust X-Forwarded-For for client IP |
 | `--enable-hsts` | `MCP_ENABLE_HSTS` | `false` | Enable HTTP Strict Transport Security |
 | `--metrics-export` | `MCP_METRICS_EXPORT` | `disabled` | Enable Prometheus metrics endpoint `/metrics` (requires a string provider, e.g., `prometheus`) |
-| `--allowed-io-roots` | `ALLOWED_IO_ROOTS` | `-` | Explicitly authorize filesystem boundaries (Required for HTTP Transport) |
+| `--allowed-io-roots` | `ALLOWED_IO_ROOTS` | `-` | Explicitly authorize filesystem boundaries (Required for HTTP Transport; emits warning for stdio) |
 | `--oauth-enabled`, `-o` | `OAUTH_ENABLED` | `false` | Enabling OAuth 2.1 authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `--oauth-issuer` | `OAUTH_ISSUER` | `-` | OAuth issuer URL |
 | `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth audience |

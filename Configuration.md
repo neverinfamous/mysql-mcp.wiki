@@ -1,11 +1,11 @@
-# Configure Enterprise Deployments
+# Architect Mission-Critical Enterprise Deployments
 
 > **Value Proposition**
 > **Accelerate your AI architecture with highly adaptable configuration frameworks. Securely orchestrate scalable database integrations across any environment—from local sandboxes to global cloud networks—using granular controls and varied transport protocols to support data-intensive autonomous operations.** [Read the full value proposition](Home).
 
 ---
 
-## 🔒 Enterprise Environment Security
+## 🔒 Bank-Grade Environment Security
 
 Deploy with a highly adaptable, enterprise-ready configuration framework. Securely orchestrate scalable infrastructure across any environment, utilizing granular controls for seamless integration with existing network architectures and identity providers. Manage secrets securely via environment variables or .env files, and use the `--config` flag to inject comprehensive JSON/YAML settings.
 
@@ -263,7 +263,7 @@ For security, use environment variables instead of connection strings:
 | `MYSQLSH_DOCKER_CONTAINER`| `-`    | Docker container name if running shell in container            |
 | `MYSQLSH_WORK_DIR`   | `-`         | Working directory for dump/load operations                     |
 | `MYSQLSH_TIMEOUT`    | `300000`    | Command timeout in milliseconds (5 min)                        |
-| `ALLOWED_IO_ROOTS`   | `-`            | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
+| `ALLOWED_IO_ROOTS`   | `-`            | Explicitly authorize filesystem boundaries *(Required when using HTTP transport; emits warning for stdio)* |
 | `CODEMODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 
 #### Audit Trail

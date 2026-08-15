@@ -137,7 +137,7 @@ Secure MySQL Router operations using OAuth validation. See the [Authorization & 
 }
 ```
 > [!NOTE]
-> Global install users can replace the `"command": "npx"` and corresponding `"args"` with `"command": "mysql-mcp"`.
+> Global install users can replace `"command": "npx"` with `"command": "mysql-mcp"` and remove the npx-related arguments ("-y", "@neverinfamous/mysql-mcp") from the "args" array.
 
 > [!WARNING]
 > If plaintext credentials (like `MYSQL_ROUTER_PASSWORD`) are kept in the `mcp.json` config file, that file MUST be strictly excluded from version control.

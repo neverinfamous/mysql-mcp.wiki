@@ -91,7 +91,7 @@ This approach is race-condition-free because the entire script executes atomical
 codemode:rl:${clientId}
 ```
 - **Prefix**: `codemode:rl:` — identifies this as a Code Mode rate limit key
-- **Suffix**: `${clientId}` — unique per MCP client connection
+- **Suffix**: `${clientId}` — unique per IP address or user
 - **TTL**: Driven by a configurable time window (`windowMs`)
 
 **HTTP Transport Rate Limiting:**

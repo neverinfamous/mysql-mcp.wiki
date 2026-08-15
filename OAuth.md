@@ -8,7 +8,7 @@
 ## Configure Authentication
 
 > [!NOTE]
-> OAuth 2.1 requires the `http` transport. Desktop clients (such as Claude Desktop and Cursor) using `mcp.json` and `stdio` cannot natively use OAuth 2.1. See [Authorization & Identity Management](OAuth) for details.
+> OAuth 2.1 requires the `http` transport. Desktop clients (such as Claude Desktop and Cursor) using `mcp.json` and `stdio` cannot natively use OAuth 2.1. See the sections below for details.
 
 Secure your deployments and enforce access boundaries. Enable enterprise OAuth 2.1 via standard CLI arguments:
 
@@ -141,9 +141,9 @@ Your issuer URL is: `http://localhost:8082/realms/mysql-mcp`
 
 mysql-mcp implements:
 
-- **RFC 8414** - OAuth 2.1 Authorization Server Metadata Discovery
-- **RFC 7591** - OAuth 2.1 Dynamic Client Registration
-- **RFC 9728** - OAuth 2.1 Protected Resource Metadata
+- **RFC 8414** - OAuth 2.0 Authorization Server Metadata Discovery
+- **RFC 7591** - OAuth 2.0 Dynamic Client Registration
+- **RFC 9728** - OAuth 2.0 Protected Resource Metadata
 
 ---
 
