@@ -51,7 +51,7 @@ This test ecosystem includes the core database architecture alongside a comprehe
 │         ▼            ▼                                                       │
 │ ┌───────────────────┐┌─────────────────────────┐    ┌──────────────┐  ┌──────────────┐ │
 │ │mysql-async-replica││       MySQL Router      │    │   ProxySQL   │  │ redis-server │ │
-│ │     Cls: 3310     ││ RW:6446/6449 RO:6447/48 │    │ Admin: 6032  │  │  Port: 6379  │ │
+│ │     Cls: 3310     ││ RW:6446    RO:6447/6448 │    │ Admin: 6032  │  │  Port: 6379  │ │
 │ │     X: 33064      ││     REST API: 8443      │    │ Data:  6033  │  │              │ │
 │ └───────────────────┘└─────────────────────────┴────┴──────────────┘  └──────────────┘ │
 │                                                                              │
@@ -120,7 +120,7 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 | REST API URL | `https://localhost:8443` |
 | REST API User | `rest_api` |
 | REST API Password | `router_api` |
-| RW Routing Port | `6446` (Classic), `6449` (X-Protocol) (→ PRIMARY) |
+| RW Routing Port | `6446` (Classic) (→ PRIMARY) |
 | RO Routing Port | `6447` (Classic), `6448` (X-Protocol) (→ SECONDARY) |
 
 ### 📊 Observability & Tools
