@@ -27,6 +27,15 @@ Accelerate integration with our highly adaptable, enterprise-ready deployment ar
 npx -y @neverinfamous/mysql-mcp --transport stdio --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
 ```
 
+### 📦 Install Globally via PNPM
+
+```bash
+pnpm add -g @neverinfamous/mysql-mcp
+
+# Run the server
+mysql-mcp --transport stdio --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
+```
+
 ### 🐙 Clone from GitHub
 
 ```bash

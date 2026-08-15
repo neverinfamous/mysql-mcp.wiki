@@ -19,7 +19,7 @@ Maximize agent responsiveness and database throughput by fine-tuning the underly
 | `queueLimit` | `--pool-queue-limit` | *(CLI / Config only)* | 0 (∞) | Max requests waiting in queue |
 
 > [!NOTE]
-> For execution limits, please note that `MYSQLSH_TIMEOUT` applies to shell operations. The server utilizes a hardcoded 120s HTTP request timeout.
+> For execution limits, please note that `MYSQLSH_TIMEOUT` applies to shell operations. The server utilizes a configurable HTTP request timeout (defaults to 120s).
 
 ### Guidance
 
@@ -108,16 +108,16 @@ Our internal benchmarks consistently demonstrate sub-millisecond overhead on cri
 
 | Metric | Performance Range (Reference) |
 | ------ | ----------- |
-| `parseToolFilter` | Tens of thousands ops/sec |
+| `parseToolFilter` | High-throughput operational baseline |
 | `CodeModeSandbox.create` cold start | Sub-millisecond overhead |
 | Sandbox dispose | Sub-millisecond overhead |
-| `SandboxPool` init | Hundreds of thousands ops/sec |
+| `SandboxPool` init | High-throughput operational baseline |
 | `Set.has` tool check | Sub-millisecond overhead |
 | `Map.get` reverse lookup | Sub-millisecond overhead |
 | `Map.get` URI match | Sub-millisecond overhead |
-| `validateCode` safe short | Hundreds of thousands ops/sec |
-| `validateCode` blocked | Hundreds of thousands ops/sec |
-| `checkRateLimit` | Hundreds of thousands ops/sec |
+| `validateCode` safe short | High-throughput operational baseline |
+| `validateCode` blocked | High-throughput operational baseline |
+| `checkRateLimit` | High-throughput operational baseline |
 | `sanitizeResult` small payload | Sub-millisecond overhead |
 | `prompt` schema parse | Sub-millisecond overhead |
 

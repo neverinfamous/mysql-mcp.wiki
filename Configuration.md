@@ -414,7 +414,8 @@ Deploy via `test-server/infrastructure`. Prometheus and Grafana are pre-configur
 
 When integrating with Datadog, ensure the following hardening measures are applied:
 - **Log Integration:** Configure the Datadog Agent to tail the audit log by adding a custom log integration in `conf.d/mysql_mcp_logs.d/conf.yaml` pointing to the physical file path.
-- **Pup Auth:** Configure secure authentication for the pup agent.
+- **Agent Auth:** Configure secure authentication for the Datadog Agent.
+- **Agent Host:** Set `DD_AGENT_HOST` (e.g., `host.docker.internal`) to ensure proper metric routing from containerized MCP servers.
 - **WSL2 Config:** Ensure network bridging and DNS resolution are properly configured if running in WSL2.
 - **Timeouts:** Adjust scrape timeouts to accommodate potential latency spikes in large environments (e.g., explicitly setting `timeout: 10s` in OpenMetrics configs).
 

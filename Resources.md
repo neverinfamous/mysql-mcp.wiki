@@ -4,7 +4,7 @@
 > **Value Proposition**
 > **Provide AI agents with structured enterprise observability resources. These endpoints deliver diagnostics and real-time schema intelligence, enabling agents to adapt to structural changes.** [Read the full value proposition](Home).
 
-## Real-Time Diagnostics
+## Unlock Real-Time Diagnostics
 
 Provide AI agents with real-time database telemetry natively within their execution context. This continuous stream of intelligence enables them to proactively evaluate performance anomalies and instantly adapt to critical state changes:
 
@@ -58,27 +58,13 @@ The server securely exposes detailed telemetry through standard MCP resources. Q
 | `mysql://schema` | Core | Full database schema |
 | `mysql://tables` | Core | Table listing with metadata |
 | `mysql://table/{name}` | Core | Specific table schema |
-| `mysql://variables` | Core | Server configuration variables |
 | `mysql://status` | Core | Server status metrics |
-| `mysql://processlist` | Core | Active connections and queries |
 | `mysql://pool` | Core | Connection pool statistics |
-| `mysql://capabilities` | Extended | Server version, features, and tool groups |
 | `mysql://health` | Extended | Comprehensive database health status |
 | `mysql://performance` | Extended | Query performance metrics |
-| `mysql://indexes` | Extended | Index usage and statistics |
 | `mysql://replication` | Extended | Replication status and lag |
-| `mysql://innodb` | Extended | InnoDB buffer pool and engine metrics |
-| `mysql://events` | Domain | Event Scheduler status and scheduled events |
-| `mysql://sysschema` | Domain | sys schema diagnostics summary |
-| `mysql://locks` | Domain | InnoDB lock contention detection |
-| `mysql://cluster` | Domain | Group Replication / InnoDB Cluster status |
-| `mysql://spatial` | Domain | Spatial columns and indexes |
-| `mysql://docstore` | Domain | Document Store collections |
-| `mysql://insights` | Analytics | Active anomaly detection and deep system insights |
-| `mysql://metrics` | Observability | In-memory token usage, latency, and request metrics (Note: this is an MCP resource, distinct from the HTTP Prometheus `/metrics` endpoint) |
-| `mysql://audit` | Observability | Forensic trail and snapshot of system errors explicitly connected to file-based audit pipeline telemetry (persisted to `AUDIT_LOG_PATH` for log aggregation platforms like Datadog or Loki) |
-| `mysql://help` | Documentation | Critical gotchas and high-level API reference |
-| `mysql://help/{group}` | Documentation | Dynamic group-specific tool reference (e.g., `core`, `codemode`) |
+| `mysql://metrics` | Observability | In-memory token usage, latency, and request metrics |
+| `mysql://audit` | Observability | Forensic trail and snapshot explicitly connected to file-based audit pipeline telemetry |
 
 ---
 

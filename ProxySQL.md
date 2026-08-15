@@ -16,7 +16,7 @@
 
 ## Orchestrate ProxySQL Tools
 
-Master your database traffic at scale. The server provides a comprehensive suite of tools for ProxySQL management. Leverage the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context.
+Master your database traffic at enterprise scale. The server provides a comprehensive suite of tools for ProxySQL management. Leverage the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context.
 
 **Prominent Examples:**
 - `proxysql_status`: Get ProxySQL version, uptime, and runtime stats.
@@ -38,7 +38,7 @@ Master your database traffic at scale. The server provides a comprehensive suite
 
 ### Configure the Default Admin Interface
 
-Integrate and manage your database routing layer. ProxySQL's native administrative interface allows AI agents to optimize connection pools and query routing. Establish a connection using:
+Seamlessly integrate and manage your high-availability routing layer. ProxySQL's native administrative interface empowers AI agents to dynamically optimize connection pools, enforce query routing policies, and secure traffic. Establish a connection using:
 
 ```bash
 mysql -h127.0.0.1 -P6032 -uadmin -padmin

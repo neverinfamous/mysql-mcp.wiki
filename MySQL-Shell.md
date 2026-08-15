@@ -13,7 +13,7 @@
 ---
 ## Shell Management Capabilities
 
-Empower your AI agents to seamlessly orchestrate database migrations, execute parallel imports, and manage instance dumps. The server provides robust tools for MySQL Shell management. Leverage the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context. Ecosystem tools (Router, Shell) are conditionally loaded only when their respective binaries (`mysqlsh`) and configurations are locally accessible.
+Empower your AI agents to seamlessly orchestrate database migrations, execute parallel imports, and manage instance dumps. The server provides robust tools for MySQL Shell management. Leverage the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context. MySQL Shell tools are conditionally loaded only when the `mysqlsh` binary is locally accessible. (Note: MySQL Router tools operate via its REST API and do not require a local binary).
 
 **Prominent Examples:**
 - `mysqlsh_version`: Get MySQL Shell version and installation status.
@@ -74,7 +74,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 
 > [!WARNING]
 > **MySQL Shell commands execute as subprocesses.** Ensure proper file permissions. Note: `--allowed-io-roots` enforces filesystem boundaries at the MCP protocol level, which is completely distinct from the secure V8 code execution sandboxing utilized by the `codemode` tools.
-> Furthermore, while `MYSQLSH_TIMEOUT` defaults to 5 minutes, this is only fully realizable over the `stdio` transport. When using the `http` transport, long-running shell commands will be subject to the hardcoded 120s HTTP connection limit.
+> Furthermore, while `MYSQLSH_TIMEOUT` defaults to 5 minutes, this is only fully realizable over the `stdio` transport. When using the `http` transport, long-running shell commands will be subject to the server's configured HTTP connection timeout limit.
 
 ---
 ## Orchestrate Server Integration
@@ -103,7 +103,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 ```
 
 > [!NOTE]
-> Global install users can substitute `npx -y @neverinfamous/mysql-mcp` with `mysql-mcp`.
+> Global install users can replace the `"command": "npx"` and corresponding `"args"` with `"command": "mysql-mcp"`.
 
 ---
 ## Enforce Workload Isolation

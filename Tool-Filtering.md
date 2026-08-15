@@ -8,7 +8,7 @@
 
 ## Configure Context-Aware Tooling
 
-Streamline agent capabilities using **whitelist mode**. Specify the desired preset or group to establish strict execution boundaries and disable all other tools.
+Accelerate autonomous agent integrations using **whitelist mode**. Specify the desired preset or group to establish strict execution boundaries, optimize context windows, and disable all extraneous tools.
 
 **Recommended Default:**
 
@@ -118,7 +118,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
 > [!NOTE]
 > Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group (e.g., `--tool-filter "starter,-mysql_read_query"`).
 >
-> **Code Mode Auto-Injection:** When using a whitelist (e.g., starting with a curated preset or standalone group), `codemode` is automatically injected into the resulting toolset to ensure advanced autonomous capabilities remain available by default. If you require a strict minimal footprint, explicitly using `-codemode` disables it, whereas explicitly defining `"codemode"` as the ONLY argument isolates it as the exclusive group.
+> **Code Mode Inclusion:** Code Mode is structurally included in all predefined bundles by default. When using a custom group whitelist, `codemode` is automatically injected dynamically into the resulting toolset to ensure advanced autonomous capabilities remain available by default. If you require a strict minimal footprint, explicitly using `-codemode` disables it, whereas explicitly defining `"codemode"` as the ONLY argument isolates it as the exclusive group.
 
 1. **Whitelist Mode (Recommended):** Precision control for optimal context window efficiency. Enforce strict capability boundaries by starting with a curated preset or standalone `group`.
    - `group` → Specify a group without a preset. Only tools in that group are enabled.

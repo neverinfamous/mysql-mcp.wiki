@@ -92,7 +92,7 @@ codemode:rl:${clientId}
 ```
 - **Prefix**: `codemode:rl:` — identifies this as a Code Mode rate limit key
 - **Suffix**: `${clientId}` — unique per MCP client connection
-- **TTL**: Internal constant `windowMs` (60,000ms / 1 minute)
+- **TTL**: Driven by a configurable time window (`windowMs`)
 
 **HTTP Transport Rate Limiting:**
 ```
@@ -100,7 +100,7 @@ http:rl:${ipAddress}
 ```
 - **Prefix**: `http:rl:` — identifies this as an HTTP transport rate limit key
 - **Suffix**: `${ipAddress}` — client IP address
-- **TTL**: Internal constant `windowMs` (60,000ms / 1 minute)
+- **TTL**: Driven by a configurable time window (`windowMs`)
 
 ### Multi-Client Behavior
 
@@ -261,7 +261,7 @@ See [Observability](Observability#enable-datadog-telemetry) for dashboard setup 
 
 **Resolution**:
 1. Check `maxmemory` configuration
-2. Rate limit keys are tiny (integer counters) and short-lived (60s TTL) — evictions should not occur under normal load
+2. Rate limit keys are tiny (integer counters) and short-lived — evictions should not occur under normal load
 3. If evictions persist, another workload may be consuming Redis memory
 
 ### Rate Limits Not Synchronizing
