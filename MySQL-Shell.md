@@ -13,7 +13,7 @@
 ---
 ## Shell Management Capabilities
 
-Harness the full power of advanced database administration. Empower your AI agents to seamlessly orchestrate complex database migrations, execute high-speed parallel imports, and manage comprehensive instance dumps. The server provides intuitive tools for MySQL Shell management. Direct users to the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context. Ecosystem tools (Router, Shell) are conditionally loaded only when their respective binaries (`mysqlsh`) and configurations are locally accessible.
+Empower your AI agents to seamlessly orchestrate database migrations, execute parallel imports, and manage instance dumps. The server provides robust tools for MySQL Shell management. Leverage the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context. Ecosystem tools (Router, Shell) are conditionally loaded only when their respective binaries (`mysqlsh`) and configurations are locally accessible.
 
 **Prominent Examples:**
 - `mysqlsh_version`: Get MySQL Shell version and installation status.
@@ -89,13 +89,13 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
         "--transport",
         "stdio",
         "--mysql",
-        "mysql://user:password@localhost:3307/database",
+        "mysql://user:password@localhost:3306/database",
         "--allowed-io-roots",
         "/data"
       ],
       "env": {
         "MYSQLSH_PATH": "mysqlsh",
-        "MYSQLSH_PORT": "3307"
+        "MYSQLSH_PORT": "3306"
       }
     }
   }
@@ -120,14 +120,14 @@ For environments requiring workload isolation:
         "--transport",
         "stdio",
         "--mysql",
-        "mysql://user:password@localhost:3307/database",
+        "mysql://user:password@localhost:3306/database",
         "--allowed-io-roots",
         "/data",
         "--tool-filter",
         "shell,-codemode"
       ],
       "env": {
-        "MYSQLSH_PORT": "3307"
+        "MYSQLSH_PORT": "3306"
       }
     }
   }

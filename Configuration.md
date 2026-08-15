@@ -1,7 +1,7 @@
 # Configure Enterprise Deployments
 
 > **Value Proposition**
-> **Manage database integrations with flexible deployment options. Securely connect your environments using varied transport protocols to support scalable AI operations.** [Read the full value proposition](Home).
+> **Accelerate your AI architecture with highly adaptable configuration frameworks. Securely orchestrate scalable database integrations across any environment—from local sandboxes to global cloud networks—using granular controls and varied transport protocols to support data-intensive autonomous operations.** [Read the full value proposition](Home).
 
 ---
 
@@ -89,7 +89,7 @@ Deploy with a highly adaptable configuration framework. Securely orchestrate sca
 
 > [!NOTE]
 > Use `host.docker.internal` to connect to MySQL running on your host machine from Docker.
-> Docker images use the `neverinfamous` namespace. The GitHub repo and NPM package use `neverinfamous`.
+> Docker images use the `neverinfamous` namespace. The GitHub repo uses `neverinfamous` and the NPM package uses `@neverinfamous`.
 
 ---
 
@@ -223,7 +223,7 @@ For security, use environment variables instead of connection strings:
 #### Database
 | Parameter            | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
-| `MYSQL_HOST`         | `-`           | MySQL server hostname                                          |
+| `MYSQL_HOST`         | `localhost`   | MySQL server hostname                                          |
 | `MYSQL_PORT`         | `3306`      | MySQL server port                                              |
 | `MYSQL_USER`         | `-`           | MySQL username                                                 |
 | `MYSQL_PASSWORD`     | `-`           | MySQL password                                                 |

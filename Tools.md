@@ -18,7 +18,7 @@
 
 ## Curated Presets
 
-Tool filters can use convenient, context-aware presets to instantly unlock specific groups of capabilities tailored for targeted execution. 
+Leverage context-aware presets to instantly deploy specialized toolchains tailored for specific database operations. 
 
 [View Predefined Bundles in Tool Filtering](Tool-Filtering#accelerate-with-predefined-bundles)
 
@@ -91,7 +91,7 @@ Tool filters can use convenient, context-aware presets to instantly unlock speci
 
 | Tool                 | Description                                                                       |
 | -------------------- | --------------------------------------------------------------------------------- |
-| `mysql_execute_code` | Execute code with access to all `mysql.*` APIs. Yields token savings. |
+| `mysql_execute_code` | Execute sandboxed JavaScript with access to all `mysql.*` APIs for optimized token efficiency. |
 
 ---
 
@@ -100,7 +100,7 @@ Tool filters can use convenient, context-aware presets to instantly unlock speci
 > **CLI Group: `--tool-filter performance`**
 > Proactively analyze query execution plans and optimize database performance to resolve bottlenecks faster.
 
-| Tool Name | Description |
+| Tool | Description |
 |---|---|
 | `mysql_explain` | Get the execution plan for a SQL statement |
 
@@ -111,7 +111,7 @@ Tool filters can use convenient, context-aware presets to instantly unlock speci
 > **CLI Group: `--tool-filter optimization`**
 > Apply index hints, run database-wide audits, and get EXPLAIN recommendations.
 
-| Tool Name | Description |
+| Tool | Description |
 |---|---|
 | `mysql_optimizer_trace` | Enable and retrieve optimizer trace data |
 
@@ -135,7 +135,7 @@ Tool filters can use convenient, context-aware presets to instantly unlock speci
 > **CLI Group: `--tool-filter proxysql`**
 > Dynamically control ProxySQL routing rules and connection pooling to ensure highly available, read-scaled AI workflows.
 
-| Tool Name | Description |
+| Tool | Description |
 |---|---|
 | `proxysql_status` | Retrieve global status variables |
 | `proxysql_process_list` | Get active sessions |

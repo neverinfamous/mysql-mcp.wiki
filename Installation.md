@@ -14,7 +14,7 @@ Streamline your path to production with flexible, reliable deployment options en
 - **Redis (Optional)** - Required for distributed rate limiting.
 - **pnpm** - Package manager
 
-## 🏗️ Architect Flexible Deployment Strategies
+## 🏗️ Flexible Deployment Strategies
 
 Accelerate integration with our highly adaptable, enterprise-ready deployment architectures.
 
@@ -25,7 +25,6 @@ Accelerate integration with our highly adaptable, enterprise-ready deployment ar
 ```bash
 # Run directly without installation
 npx -y @neverinfamous/mysql-mcp --transport stdio --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
-
 ```
 
 ### 🐙 Clone from GitHub
@@ -100,8 +99,7 @@ Then, initialize the session:
 curl -X POST http://localhost:3000/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
-  -d '{
-    "jsonrpc": "2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"<client-version>"}}}'
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"<protocol-version>","capabilities":{},"clientInfo":{"name":"test","version":"<client-version>"}}}'
 ```
 
 > [!WARNING]

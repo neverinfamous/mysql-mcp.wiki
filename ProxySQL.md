@@ -90,7 +90,6 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
         "mysql://user:password@localhost:6033/database"
       ],
       "env": {
-        "MYSQL_PORT": "6033",
         "PROXYSQL_HOST": "127.0.0.1",
         "PROXYSQL_PORT": "6032",
         "PROXYSQL_USER": "admin",

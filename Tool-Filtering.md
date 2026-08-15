@@ -8,7 +8,7 @@
 
 ## Configure Context-Aware Tooling
 
-Filter easily using **whitelist mode**. Specify the desired preset or group. This automatically disables everything else.
+Streamline agent capabilities using **whitelist mode**. Specify the desired preset or group to establish strict execution boundaries and disable all other tools.
 
 **Recommended Default:**
 
@@ -154,7 +154,7 @@ List individual tool names (without `+` prefix) to create a fully custom whiteli
 # Combine with a preset or group
 --tool-filter "core,+mysql_like_search,+mysql_json_stats"
 ```
-This helps automated clients needing minimal capabilities. Note: The `mysql_tool_index` prompt outputs a full structured markdown listing, not a query-based search.
+This helps automated clients needing minimal capabilities.
 
 ---
 
@@ -178,8 +178,8 @@ This helps automated clients needing minimal capabilities. Note: The `mysql_tool
 | `dba-schema` | Extensive | DBA Schema | codemode, core, schema, introspection, migration |
 | `base-relational` | Extensive | Base Relational | codemode, core, transactions, text, schema |
 | `base-analytics` | Targeted | Base Analytics | codemode, stats, events |
-| `base-nosql` | Targeted | Base NoSQL | docstore, spatial, vector |
-| `ecosystem` | Full Suite | External Tools | cluster, proxysql, router, shell |
+| `base-nosql` | Targeted | Base NoSQL | codemode, docstore, spatial, vector |
+| `ecosystem` | Full Suite | External Tools | codemode, cluster, proxysql, router, shell |
 
 ---
 

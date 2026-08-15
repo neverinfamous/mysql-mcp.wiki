@@ -386,7 +386,7 @@ az container create \
     MYSQL_HOST=... \
     MYSQL_USER=... \
     MYSQL_PASSWORD=... \
-  --command-line "npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots /data --stateless"
+  --command-line "--transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots /data --stateless"
 ```
 
 ---

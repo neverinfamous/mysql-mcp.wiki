@@ -53,7 +53,7 @@ When running the MCP server directly, this enables native Prometheus metrics. Th
 
 ### 2. Aggregated Export (Multi-Agent/Distributed)
 
-When running multiple agents or distributed deployments, it is recommended to use the dedicated `mysql-mcp-exporter` container to aggregate telemetry and prevent port conflicts. Note: The metrics server and exporter share a single process. This consolidated architecture avoids port contention by multiplexing both services over a single port (9090). The container reads the live `mcp-audit.jsonl` written by the MCP server, and must be configured to output its own audit events to a separate file (e.g., `--audit-log /var/log/mysql-mcp/exporter-audit.jsonl`). The `AUDIT_LOG_PATH` environment variable must also be explicitly set in the container (`/var/log/mysql-mcp/mcp-audit.jsonl`) so it knows where to find the MCP server's live JSONL file.  
+When running multiple agents or distributed deployments, it is recommended to use the dedicated `mysql-mcp-exporter` container to aggregate telemetry and prevent port conflicts. Note: The metrics server and exporter share a single process. This consolidated architecture avoids port contention by multiplexing both services over a single port (3000). The container reads the live `mcp-audit.jsonl` written by the MCP server, and must be configured to output its own audit events to a separate file (e.g., `--audit-log /var/log/mysql-mcp/exporter-audit.jsonl`). The `AUDIT_LOG_PATH` environment variable must also be explicitly set in the container (`/var/log/mysql-mcp/mcp-audit.jsonl`) so it knows where to find the MCP server's live JSONL file.  
 
 Metrics exposed include:
 - `mysql_mcp_tool_calls_total`: Total number of MCP tool invocations (filterable by tool).
@@ -65,15 +65,15 @@ Metrics exposed include:
 - `mysql_mcp_pool_queries_total`, `mysql_mcp_pool_connections_total`, `mysql_mcp_pool_utilization_ratio`: Connection pool telemetry.
 - `mysql_mcp_resource_reads_total`: Total resource reads (filterable by resource URI).
 - `mysql_mcp_cache_hits_total`, `mysql_mcp_cache_misses_total`: Metadata cache efficiency.
-- `mysql_mcp_redis_rate_limit_exceeded_total`, `mysql_mcp_redis_fallback_to_memory_total`: Distributed rate limiter health.
+- `mysql_mcp_redis_connected`, `mysql_mcp_redis_rate_limit_exceeded_total`, `mysql_mcp_redis_fallback_to_memory_total`: Distributed rate limiter health.
 - `mysql_mcp_redis_pool_connections_total`, `mysql_mcp_redis_pool_utilization_ratio`: Redis connection pool telemetry.
-- `mysql_mcp_redis_circuit_breaker_trips_total`: Redis circuit breaker telemetry.
+- `mysql_mcp_redis_circuit_breaker_trips_total`, `mysql_mcp_redis_lua_eval_latency_p95_ms`: Redis circuit breaker and execution telemetry.
 - `mysql_mcp_http_requests_total`, `mysql_mcp_http_bytes_received_total`, `mysql_mcp_http_bytes_sent_total`, `mysql_mcp_http_connection_errors_total`: HTTP transport layer throughput and resilience.
 - `mysql_mcp_uptime_seconds`: Server uptime.
 
 To verify the exporter is running correctly, use the following healthcheck command:
 ```bash
-wget --spider -q http://127.0.0.1:9090/metrics
+wget --spider -q http://127.0.0.1:3000/metrics
 ```
 
 ---
@@ -107,7 +107,7 @@ When configuring Grafana Alloy to collect logs, enforce strict routing rules to 
 
 When implementing OpenTelemetry (OTel), adhere to the following tracing and instrumentation guidelines:
 - **Semantic Conventions**: Use the standard `gen_ai.*` semantic conventions for all LLM and agentic tracing.
-- **Trace Propagation**: Ensure standard `traceparent` headers are propagated across all service boundaries.
+- **Trace Propagation**: Ensure standard `traceparent` and `tracestate` headers are propagated across all service boundaries.
 - **OTLP Exporters**: Configure OTLP exporters over gRPC (4317) or HTTP (4318) using standard environment variables (e.g., `OTEL_TRACES_EXPORTER=otlp`) for optimal performance.
 - **Batch Processors**: Always use batch span processors to aggregate telemetry data before export, reducing network overhead.
 

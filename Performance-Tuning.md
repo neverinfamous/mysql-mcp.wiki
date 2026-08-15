@@ -76,7 +76,7 @@ Code Mode (`mysql_execute_code`) accelerates agent operations, reducing token ov
 Diagnose slow queries and optimize execution plans using our comprehensive diagnostic prompts rather than relying on standalone tools. These prompts guide the entire analysis process.
 
 - `mysql_performance_analysis`: A diagnostic prompt to guide the analysis of query execution and performance metrics.
-- Other specialized prompts dynamically emerge to analyze index utilization and table statistics.
+- Other specialized prompts are available to analyze index utilization and table statistics.
 
 ### Follow the Workflow
 
