@@ -60,7 +60,7 @@ docker run -i --rm \
 
 ### 🐋 Install via Docker Compose
 
-Run `docker compose up -d` from the repository root to spin up a minimal `mysql-mcp` stack, which does not include pre-loaded Grafana dashboards; you must build your own. For the Datadog test ecosystem and pre-loaded Grafana dashboards, deploy from the `examples/basic-mysql-datadog` or `examples/full-observability-ecosystem` directory.
+Navigate to an example directory and run `docker compose up -d` to spin up a `mysql-mcp` stack. The repository root does not contain a docker compose file. For the Datadog test ecosystem and pre-loaded Grafana dashboards, deploy from the `examples/basic-mysql-datadog` or `examples/full-observability-ecosystem` directory.
 
 > [!NOTE]
 > The Docker image, GitHub repo, and NPM package all use the `neverinfamous` namespace.

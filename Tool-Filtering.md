@@ -148,7 +148,7 @@ List individual tool names (without `+` prefix) to create a fully custom whiteli
 # Combine with a preset or group
 --tool-filter "core,+mysql_like_search,+mysql_json_stats"
 ```
-This helps automated clients needing minimal capabilities. Note: The `mysql_tool_index` tool outputs a full structured markdown listing, not a query-based search. *Note: `codemode` IS automatically injected in whitelist mode, reiterate `-codemode` exclusion for a strict whitelist.*
+This helps automated clients needing minimal capabilities. Note: The `mysql_tool_index` prompt outputs a full structured markdown listing, not a query-based search. *Note: `codemode` IS automatically injected in whitelist mode, reiterate `-codemode` exclusion for a strict whitelist.*
 
 ---
 

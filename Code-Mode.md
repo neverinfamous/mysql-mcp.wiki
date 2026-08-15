@@ -76,7 +76,7 @@ Agents can dynamically introspect the database schema during Code Mode execution
 ```javascript
 // Discover schema dynamically
 const schema = await mysql.core.listTables();
-const tableDetails = await mysql.core.describeTable(schema.tables[0].name);
+const tableDetails = await mysql.core.describeTable(schema.data.tables[0].name);
 
 // Alternatively, get wait event summaries
 const waitStats = await mysql.sys.waitSummary({ limit: 5 });
@@ -132,7 +132,7 @@ You can run with only Code Mode enabled. This unified tool provides access to an
         "CODEMODE_MAX_RESULT_SIZE": "102400",
         "CODEMODE_RATE_LIMIT_MAX": "60",
         "REDIS_URL": "redis://localhost:6379",
-        "CODEMODE_ISOLATION": "strict"
+        "CODEMODE_ISOLATION": "isolate"
       }
     }
   }

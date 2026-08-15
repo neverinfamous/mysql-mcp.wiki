@@ -50,7 +50,7 @@ Because InnoDB does not automatically reclaim disk space from deleted rows, opti
 
 ### Partitioned Tables
 
-Consider range partitioning for large tables or time-series segments. Use the `mysql_partition_add` tool to manage them. Benefits:
+Consider range partitioning for large tables or time-series segments. Use the `mysql_add_partition` tool to manage them. Benefits:
 - Partition pruning reduces scan scope for time-bounded queries.
 - `ALTER TABLE ... DROP PARTITION` is instant. This is compared to `DELETE FROM ... WHERE date < X`.
 

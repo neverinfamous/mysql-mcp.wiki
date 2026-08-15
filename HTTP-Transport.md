@@ -131,21 +131,21 @@ All HTTP responses include the following headers:
 ### Configure Server Timeouts (Slowloris Protection)
 
 > [!WARNING]
-> **Load Balancer Trap:** Set your proxy's idle timeout lower than the server's `keepAliveTimeout` (`MCP_KEEPALIVE_TIMEOUT=65000`). Otherwise, the proxy might close active connections, which causes 502 Bad Gateway errors.
+> **Load Balancer Trap:** Set your proxy's idle timeout lower than the server's `keepAliveTimeout` (65000 ms). Otherwise, the proxy might close active connections, which causes 502 Bad Gateway errors.
 
-The HTTP server applies three timeout layers to prevent slow-connection DoS attacks:
+The HTTP server applies three timeout layers to prevent slow-connection DoS attacks. These are internal hardcoded defaults rather than configurable environment variables:
 
 | Timeout            | Value      | Purpose                                         |
 |--------------------|------------|-------------------------------------------------|
-| `requestTimeout`   | `MCP_REQUEST_TIMEOUT` | Maximum time for the entire request lifecycle |
-| `keepAliveTimeout` | `MCP_KEEPALIVE_TIMEOUT` | Idle time before closing keep-alive connections |
-| `headersTimeout`   | `MCP_HEADERS_TIMEOUT` | Maximum time to receive complete headers      |
+| `requestTimeout`   | 120s       | Maximum time for the entire request lifecycle |
+| `keepAliveTimeout` | 65s        | Idle time before closing keep-alive connections |
+| `headersTimeout`   | 66s        | Maximum time to receive complete headers      |
 
 ### Manage Session Timeouts
 The HTTP transport enforces strict session lifecycle management to prevent memory leaks:
 - **Idle TTL:** Defaults to 30 minutes (30min idle). The server terminates idle sessions.
 - **Absolute TTL:** Defaults to 24 hours (24hr absolute). Hard limit for any session duration.
-- **Reaper Interval:** Configurable via environment variables with sensible defaults. A background sweep cleans up orphaned sessions. In-flight requests protect active sessions from early termination.
+- **Reaper Interval:** Hardcoded 1-minute sweep. A background sweep cleans up orphaned sessions. In-flight requests protect active sessions from early termination.
 
 ### Configure CORS
 
@@ -164,9 +164,7 @@ Default per-IP request throttling prevents abuse. The Transport Rate limiter use
 
 ### Enforce Body Size Limits
 
-Two layers enforce request body size:
-1. **Content-Length header check** — fast rejection for well-behaved clients
-2. **Streaming byte tracking** — catches missing headers and chunked encoding
+The HTTP transport enforces strict body size limits through a single-layer `Content-Length` validation mechanism, rejecting oversized requests immediately.
 
 The default maximum body size is 1MB. Configure this via the `MCP_MAX_BODY_SIZE` environment variable.
 ---
