@@ -31,7 +31,7 @@ The server provides tools for MySQL Router management. Direct users to the nativ
 > [!TIP]
 > Use the `mysql_setup_router` prompt to securely configure and test MySQL Router REST API integrations.
 
-**Note:** All Router tools operate safely under the `read` OAuth scope and benefit from strict Standard Schema validation to ensure payload safety.
+**Note:** All Router tools operate safely under the `read` OAuth scope and benefit from strict Zod schema validation (e.g., `safeParse`, `z.infer`) to ensure payload safety.
 
 ---
 ## Enforce Authentication Configuration

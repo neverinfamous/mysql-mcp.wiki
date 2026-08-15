@@ -55,8 +55,8 @@ docker run -i --rm \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
-  -e ALLOWED_IO_ROOTS=/data \
-  neverinfamous/mysql-mcp:latest \
+  -e ALLOWED_IO_ROOTS="C:/temp,/tmp" \
+  neverinfamous/mysql-mcp:v1.x \
   --transport stdio
 ```
 

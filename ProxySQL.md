@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Orchestrate enterprise database traffic seamlessly. Integrating ProxySQL empowers autonomous AI agents to dynamically optimize connection pools, route queries intelligently, and surface real-time diagnostic insights for robust, high-availability deployments.** [Read the full value proposition](Home).
+> **Streamline enterprise database traffic. Integrating ProxySQL empowers autonomous AI agents to dynamically optimize connection pools, route queries intelligently, and surface real-time diagnostic insights for robust, high-availability deployments.** [Read the full value proposition](Home).
 
 ---
 
@@ -24,7 +24,7 @@ The server provides a suite of tools for ProxySQL management. Leverage the nativ
 - `proxysql_process_list`: Get active sessions.
 
 > [!NOTE]
-> **OAuth Scopes:** ProxySQL operations use the `read` scope for status and monitoring tools, and the `admin` scope for command and configuration tools.
+> **Database Privileges:** ProxySQL operations use the read-only user for status and monitoring tools, and the admin user for command and configuration tools.
 
 > [!TIP]
 > **Performance:** ProxySQL operations are comprehensively benchmarked via the E2E ecosystem payload contracts to guarantee deterministic routing validation.

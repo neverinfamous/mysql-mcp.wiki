@@ -47,7 +47,7 @@ Supported levels:
 The server exports Prometheus metrics via the `/metrics` endpoint. 
 
 > [!IMPORTANT]
-> **Transport Behavior**: The `/metrics` endpoint is exposed via the MCP streamable HTTP transport (`--transport http` / `NodeStreamableHTTPServerTransport`). In `stdio` mode, passing `--metrics-export prometheus` will automatically spin up a standalone background HTTP server on port 3000 to expose the metrics.
+> **Transport Behavior**: The `/metrics` endpoint is natively exposed via the MCP streamable HTTP transport (`--transport http` / `NodeStreamableHTTPServerTransport`). However, when running under standard `stdio` mode, passing `--metrics-export prometheus` will automatically spin up a standalone background HTTP server on port 3000 strictly to expose these metrics.
 
 To enable the metrics endpoint, pass the `--metrics-export prometheus` flag or set `MCP_METRICS_EXPORT=prometheus`. 
 
@@ -111,7 +111,7 @@ For observability, the project's source repository integrates with Datadog. This
 - **eBPF System Probe**: Captures deep kernel-level network performance metrics.
 - **APM Tracing**: Enabled for application containers to trace requests across boundaries.
 - **Live Processes**: Tracks host and container processes.
-- **Custom Dashboards**: We include pre-configured `datadog-tool-performance.json` for Token and Tool Metrics (including the live **MySQL-MCP Audit Log** stream), `datadog-ai-efficiency.json` for AI Efficiency, `datadog-mysql.json` for MySQL Cluster Telemetry, `datadog-redis.json` for Redis Telemetry, `lib-agent-exec.json` for Agent Execution Telemetry, `datadog-infrastructure.json` for Infrastructure Telemetry, and `datadog-logs.json` for Logs. These dashboard JSON files reside in the [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/dashboards) directory.
+- **Custom Dashboards**: We include pre-configured `datadog-tool-performance.json` for Token and Tool Metrics (including the live **MySQL-MCP Audit Log** stream), `datadog-ai-efficiency.json` for AI Efficiency, `datadog-mysql.json` for MySQL Cluster Telemetry, `datadog-redis.json` for Redis Telemetry, `datadog-lib-agent-exec.json` for Agent Execution Telemetry, `datadog-infrastructure.json` for Infrastructure Telemetry, and `datadog-logs.json` for Logs. These dashboard JSON files reside in the [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/dashboards) directory.
 
 > [!NOTE]
 > **Audit Log Configuration**: The Audit Log widget dynamically queries `source:mysql_mcp log_type:mcp_audit` to capture detailed agent activity. By default, `mysql-mcp` intelligently omits `read` scope tool payloads (like `mysql_read_query`) to protect sensitive enterprise data and optimize bandwidth. To actively stream read queries into Datadog, simply append the `--audit-reads` argument to your server's args array in your MCP client configuration file.

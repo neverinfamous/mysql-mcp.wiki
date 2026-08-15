@@ -124,7 +124,7 @@ Our internal benchmarks consistently demonstrate exceptional sub-millisecond ove
 Clone the source repository and run `pnpm run bench` locally to generate precise, up-to-date results on your bespoke hardware configuration.
 
 > [!NOTE]
-> Standard Schemas are defined statically for fast boot times.
+> Zod validation schemas are defined statically for fast boot times.
 
 ---
 

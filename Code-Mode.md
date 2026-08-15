@@ -41,7 +41,7 @@ Tool names strip prefixes and convert to camelCase. A key exception exists:
 
 | Tool Name | API Call | Alias |
 |-----------|----------|-------|
-| `mysql_doc_find`          | `mysql.docstore.find(args)`        | - |
+| `mysql_docstore_find`     | `mysql.docstore.find(args)`        | - |
 | `mysql_sys_host_summary`  | `mysql.sys.hostSummary()`          | - |
 
 ### Positional Shorthand
@@ -84,7 +84,7 @@ const waitStats = await mysql.sys.waitSummary({ limit: 5 });
 
 ### Token Efficiency
 
-Code Mode optimizes AI execution by consolidating sequential tool calls into a single, high-performance sandbox execution, dramatically reducing token overhead and network latency.
+Maximize AI ROI and dramatically reduce LLM inference costs. Code Mode optimizes AI execution by consolidating sequential tool calls into a single, high-performance sandbox execution, drastically cutting token overhead and network latency.
 
 | Approach | Tool Calls | Typical Tokens |
 |----------|------------|----------------|

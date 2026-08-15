@@ -65,7 +65,7 @@ The InnoDB buffer pool is MySQL's primary memory cache. Its size directly impact
 > [!NOTE]
 > Administrators should use the pre-configured Grafana, Datadog, or OpenTelemetry dashboards to aid ongoing capacity planning and visualize buffer pool stats, reducing constant manual polling.
 
-## 5. 🪙 Token Efficiency
+## 5. 🪙 Cost & Token Optimization
 
 - **Cost Optimization:** Transmitting raw query results to LLMs incurs scaling limits and cost bottlenecks. Code Mode addresses this by aggregating data server-side to reduce context size and token consumption. For Code Mode rate limiting, consider Redis memory usage and scaling requirements.
 - **Granular limits:** Granular tool-level arguments efficiently enforce row limits on read queries, delivering precise control over context windows without relying on restrictive global server defaults. Code Mode strictly enforces a global payload boundary (`CODEMODE_MAX_RESULT_SIZE` default 102400 bytes, max limit 100MB).

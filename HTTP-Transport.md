@@ -19,7 +19,7 @@
 ## Architect Your Enterprise Deployment: Stdio vs. HTTP Transport
 
 > [!NOTE]
-> The http transport utilizes the stateless HTTP architecture via NodeStreamableHTTPServerTransport, exposing a unified POST endpoint at `/mcp` for JSON-RPC communication.
+> The http transport utilizes a streamable (stateful) HTTP architecture via `NodeStreamableHTTPServerTransport` by default. It exposes a unified POST endpoint at `/mcp` for JSON-RPC communication and an SSE stream for continuous updates. An optional strictly stateless mode (`--stateless`) is available for serverless scaling.
 
 **Use HTTP Transport to unlock enterprise-scale capabilities when:**
 - Deploying globally to remote or cloud environments
@@ -58,7 +58,7 @@ docker run -p 3000:3000 \
   -e REDIS_URL=redis://host.docker.internal:6379 \
   -e MCP_RATE_LIMIT_MAX=100 \
   -e CODEMODE_RATE_LIMIT_MAX=60 \
-  neverinfamous/mysql-mcp:latest \
+  neverinfamous/mysql-mcp:v1.x \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3000 \
@@ -76,7 +76,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 ---
 ## Understand Transport Protocols
 
-The unified HTTP transport layer delivers a resilient, scalable foundation for enterprise network architectures. It utilizes the stateless architecture (`NodeStreamableHTTPServerTransport`) for standard POST requests.
+The unified HTTP transport layer delivers a resilient, scalable foundation for enterprise network architectures. It utilizes a streamable (stateful) architecture (`NodeStreamableHTTPServerTransport`) by default for standard JSON-RPC requests and Server-Sent Events.
 
 ### Streamable HTTP (Recommended)
 
@@ -87,6 +87,7 @@ The modern protocol utilizes SSE (stateful streaming) by default:
 | `POST`   | `/mcp`   | JSON-RPC requests (initialize, tools/list, etc.) |
 | `GET`    | `/sse`   | Server-Sent Events (SSE) connection stream       |
 | `GET`    | `/metrics` | Prometheus metrics export (when enabled)       |
+| `GET`    | `/health`| Health check bypass endpoint                     |
 
 In **stateless mode** (`--stateless`), all continuous streaming endpoints (e.g. `/sse`, `GET /mcp`) are explicitly disabled to guarantee strict stateless execution via `POST /mcp`. `GET /mcp` returns 405 (Method Not Allowed). `DELETE /mcp` returns 204. `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport. It relies solely on synchronous request-response cycles. The `--stateless` flag is explicitly required to enforce this strictly stateless architecture.
 
@@ -285,7 +286,7 @@ docker run -d \
   -e MCP_RATE_LIMIT_MAX=100 \
   -e CODEMODE_RATE_LIMIT_MAX=60 \
   -v mcp-data:/data \
-  neverinfamous/mysql-mcp:latest \
+  neverinfamous/mysql-mcp:v1.x \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3000 \
@@ -299,7 +300,7 @@ The following is a *minimal excerpt* for deploying the HTTP transport via `docke
 # Note: Always include a healthcheck when deploying HTTP transport
 services:
   mysql-mcp:
-    image: neverinfamous/mysql-mcp:latest
+    image: neverinfamous/mysql-mcp:v1.x
     ports:
       - "3000:3000"
     command:
@@ -371,7 +372,7 @@ gcloud run deploy mysql-mcp \
 az container create \
   --resource-group myResourceGroup \
   --name mysql-mcp \
-  --image neverinfamous/mysql-mcp:latest \
+  --image neverinfamous/mysql-mcp:v1.x \
   --ports 3000 \
   --environment-variables \
     MYSQL_HOST=... \

@@ -143,7 +143,7 @@ This exposes only the MySQL Shell management tools.
 ---
 ## Enforce Validation & Safeguards
 
-The MCP server automatically validates all tool parameters before execution using Zod for Standard Schema validation and safe parsing best practices. This ensures reliable operations and prevents invalid arguments from reaching MySQL Shell by gracefully rejecting hallucinated payloads.
+The MCP server automatically validates all tool parameters before execution using Zod for robust schema validation (via `.safeParse()` and `z.infer`) and safe parsing best practices. This ensures reliable operations and prevents invalid arguments from reaching MySQL Shell by gracefully rejecting hallucinated payloads.
 
 ---
 

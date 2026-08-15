@@ -7,6 +7,8 @@
 
 Ensure unwavering data governance and streamline enterprise compliance workflows with comprehensive, automated audit tracking. Ensure complete operational visibility across all AI database interactions by capturing granular pre-mutation snapshots, seamlessly bridging AI autonomy with rigorous organizational security requirements.
 
+**Zero-Contention Observability Architecture: guarantees high-throughput agent operations are never bottlenecked by forensic logging I/O.**
+
 Configure by passing the following flags during server initialization:
 
 - `--audit-log <path>`: Enables the audit log and specifies the file path (e.g., `--audit-log logs/mcp-audit.jsonl`, Env: `AUDIT_LOG`).
@@ -39,7 +41,7 @@ To integrate the audit log into centralized observability platforms:
 - **OpenTelemetry:** Use the OTel Collector `filelog` receiver to ingest, parse, and forward the JSONL structured logs securely.
 
 > [!WARNING]
-> When using **Grafana Alloy** to forward audit logs to Loki, ensure strict routing is configured to prevent multi-line JSON fragmentation.
+> When using **Grafana Alloy** to forward audit logs to Loki, ensure strict routing is configured to prevent large log line truncation or buffer fragmentation.
 
 > [!NOTE]
 > V8 isolate internal data mutations (Code Mode) are not captured by the audit log; only database queries executed from the isolate are logged.

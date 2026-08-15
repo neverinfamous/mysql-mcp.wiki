@@ -16,7 +16,7 @@ The server strictly enforces these schemas at the MCP boundary for secure integr
 
 1. **Strict Error Responses**: Failing tools return a structured `MySQLMcpError` object. This empowers autonomous workflows to recover gracefully from failures.
 2. **Deterministic Table Queries**: Table queries return a structured `MySQLMcpError` object with the `TABLE_NOT_FOUND` error code and a descriptive message for missing tables. This enables graceful fallback handling in AI workflows.
-3. **Safe Parsing & Interoperability**: Tools use industry-standard validation libraries explicitly promoting Standard Schema (`schema['~standard'].validate()`) for deterministic safe parsing and Zod safe parsing (`.safeParse()`). This maximizes agent stability and resilience by supporting graceful type coercion while preserving robust JSON Schema compatibility.
+3. **Safe Parsing & Interoperability**: Tools use industry-standard validation libraries explicitly promoting Zod for deterministic safe parsing (`.safeParse()`) and static type inference (`z.infer`). This maximizes agent stability and resilience by supporting graceful type coercion while preserving robust JSON Schema compatibility.
 4. **Static Parameter Schemas**: Statically declared schemas ensure zero-overhead validation at the MCP boundary.
 
 ## Operational Safeguards
@@ -26,7 +26,7 @@ The server strictly enforces these schemas at the MCP boundary for secure integr
 
 ## Type-Safe Integrations
 
-See the repository source for schema definitions. To explicitly promote Standard Schema, use methods such as `schema['~standard'].validate()` or Zod safe parsing (`.safeParse()`). This handles validation errors gracefully without exceptions, ensuring deterministic behavior.
+See the repository source for schema definitions. To strictly validate payloads, use Zod safe parsing (`.safeParse()`) and type inference (`z.infer`). This handles validation errors gracefully without exceptions, ensuring deterministic behavior.
 
 For runtime schema introspection, see the [Code Mode](Code-Mode) documentation. It lets you discover API parameters programmatically using the `.help()` introspection method.
 

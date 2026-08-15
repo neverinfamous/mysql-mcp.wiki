@@ -73,8 +73,8 @@ Architect secure, scalable enterprise deployments with our flexible, robust conf
         "-e",
         "MYSQL_DATABASE=database",
         "-e",
-        "ALLOWED_IO_ROOTS=/data",
-        "neverinfamous/mysql-mcp:latest",
+        "ALLOWED_IO_ROOTS=C:/temp,/tmp",
+        "neverinfamous/mysql-mcp:v1.x",
         "--transport",
         "stdio"
       ]
@@ -95,7 +95,7 @@ Support enterprise scalability by deploying `mysql-mcp` as an HTTP server for re
 
 ```bash
 # Local installation
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "C:/temp,/tmp" --mysql mysql://user:password@localhost:3306/database
 
 # Docker with port mapping
 docker run -p 3000:3000 \
@@ -103,11 +103,11 @@ docker run -p 3000:3000 \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
-  neverinfamous/mysql-mcp:latest \
+  neverinfamous/mysql-mcp:v1.x \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3000 \
-  --allowed-io-roots /data
+  --allowed-io-roots "C:/temp,/tmp"
 ```
 
 **When to use HTTP mode:**
@@ -132,7 +132,7 @@ docker run -p 3000:3000 \
 | `--config`, `-c`          | -                       | `-`       | Configuration file path (.yaml or .json)            |
 | `--dump-config`           | -                       | `-`       | Dump current configuration to stdout and exit       |
 | `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio or http (stateless transport using NodeStreamableHTTPServerTransport at /mcp). |
-| `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3000`  | HTTP port for HTTP transport (fallback alias: `PORT`) |
+| `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3000`  | HTTP port for HTTP transport. Note: The stdio metrics server relies on its own hardcoded port 3000. (fallback alias: `PORT`) |
 | `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
 | `--mysql`, `-m`           | -                       | `-`       | MySQL connection string                             |
 | `--mysql-host`            | `MYSQL_HOST`            | `-`       | MySQL host                                          |
@@ -233,7 +233,7 @@ For security, use environment variables instead of connection strings:
 | Parameter            | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to (Alias: `HOST`)                 |
-| `MYSQLMCP_PORT`      | `3000`      | HTTP port for HTTP transport (fallback alias: `PORT`)     |
+| `MYSQLMCP_PORT`      | `3000`      | HTTP port for HTTP transport. Note: The stdio metrics server relies on its own hardcoded port 3000. (fallback alias: `PORT`) |
 | `MCP_AUTH_TOKEN`     | `-`           | Simple bearer token for HTTP authentication                    |
 | `MCP_RATE_LIMIT_MAX` | `100`       | Max HTTP requests per minute per IP address. Requires REDIS_URL for distributed tracking. Falls back to in-memory. |
 | `CODEMODE_RATE_LIMIT_MAX` | `60`       | Code Mode executions per minute per IP address. Requires REDIS_URL for distributed tracking. Falls back to in-memory. |
@@ -406,17 +406,17 @@ Deploy via `test-server/infrastructure`. Prometheus and Grafana are pre-configur
 
 ### Datadog Hardening
 When integrating with Datadog, ensure the following hardening measures are applied:
-- **Log Integration:** Configure the Datadog Agent to tail the audit log by adding a custom log integration in `conf.d/mysql-mcp.d/conf.yaml` pointing to your `AUDIT_LOG_PATH`.
+- **Log Integration:** Configure the Datadog Agent to tail the audit log by adding a custom log integration in `conf.d/mysql-mcp.d/conf.yaml` pointing to the physical file path (e.g., `/var/log/mysql-mcp/mcp-audit.jsonl`), not the `AUDIT_LOG_PATH` environment variable.
 - **Pup Auth:** Configure secure authentication for the pup agent.
 - **WSL2 Config:** Ensure network bridging and DNS resolution are properly configured if running in WSL2.
 - **Timeouts:** Adjust scrape timeouts to accommodate potential latency spikes in large environments.
 
 ### OpenTelemetry Integration Rules
 For OpenTelemetry pipelines, adhere to these rules:
-- **Log Ingestion:** Configure an OpenTelemetry file log receiver to ingest events directly from your `AUDIT_LOG_PATH`.
+- **Log Ingestion:** Configure an OpenTelemetry file log receiver to ingest events directly from the physical file path (e.g., `/var/log/mysql-mcp/mcp-audit.jsonl`), not the `AUDIT_LOG_PATH` environment variable.
 - **`gen_ai.*` Semantics:** Ensure custom spans and metrics adhere to the `gen_ai.*` semantic conventions for AI operations.
 - **Batch Processors:** Configure batch processors to avoid overwhelming the exporter and ensure reliable delivery.
-- **Context Propagation:** Maintain context propagation across service boundaries using standard `traceparent` and `tracestate` headers.
+- **Context Propagation:** Maintain context propagation across service boundaries using standard `traceparent` and `tracestate` headers (applies only to HTTP transport).
 
 ---
 

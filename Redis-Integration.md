@@ -8,7 +8,7 @@
 
 ## Architectural Overview
 
-Master the Redis architecture to ensure robust system design. Redis serves a single, focused purpose in the `mysql-mcp` architecture: **distributed fixed-window rate limiting for [Code Mode](Code-Mode)** (`mysql_execute_code`) and the **HTTP Transport layer**. It is an entirely optional dependency — the server operates identically without it, falling back to a local in-memory rate limiter.
+Understand the Redis architecture to ensure robust system design. Redis serves a single, focused purpose in the `mysql-mcp` architecture: **distributed fixed-window rate limiting for [Code Mode](Code-Mode)** (`mysql_execute_code`) and the **HTTP Transport layer**. It is an entirely optional dependency — the server operates identically without it, falling back to a local in-memory rate limiter.
 
 | Aspect | Detail |
 |---|---|
@@ -79,7 +79,7 @@ return current
 **How it works:**
 1. `INCR` atomically increments the counter for the client's key
 2. On the **first increment** (counter == 1), a TTL is set via `PEXPIRE` (millisecond precision)
-3. The returned count is compared against `maxExecutionsPerMinute`
+3. The returned count is compared against configurable limits (e.g., 60 executions per minute)
 4. When the TTL expires, Redis automatically evicts the key, resetting the window
 
 This approach is race-condition-free because the entire script executes atomically within Redis.
@@ -202,7 +202,7 @@ The following application-level Redis metrics are exported via the `/metrics` en
 
 ### Datadog & OpenTelemetry Dashboards
 
-Sync the following JSON Dashboards via `pup auth` to ensure complete visibility:
+Sync the following JSON Dashboards via your Datadog provisioning tool (e.g., pup, Terraform, or API) to ensure complete visibility:
 - AI Efficiency
 - Token & Tool Metrics
 - MySQL Cluster Telemetry

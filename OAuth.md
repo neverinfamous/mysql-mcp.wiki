@@ -17,7 +17,7 @@ npx -y @neverinfamous/mysql-mcp --mysql mysql://user:password@localhost:3306/dat
           --transport http \
           --port 3000 \
           --server-host 0.0.0.0 \
-          --allowed-io-roots "/data,C:/temp" \
+          --allowed-io-roots "C:/temp,/tmp" \
           --oauth-enabled \
           --oauth-issuer http://localhost:8081/realms/mysql-mcp \
           --oauth-audience mysql-mcp-client

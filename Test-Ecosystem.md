@@ -1,7 +1,7 @@
 # Test Ecosystem Setup Guide
 
 > **Value Proposition**
-> **Certify your AI interactions within a secure, fully isolated integration environment. Easily simulate complex, production-scale deployments to verify zero-trust security boundaries, ensuring your autonomous orchestrations operate with high reliability before they ever reach production.** [Read the full value proposition](Home).
+> **Validate AI integrations within a fully isolated, production-grade test ecosystem. Easily simulate complex, production-scale deployments to verify zero-trust security boundaries, ensuring your autonomous orchestrations operate with high reliability before they ever reach production.** [Read the full value proposition](Home).
 
 **This guide provides the blueprint to deploy, manage, and troubleshoot an integrated test ecosystem featuring InnoDB Cluster, MySQL Router, and ProxySQL. Validate AI agents in an isolated environment before entering production. The stack is configured with Datadog integrations, running alongside Prometheus and Grafana, to provide metrics observability and APM. See [Observability](Observability) for more details.**
 
@@ -26,8 +26,8 @@ This master script will:
 - Tear down the existing cluster and volumes (`docker compose down -v`).
 - Start the fresh test containers (`docker compose up -d`).
 - Automatically poll the nodes until they are healthy.
-- Initialize the primary node (`mysql-node1`) as the cluster creator.
-- Join `mysql-node2` and `mysql-node3` to the cluster.
+- Initialize the primary node as the cluster creator.
+- Join secondary nodes to the cluster.
 - Output the final cluster topology.
 
 ---
@@ -126,7 +126,7 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 ### 📊 Observability & Tools
 | Property | URL |
 |---|---|
-| Datadog & OpenTelemetry | Ports: 8125/udp, 4318 (OTLP).<br><ul><li>**JSON Dashboards:** Use `pup auth` to sync AI Efficiency, Token & Tool Metrics, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry.</li><li>**Semantic Conventions:** Adhere to `gen_ai.*` semantic conventions and ensure `traceparent` propagation.</li><li>**OTLP Receiver:** Configure OTLP exporters with batch processors.</li><li>**OpenMetrics Scraping:** Ensure Prometheus endpoint scraping is enabled.</li><li>**WSL2 Resource Limits:** Set `mem_limit: 1536m` to avoid instability.</li><li>**inotify Tailing:** Configure log tailing targeting `AUDIT_LOG_PATH`.</li><li>**Avoid Duplicate Integrations:** Prevent duplicate Docker autodiscovery.</li></ul> |
+| Datadog & OpenTelemetry | Ports: 8125/udp, 4318 (OTLP HTTP).<br><ul><li>**JSON Dashboards:** Use your Datadog provisioning tool (e.g., pup, Terraform, or API) to sync AI Efficiency, Token & Tool Metrics, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry.</li><li>**Semantic Conventions:** Adhere to `gen_ai.*` semantic conventions and ensure `traceparent` propagation.</li><li>**OTLP Receiver:** Configure OTLP exporters with batch processors.</li><li>**OpenMetrics Scraping:** Ensure Prometheus endpoint scraping is enabled.</li><li>**WSL2 Resource Limits:** Set `mem_limit: 1536m` to avoid instability.</li><li>**inotify Tailing:** Configure log tailing targeting `AUDIT_LOG_PATH`.</li><li>**Avoid Duplicate Integrations:** Prevent duplicate Docker autodiscovery.</li></ul> |
 | Prometheus | `http://localhost:9090` |
 | mysql-mcp-exporter | `http://localhost:3000` (Standalone metrics server. Healthcheck: `wget --spider -q http://127.0.0.1:3000/metrics`) |
 | mysql-router-telemetry | (Background metrics scraper for MySQL Router) |

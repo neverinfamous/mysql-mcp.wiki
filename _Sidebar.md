@@ -1,6 +1,6 @@
 # MySQL MCP Documentation
 
-> **Secure toolkit engineered for autonomous database interactions and LLM context efficiency.**
+> **Empowering autonomous AI agents with secure, high-performance database orchestration and optimized token efficiency.**
 
 **[🏠 Home](Home)**
 
