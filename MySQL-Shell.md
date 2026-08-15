@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Enable AI agents to perform parallel imports and full instance dumps. Establish robust administrative boundaries and securely orchestrate complex database scripts.** [Read the full value proposition](Home).
+> **Supercharge AI agents with parallel imports and full instance dumps. Establish robust administrative boundaries and securely orchestrate complex database scripts with native MySQL Shell integration.** [Read the full value proposition](Home).
 
 ---
 ## Prerequisites
@@ -66,7 +66,6 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 |----------|---------|-------------|
 | `MYSQLSH_PATH` | `-` | Path to MySQL Shell binary |
 | `MYSQLSH_HOST` | `localhost` | Default MySQL Shell host |
-| `MYSQLSH_PORT` | `3306` | Default MySQL Shell port (Note: typical standalone instances use 3306, but the official internal test cluster uses 3307) |
 | `MYSQLSH_XPORT` | `33060` | X Protocol port for MySQL Shell |
 | `MYSQLSH_DOCKER_CONTAINER` | `-` | Docker container name if running shell in container |
 | `MYSQLSH_WORK_DIR` | `-` | Working directory for dump/load operations |
@@ -94,8 +93,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
         "/data"
       ],
       "env": {
-        "MYSQLSH_PATH": "mysqlsh",
-        "MYSQLSH_PORT": "3306"
+        "MYSQLSH_PATH": "mysqlsh"
       }
     }
   }
@@ -126,9 +124,7 @@ For environments requiring workload isolation:
         "--tool-filter",
         "shell,-codemode"
       ],
-      "env": {
-        "MYSQLSH_PORT": "3306"
-      }
+      "env": {}
     }
   }
 }

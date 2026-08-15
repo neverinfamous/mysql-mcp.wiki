@@ -12,8 +12,7 @@
 
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads. They use optional `summary`, `limit`, and `compact` parameters where applicable.
-
-> [!NOTE]
+>
 > **Disclaimer:** The tools listed on this page are non-exhaustive examples. To discover the complete tool catalog dynamically, leverage the `mysql_tool_index` prompt or query the native MCP resources (e.g., `mysql://help/{group}`).
 
 
@@ -71,6 +70,23 @@ Leverage context-aware presets to instantly deploy specialized toolchains tailor
 | `mysql_json_merge`         | Merge JSON documents                       |
 | `mysql_json_diff`          | Compute diff between JSON documents        |
 | `mysql_json_stats`         | Generate statistics for JSON documents     |
+
+---
+
+## Document Store Operations
+
+> **CLI Group: `--tool-filter docstore`**
+> Deeply integrate with MySQL's native Document Store (X DevAPI) capabilities to manage schemaless JSON collections directly within the database engine.
+
+| Tool | Description |
+|---|---|
+| `mysql_doc_find` | Find documents in a collection |
+| `mysql_doc_add` | Add documents to a collection |
+| `mysql_doc_modify` | Modify documents in a collection |
+| `mysql_doc_remove` | Remove documents from a collection |
+| `mysql_doc_create_collection` | Create a new document collection |
+| `mysql_doc_drop_collection` | Drop a document collection |
+| `mysql_doc_create_index` | Create an index on a collection |
 
 ---
 

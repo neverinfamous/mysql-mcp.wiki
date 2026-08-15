@@ -7,8 +7,7 @@
 
 > [!TIP]
 > **Looking for end-user templates?** This page documents the heavy internal E2E testing infrastructure. To deploy an optimized, end-user Docker template for isolated projects, utilize the [`examples/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples) directory in the main repository.
-
-> [!NOTE]
+>
 > **Benchmarks:** This test ecosystem includes comprehensive VM sandbox lifecycle benchmarks to validate sandbox pool performance, security validation, and context creation overhead.
 
 ---
@@ -152,7 +151,7 @@ While this ecosystem can be deployed on any standard Docker host, Windows users 
 A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It is automatically registered by `recreate-ecosystem.mjs`. It launches `wsl.exe -d <Distro-Name> --exec sleep infinity` with a hidden window. This holds the distro alive indefinitely.
 
 ### 📡 UDP Telemetry Bridging
-When running Datadog Agent or other UDP-based telemetry in a Windows-WSL environment, UDP packets must be explicitly routed across the Windows-WSL boundary. You can achieve this packet bridging using `wsl -c "nc -u"`.
+When running Datadog Agent or other UDP-based telemetry in a Windows-WSL environment, UDP packets must be explicitly routed across the Windows-WSL boundary. You can achieve this packet bridging using `wsl bash -c "nc -u"`.
 In WSL2 environments, you must also enforce strict container resource limits for the Datadog Agent (`mem_limit: 1536m`).
 
 ### 🩺 Diagnose Crashes

@@ -137,7 +137,7 @@ docker run -p 3000:3000 \
 | `--config`, `-c`          | -                       | `-`       | Configuration file path (.yaml or .json)            |
 | `--name`, `-n`            | -                       | `mysql-mcp` | Set the MCP server name identifier                  |
 | `--dump-config`           | -                       | `-`       | Dump current configuration to stdout and exit       |
-| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio or http (stateful streamable HTTP transport at /mcp and /sse). |
+| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio or http (stateful streamable HTTP transport at /mcp, /sse, and /messages). |
 | `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3000`  | HTTP port for HTTP transport. The HTTP transport inherently includes the `/metrics` endpoint. Note: The `stdio` transport can spawn a standalone background metrics server, which defaults to port 3000 but natively honors the `--port` or `PORT` configuration. (fallback alias: `PORT`) |
 | `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
 | `--mysql`, `-m`           | -                       | `-`       | MySQL connection string                             |
@@ -175,7 +175,6 @@ docker run -p 3000:3000 \
 | `[ENV Only]`              | `PROXYSQL_USER`         | `admin` | ProxySQL admin username                             |
 | `[ENV Only]`              | `PROXYSQL_PASSWORD`     | `admin` | ProxySQL admin password                             |
 | `[ENV Only]`              | `MYSQLSH_PATH`          | `-`       | Path to mysqlsh executable                          |
-| `[ENV Only]`              | `MYSQLSH_PORT`          | `3306`  | Port used for MySQL Shell connections               |
 | `[ENV Only]`              | `MYSQLSH_HOST`          | `localhost` | Default MySQL Shell host                                       |
 | `[ENV Only]`              | `MYSQLSH_DOCKER_CONTAINER`| `-`       | Docker container name if running shell in container            |
 | `[ENV Only]`              | `MYSQLSH_WORK_DIR`      | `-`         | Working directory for dump/load operations                     |
@@ -259,7 +258,6 @@ For security, use environment variables instead of connection strings:
 | `PROXYSQL_USER`      | `admin`     | ProxySQL admin username                                        |
 | `PROXYSQL_PASSWORD`  | `admin`     | ProxySQL admin password                                        |
 | `MYSQLSH_PATH`       | `-`           | Path to mysqlsh executable                                     |
-| `MYSQLSH_PORT`       | `3306`      | Port used for MySQL Shell connections                          |
 | `MYSQLSH_XPORT`      | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
 | `MYSQLSH_HOST`       | `localhost` | Default MySQL Shell host                                       |
 | `MYSQLSH_DOCKER_CONTAINER`| `-`    | Docker container name if running shell in container            |
@@ -471,8 +469,7 @@ For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
     "PROXYSQL_PORT": "6032",
     "PROXYSQL_USER": "admin",
     "PROXYSQL_PASSWORD": "admin",
-    "MYSQLSH_PATH": "/usr/local/bin/mysqlsh",
-    "MYSQLSH_PORT": "3306"
+    "MYSQLSH_PATH": "/usr/local/bin/mysqlsh"
   }
 }
 ```

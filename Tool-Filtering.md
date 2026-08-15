@@ -116,7 +116,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
 ## Context Window Optimization
 
 > [!NOTE]
-> Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group (e.g., `--tool-filter "starter,-mysql_read_query"`).
+> **Exclusions:** Exclusions (`-`) CAN be combined with whitelists/presets. This excludes specific tools from a broader group (e.g., `--tool-filter "starter,-mysql_read_query"`).
 >
 > **Code Mode Inclusion:** Code Mode is structurally included in all predefined bundles by default. When using a custom group whitelist, `codemode` is automatically injected dynamically into the resulting toolset to ensure advanced autonomous capabilities remain available by default. If you require a strict minimal footprint, explicitly using `-codemode` disables it, whereas explicitly defining `"codemode"` as the ONLY argument isolates it as the exclusive group.
 
@@ -160,26 +160,27 @@ This helps automated clients needing minimal capabilities.
 
 ## 📦 Accelerate with Predefined Bundles
 
-> [!NOTE] Code Mode is seamlessly auto-injected into all custom whitelists and predefined bundles to ensure advanced capabilities remain available by default (unless explicitly excluded with `-codemode`).
+> [!NOTE]
+> Code Mode is seamlessly auto-injected into all custom whitelists and predefined bundles to ensure advanced capabilities remain available by default (unless explicitly excluded with `-codemode`).
 
 | Shortcut | Scope | Use Case | What's Included |
 |---|---|---|---|
-| `starter` | Core Set | Standard Package | codemode, core, json, transactions, text |
-| `essential` | Minimal | Minimal footprint | codemode, core, transactions |
-| `dev-power` | Full Suite | Power Developer | codemode, core, schema, performance, fulltext, transactions |
-| `dev-analytics` | Extensive | Developer Analytics | codemode, core, stats, performance |
-| `ai-data-nosql` | Extensive | AI Data NoSQL | codemode, core, json, docstore |
-| `ai-search` | Targeted | AI Search | codemode, core, text, fulltext, vector |
-| `ai-spatial` | Targeted | AI Spatial Analyst | codemode, core, spatial, transactions |
-| `ai-vector` | Targeted | AI Vector Analyst | codemode, core, vector, fulltext |
-| `dba-monitor` | Full Suite | DBA Monitoring | codemode, core, monitoring, performance, sysschema, optimization |
-| `dba-manage` | Full Suite | DBA Management | codemode, core, admin, backup, replication, partitioning, events |
-| `dba-secure` | Extensive | DBA Security | codemode, core, security, roles, transactions |
-| `dba-schema` | Extensive | DBA Schema | codemode, core, schema, introspection, migration |
-| `base-relational` | Extensive | Base Relational | codemode, core, transactions, text, schema |
-| `base-analytics` | Targeted | Base Analytics | codemode, stats, events |
-| `base-nosql` | Targeted | Base NoSQL | codemode, docstore, spatial, vector |
-| `ecosystem` | Full Suite | External Tools | codemode, cluster, proxysql, router, shell |
+| `starter` | Core Set | Standard Package | core, json, transactions, text |
+| `essential` | Minimal | Minimal footprint | core, transactions |
+| `dev-power` | Full Suite | Power Developer | core, schema, performance, fulltext, transactions |
+| `dev-analytics` | Extensive | Developer Analytics | core, stats, performance |
+| `ai-data-nosql` | Extensive | AI Data NoSQL | core, json, docstore |
+| `ai-search` | Targeted | AI Search | core, text, fulltext, vector |
+| `ai-spatial` | Targeted | AI Spatial Analyst | core, spatial, transactions |
+| `ai-vector` | Targeted | AI Vector Analyst | core, vector, fulltext |
+| `dba-monitor` | Full Suite | DBA Monitoring | core, monitoring, performance, sysschema, optimization |
+| `dba-manage` | Full Suite | DBA Management | core, admin, backup, replication, partitioning, events |
+| `dba-secure` | Extensive | DBA Security | core, security, roles, transactions |
+| `dba-schema` | Extensive | DBA Schema | core, schema, introspection, migration |
+| `base-relational` | Extensive | Base Relational | core, transactions, text, schema |
+| `base-analytics` | Targeted | Base Analytics | stats, events |
+| `base-nosql` | Targeted | Base NoSQL | docstore, spatial, vector |
+| `ecosystem` | Full Suite | External Tools | cluster, proxysql, router, shell |
 
 ---
 

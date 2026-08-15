@@ -2,15 +2,15 @@
 
 
 > **Value Proposition**
-> **Secure your database ecosystem with fine-grained access controls. Our OAuth integration supports a zero-trust enterprise architecture, leveraging scope-based permissions to establish clear security boundaries for autonomous AI agents.** [Read the full value proposition](Home).
+> **Secure your database ecosystem with fine-grained access controls. Our OAuth 2.1 integration supports a zero-trust enterprise architecture, leveraging scope-based permissions to establish clear security boundaries for autonomous AI agents.** [Read the full value proposition](Home).
 
 ---
 ## Configure Authentication
 
-> [!IMPORTANT]
-> OAuth validation requires the HTTP transport to process bearer tokens. The default `stdio` transport does not support OAuth.
+> [!NOTE]
+> OAuth 2.1 requires the `http` transport. Desktop clients (such as Claude Desktop and Cursor) using `mcp.json` and `stdio` cannot natively use OAuth 2.1. See [Authorization & Identity Management](OAuth) for details.
 
-Streamline your secure deployments and enforce strict access boundaries. Enable enterprise OAuth via standard CLI arguments:
+Secure your deployments and enforce access boundaries. Enable enterprise OAuth 2.1 via standard CLI arguments:
 
 ```bash
 npx -y @neverinfamous/mysql-mcp --mysql mysql://user:password@localhost:3306/database \
@@ -52,7 +52,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 
 | Option | Environment | Description |
 |--------|-------------|-------------|
-| `--oauth-enabled` / `-o` | `OAUTH_ENABLED` | Enable OAuth authentication |
+| `--oauth-enabled` / `-o` | `OAUTH_ENABLED` | Enable OAuth 2.1 authentication |
 | `--oauth-issuer` | `OAUTH_ISSUER` | Authorization server URL (issuer) |
 | `--oauth-audience` | `OAUTH_AUDIENCE` | Expected token audience |
 | `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | JWKS URI (auto-discovered if not set) |
@@ -145,9 +145,9 @@ Your issuer URL is: `http://localhost:8082/realms/mysql-mcp`
 
 mysql-mcp implements:
 
-- **RFC 8414** - OAuth 2.0 Authorization Server Metadata Discovery
-- **RFC 7591** - OAuth 2.0 Dynamic Client Registration
-- **RFC 9728** - OAuth 2.0 Protected Resource Metadata
+- **RFC 8414** - OAuth 2.1 Authorization Server Metadata Discovery
+- **RFC 7591** - OAuth 2.1 Dynamic Client Registration
+- **RFC 9728** - OAuth 2.1 Protected Resource Metadata
 
 ---
 
