@@ -7,7 +7,7 @@
 
 ## 🔒 Enterprise Environment Security
 
-Architect secure, scalable enterprise deployments with our flexible, robust configuration system designed to seamlessly adapt to your unique infrastructure. Confidently manage secrets via environment variables or .env files, and leverage the --config flag to inject comprehensive, easily maintainable JSON/YAML deployment settings.
+Empower your enterprise with a highly adaptable configuration framework. Seamlessly orchestrate secure, scalable deployments across any environment, leveraging granular controls to integrate effortlessly with your existing infrastructure and identity providers. Confidently manage secrets via environment variables or .env files, and leverage the --config flag to inject comprehensive, easily maintainable JSON/YAML deployment settings.
 
 ## 🤖 AI Agent Integration
 
@@ -73,7 +73,7 @@ Architect secure, scalable enterprise deployments with our flexible, robust conf
         "-e",
         "MYSQL_DATABASE=database",
         "-e",
-        "ALLOWED_IO_ROOTS=C:/temp,/tmp",
+        "ALLOWED_IO_ROOTS=/tmp,/data",
         "neverinfamous/mysql-mcp:v1.x",
         "--transport",
         "stdio"
@@ -107,7 +107,7 @@ docker run -p 3000:3000 \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3000 \
-  --allowed-io-roots "C:/temp,/tmp"
+  --allowed-io-roots "/tmp,/data"
 ```
 
 **When to use HTTP mode:**
@@ -132,7 +132,7 @@ docker run -p 3000:3000 \
 | `--config`, `-c`          | -                       | `-`       | Configuration file path (.yaml or .json)            |
 | `--dump-config`           | -                       | `-`       | Dump current configuration to stdout and exit       |
 | `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio or http (stateless transport using NodeStreamableHTTPServerTransport at /mcp). |
-| `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3000`  | HTTP port for HTTP transport. Note: The stdio metrics server relies on its own hardcoded port 3000. (fallback alias: `PORT`) |
+| `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3000`  | HTTP port for HTTP transport. The HTTP transport inherently includes the `/metrics` endpoint. Note: The `stdio` transport can spawn a standalone background metrics server, which is hardcoded to port 3000. (fallback alias: `PORT`) |
 | `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
 | `--mysql`, `-m`           | -                       | `-`       | MySQL connection string                             |
 | `--mysql-host`            | `MYSQL_HOST`            | `-`       | MySQL host                                          |
@@ -171,6 +171,10 @@ docker run -p 3000:3000 \
 | `[ENV Only]`              | `PROXYSQL_PASSWORD`     | `admin` | ProxySQL admin password                             |
 | `[ENV Only]`              | `MYSQLSH_PATH`          | `-`       | Path to mysqlsh executable                          |
 | `[ENV Only]`              | `MYSQLSH_PORT`          | `3307`  | Port used for MySQL Shell connections               |
+| `[ENV Only]`              | `MYSQLSH_HOST`          | `localhost` | Default MySQL Shell host                                       |
+| `[ENV Only]`              | `MYSQLSH_DOCKER_CONTAINER`| `-`       | Docker container name if running shell in container            |
+| `[ENV Only]`              | `MYSQLSH_WORK_DIR`      | `-`         | Working directory for dump/load operations                     |
+| `[ENV Only]`              | `MYSQLSH_TIMEOUT`       | `300000`  | Command timeout in milliseconds (5 min)                        |
 | `[ENV Only]`              | `MYSQLSH_XPORT`         | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
 | `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | `false` | Enable OAuth 2.0 / OIDC authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `--oauth-issuer`          | `OAUTH_ISSUER`          | `-`       | OAuth issuer URL |

@@ -18,7 +18,7 @@
 ---
 ## Master Router Management Capabilities
 
-The server provides tools for MySQL Router management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of capabilities.
+The server provides tools for MySQL Router management. Direct users to the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context.
 
 **Prominent Examples:**
 - `mysql_router_status`: Get Router process status and version. ⚠️

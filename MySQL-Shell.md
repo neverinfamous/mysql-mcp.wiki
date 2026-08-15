@@ -13,7 +13,7 @@
 ---
 ## Master Shell Management Capabilities
 
-The server provides tools for MySQL Shell management. Direct users to the native MCP discovery mechanism or the `mysql_tool_index` prompt to explore the complete list of available tools. Ecosystem tools (Router, Shell) are conditionally loaded only when their respective binaries and credentials are detected.
+The server provides tools for MySQL Shell management. Direct users to the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context. Ecosystem tools (Router, Shell) are conditionally loaded only when their respective binaries and credentials are detected.
 
 **Prominent Examples:**
 - `mysqlsh_version`: Get MySQL Shell version and installation status.
@@ -66,7 +66,7 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 |----------|---------|-------------|
 | `MYSQLSH_PATH` | `-` | Path to MySQL Shell binary |
 | `MYSQLSH_HOST` | `localhost` | Default MySQL Shell host |
-| `MYSQLSH_PORT` | `3307` | Default MySQL Shell port |
+| `MYSQLSH_PORT` | `3306` | Default MySQL Shell port (Note: typical HA targets may use 3307) |
 | `MYSQLSH_XPORT` | `33060` | X Protocol port for MySQL Shell |
 | `MYSQLSH_DOCKER_CONTAINER` | *(none)* | Docker container name if running shell in container |
 | `MYSQLSH_WORK_DIR` | Current directory | Working directory for dump/load operations |

@@ -1,6 +1,6 @@
 # MySQL MCP Documentation
 
-> **Empowering autonomous AI agents with secure, high-performance database orchestration and optimized token efficiency.**
+> **Empowering autonomous AI agents with uncompromised, high-performance database orchestration and absolute data integrity.**
 
 **[🏠 Home](Home)**
 

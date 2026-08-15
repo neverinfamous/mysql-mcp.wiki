@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Maximize context window efficiency and significantly reduce LLM inference costs. Streamline autonomous workflows by delivering highly targeted capabilities—systematically filtering out irrelevant tools to equip your AI with the precise, focused context required for highly reliable execution.** [Read the full value proposition](Home).
+> **Unlock unparalleled context window efficiency and slash LLM inference costs. Architect highly reliable, focused autonomous workflows by deploying precision-targeted toolsets that eliminate hallucination vectors and guarantee deterministic execution.** [Read the full value proposition](Home).
 
 ---
 

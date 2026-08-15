@@ -154,5 +154,5 @@ Tool filters can use convenient, context-aware presets to instantly unlock speci
 - [Configuration](Configuration) - General configuration
 - [Database Resources](Resources) - Database telemetry resources (MCP)
 
-> **💡 Pro Tip:** Use the [`mysql_tool_index`](Prompts) prompt. It provides a compact categorization of all available tools, enabling dynamic discoverability of the complete, up-to-date toolset.
+> **💡 Pro Tip:** Use the [`mysql_tool_index`](Prompts) prompt. It provides a compact categorization of all available tools, enabling discoverability of the complete toolset. (Note: this outputs a full structured markdown listing, not a query-based search).
 

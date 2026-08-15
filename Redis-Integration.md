@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Enable highly available, distributed rate limiting for Code Mode with an optional Redis backend. Secure your multi-agent orchestrations with atomic safeguards, resilient automatic in-memory fallbacks, and strict zero-trust security boundaries.** [Read the full value proposition](Home).
+> **Fortify your multi-agent architecture with enterprise-grade distributed rate limiting. By integrating Redis, you guarantee atomic enforcement, bulletproof isolation, and resilient high availability across your entire AI ecosystem.** [Read the full value proposition](Home).
 
 ---
 

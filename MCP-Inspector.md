@@ -33,7 +33,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --stateless --server-host 0.0.0
 # In a separate terminal, test the unified POST endpoint using curl:
 curl -X POST http://localhost:3000/mcp \
   -H "Content-Type: application/json" \
-  -H "Accept: application/json, text/event-stream" \
+  -H "Accept: application/json" \
   -d '{"jsonrpc": "2.0", "method": "tools/list", "id": 1}'
 ```
 
@@ -43,7 +43,7 @@ curl -X POST http://localhost:3000/mcp \
 > **Stateless Limitations:** When using HTTP Transport (`--transport http`) **with the `--stateless` flag**, the server operates in a stateless mode. Resource subscriptions and progress notifications are completely disabled. Server-Sent Events (SSE) will not function. Do not use this mode if your AI requires long-running task updates.
 
 > [!NOTE]
-> The HTTP transport exposes the `/metrics` endpoint. Prometheus can scrape this endpoint. To enable the metrics endpoint, pass the `--metrics-export prometheus` flag.
+> The `/metrics` endpoint can be enabled by passing the `--metrics-export prometheus` CLI flag or setting the `MCP_METRICS_EXPORT=prometheus` environment variable. When using HTTP transport, it is exposed natively. When using `stdio` transport, it will spawn a standalone background HTTP server on port 3000 to expose the metrics.
 
 See [HTTP Transport](HTTP-Transport) and [Configuration](Configuration) for more details.
 
