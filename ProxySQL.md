@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Streamline enterprise database traffic. Integrating ProxySQL empowers autonomous AI agents to dynamically optimize connection pools, route queries intelligently, and surface real-time diagnostic insights for robust, high-availability deployments.** [Read the full value proposition](Home).
+> **Streamline enterprise database traffic. Integrating ProxySQL empowers autonomous AI agents to dynamically optimize connection pools, leverage intelligent dynamic routing, and surface real-time diagnostic insights for robust, high-availability deployments.** [Read the full value proposition](Home).
 
 ---
 

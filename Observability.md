@@ -3,7 +3,7 @@
 
 
 > **Value Proposition**
-> **Gain clear visibility into mission-critical AI operations with continuous real-time telemetry. Integrate with observability platforms like Prometheus, Grafana, and Datadog for minimal-overhead metrics export and comprehensive diagnostic auditing to monitor, measure, and securely optimize agent actions at scale.** [Read the full value proposition](Home).
+> **Gain clear visibility into mission-critical AI operations with continuous real-time telemetry. Implement a robust dual-pillar observability architecture using observability platforms like Prometheus, Grafana, and Datadog for minimal-overhead metrics export and comprehensive diagnostic auditing to monitor, measure, and securely optimize agent actions at scale.** [Read the full value proposition](Home).
 
 
 

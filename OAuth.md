@@ -19,7 +19,7 @@ npx -y @neverinfamous/mysql-mcp --mysql mysql://user:password@localhost:3306/dat
           --server-host 0.0.0.0 \
           --allowed-io-roots "C:/temp,/tmp" \
           --oauth-enabled \
-          --oauth-issuer http://localhost:8081/realms/mysql-mcp \
+          --oauth-issuer http://localhost:8082/realms/mysql-mcp \
           --oauth-audience mysql-mcp-client
 ```
 
@@ -28,7 +28,7 @@ Or with environment variables:
 ```bash
 # OAuth
 export OAUTH_ENABLED=true
-export OAUTH_ISSUER=http://localhost:8081/realms/mysql-mcp
+export OAUTH_ISSUER=http://localhost:8082/realms/mysql-mcp
 export OAUTH_AUDIENCE=mysql-mcp-client
 
 # Database
@@ -67,7 +67,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 | `write` | Data modification | core (write), transactions, docstore, vector, migration |
 | `admin` | Administrative operations | admin, backup, roles, codemode, shell, proxysql (mutations), events, security, replication, partitioning |
 
-**Note:** The scope mapping table above is illustrative and omits major meta-groups (e.g., `vector`, `spatial`, `optimizer`, `sysschema`, `diagnostics`). To maintain a strict security boundary, highly privileged operations like Code Mode (`mysql_execute_code`) and the `shell` group explicitly require the `admin` scope.
+**Note:** The scope mapping table above is illustrative and omits major meta-groups (e.g., `vector`, `spatial`, `optimization`, `sysschema`). To maintain a strict security boundary, highly privileged operations like Code Mode (`mysql_execute_code`) and the `shell` group explicitly require the `admin` scope.
 
 ### Pattern Scopes
 
@@ -93,14 +93,14 @@ Download Keycloak from [keycloak.org](https://www.keycloak.org/downloads) and ex
 
 ```bash
 cd keycloak-<version>/bin
-./kc.sh start-dev --http-port 8081
+./kc.sh start-dev --http-port 8082
 ```
 
-Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8081`
+Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8082`
 
 ### 2. Create Admin Account
 
-1. Open http://localhost:8081
+1. Open http://localhost:8082
 2. Create an admin user on first access
 
 ### 3. Create Realm and Client (CLI)
@@ -109,7 +109,7 @@ Open a new terminal and navigate to the `keycloak-<version>/bin` directory. (Not
 
 ```bash
 # Login to admin CLI
-./kcadm.sh config credentials --server http://localhost:8081 --realm master --user admin --password YOUR_PASSWORD
+./kcadm.sh config credentials --server http://localhost:8082 --realm master --user admin --password YOUR_PASSWORD
 
 # Create mysql-mcp realm
 ./kcadm.sh create realms -s realm=mysql-mcp -s enabled=true
@@ -127,7 +127,7 @@ Open a new terminal and navigate to the `keycloak-<version>/bin` directory. (Not
 ### 4. Verify Token Endpoint
 
 ```bash
-curl -k -X POST http://localhost:8081/realms/mysql-mcp/protocol/openid-connect/token \
+curl -k -X POST http://localhost:8082/realms/mysql-mcp/protocol/openid-connect/token \
   -d "client_id=mysql-mcp-client" \
   -d "client_secret=test-secret" \
   -d "grant_type=client_credentials"
@@ -135,7 +135,7 @@ curl -k -X POST http://localhost:8081/realms/mysql-mcp/protocol/openid-connect/t
 
 ### 5. Issuer URL
 
-Your issuer URL is: `http://localhost:8081/realms/mysql-mcp`
+Your issuer URL is: `http://localhost:8082/realms/mysql-mcp`
 
 ---
 

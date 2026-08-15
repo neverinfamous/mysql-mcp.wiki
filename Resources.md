@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Provide AI agents with secure, high-fidelity database telemetry. Our structured resource endpoints deliver context-optimized diagnostics and intelligent event-driven schema notifications. This empowers agents to continuously evaluate performance and seamlessly orchestrate responses to dynamic structural changes.** [Read the full value proposition](Home).
+> **Provide AI agents with secure, high-fidelity telemetry. Our structured resource endpoints deliver context-optimized diagnostics and intelligent event-driven schema notifications. This empowers agents to continuously evaluate performance and seamlessly orchestrate responses to dynamic structural changes.** [Read the full value proposition](Home).
 
 ## Real-Time Diagnostics
 

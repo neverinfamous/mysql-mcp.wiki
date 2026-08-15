@@ -171,7 +171,7 @@ docker run -p 3000:3000 \
 | `[ENV Only]`              | `PROXYSQL_PASSWORD`     | `admin` | ProxySQL admin password                             |
 | `[ENV Only]`              | `MYSQLSH_PATH`          | `-`       | Path to mysqlsh executable                          |
 | `[ENV Only]`              | `MYSQLSH_PORT`          | `3307`  | Port used for MySQL Shell connections               |
-| `[ENV Only]`              | `MYSQL_XPORT`           | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
+| `[ENV Only]`              | `MYSQLSH_XPORT`         | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
 | `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | `false` | Enable OAuth 2.0 / OIDC authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `--oauth-issuer`          | `OAUTH_ISSUER`          | `-`       | OAuth issuer URL |
 | `--oauth-audience`        | `OAUTH_AUDIENCE`        | `mysql-mcp-client` | OAuth audience                                      |
@@ -253,7 +253,11 @@ For security, use environment variables instead of connection strings:
 | `PROXYSQL_PASSWORD`  | `admin`     | ProxySQL admin password                                        |
 | `MYSQLSH_PATH`       | `-`           | Path to mysqlsh executable                                     |
 | `MYSQLSH_PORT`       | `3307`      | Port used for MySQL Shell connections                          |
-| `MYSQL_XPORT`        | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
+| `MYSQLSH_XPORT`      | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
+| `MYSQLSH_HOST`       | `localhost` | Default MySQL Shell host                                       |
+| `MYSQLSH_DOCKER_CONTAINER`| `-`    | Docker container name if running shell in container            |
+| `MYSQLSH_WORK_DIR`   | `-`         | Working directory for dump/load operations                     |
+| `MYSQLSH_TIMEOUT`    | `300000`    | Command timeout in milliseconds (5 min)                        |
 | `ALLOWED_IO_ROOTS`   | `-`            | Explicitly authorize filesystem boundaries *(Required when using HTTP transport)* |
 | `CODEMODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
 
@@ -452,7 +456,7 @@ For InnoDB Cluster deployments with MySQL Router, ProxySQL, and MySQL Shell:
     "MYSQL_USER": "cluster_admin",
     "MYSQL_PASSWORD": "cluster_password",
     "MYSQL_DATABASE": "mysql",
-    "MYSQL_XPORT": "33060",
+    "MYSQLSH_XPORT": "33060",
     "MYSQL_ROUTER_URL": "https://localhost:8443",
     "MYSQL_ROUTER_USER": "rest_api",
     "MYSQL_ROUTER_PASSWORD": "router_password",

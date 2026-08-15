@@ -64,16 +64,13 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `MYSQLSH_PATH` | `mysqlsh` | Path to MySQL Shell binary |
+| `MYSQLSH_PATH` | `-` | Path to MySQL Shell binary |
 | `MYSQLSH_HOST` | `localhost` | Default MySQL Shell host |
-| `MYSQLSH_PORT` | `3306` | Default MySQL Shell port |
-| `MYSQLSH_XPORT` | `33060` | X Protocol port for MySQL Shell (`MYSQL_XPORT` is also supported as a fallback alias) |
+| `MYSQLSH_PORT` | `3307` | Default MySQL Shell port |
+| `MYSQLSH_XPORT` | `33060` | X Protocol port for MySQL Shell |
 | `MYSQLSH_DOCKER_CONTAINER` | *(none)* | Docker container name if running shell in container |
 | `MYSQLSH_WORK_DIR` | Current directory | Working directory for dump/load operations |
 | `MYSQLSH_TIMEOUT` | `300000` | Command timeout in milliseconds (5 min) |
-
-> [!WARNING]
-> Shell operations may exceed default HTTP timeouts. Increase `MCP_REQUEST_TIMEOUT` (the global limit per request) to prevent dropped connections. This applies specifically to HTTP transport clients, not standard `stdio`. When running heavy HTTP migrations, explicitly align `MCP_REQUEST_TIMEOUT` with `MYSQLSH_TIMEOUT`. Note that progress notifications (SSE) are supported by default on the HTTP transport, and are only unavailable when running in explicit `--stateless` mode. See [Configuration](Configuration) for details.
 
 > [!WARNING]
 > **MySQL Shell commands execute as subprocesses.** Ensure proper file permissions. Configure `--allowed-io-roots` to permit sandbox access.
