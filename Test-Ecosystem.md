@@ -48,11 +48,13 @@ This test ecosystem includes the core database architecture alongside a comprehe
 │         │                 │                 │                                │
 │         ├────────────┬────┴─────────────────┘                                │
 │         ▼            ▼                                                       │
-│ ┌───────────────────┐┌─────────────────────────┐    ┌──────────────┐  ┌──────────────┐ │
-│ │mysql-async-replica││       MySQL Router      │    │   ProxySQL   │  │ redis-server │ │
-│ │     Cls: 3310     ││ RW:6446    RO:6447/6448 │    │ Admin: 6032  │  │  Port: 6379  │ │
-│ │     X: 33064      ││     REST API: 8443      │    │ Data:  6033  │  │              │ │
-│ └───────────────────┘└─────────────────────────┴────┴──────────────┘  └──────────────┘ │
+│ ┌───────────────────┐ [ 🔧 cluster-healer service (Auto-recovery) ]          │
+│ │mysql-async-replica│             ▼                                          │
+│ │     Cls: 3310     │┌─────────────────────────┐    ┌──────────────┐  ┌──────────────┐ │
+│ │     X: 33064      ││       MySQL Router      │    │   ProxySQL   │  │ redis-server │ │
+│ └───────────────────┘│ RW:6446    RO:6447/6448 │    │ Admin: 6032  │  │  Port: 6379  │ │
+│                      │     REST API: 8443      │    │ Data:  6033  │  │              │ │
+│                      └─────────────────────────┴────┴──────────────┘  └──────────────┘ │
 │                                                                              │
 │            ┌──────────────────┐           ┌──────────────┐  ┌──────────────┐ │
 │            │    Prometheus    │           │   Grafana    │  │   Adminer    │ │
@@ -67,7 +69,8 @@ This test ecosystem includes the core database architecture alongside a comprehe
 │            ┌──────────────────┐           ┌──────────────┐                   │
 │            │      Dozzle      │           │   Datadog    │                   │
 │            │    Port: 8080    │           │ Ports: 8125/ │                   │
-│            └──────────────────┘           │   udp, 4318  │                   │
+│            └──────────────────┘           │ udp, 4318,   │                   │
+│                                           │ 8126/tcp     │                   │
 │                                           └──────────────┘                   │
 │            ┌──────────────────┐           ┌────────────────────────┐         │
 │            │mysql-mcp-exporter│           │ mysql-router-telemetry │         │
@@ -137,6 +140,9 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 | ProxySQL Admin | `tcp://127.0.0.1:6032` |
 | ProxySQL Data | `tcp://127.0.0.1:6033` |
 | Redis | `tcp://localhost:6379` |
+| Datadog AI Efficiency | `https://app.datadoghq.com/dashboard/q48-mq9-3i7` |
+| Datadog Custom Dashboard | `https://app.datadoghq.com/dashboard/qwe-2un-us8` (Includes the **MySQL-MCP Audit Log**) |
+| Datadog MySQL Overview | `https://app.datadoghq.com/dash/integration/12/mysql---overview` |
 
 ---
 

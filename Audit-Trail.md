@@ -30,7 +30,7 @@ The primary IDE application writes continuously to `mcp-audit.jsonl`. The export
 
 | Variable / Flag | Value | Purpose |
 |-----------------|-------|---------|
-| `AUDIT_LOG_PATH` | `/var/log/mysql-mcp/mcp-audit.jsonl` | Read-only path to the IDE's live audit JSONL, mounted from your host's local log directory (e.g., `./logs` or `../../logs` depending on your deployment directory) |
+| `AUDIT_LOG_PATH` | `/var/log/mysql-mcp/mcp-audit.jsonl` | Read-only path to the IDE's live audit JSONL, mounted from your host's local log directory (e.g., `./logs`, `../../logs`, or `../../../mysql-mcp/logs` depending on your deployment directory) |
 | `--audit-log` | `/var/log/mysql-mcp/exporter-audit.jsonl` | Write path for the exporter's own audit events |
 
 This Exporter Split-Path Architecture separates the **read path** (`AUDIT_LOG_PATH` reading `mcp-audit.jsonl`) from the **write path** (`--audit-log` writing to `exporter-audit.jsonl` for the exporter's own AuditLogger), preventing log rotation race conditions.
