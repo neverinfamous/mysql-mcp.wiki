@@ -8,7 +8,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Drive autonomous workflows with secure, context-aware data operations. These curated tools are designed to minimize token overhead, empowering AI agents to accomplish database tasks with greater speed and reliability.** [Read the full value proposition](Home).
+> **Drive autonomous workflows with secure, context-aware data operations. These curated tools are designed to minimize token overhead, empowering AI agents to accomplish database tasks with greater speed and reliability. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads. They use optional `summary`, `limit`, and `compact` parameters where applicable.
@@ -112,6 +112,49 @@ Leverage context-aware presets to instantly deploy highly specialized, precision
 | Tool                 | Description                                                                       |
 | -------------------- | --------------------------------------------------------------------------------- |
 | `mysql_execute_code` | Execute sandboxed JavaScript with access to all `mysql.*` APIs for optimized token efficiency. |
+
+---
+
+## Statistical Analysis
+
+> **CLI Group: `--tool-filter stats`**
+> Execute robust statistical functions directly in-engine to compute aggregations, percentiles, correlation, and histograms with extreme token efficiency.
+
+| Tool | Description |
+|---|---|
+| `mysql_stats_descriptive` | Calculate standard descriptive statistics |
+| `mysql_stats_percentiles` | Calculate percentiles and median |
+| `mysql_stats_correlation` | Compute correlation and covariance |
+| `mysql_stats_distribution` | Evaluate data distribution properties |
+| `mysql_stats_time_series` | Perform time series analysis |
+| `mysql_stats_regression` | Perform linear regression |
+| `mysql_stats_sampling` | Extract statistical samples |
+| `mysql_stats_histogram` | Generate data histograms |
+| `mysql_stats_row_number` | Compute row numbers over partitions |
+| `mysql_stats_rank` | Calculate rank and dense rank |
+| `mysql_stats_lag_lead` | Access prior and subsequent row values |
+| `mysql_stats_running_total` | Compute running totals |
+| `mysql_stats_moving_avg` | Calculate moving averages |
+| `mysql_stats_ntile` | Distribute rows into ordered groups |
+| `mysql_stats_hypothesis` | Perform basic hypothesis testing |
+| `mysql_stats_outliers` | Identify statistical outliers |
+| `mysql_stats_top_n` | Extract top N records per group |
+| `mysql_stats_distinct` | Advanced distinct value analysis |
+| `mysql_stats_frequency` | Compute frequency distributions |
+| `mysql_stats_summary` | Comprehensive statistical summary |
+
+---
+
+## Anomaly Detection
+
+> **CLI Group: `--tool-filter performance`**
+> Automatically detect hidden patterns, bloated tables, and query bottlenecks before they impact performance.
+
+| Tool | Description |
+|---|---|
+| `mysql_detect_query_anomalies` | Identify execution plan outliers |
+| `mysql_detect_bloat_risk` | Detect table fragmentation risks |
+| `mysql_detect_connection_spike` | Analyze connection patterns |
 
 ---
 

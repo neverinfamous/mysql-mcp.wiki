@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Enhance AI agents with parallel imports and full instance dumps. Establish robust administrative boundaries and securely orchestrate complex database scripts with native MySQL Shell integration.** [Read the full value proposition](Home).
+> **Enhance AI agents with parallel imports and full instance dumps. Establish robust administrative boundaries and securely orchestrate complex database scripts with native MySQL Shell integration. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
 
 ---
 ## Prerequisites

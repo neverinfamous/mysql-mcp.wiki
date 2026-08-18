@@ -1,7 +1,7 @@
 # Code Mode: Unparalleled Multi-Step Autonomous Execution
 
 > **Value Proposition**
-> **Orchestrate multi-step database operations securely within a unified, high-performance V8 execution context. Minimize network latency and maximize LLM token efficiency to significantly accelerate autonomous AI workflows.** [Read the full value proposition](Home).
+> **Orchestrate multi-step database operations securely within a unified, high-performance V8 execution context. Minimize network latency and maximize LLM token efficiency to significantly accelerate autonomous AI workflows. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
 
 ---
 ## Comprehensive API Access
@@ -99,7 +99,7 @@ Optimize AI ROI and reduce LLM inference costs. Code Mode streamlines execution 
 >
 > For maximum savings, use `--tool-filter codemode` to run Code Mode exclusively. See configuration details below.
 >
-> MCP clients automatically receive server instructions during initialization. Your client might lack native MCP instruction support. If so, point your agents to the [Tools](Tools) wiki page. This ensures optimal Code Mode usage.
+> MCP clients automatically receive server instructions during initialization. Your client might lack native MCP instruction support. If so, point your agents to the `AGENT_README.md` or `SKILL.md` file. This ensures optimal Code Mode usage.
 
 > **Telemetry Note:** When using HTTP transport and the `--metrics-export` flag, metrics are exported via the Prometheus `/metrics` endpoint. This includes token usage, execution times, and sandbox telemetry. Include `gen_ai.*` semantic telemetry conventions to properly track system prompts and token metrics across traces. Code Mode latency metrics will automatically reflect V8 sandbox overhead.
 ---
@@ -120,6 +120,8 @@ You can run with only Code Mode enabled. This unified tool provides access to an
         "@neverinfamous/mysql-mcp",
         "--transport",
         "stdio",
+        "--allowed-io-roots",
+        "/data",
         "--tool-filter",
         "codemode"
       ],

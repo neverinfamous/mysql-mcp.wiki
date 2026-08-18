@@ -1,7 +1,7 @@
 # Scalable Architecture & Resilience
 
 > **Value Proposition**
-> **Architected for high-performance enterprise database operations, this framework ensures reliable, secure execution for AI workflows through deep observability telemetry, distributed rate limiting, and strictly enforced execution boundaries.** [Read the full value proposition](Home).
+> **Architected for high-performance enterprise database operations, this framework ensures reliable, secure execution for AI workflows through deep observability telemetry, distributed rate limiting, and strictly enforced execution boundaries. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
 
 ## 🏢 Enterprise-Grade System Capabilities
 - **Database Operations:** Accelerate massive-scale database operations with uncompromising reliability, context-aware execution of CRUD tasks and advanced health monitoring. Built on robust connection pooling, it ensures strict reliability while actively optimizing AI token consumption.

@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Provide AI agents with structured enterprise observability resources. These endpoints deliver diagnostics and real-time schema intelligence, enabling agents to adapt to structural changes.** [Read the full value proposition](Home).
+> **Provide AI agents with structured enterprise observability resources. These endpoints deliver diagnostics and real-time schema intelligence, enabling agents to adapt to structural changes. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
 
 ## Unlock Real-Time Diagnostics
 

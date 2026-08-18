@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Streamline AI prototyping and validate operational boundaries. The MCP Inspector provides an isolated environment to visually audit tool boundaries, debug complex workflows, and verify agent performance prior to production rollout.** [Read the full value proposition](Home).
+> **Streamline AI prototyping and validate operational boundaries. The MCP Inspector provides an isolated environment to visually audit tool boundaries, debug complex workflows, and verify agent performance prior to production rollout. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
 
 ---
 ## Validate Agent Workflows
@@ -114,7 +114,7 @@ npx -y @modelcontextprotocol/inspector node dist/cli.js \
 
 ## Performance Benchmarks
 
-Engineered for high-throughput operations, the server delivers microsecond-level latency across schema parsing, rate limiting, and Code Mode sandbox initialization. For comprehensive benchmark data, refer to [Performance Tuning](Performance-Tuning).
+Engineered for high-throughput operations, the server delivers sub-millisecond overhead across schema parsing, rate limiting, and Code Mode sandbox initialization. For comprehensive benchmark data, refer to [Performance Tuning](Performance-Tuning).
 
 ## Explore Related Topics
 

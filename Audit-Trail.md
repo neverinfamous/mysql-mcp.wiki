@@ -1,7 +1,7 @@
 # Audit Trail
 
 > **Value Proposition**
-> **Enforce uncompromising data governance and zero-trust compliance with automated, high-fidelity audit tracking. Capture precise pre-mutation snapshots to maintain absolute visibility into agent operations, seamlessly balancing autonomous speed with strict organizational security.** [Read the full value proposition](Home).
+> **Enforce uncompromising data governance and zero-trust compliance with automated, high-fidelity audit tracking. Capture precise pre-mutation snapshots to maintain absolute visibility into agent operations, seamlessly balancing autonomous speed with strict organizational security. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
 
 ## ⚙️ Mandate Ironclad Compliance & Governance
 

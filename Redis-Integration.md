@@ -2,13 +2,13 @@
 
 
 > **Value Proposition**
-> **Implement distributed rate limiting to manage multi-agent load. Integrating Redis provides resilient high availability across the ecosystem.** [Read the full value proposition](Home).
+> **Implement distributed rate limiting to manage multi-agent load. Integrating Redis provides resilient high availability across the ecosystem. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
 
 ---
 
 ## Architectural Overview
 
-Master the Redis architecture to guarantee a resilient, enterprise-grade system design. Redis serves a highly focused, critical purpose within the `mysql-mcp` architecture: powering robust **distributed fixed-window rate limiting for [Code Mode](Code-Mode)** (`mysql_execute_code`) and the **HTTP Transport layer**. This establishes a highly available operational boundary that ensures consistent, predictable performance across massive multi-agent workloads. It is an entirely optional dependency — the server operates identically without it, falling back to a local in-memory rate limiter.
+Master the Redis architecture to guarantee a resilient, enterprise-grade system design. Redis serves a highly focused, critical purpose within the `mysql-mcp` architecture: powering robust **distributed fixed-window rate limiting for [Code Mode](Code-Mode)** (`mysql_execute_code`) and the **SSE (Server-Sent Events) Transport Layer**. This establishes a highly available operational boundary that ensures consistent, predictable performance across massive multi-agent workloads. It is an entirely optional dependency — the server operates identically without it, falling back to a local in-memory rate limiter.
 
 | Aspect | Detail |
 |---|---|
@@ -104,7 +104,7 @@ http:rl:${ipAddress}
 
 ### Multi-Client Behavior
 
-Each client gets an independent counter. Under MCP streamable HTTP transport (`SSE (Server-Sent Events) Transport`) with multiple agents, Code Mode execution limits (`CODEMODE_RATE_LIMIT_MAX`) are enforced globally per user/IP address via atomic Redis Lua scripts. In contrast, HTTP transport rate limits (`MCP_RATE_LIMIT_MAX`) are strictly enforced globally per IP address. An agent cannot circumvent limits by reconnecting.
+Each client gets an independent counter. Under the MCP SSE (Server-Sent Events) Transport Layer with multiple agents, Code Mode execution limits (`CODEMODE_RATE_LIMIT_MAX`) are enforced globally per user/IP address via atomic Redis Lua scripts. In contrast, SSE (Server-Sent Events) Transport Layer rate limits (`MCP_RATE_LIMIT_MAX`) are strictly enforced globally per IP address. An agent cannot circumvent limits by reconnecting.
 
 ---
 
@@ -114,12 +114,12 @@ Each client gets an independent counter. Under MCP streamable HTTP transport (`S
 |---|---|---|
 | `REDIS_URL` | *(none)* | Redis connection URL (e.g., `redis://localhost:6379`). If unset, rate limiting uses in-memory only. |
 | `CODEMODE_RATE_LIMIT_MAX` | `60` | Maximum Code Mode executions per client per window |
-| `MCP_RATE_LIMIT_MAX` | `100` | Maximum HTTP requests per IP address per window (HTTP Transport only) |
+| `MCP_RATE_LIMIT_MAX` | `100` | Maximum HTTP requests per IP address per window (SSE (Server-Sent Events) Transport Layer only) |
 | `ALLOWED_IO_ROOTS` | *(none)* | Explicitly authorize filesystem boundaries |
 | `AUDIT_LOG_PATH` | *(none)* | Path to the audit JSONL used for log ingestion (e.g., Datadog, Loki) |
 
 > [!IMPORTANT]
-> The `stdio` transport is **not** subject to HTTP transport rate limits (`MCP_RATE_LIMIT_MAX`). However, Code Mode execution (`mysql_execute_code`) is always subject to `CODEMODE_RATE_LIMIT_MAX` regardless of transport — enforced globally via Redis or locally in-memory.
+> The `stdio` transport is **not** subject to SSE (Server-Sent Events) Transport Layer rate limits (`MCP_RATE_LIMIT_MAX`). However, Code Mode execution (`mysql_execute_code`) is always subject to `CODEMODE_RATE_LIMIT_MAX` regardless of transport — enforced globally via Redis or locally in-memory.
 
 ---
 

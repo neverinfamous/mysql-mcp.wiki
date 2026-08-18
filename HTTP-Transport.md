@@ -12,7 +12,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Scale your enterprise deployments securely with the streamable HTTP transport. Purpose-built for cloud-native environments, it delivers OAuth 2.1 security, robust connection pooling, and resilient concurrent agent access for data-intensive AI workflows.** [Read the full value proposition](Home).
+> **Scale your enterprise deployments securely with the streamable HTTP transport. Purpose-built for cloud-native environments, it delivers OAuth 2.1 security, robust connection pooling, and resilient concurrent agent access for data-intensive AI workflows. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
 
 
 ---

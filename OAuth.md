@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Secure your database ecosystem with fine-grained access controls. Our OAuth 2.1 integration supports a zero-trust enterprise architecture, leveraging scope-based permissions to establish clear security boundaries for autonomous AI agents.** [Read the full value proposition](Home).
+> **Secure your database ecosystem with fine-grained access controls. Our OAuth 2.1 integration supports a zero-trust enterprise architecture, leveraging scope-based permissions to establish clear security boundaries for autonomous AI agents. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
 
 ---
 ## Configure Authentication
@@ -59,9 +59,9 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 | Scope | Operations | Allowed Tool Groups |
 |-------|------------|---------------------|
 | `full` | All operations | All tool groups |
-| `read` | Read-only operations | core (read), schema, json, stats, monitoring, router, proxysql |
-| `write` | Data modification | core (write), transactions, docstore, vector, migration |
-| `admin` | Administrative operations | admin, backup, roles, codemode, shell, proxysql (mutations), events, security, replication, partitioning |
+| `read` | Read-only operations | Read-only operations (e.g., querying data, schema introspection, monitoring, and statistics) |
+| `write` | Data modification | Data modification operations (e.g., writing data, transactions, document store, and vector embeddings) |
+| `admin` | Administrative operations | Administrative operations (e.g., database management, code mode execution, shell utilities, and security roles) |
 
 **Note:** The scope mapping table above is illustrative and omits major meta-groups (e.g., `spatial`, `optimization`, `sysschema`). To maintain a strict security boundary, highly privileged operations like Code Mode (`mysql_execute_code`) and the `shell` group explicitly require the `admin` scope.
 

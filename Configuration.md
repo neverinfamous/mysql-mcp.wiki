@@ -1,7 +1,7 @@
 # Architect Mission-Critical Enterprise Deployments
 
 > **Value Proposition**
-> **Accelerate your AI architecture with highly adaptable configuration frameworks. Securely orchestrate scalable database integrations across any environment—from local sandboxes to global cloud networks—using granular controls and varied transport protocols to support data-intensive autonomous operations.** [Read the full value proposition](Home).
+> **Accelerate your AI architecture with highly adaptable configuration frameworks. Securely orchestrate scalable database integrations across any environment—from local sandboxes to global cloud networks—using granular controls and varied transport protocols to support data-intensive autonomous operations. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
 
 ---
 
@@ -26,6 +26,8 @@ Deploy with a highly adaptable, enterprise-ready configuration framework. Secure
         "@neverinfamous/mysql-mcp",
         "--transport",
         "stdio",
+        "--allowed-io-roots",
+        "/data",
         "--mysql",
         "mysql://user:password@localhost:3306/database",
         "--tool-filter",

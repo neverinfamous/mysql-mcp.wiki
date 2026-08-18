@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Orchestrate highly efficient autonomous workflows by deploying precision-targeted toolsets that minimize context window overhead, reduce hallucination vectors, and strictly enforce capability boundaries.** [Read the full value proposition](Home).
+> **Orchestrate highly efficient autonomous workflows by deploying precision-targeted toolsets that minimize context window overhead, reduce hallucination vectors, and strictly enforce capability boundaries. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
 
 ---
 

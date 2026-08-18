@@ -58,19 +58,16 @@ When running multiple agents or distributed deployments, it is recommended to us
 The container reads the live `mcp-audit.jsonl` written by the MCP server, and must be configured to output its own audit events to a separate file (e.g., `--audit-log /var/log/mysql-mcp/exporter-audit.jsonl`). The `AUDIT_LOG_PATH` environment variable must also be explicitly set in the container (`/var/log/mysql-mcp/mcp-audit.jsonl`) so it knows where to find the MCP server's live JSONL file. For Datadog ingestion, ensure the volume containing this file is mounted into the Datadog agent and configured via a custom `conf.yaml` to tail the JSONL file.
 
 Metrics exposed include:
-- `mysql_mcp_tool_calls_total`: Total number of MCP tool invocations (filterable by tool).
-- `mysql_mcp_tool_errors_total`: Total number of tool errors (filterable by tool and error_type).
-- `mysql_mcp_tool_errors_by_category_total`: Tool errors categorized by root cause.
-- `gen_ai_usage_prompt_tokens_total`: Total tokens estimated across tool calls (GenAI semantic convention).
-- `gen_ai_usage_prompt_tokens_per_call`: Derived gauge for average token overhead per call.
-- `mysql_mcp_tool_latency_ms_p50`, `_p95`, `_p99`: Tool execution latency percentiles.
-- `mysql_mcp_pool_queries_total`, `mysql_mcp_pool_connections_total`, `mysql_mcp_pool_utilization_ratio`: Connection pool telemetry.
-- `mysql_mcp_resource_reads_total`: Total resource reads (filterable by resource URI).
-- `mysql_mcp_cache_hits_total`, `mysql_mcp_cache_misses_total`: Metadata cache efficiency.
-- `mysql_mcp_redis_connected`, `mysql_mcp_redis_rate_limit_exceeded_total`, `mysql_mcp_redis_fallback_to_memory_total`: Distributed rate limiter health.
-- `mysql_mcp_redis_lua_eval_latency_p95_ms`: Redis execution telemetry.
-- `mysql_mcp_http_errors_total`: HTTP transport layer error tracking.
-- `mysql_mcp_uptime_seconds`: Server uptime.
+- **Tool Invocations**: Total number of MCP tool invocations (filterable by tool).
+- **Tool Errors**: Total number of tool errors (filterable by tool and error_type) and errors categorized by root cause.
+- **Token Estimation**: Total tokens estimated across tool calls (GenAI semantic convention) and derived gauge for average token overhead per call.
+- **Latency Percentiles**: Tool execution latency percentiles.
+- **Connection Pool**: Connection pool telemetry.
+- **Resource Reads**: Total resource reads (filterable by resource URI).
+- **Cache Efficiency**: Metadata cache efficiency.
+- **Rate Limiter Health**: Distributed rate limiter health and Redis execution telemetry.
+- **Transport Errors**: Transport layer error tracking.
+- **Server Health**: Server uptime.
 
 To verify the exporter is running correctly, use the following healthcheck:
 ```json
@@ -123,7 +120,7 @@ For observability, the project's source repository integrates with Datadog. This
 - **eBPF System Probe**: Captures deep kernel-level network performance metrics.
 - **APM Tracing**: Enabled for application containers to trace requests across boundaries.
 - **Live Processes**: Tracks host and container processes.
-- **Custom Dashboards**: Pre-configured dashboards include `datadog-tool-performance.json` for Token and Tool Metrics, `datadog-ai-efficiency.json` for AI Efficiency, `datadog-mysql.json` for MySQL Cluster Telemetry, `datadog-redis.json` for Redis Telemetry, `lib-agent-exec.json` for Agent Execution Telemetry, `datadog-infrastructure.json` for Infrastructure Telemetry, and `datadog-logs.json` for Logs (including the live **MySQL-MCP Audit Log** stream). The Datadog dashboard JSON files reside in the [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/dashboards) directory.
+- **Custom Dashboards**: Pre-configured dashboards for Token and Tool Metrics, AI Efficiency, MySQL Cluster Telemetry, Redis Telemetry, Agent Execution Telemetry, Infrastructure Telemetry, and Logs (including the live **MySQL-MCP Audit Log** stream) reside in the [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/dashboards) directory.
 
 > [!NOTE]
 > **Audit Log Configuration**: The Audit Log widget dynamically queries `source:mysql_mcp log_type:mcp_audit` to capture detailed agent activity. By default, `mysql-mcp` intelligently omits `read` scope tool payloads (like `mysql_read_query`) to protect sensitive enterprise data and optimize bandwidth. To actively stream read queries into Datadog, simply append the `--audit-reads` argument to the server's args array in the MCP client configuration file.

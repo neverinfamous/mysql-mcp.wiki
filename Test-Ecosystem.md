@@ -1,7 +1,7 @@
 # Test Ecosystem Setup Guide
 
 > **Value Proposition**
-> **Safely validate AI agents within a pristine, isolated test ecosystem. Accurately replicate complex production topologies to rigorously verify execution boundaries and data operations before deploying to live environments.** [Read the full value proposition](Home).
+> **Safely validate AI agents within a pristine, isolated test ecosystem. Accurately replicate complex production topologies to rigorously verify execution boundaries and data operations before deploying to live environments. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
 
 **Deploy and orchestrate an enterprise-grade test ecosystem featuring InnoDB Cluster, MySQL Router, and ProxySQL. Securely validate AI agents in a pristine, isolated sandbox prior to production deployment, guaranteeing high availability and absolute operational confidence for MySQL deployments. The stack is configured with Enterprise-grade Observability via Datadog integrations, running alongside Prometheus and Grafana, to provide metrics observability and APM. See [Observability](Observability) for more details. Proper container healthchecks and Unified Service Tagging (`tags.datadoghq.com/env`, `tags.datadoghq.com/service`, `tags.datadoghq.com/version`) are explicitly required for all node deployments.**
 

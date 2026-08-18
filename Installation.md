@@ -1,7 +1,7 @@
 # Enterprise Installation & Deployment
 
 > **Value Proposition**
-> **Accelerate deployment and manage AI infrastructure reliably. Deploy securely across diverse environments with flexible installation options, distributed rate limiting, and clear operational boundaries.** [Read the full value proposition](Home).
+> **Accelerate deployment and manage AI infrastructure reliably. Deploy securely across diverse environments with flexible installation options, distributed rate limiting, and clear operational boundaries. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
 
 ---
 
@@ -116,7 +116,7 @@ curl -X POST http://localhost:3000/mcp \
 
 ## Performance Benchmarks
 
-Engineered for high-throughput operations, the server delivers microsecond-level latency across schema parsing, rate limiting, and Code Mode sandbox initialization. For comprehensive benchmark data, refer to [Performance Tuning](Performance-Tuning).
+Engineered for high-throughput operations, the server delivers sub-millisecond overhead across schema parsing, rate limiting, and Code Mode sandbox initialization. For comprehensive benchmark data, refer to [Performance Tuning](Performance-Tuning).
 
 ## Explore Related Topics
 

@@ -5,7 +5,7 @@ _Enterprise-Grade, Production-Ready MySQL MCP Server with OAuth 2.1, Extensive S
 ---
 
 > **Value Proposition**
-> **An enterprise-grade MySQL MCP server engineered for autonomous AI workflows. It seamlessly unites high-performance Code Mode sandboxing, deterministic schema boundaries, and native OAuth 2.1 authentication to ensure secure, resilient database operations at scale.**
+> **An enterprise-grade MySQL MCP server engineered for autonomous AI workflows. It seamlessly unites high-performance Code Mode sandboxing, deterministic schema boundaries, and native OAuth 2.1 authentication to ensure secure, resilient database operations at scale. Gain continuous insights with robust metrics and real-time observability.**
 
 ## Streamline Database Operations with Context-Aware AI
 
@@ -44,7 +44,7 @@ npx -y @neverinfamous/mysql-mcp --transport stdio --allowed-io-roots "/data" --m
     -e MYSQL_USER=user \
     -e MYSQL_PASSWORD=password \
     -e MYSQL_DATABASE=database \
-    -e ALLOWED_IO_ROOTS="/data" \
+    -e ALLOWED_IO_ROOTS=/data \
     neverinfamous/mysql-mcp:latest \
     --transport stdio
   ```

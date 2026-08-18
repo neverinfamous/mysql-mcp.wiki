@@ -1,7 +1,7 @@
 # Hyper-Scale Enterprise Workloads
 
 > **Value Proposition**
-> **Empower your enterprise with resilient, high-concurrency AI operations. Maximize throughput with intelligent connection pooling, sub-millisecond in-memory schema caching, and token-optimized payloads engineered for massive scale.** [Read the full value proposition](Home).
+> **Empower your enterprise with resilient, high-concurrency AI operations. Maximize throughput with intelligent connection pooling, sub-millisecond in-memory schema caching, and token-optimized payloads engineered for massive scale. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
 
 ## 1. 🛜 Optimize Connection Pooling
 

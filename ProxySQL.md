@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Streamline enterprise database traffic. Integrating ProxySQL empowers autonomous AI agents to dynamically optimize connection pools, leverage intelligent dynamic routing, and surface real-time diagnostic insights for robust, high-availability deployments.** [Read the full value proposition](Home).
+> **Streamline enterprise database traffic. Integrating ProxySQL empowers autonomous AI agents to dynamically optimize connection pools, leverage intelligent dynamic routing, and surface real-time diagnostic insights for robust, high-availability deployments. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
 
 ---
 
@@ -59,7 +59,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 | `PROXYSQL_PASSWORD` | `admin`     | Admin password                                   |
 
 > [!NOTE]
-> ProxySQL environment variables (`PROXYSQL_HOST`, etc.) function identically across `stdio` and streamable `http` transports.
+> ProxySQL environment variables (`PROXYSQL_HOST`, etc.) function identically across `stdio` and the SSE (Server-Sent Events) Transport Layer.
 
 > [!CAUTION]
 > **Change default ProxySQL admin credentials in production.** Use environment variables or secure secrets management.
