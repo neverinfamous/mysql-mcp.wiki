@@ -15,7 +15,7 @@ The server provides intelligent, context-aware prompts meticulously designed for
 - **Core Workflows**: Essential automation (e.g., `mysql_query_builder`, `mysql_schema_design`, `mysql_quick_query`, `mysql_quick_schema`, `mysql_mcp_heal`, `mysql_tool_index`).
 - **Health & Ops**: Proactive diagnostics (e.g., `mysql_database_health_check`, `mysql_sys_schema_guide`, `mysql_performance_analysis`, `mysql_backup_strategy`, `mysql_index_tuning`).
 - **Migrations**: Database migrations (e.g., `mysql_migration`).
-- **Setup Guides**: Advanced configurations (e.g., `mysql_setup_replication`, `mysql_setup_proxysql`).
+- **Setup Guides**: Advanced configurations (e.g., `mysql_setup_replication`, `mysql_setup_proxysql`, `mysql_setup_observability`).
 
 ---
 
@@ -91,7 +91,8 @@ Dynamic discoverability prompt that dumps the complete list of available tools t
 
 The setup prompts provide step-by-step guides for advanced MySQL features. Examples include, but are not limited to:
 - **Router (`mysql_setup_router`)**: Configure MySQL Router REST API endpoints and integrate with InnoDB Cluster.
-- **ProxySQL (`mysql_setup_proxysql`)**: Deploy query routing rules, digest stats, and connection pooling.
+- **ProxySQL (`mysql_setup_proxysql`)**: Deploy transparent query routing, multiplexing, and traffic distribution.
+- **Observability (`mysql_setup_observability`)**: Establish comprehensive Datadog telemetry, including continuous audit log streams, APM tracing, and proactive metric dashboards.
 - **Replication (`mysql_setup_replication`)**: Initialize source/replica architectures, measure lag, and handle failover.
 - **Shell (`mysql_setup_shell`)**: Leverage MySQL Shell utilities for reliable schema dumps and parallel imports.
 - **Cluster (`mysql_setup_cluster`)**: InnoDB Cluster and Group Replication setup

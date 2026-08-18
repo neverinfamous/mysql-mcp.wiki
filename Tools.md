@@ -8,7 +8,7 @@
 ![Rate Limiting](https://img.shields.io/badge/Rate_Limiting-yellow?style=for-the-badge)
 
 > **Value Proposition**
-> **Drive autonomous workflows with secure, context-aware data operations. These curated tools are designed to minimize token overhead, empowering AI agents to accomplish database tasks with greater speed and reliability. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
+> **Supercharge your AI agents with a comprehensive, token-optimized suite of core database operations. From complex JSON manipulations to advanced statistical analysis, these meticulously curated tools guarantee secure, context-aware, and highly efficient data interactions.** [Read the full value proposition](Home).
 
 > [!NOTE]
 > **Global Parameter Note:** All tools support token-optimized payloads. They use optional `summary`, `limit`, and `compact` parameters where applicable.

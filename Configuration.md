@@ -98,7 +98,7 @@ Deploy with a highly adaptable, enterprise-ready configuration framework. Secure
 
 ## ⚖️ Optimize Enterprise Throughput
 
-Support enterprise scalability by deploying `mysql-mcp` as an HTTP server for remote deployments instead of using stdio:
+Accelerate enterprise scalability and orchestrate seamless horizontal growth by deploying mysql-mcp as a robust HTTP server for remote cloud deployments:
 
 ```bash
 # Local installation

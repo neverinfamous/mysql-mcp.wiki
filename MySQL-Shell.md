@@ -13,7 +13,7 @@
 ---
 ## Shell Management Capabilities
 
-Enable AI agents to seamlessly orchestrate database migrations, execute parallel imports, and manage instance dumps. The server provides robust tools for MySQL Shell management. Leverage the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context. MySQL Shell tools are conditionally loaded only when the `mysqlsh` binary is locally accessible. (Note: MySQL Router tools operate via its REST API and do not require a local binary).
+Empower your AI agents to seamlessly orchestrate complex database migrations, execute high-speed parallel imports, and securely manage comprehensive instance dumps. The server provides robust, enterprise-grade tools for MySQL Shell management. Leverage the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context. MySQL Shell tools are conditionally loaded only when the `mysqlsh` binary is locally accessible. (Note: MySQL Router tools operate via its REST API and do not require a local binary).
 
 **Prominent Examples:**
 - `mysqlsh_version`: Get MySQL Shell version and installation status.

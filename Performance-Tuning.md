@@ -73,7 +73,7 @@ Code Mode (`mysql_execute_code`) accelerates agent operations, reducing token ov
 
 ## AI-Driven Root Cause Analysis: Diagnosing Performance Bottlenecks
 
-Diagnose slow queries and optimize execution plans using our comprehensive diagnostic prompts rather than relying on standalone tools. These prompts guide the entire analysis process.
+Accelerate root cause analysis. Diagnose slow queries and intelligently optimize execution plans using our comprehensive diagnostic prompts, streamlining the troubleshooting process and eliminating the need to manually execute disjointed tools.
 
 - `mysql_performance_analysis`: A diagnostic prompt to guide the analysis of query execution and performance metrics.
 - Other specialized prompts are available to analyze index utilization and table statistics.

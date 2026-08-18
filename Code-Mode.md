@@ -109,7 +109,7 @@ The system automatically includes Code Mode dynamically in all custom whitelists
 ---
 ## Deploying Code Mode Only
 
-You can run with only Code Mode enabled. This unified tool provides access to an extensive suite of capabilities. It uses the `mysql.*` API:
+Streamline your AI integrations by deploying Code Mode exclusively. This unified, high-performance tool securely exposes an extensive suite of enterprise capabilities through an intuitive mysql.* SDK:
 ```json
 {
   "mcpServers": {

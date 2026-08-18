@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Implement distributed rate limiting to manage multi-agent load. Integrating Redis provides resilient high availability across the ecosystem. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
+> **Empower massive multi-agent scaling with robust, distributed rate limiting. By integrating Redis, you establish a resilient, highly available operational boundary that guarantees consistent and predictable performance for your AI workflows, fortified by real-time observability.** [Read the full value proposition](Home).
 
 ---
 

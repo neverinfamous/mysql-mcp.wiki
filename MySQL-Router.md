@@ -18,7 +18,7 @@
 ---
 ## Router Management Capabilities
 
-Enable intelligent traffic management. The server provides a robust suite of tools for MySQL Router orchestration. Direct users to the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context.
+Empower your agents with intelligent traffic management. The server provides a robust suite of enterprise-grade tools for seamless MySQL Router orchestration. Direct users to the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context.
 
 **Prominent Examples:**
 - `mysql_router_status`: Get Router process status and version. ⚠️

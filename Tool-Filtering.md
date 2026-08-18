@@ -2,7 +2,7 @@
 
 
 > **Value Proposition**
-> **Orchestrate highly efficient autonomous workflows by deploying precision-targeted toolsets that minimize context window overhead, reduce hallucination vectors, and strictly enforce capability boundaries. Gain continuous insights with robust metrics and real-time observability.** [Read the full value proposition](Home).
+> **Maximize AI efficiency with precision-targeted, context-aware toolsets. By defining strict execution boundaries and deploying optimized whitelist configurations, you drastically reduce context window bloat and minimize hallucination vectors, ensuring lightning-fast autonomous workflows.** [Read the full value proposition](Home).
 
 ---
 
