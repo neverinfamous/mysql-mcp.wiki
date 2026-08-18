@@ -72,9 +72,9 @@ Metrics exposed include:
 - `mysql_mcp_http_errors_total`: HTTP transport layer error tracking.
 - `mysql_mcp_uptime_seconds`: Server uptime.
 
-To verify the exporter is running correctly, use the following healthcheck command:
-```bash
-curl -f http://127.0.0.1:3000/metrics || exit 1
+To verify the exporter is running correctly, use the following healthcheck:
+```json
+test: ["CMD-SHELL", "wget --spider -q http://127.0.0.1:3000/metrics"]
 ```
 
 ---
