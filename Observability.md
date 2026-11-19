@@ -58,32 +58,31 @@ When running multiple agents or distributed deployments, it is recommended to us
 The container reads the live `mcp-audit.jsonl` written by the MCP server, and must be configured to output its own audit events to a separate file (e.g., `--audit-log /var/log/mysql-mcp/exporter-audit.jsonl`). The `AUDIT_LOG_PATH` environment variable must also be explicitly set in the container (`/var/log/mysql-mcp/mcp-audit.jsonl`) so it knows where to find the MCP server's live JSONL file. For Datadog ingestion, ensure the volume containing this file is mounted into the Datadog agent and configured via a custom `conf.yaml` to tail the JSONL file.
 
 Metrics exposed include:
-- **Tool Invocations**: Total number of MCP tool invocations (filterable by tool).
-- **Tool Errors**: Total number of tool errors (filterable by tool and error_type) and errors categorized by root cause.
-- **Token Estimation**: Total tokens estimated across tool calls (GenAI semantic convention) and derived gauge for average token overhead per call.
-- **Latency Percentiles**: Tool execution latency percentiles.
-- **Connection Pool**: Connection pool telemetry.
-- **Resource Reads**: Total resource reads (filterable by resource URI).
-- **Cache Efficiency**: Metadata cache efficiency.
-- **Rate Limiter Health**: Distributed rate limiter health and Redis execution telemetry.
-- **Transport Errors**: Transport layer error tracking.
-- **Server Health**: Server uptime.
+- **Tool Invocations**: `mysql_mcp_tool_calls_total{tool}` (counter).
+- **Tool Errors**: `mysql_mcp_tool_errors_total{tool,error_type}` and `mysql_mcp_errors_by_category_total{category}` (counters).
+- **Token Estimation (GenAI Semantic Conventions)**: `gen_ai_usage_prompt_tokens_total{tool}`, `gen_ai_usage_completion_tokens_total{tool}`, and `gen_ai_usage_prompt_tokens_per_call{tool}` (plus OTel instruments `gen_ai.server.request.duration`, `gen_ai.server.request.count`, and `gen_ai.server.token.usage`).
+- **Latency Percentiles**: `mysql_mcp_tool_latency_ms_p50{tool}`, `mysql_mcp_tool_latency_ms_p95{tool}`, and `mysql_mcp_tool_latency_ms_p99{tool}` (gauges).
+- **Connection Pool**: `mysql_mcp_pool_total_connections`, `mysql_mcp_pool_active_connections`, `mysql_mcp_pool_idle_connections`, and `mysql_mcp_pool_waiting_requests`.
+- **Resource Reads**: `mysql_mcp_resource_reads_total{uri}` (counter).
+- **Cache Efficiency**: `mysql_mcp_cache_hits_total`, `mysql_mcp_cache_misses_total`, `mysql_mcp_cache_size`, and `mysql_mcp_cache_invalidations_total`.
+- **Rate Limiter Health**: `mysql_mcp_rate_limit_allowed_total`, `mysql_mcp_rate_limit_rejected_total`, and `mysql_mcp_rate_limit_redis_errors_total`.
+- **Transport & Server Health**: `mysql_mcp_http_errors_total{status}`, `mysql_mcp_uptime_seconds`, and Node.js heap/RSS gauges.
 
 To verify the exporter is running correctly, use the following healthcheck:
-```json
-test: ["CMD-SHELL", "wget --spider -q http://127.0.0.1:3000/metrics"]
+```yaml
+test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3000/metrics"]
 ```
 
 ---
 
 ## Visualize with Grafana
 
-Transform raw telemetry into actionable insights. The project's source repository includes pre-configured Grafana dashboards for both metrics and logs.
+Transform raw telemetry into actionable insights. The project's source repository includes pre-configured Grafana dashboards (`grafana/grafana:13.3.1`) for both metrics and logs.
 
-- **Metrics**: Visualizes Prometheus metrics exposing `mysql-mcp` tool usage, latencies, and resource reads.
-- **Logs**: The **MySQL-MCP Logs (Loki)** dashboard visualizes the structured `mcp-audit.jsonl` stream, aggregated natively by **Grafana Alloy**.
+- **Metrics**: Visualizes Prometheus (`prom/prometheus:v3.16.0`) metrics exposing `mysql-mcp` tool usage, `gen_ai.*` token consumption, latencies, and resource reads.
+- **Logs**: The **MySQL-MCP Logs (Loki)** dashboard visualizes the structured `mcp-audit.jsonl` stream in Loki (`grafana/loki:3.7.10`), aggregated natively by **Grafana Alloy** (`grafana/alloy:v1.22.0`).
 - **Location**: The JSON definitions for the dashboards are located in the `examples/full-observability-ecosystem/config/grafana/dashboards/` directory.
-- **Access**: Run the full ecosystem via `docker compose up -d` from the `examples/full-observability-ecosystem` directory. Grafana is then available at `http://localhost:3001` (login: `admin` / `admin`). The dashboards are pre-loaded.
+- **Access**: Run the full ecosystem via `docker compose up -d` from the `examples/full-observability-ecosystem` directory. Grafana is then available at `http://localhost:3001` (login: `admin` / `admin`). The dashboards are pre-loaded. *(Note: After upgrading Grafana container versions, perform a browser hard refresh `Ctrl+Shift+R` if cached SPA panel chunks return `Error loading: stat`.)*
 
 ## Token & Tool Metrics
 ![Grafana Core Dashboard](assets/grafana-dashboard.png)
@@ -94,11 +93,11 @@ Transform raw telemetry into actionable insights. The project's source repositor
 ## MySQL-MCP Logs (Loki)
 ![Grafana Logs Dashboard](assets/grafana-logs.png)
 
-## Grafana Alloy Routing
+## Grafana Alloy & Datadog Log Routing
 
-When configuring Grafana Alloy to collect logs, enforce strict routing rules to ensure the audit trail is properly processed:
-- Route the `mcp-audit.jsonl` stream strictly to Loki.
-- **Agent Issues Routing**: Ensure that the `/var/log/mysql-mcp/agent-issues.jsonl` log path is actively collected by Grafana Alloy. This is fully desired and intentional; it provides critical observability into autonomous agent execution. Do NOT remove this path from `alloy-config.alloy`.
+When configuring Grafana Alloy and Datadog to collect logs, enforce strict routing separation:
+- **Grafana Alloy -> Loki**: Route `/var/log/mysql-mcp/mcp-audit.jsonl` strictly to Loki (do NOT use `*` wildcards that would also ingest `exporter-audit.jsonl`).
+- **Datadog `mysql_mcp_logs.d`**: Mount `/var/log/mysql-mcp/` so Datadog tails `mcp-audit.jsonl`, `exporter-audit.jsonl`, and `agent-issues.jsonl` with distinct `service`/`log_type` tags.
 
 ---
 
@@ -114,7 +113,7 @@ When implementing OpenTelemetry (OTel), adhere to the following tracing and inst
 
 ## Enable Datadog Telemetry
 
-For observability, the project's source repository integrates with Datadog. This includes:
+For observability, the project's source repository integrates with Datadog (`gcr.io/datadoghq/agent:7.85.5`). This includes:
 
 - **Autodiscovery**: The Datadog Agent automatically discovers and monitors all containers.
 - **eBPF System Probe**: Captures deep kernel-level network performance metrics.
@@ -129,12 +128,12 @@ For observability, the project's source repository integrates with Datadog. This
 > **MySQL Shell Status Widget**: The `MySQL Shell Status` widget specifies `.fill(last)` behavior to ensure continuous visibility of the shell's operational state between discrete execution events.
 
 > [!NOTE]
-> **WSL2 UDP Routing**: To route UDP telemetry across the Windows-WSL boundary, use `wsl -c "nc -u"` to bridge the UDP packets.
+> **WSL2 UDP Routing**: To route UDP telemetry across the Windows-WSL boundary, use `wsl bash -c "nc -u ..."` to bridge the UDP packets.
 
 ## Datadog Configuration Hardening
 
 To ensure a resilient and accurate Datadog deployment, apply the following configuration hardening measures:
-- **CLI Authentication**: Use standard API/APP keys or `datadog-ci` to securely authenticate Datadog without exposing raw keys in logs.
+- **CLI Authentication**: Use standard API/APP keys or the `pup` / `datadog-ci` CLI to securely authenticate Datadog without exposing raw keys in logs.
 - **WSL2 Resource Limits**: In WSL2 environments, enforce strict container limits (e.g., `mem_limit: 1536m`, `stop_grace_period: 30s`, `timeout: 10s` for healthchecks).
 - **Performance Metrics**: Set `DD_EXTRA_PERFORMANCE_METRICS: false` to avoid high ingestion overhead from deprecated system profiling metrics.
 - **OpenMetrics Integrations**: Enable OpenMetrics scraping for Prometheus endpoints to seamlessly ingest custom telemetry.
@@ -157,9 +156,9 @@ To ensure a resilient and accurate Datadog deployment, apply the following confi
 
 Production-ready Docker Compose templates are provided in the [`examples/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples) directory of the repository. These templates include full Datadog observability out-of-the-box:
 
-- **Basic Template:** A lightweight, single-node MySQL setup with Datadog Agent.
-- **Enterprise HA Template:** A highly-available InnoDB Cluster with MySQL Router, ProxySQL, and Datadog Agent.
-- **Full Observability Ecosystem:** The complete open-source observability stack (Prometheus, Grafana, Loki, Alloy, Dozzle, Redis) along with Datadog integrations and the enterprise MySQL architecture.
+- **Basic Template:** A lightweight, single-node MySQL (`mysql:9.7.1`) setup with `mysql-mcp-exporter` and Datadog Agent (`7.85.5`).
+- **Enterprise HA Template:** A highly-available InnoDB Cluster with MySQL Router (`9.7.1`), ProxySQL (`3.0.12`), `mysql-mcp-exporter`, and Datadog Agent.
+- **Full Observability Ecosystem:** The complete open-source observability stack (Prometheus `v3.16.0`, Grafana `13.3.1`, Loki `3.7.10`, Alloy `v1.22.0`, Dozzle `v11.4.3`, Adminer `5.5.1`, Redis `7.4.12`) along with Datadog integrations and the enterprise MySQL architecture.
 
 See the README files in those directories for quick start instructions.
 
@@ -173,7 +172,7 @@ All observability containers (including Prometheus, Grafana Alloy, Exporter, and
 
 ## Monitor Logs with Dozzle
 
-Streamline container log analysis and easily view and search container logs in real-time using Dozzle, included in the ecosystem. This can be done without the CLI.
+Streamline container log analysis and easily view and search container logs in real-time using Dozzle (`amir20/dozzle:v11.4.3`), included in the ecosystem with a persistent `dozzle-data:/data` volume so optional UI user/login settings survive container recreations.
 - **Access**: When running the test infrastructure, Dozzle is available at `http://localhost:8080`.
 
 ---
