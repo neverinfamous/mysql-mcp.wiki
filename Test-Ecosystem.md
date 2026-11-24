@@ -128,20 +128,22 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 ### 📊 Observability & Tools
 | Property | URL |
 |---|---|
-| Datadog & OpenTelemetry | `gcr.io/datadoghq/agent:7.85.5` — Ports: 8125/udp (StatsD), 4318 (OTLP HTTP).<br><ul><li>**JSON Dashboards:** Use your Datadog provisioning tool (e.g., `pup`, Terraform, or API) to sync AI Efficiency, Token & Tool Metrics, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry.</li><li>**Semantic Conventions:** Adhere to `gen_ai.*` semantic conventions and ensure `traceparent` propagation.</li><li>**OTLP Receiver:** Configure OTLP exporters with batch processors.</li><li>**OpenMetrics Scraping:** Ensure Prometheus endpoint scraping is enabled with `timeout: 10s`.</li><li>**WSL2 Resource Limits:** Set `mem_limit: 1536m` to avoid instability.</li><li>**MySQL Node Limits:** Ensure `mysql-router` and `proxysql` utilize `stop_grace_period: 30s` to prevent abrupt terminations during Datadog agent shutdowns.</li><li>**Datadog Configs:** Ensure `DD_EXTRA_PERFORMANCE_METRICS: false`, `pid: host` (with `default-cgroupns-mode: host`), and `DD_HOSTNAME` (e.g., `mysql-mcp-wsl2` on WSL2) are configured correctly.</li><li>**inotify Tailing:** Configure log tailing targeting the physical file path (e.g., `/var/log/mysql-mcp/mcp-audit.jsonl`), explicitly warning against using the `AUDIT_LOG_PATH` environment variable for Datadog/OTel sidecars.</li><li>**Avoid Duplicate Integrations:** Prevent duplicate Docker autodiscovery.</li></ul> |
+| Datadog & OpenTelemetry | `gcr.io/datadoghq/agent:7.86.0` — Ports: 8125/udp (StatsD), 4318 (OTLP HTTP).<br><ul><li>**JSON Dashboards:** Use your Datadog provisioning tool (e.g., `pup`, Terraform, or API) to sync AI Efficiency, Tool Performance, Infrastructure, Logs, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry.</li><li>**Semantic Conventions:** Adhere to `gen_ai.*` semantic conventions and ensure `traceparent` propagation.</li><li>**OTLP Receiver:** Configure OTLP exporters with batch processors.</li><li>**OpenMetrics Scraping:** Ensure Prometheus OpenMetrics v2 scraping targets `http://mysql-mcp-exporter:3000/metrics` with `timeout: 10` (integer) and `max_returned_metrics: 10000`.</li><li>**WSL2 Resource Limits:** Set `mem_limit: 1536m` for Datadog, `mem_limit: 512m` for Grafana, and `mem_limit: 512m` + `GOMEMLIMIT=400MiB` for Loki.</li><li>**MySQL Node Limits:** Ensure `mysql-router` and `proxysql` utilize `stop_grace_period: 30s` to prevent abrupt terminations during Datadog agent shutdowns.</li><li>**Datadog Configs:** Ensure `DD_EXTRA_PERFORMANCE_METRICS: false`, `pid: host`, `cgroup: host` (not `cgroupns_mode: host`), anchored `DD_CONTAINER_EXCLUDE` if satellite agents exist, and `DD_HOSTNAME` (e.g., `mysql-mcp-wsl2` on WSL2) are configured correctly.</li><li>**WSL2 `9p` Log Tailing:** Configure log tailing targeting the physical file path (`/var/log/mysql-mcp/mcp-audit.jsonl`, never `AUDIT_LOG_PATH` on sidecars); in Alloy set `sync_period = "10s"`, `tail_from_end = true`, and `file_watch` (`1s`–`5s`).</li><li>**Avoid Duplicate Integrations:** Prevent duplicate Docker autodiscovery (`conf.d/*.yaml` vs `com.datadoghq.ad.*` labels).</li></ul> |
 | Prometheus | `http://localhost:9090` (`prom/prometheus:v3.16.0`) |
-| mysql-mcp-exporter | `http://localhost:3000` (`mysql-mcp-exporter:1.0.0` standalone metrics server. Healthcheck: `wget --spider -q http://127.0.0.1:3000/metrics`) |
+| mysql-mcp-exporter | `http://localhost:3000` (`mysql-mcp-exporter:1.0.0` standalone metrics server; sets `ALLOWED_HOSTS=mysql-mcp-exporter,localhost,127.0.0.1` and `AUDIT_LOG_PATH=/var/log/mysql-mcp/mcp-audit.jsonl`. Healthcheck: `wget --spider -q http://127.0.0.1:3000/metrics`) |
 | mysql-router-telemetry | `oven/bun:1.4.5-alpine` (Background OTLP metrics scraper for MySQL Router REST `:8443` -> `:4318`) |
-| Loki | `http://localhost:3100` (`grafana/loki:3.7.10`) |
-| Grafana Alloy | `http://localhost:12345` (`grafana/alloy:v1.22.0` internal HTTP status; routes `mcp-audit.jsonl` strictly to Loki) |
-| Grafana | `http://localhost:3001` (`grafana/grafana:13.3.1`, login: `admin` / `admin`) |
-| Dozzle (Logs) | `http://localhost:8080` (`amir20/dozzle:v11.4.3`, persistent `dozzle-data:/data` volume) |
+| Loki | `http://localhost:3100` (`grafana/loki:3.7.10`, `mem_limit: 512m`, `GOMEMLIMIT=400MiB`) |
+| Grafana Alloy | `http://localhost:12345` (`grafana/alloy:v1.22.0` internal HTTP status; routes `mcp-audit.jsonl` strictly to Loki with `tail_from_end = true` + `file_watch`) |
+| Grafana | `http://localhost:3001` (`grafana/grafana:13.3.1`, `mem_limit: 512m`, login: `admin` / `admin`) |
+| Dozzle (Logs) | `http://localhost:8080` (`amir20/dozzle:v11.5.0`, persistent `dozzle-data:/data` volume) |
 | Adminer (DB UI) | `http://localhost:8081` (`adminer:5.5.1` — Server: `mysql-node1`, User: `root`, Pass: `root`) |
 | ProxySQL Admin | `tcp://127.0.0.1:6032` (`proxysql/proxysql:3.0.12`) |
 | ProxySQL Data | `tcp://127.0.0.1:6033` (`proxysql/proxysql:3.0.12`) |
-| Redis | `tcp://localhost:6379` (`redis:8.10.3`) |
-| Datadog AI Efficiency | `https://app.datadoghq.com/dashboard/q48-mq9-3i7` |
-| Datadog Custom Dashboard | `https://app.datadoghq.com/dashboard/qwe-2un-us8` (Includes the **MySQL-MCP Audit Log**) |
+| Redis | `tcp://localhost:6379` (`redis:8.12.0`) |
+| Datadog AI Efficiency | `https://app.datadoghq.com/dashboard/q48-mq9-3i7` (AI token usage, cost, cache efficiency) |
+| Datadog Tool Performance | `https://app.datadoghq.com/dashboard/qwe-2un-us8` (Tool calls, errors, latency P50/P95/P99, connection pool) |
+| Datadog Infrastructure | `https://app.datadoghq.com/dashboard/hb6-7ex-vq7` (Router, ProxySQL, Node.js runtime, cluster health) |
+| Datadog Logs | `https://app.datadoghq.com/dashboard/h3a-dp2-4re` (Includes the **MySQL-MCP Audit Log** & **Error Logs**) |
 | Datadog MySQL Overview | `https://app.datadoghq.com/dash/integration/12/mysql---overview` |
 
 ---

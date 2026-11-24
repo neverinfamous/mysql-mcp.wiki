@@ -32,6 +32,7 @@ The primary IDE application writes continuously to `mcp-audit.jsonl`. The export
 |-----------------|-------|---------|
 | `AUDIT_LOG_PATH` | `/var/log/mysql-mcp/mcp-audit.jsonl` | Read-only path to the IDE's live audit JSONL, mounted from your host's local log directory (e.g., `./logs` or `../../logs` depending on your deployment directory) |
 | `--audit-log` | `/var/log/mysql-mcp/exporter-audit.jsonl` | Write path for the exporter's own audit events |
+| `ALLOWED_HOSTS` | `mysql-mcp-exporter,localhost,127.0.0.1` | Allows Prometheus and Datadog Autodiscovery scrapes against the exporter's Docker service name |
 
 This Exporter Split-Path Architecture separates the **read path** (`AUDIT_LOG_PATH` reading `mcp-audit.jsonl`) from the **write path** (`--audit-log` writing to `exporter-audit.jsonl` for the exporter's own AuditLogger), preventing log rotation race conditions.
 
@@ -39,11 +40,11 @@ This Exporter Split-Path Architecture separates the **read path** (`AUDIT_LOG_PA
 
 To integrate the audit log into centralized observability platforms:
 
-- **Datadog Agent:** Configure the agent to tail `mcp-audit.jsonl` using `inotify`. Ensure the configuration points correctly to the mounted log directory and avoids duplicate autodiscovery.
+- **Datadog Agent:** Configure the agent to tail `mcp-audit.jsonl` (note that WSL2 `9p` bind mounts do not reliably trigger `inotify` across Windows log rotation; restart the agent container if file handles freeze) and avoid duplicate autodiscovery.
 - **OpenTelemetry:** Use the OTel Collector `filelog` receiver to ingest, parse, and forward the JSONL structured logs securely.
 
 > [!WARNING]
-> When using **Grafana Alloy** to forward audit logs to Loki, ensure strict routing is configured to prevent large log line truncation or buffer fragmentation.
+> When using **Grafana Alloy** to forward audit logs to Loki (`mem_limit: 512m`, `GOMEMLIMIT=400MiB`), route strictly `mcp-audit.jsonl` (never `*` wildcards ingesting `exporter-audit.jsonl`) and configure `tail_from_end = true` with explicit `file_watch { min_poll_frequency = "1s" max_poll_frequency = "5s" }` on WSL2 `9p` bind mounts to prevent rotation re-read loops.
 
 > [!NOTE]
 > Each `mysql_execute_code` (Code Mode) invocation is audited as a top-level MCP tool call by `AuditInterceptor`; individual helper calls executed inside the V8 isolate do not emit separate per-helper audit entries.

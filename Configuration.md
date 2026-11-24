@@ -408,7 +408,7 @@ Enable native Prometheus format metrics export via the `/metrics` endpoint. When
 Deploy via `test-server/infrastructure`. Prometheus and Grafana are pre-configured. They scrape this endpoint and display metrics instantly. Metrics can be seamlessly ingested into Datadog or OpenTelemetry-compatible observability pipelines via standard Prometheus scraping.
 
 > [!TIP]
-> **Exporter Healthcheck:** You can verify the exporter is running using `wget --spider -q http://127.0.0.1:3000/metrics`.
+> **Exporter Healthcheck & Host Validation:** You can verify the exporter is running using `wget --spider -q http://127.0.0.1:3000/metrics`. When scraping from Prometheus or Datadog over a Docker network, set `ALLOWED_HOSTS=mysql-mcp-exporter,localhost,127.0.0.1` so `Host` header validation permits the service name.
 
 ### Datadog Hardening
 
@@ -419,8 +419,8 @@ When integrating with Datadog, ensure the following hardening measures are appli
 - **Log Integration:** Configure the Datadog Agent to tail the audit log by adding a custom log integration in `conf.d/mysql_mcp_logs.d/conf.yaml` pointing to the physical file path.
 - **Agent Auth:** Configure secure authentication for the Datadog Agent.
 - **Agent Host:** Set `DD_AGENT_HOST` (e.g., `host.docker.internal`) to ensure proper metric routing from containerized MCP servers.
-- **WSL2 Config:** Ensure network bridging and DNS resolution are properly configured if running in WSL2.
-- **Timeouts:** Adjust scrape timeouts to accommodate potential latency spikes in large environments (e.g., explicitly setting `timeout: 10s` in OpenMetrics configs).
+- **WSL2 Config:** Ensure network bridging and DNS resolution are properly configured if running in WSL2 (and configure `tail_from_end = true` + `file_watch` in Alloy and `mem_limit: 512m` + `GOMEMLIMIT=400MiB` on Loki).
+- **Timeouts:** Adjust scrape timeouts to accommodate potential latency spikes in large environments (e.g., explicitly setting integer `timeout: 10` and `max_returned_metrics: 10000` in OpenMetrics v2 configs).
 
 ### OpenTelemetry Integration Rules
 For OpenTelemetry pipelines, adhere to these rules:
