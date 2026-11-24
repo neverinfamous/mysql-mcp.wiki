@@ -407,7 +407,7 @@ Enable native Prometheus format metrics export via the `/metrics` endpoint. When
 }
 ```
 
-Deploy via `test-server/infrastructure`. Prometheus and Grafana are pre-configured. They scrape this endpoint and display metrics instantly. Metrics can be seamlessly ingested into Datadog or OpenTelemetry-compatible observability pipelines via standard Prometheus scraping.
+Deploy via the portable templates in [`examples/full-observability-ecosystem/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/full-observability-ecosystem) (or [`examples/basic-mysql-datadog/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/basic-mysql-datadog)). Prometheus and Grafana are pre-configured to scrape this endpoint and display dashboards automatically, and metrics can be ingested into Datadog or OpenTelemetry-compatible pipelines via standard OpenMetrics scraping. See [Observability & Telemetry](Observability) for the complete metrics reference.
 
 > [!TIP]
 > **Exporter Healthcheck & Host Validation:** You can verify the exporter is running using `wget --spider -q http://127.0.0.1:3000/metrics`. When scraping from Prometheus or Datadog over a Docker network, set `ALLOWED_HOSTS=mysql-mcp-exporter,localhost,127.0.0.1` so `Host` header validation permits the service name.

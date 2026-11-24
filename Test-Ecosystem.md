@@ -128,7 +128,7 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 ### 📊 Observability & Tools
 | Property | URL |
 |---|---|
-| Datadog & OpenTelemetry | `gcr.io/datadoghq/agent:7.86.0` — Ports: 8125/udp (StatsD), 4318 (OTLP HTTP).<br><ul><li>**JSON Dashboards:** Use your Datadog provisioning tool (e.g., `pup`, Terraform, or API) to sync AI Efficiency, Tool Performance, Infrastructure, Logs, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry.</li><li>**Semantic Conventions:** Adhere to `gen_ai.*` semantic conventions and ensure `traceparent` propagation.</li><li>**OTLP Receiver:** Configure OTLP exporters with batch processors.</li><li>**OpenMetrics Scraping:** Ensure Prometheus OpenMetrics v2 scraping targets `http://mysql-mcp-exporter:3000/metrics` with `timeout: 10` (integer) and `max_returned_metrics: 10000`.</li><li>**WSL2 Resource Limits:** Set `mem_limit: 1536m` for Datadog, `mem_limit: 512m` for Grafana, and `mem_limit: 512m` + `GOMEMLIMIT=400MiB` for Loki.</li><li>**MySQL Node Limits:** Ensure `mysql-router` and `proxysql` utilize `stop_grace_period: 30s` to prevent abrupt terminations during Datadog agent shutdowns.</li><li>**Datadog Configs:** Ensure `DD_EXTRA_PERFORMANCE_METRICS: false`, `pid: host`, `cgroup: host` (not `cgroupns_mode: host`), anchored `DD_CONTAINER_EXCLUDE` if satellite agents exist, and `DD_HOSTNAME` (e.g., `mysql-mcp-wsl2` on WSL2) are configured correctly.</li><li>**WSL2 `9p` Log Tailing:** Configure log tailing targeting the physical file path (`/var/log/mysql-mcp/mcp-audit.jsonl`, never `AUDIT_LOG_PATH` on sidecars); in Alloy set `sync_period = "10s"`, `tail_from_end = true`, and `file_watch` (`1s`–`5s`).</li><li>**Avoid Duplicate Integrations:** Prevent duplicate Docker autodiscovery (`conf.d/*.yaml` vs `com.datadoghq.ad.*` labels).</li></ul> |
+| Datadog & OpenTelemetry | `gcr.io/datadoghq/agent:7.86.0` — Ports: 8125/udp (StatsD), 4318 (OTLP HTTP).<br><ul><li>**JSON Dashboards:** Use your Datadog provisioning tool (e.g., `pup`, Terraform, or API) to sync AI Efficiency, Tool Performance, Infrastructure, Logs, MySQL Cluster Telemetry, Redis Telemetry, and Agent Execution Telemetry.</li><li>**Semantic Conventions:** Adhere to `gen_ai.*` semantic conventions and ensure `traceparent` propagation.</li><li>**OTLP Receiver:** Configure OTLP exporters with batch processors.</li><li>**OpenMetrics Scraping:** Ensure Prometheus OpenMetrics v2 scraping targets `http://mysql-mcp-exporter:3000/metrics` with `timeout: 10` (integer) and `max_returned_metrics: 10000`.</li><li>**WSL2 Resource Limits:** Set `mem_limit: 1536m` for Datadog, `mem_limit: 512m` for Grafana, and `mem_limit: 512m` + `GOMEMLIMIT=400MiB` for Loki.</li><li>**MySQL Node Limits:** Ensure `mysql-router` and `proxysql` utilize `stop_grace_period: 30s` to prevent abrupt terminations during Datadog agent shutdowns.</li><li>**Datadog Configs:** Ensure `DD_EXTRA_PERFORMANCE_METRICS: false`, `pid: host`, `cgroup: host` (not `cgroupns_mode: host`), anchored `DD_CONTAINER_EXCLUDE` if satellite agents exist, and `DD_HOSTNAME` (e.g., `mysql-mcp-host`) are configured correctly.</li><li>**WSL2 `9p` Log Tailing:** Configure log tailing targeting the physical file path (`/var/log/mysql-mcp/mcp-audit.jsonl`, never `AUDIT_LOG_PATH` on sidecars); in Alloy set `sync_period = "10s"`, `tail_from_end = true`, and `file_watch` (`1s`–`5s`).</li><li>**Avoid Duplicate Integrations:** Prevent duplicate Docker autodiscovery (`conf.d/*.yaml` vs `com.datadoghq.ad.*` labels).</li></ul> |
 | Prometheus | `http://localhost:9090` (`prom/prometheus:v3.16.0`) |
 | mysql-mcp-exporter | `http://localhost:3000` (`mysql-mcp-exporter:1.0.0` standalone metrics server; sets `ALLOWED_HOSTS=mysql-mcp-exporter,localhost,127.0.0.1` and `AUDIT_LOG_PATH=/var/log/mysql-mcp/mcp-audit.jsonl`. Healthcheck: `wget --spider -q http://127.0.0.1:3000/metrics`) |
 | mysql-router-telemetry | `oven/bun:1.4.5-alpine` (Background OTLP metrics scraper for MySQL Router REST `:8443` -> `:4318`) |
@@ -140,14 +140,7 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 | ProxySQL Admin | `tcp://127.0.0.1:6032` (`proxysql/proxysql:3.0.12`) |
 | ProxySQL Data | `tcp://127.0.0.1:6033` (`proxysql/proxysql:3.0.12`) |
 | Redis | `tcp://localhost:6379` (`redis:8.12.0`) |
-| Datadog AI Efficiency | `https://app.datadoghq.com/dashboard/q48-mq9-3i7` (AI token usage, cost, cache efficiency) |
-| Datadog Tool Performance | `https://app.datadoghq.com/dashboard/qwe-2un-us8` (Tool calls, errors, latency P50/P95/P99, connection pool) |
-| Datadog Infrastructure | `https://app.datadoghq.com/dashboard/hb6-7ex-vq7` (Router, ProxySQL, Node.js runtime, cluster health) |
-| Datadog Logs | `https://app.datadoghq.com/dashboard/h3a-dp2-4re` (Includes the **MySQL-MCP Audit Log** & **Error Logs**) |
-| Datadog MySQL Custom | `https://app.datadoghq.com/dashboard/4w2-tdx-wf7` (InnoDB Cluster, Group Replication queue lag, host memory treemap) |
-| Datadog Redis | `https://app.datadoghq.com/dashboard/khx-zry-d49` (Redis cache hit rate, keyspace hits/misses, latency, memory) |
-| Datadog ProxySQL | `https://app.datadoghq.com/dashboard/xij-4r3-br8` (ProxySQL hostgroup/backend health checks, connection pools) |
-| Datadog Agent Exec | `https://app.datadoghq.com/dashboard/zi7-trq-jia` (Host command execution and interceptor telemetry) |
+| Datadog Dashboards (Importable JSON) | [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/dashboards) — AI Efficiency, Tool Performance, Infrastructure, Logs, MySQL Telemetry, Redis Telemetry, and Agent Execution JSON templates |
 | Datadog MySQL Overview | `https://app.datadoghq.com/dash/integration/12/mysql---overview` |
 
 ---
@@ -162,9 +155,8 @@ While this ecosystem can be deployed on any standard Docker host, Windows users 
 ### 🛡️ Maintain the Keepalive Mechanism
 A Windows Scheduled Task (`WSL-KeepAlive`) runs at user logon. It is automatically registered by `recreate-ecosystem.mjs`. It launches `wsl.exe -d <Distro-Name> --exec sleep infinity` with a hidden window. This holds the distro alive indefinitely.
 
-### 📡 UDP Telemetry Bridging
-When running Datadog Agent or other UDP-based telemetry in a Windows-WSL environment, UDP packets must be explicitly routed across the Windows-WSL boundary. You can achieve this packet bridging using `wsl bash -c "nc -u"`.
-In WSL2 environments, you must also enforce strict container resource limits for the Datadog Agent (`mem_limit: 1536m`).
+### 📡 WSL2 Telemetry Transport & Limits
+When running the Datadog Agent or OpenTelemetry Collector inside a Windows + WSL2 Docker environment, send container metrics over HTTP (`:3000/metrics` OpenMetrics v2 scraping or OTLP HTTP `:4318`) rather than ad-hoc UDP bridging. In WSL2 environments, enforce strict container resource limits (`mem_limit: 1536m` for Datadog, `mem_limit: 512m` for Grafana, `mem_limit: 512m` + `GOMEMLIMIT=400MiB` for Loki).
 
 ### 🩺 Diagnose Crashes
 If containers are cycling (green → red → green repeatedly):

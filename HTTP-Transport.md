@@ -303,7 +303,7 @@ docker run -d \
 ```
 ### Docker Compose
 
-The following is a *minimal excerpt* for deploying the HTTP transport via `docker-compose.yml`. See the [Observability & Telemetry](Observability) page for the full Datadog test ecosystem. `examples/` contains Docker Compose templates, while `test-server/infrastructure/` contains the core test ecosystem. Metrics can be seamlessly ingested into Datadog or OpenTelemetry-compatible observability pipelines via standard Prometheus scraping.
+The following is a *minimal excerpt* for deploying the HTTP transport via `docker-compose.yml`. See the [Observability & Telemetry](Observability) page for the full observability stack, `examples/full-observability-ecosystem/` for complete Docker Compose templates, and `examples/basic-mysql-datadog/` for lightweight single-node Datadog monitoring. Metrics can be seamlessly ingested into Datadog or OpenTelemetry-compatible observability pipelines via standard Prometheus scraping.
 
 ```yaml
 # Note: Always include a healthcheck when deploying HTTP transport

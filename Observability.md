@@ -1,185 +1,290 @@
+# Observability & Telemetry
 
-# Enterprise Observability & Telemetry
-
-
-> **Value Proposition**
-> **Gain clear visibility into mission-critical AI operations with continuous real-time telemetry. Implement a robust dual-pillar observability architecture using observability platforms like Prometheus, Grafana, and Datadog for minimal-overhead metrics export and comprehensive diagnostic auditing to monitor, measure, and securely optimize agent actions at scale.** [Read the full value proposition](Home).
-
-
+`mysql-mcp` includes an end-to-end enterprise observability subsystem (`src/observability/`) designed for real-time database monitoring, AI token cost accounting, tail-latency profiling, connection-pool telemetry, and distributed rate-limiter health. It combines in-memory streaming aggregators (`MetricsRegistry`), SQLite `SystemDb` and JSONL persistence, a Prometheus `/metrics` endpoint (in both single-instance and Split-Path exporter deployments), optional `@opentelemetry/api` instrumentation, and native MCP observability resources.
 
 ---
 
-## Establish Visibility
+## 🏗️ Architecture Overview
 
-Establish a comprehensive operational baseline to ensure peak reliability and transparent operations. Clearly distinguish between the two complementary pillars of the observability architecture:
+```
+                          ┌────────────────────────────┐
+                          │      AI Agent / IDE        │
+                          └─────────────┬──────────────┘
+                                        │ Tool Calls / Resource Reads
+                                        ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ mysql-mcp Server                                                             │
+│                                                                              │
+│  ┌────────────────────────────────────────────────────────────────────────┐  │
+│  │ MetricsRegistry (In-Memory Streaming Aggregator)                       │  │
+│  │  • Counters: tool calls, errors (by type/category), prompt/completion  │  │
+│  │    tokens, resource reads/bytes, cache hits/misses/evictions, Redis,   │  │
+│  │    HTTP RX/TX & status errors, mysql2 pool slot/query counters         │  │
+│  │  • Latency percentiles (P50 / P95 / P99 per tool)                      │  │
+│  │  • OpenTelemetry API Meter (@opentelemetry/api — scope "mysql-mcp")    │  │
+│  └────────────▲─────────────────────────────────────┬─────────────────────┘  │
+│               │ 5m Snapshots + JSONL Delta Sync     │ Format-time Exposition │
+│               ▼                                     ▼                        │
+│  ┌────────────────────────────────┐   ┌───────────────────────────────────┐  │
+│  │ SystemDb Sidecar & JSONL Audit │   │ Prometheus /metrics Endpoint      │  │
+│  │ • SQLite WAL (audit_logs,      │   │ • Native HTTP /metrics (:3000)    │  │
+│  │   metrics/cache/resource       │   │ • Stdio Standalone /metrics       │  │
+│  │   snapshots; 5m auto-prune)    │   │ • Containerized mysql-mcp-exporter│  │
+│  │ • mcp-audit.jsonl Split-Path   │   └─────────────────┬─────────────────┘  │
+│  └────────────┬───────────────────┘                     │                    │
+│               │                                         │                    │
+│  ┌────────────▼──────────────────────────────────┐      │                    │
+│  │ MCP Observability Resources                   │      │                    │
+│  │ • mysql://metrics, mysql://audit (admin),     │      │                    │
+│  │   mysql://health (subscribable),              │      │                    │
+│  │   mysql://pool, mysql://status,               │      │                    │
+│  │   mysql://performance                         │      │                    │
+│  └────────────┬──────────────────────────────────┘      │                    │
+└───────────────┼─────────────────────────────────────────┼────────────────────┘
+                │                                         │
+                ▼                                         ▼
+        MCP Client / Agent              Prometheus / Grafana / Loki + Alloy /
+       (stdio & HTTP modes)             Datadog OpenMetrics v2 / OTel / Dozzle
+```
 
-- **MCP Resources:** These are robust database-specific endpoints seamlessly exposed to the AI agent. Examples include `mysql://schema`, `mysql://insights`, `mysql://performance`, and `mysql://metrics`. They also include `mysql://sysschema` for comprehensive wait events and I/O summaries. They empower the AI to proactively evaluate database state, performance metrics, and schema definitions with comprehensive clarity. See [Resources](Resources) for more details.
-- **System Telemetry:** This refers to passive metrics and logs. The server exports these to external monitoring tools. Examples include Prometheus, Grafana, and Datadog. This page focuses on setting up and using System Telemetry.
+The observability pipeline consists of five coordinated layers:
+
+1. **`MetricsRegistry`** (`src/observability/metrics/registry.ts`): Pre-registers all known tools (`TOOL_GROUPS`) and 24 known `mysql://*` resource URIs at startup so Prometheus and Datadog `monotonic_diff` calculations capture the very first `0 -> 1` increment cleanly.
+2. **Persistence & Split-Path Aggregation**: Pairs the WAL-mode SQLite `SystemDb` sidecar (`src/observability/system-db.ts`) with historical/delta loading (`src/observability/metrics/historical/`) over `mcp-audit.jsonl`, enabling zero-contention telemetry across desktop `stdio` sessions and containerized exporters.
+3. **Prometheus `/metrics` Exposition** (`src/observability/metrics/prometheus.ts`): Exports up to 35 metric families in Prometheus exposition format over HTTP or the dedicated `mysql-mcp-exporter` container (`http://mysql-mcp-exporter:3000/metrics`).
+4. **OpenTelemetry API (`gen_ai.*`)** (`src/observability/tracing.ts`, `otel-instruments.ts`): Registers `gen_ai.server.request.duration`, `gen_ai.server.request.count`, and `gen_ai.server.token.usage` via `@opentelemetry/api` (zero-overhead no-ops until your host registers a `MeterProvider`).
+5. **MCP Diagnostic Resources**: Exposes live JSON telemetry directly to AI agents via `mysql://metrics`, `mysql://audit`, `mysql://health`, `mysql://pool`, `mysql://status`, and `mysql://performance`.
 
 ---
 
-## Configure Server Logging
+## 🚦 Transport & Collection Modes
 
-The server outputs structured internal logs based on the configured log level. Set this via the `--log-level` flag or by using the `LOG_LEVEL` environment variable.
-
-> [!NOTE]
-> The `LOG_LEVEL` environment variable does not use the `MCP_` prefix. This is also true for other system configuration variables like `MYSQL_POOL_SIZE` and `PROXYSQL_HOST`.
-
-Supported levels:
-- `debug`: Verbose output, including payload serialization sizes and internal function traces.
-- `info`: (Default) Standard operational logs, startup events, and significant connection lifecycle events.
-- `warn`: Recoverable errors or deprecation warnings.
-- `error`: Critical failures and unhandled exceptions.
-
-> [!TIP]
-> **Forensic Audit Logging**: Administrators may require complete forensic JSONL logging. This includes all queries, mutations, and Code Mode executions. If so, configure the Audit Subsystem. See [Audit Trail](Audit-Trail) for detailed setup instructions.
-
----
-
-## Export Prometheus Metrics
-
-The server exports Prometheus metrics via the `/metrics` endpoint. 
+| Collection Mode | Endpoint / Target | Architecture Behavior | Best For |
+|---|---|---|---|
+| **HTTP Transport `GET /metrics`** | `http://<host>:3000/metrics` | Mounted natively on `NodeStreamableHTTPServerTransport` when `--metrics-export prometheus` (`MCP_METRICS_EXPORT=prometheus`) is set | Standalone HTTP/SSE & OAuth 2.1 deployments |
+| **Stdio + Standalone `/metrics`** | `http://127.0.0.1:3000/metrics` | Passing `--metrics-export prometheus` under `--transport stdio` spawns a background HTTP listener on port `3000` | Single-agent local `stdio` setups |
+| **Containerized `mysql-mcp-exporter` (Split-Path)** | `http://mysql-mcp-exporter:3000/metrics` | Primary IDE writes `--audit-log mcp-audit.jsonl` (with `--metrics-export` omitted/disabled to avoid port conflicts); exporter mounts the file read-only via `AUDIT_LOG_PATH` and writes its own log to `exporter-audit.jsonl` | Multi-agent IDE workflows + Docker observability stacks |
+| **MCP Resources (Any Transport)** | `mysql://metrics`, `mysql://health`, `mysql://audit` | Accessible over any MCP transport (`stdio` or `http`); `mysql://audit` requires `admin` scope when OAuth is active | Active AI agent self-diagnostics |
 
 > [!IMPORTANT]
-> **Transport Behavior**: The `/metrics` endpoint is natively exposed via the MCP streamable HTTP transport (`--transport http` / `NodeStreamableHTTPServerTransport`).
+> **Exporter Split-Path Rule:** When running the Docker `mysql-mcp-exporter` service on port `3000`, disable native `--metrics-export` on your primary `stdio` instance if both bind host port `3000`, set `AUDIT_LOG_PATH=/var/log/mysql-mcp/mcp-audit.jsonl` strictly on the exporter container, set `--audit-log /var/log/mysql-mcp/exporter-audit.jsonl` for the exporter's own log, and configure `ALLOWED_HOSTS=mysql-mcp-exporter,localhost,127.0.0.1` so `Host` header validation accepts Docker service-name scrapes. Verify health via `wget --spider -q http://127.0.0.1:3000/metrics`.
 
-### 1. Native Export (Single Instance)
+---
 
-To enable the native metrics endpoint, pass the `--metrics-export prometheus` flag or set `MCP_METRICS_EXPORT=prometheus`. 
+## 📊 Prometheus Metrics Reference
 
-When running the MCP server directly, this enables native Prometheus metrics. The transport behavior dictates how this is exposed:
-- **HTTP Transport**: The `/metrics` endpoint is natively exposed via the primary HTTP server port.
-- **Stdio Transport**: Passing `--metrics-export prometheus` will automatically spin up a standalone background HTTP server on port 3000 strictly to expose these metrics.
+All 35 metric families rendered by `formatPrometheus()` (`src/observability/metrics/prometheus.ts`):
 
-### 2. Aggregated Export (Multi-Agent/Distributed)
+> [!WARNING]
+> **Preventing 2x Error Double-Counting:** Pre-startup historical JSONL counts are emitted in `mysql_mcp_tool_errors_total` with `error_type="historical"` alongside live runtime error-type buckets. Filter or exclude `error_type="historical"` when summing live error series if your query combines historical hydration with live breakdowns.
 
-When running multiple agents or distributed deployments, it is recommended to use the dedicated `mysql-mcp-exporter` container to aggregate telemetry and prevent port conflicts. Note: The metrics server and exporter share a single process. This consolidated architecture avoids port contention by multiplexing both services over a single port (3000). To prevent port 3000 contention, native metrics export (`--metrics-export`) must be explicitly disabled on the primary MCP server when running the standalone multiplexed exporter on the same host.
+### Tools, Errors, Latency & AI Tokens (9)
 
-The container reads the live `mcp-audit.jsonl` written by the MCP server, and must be configured to output its own audit events to a separate file (e.g., `--audit-log /var/log/mysql-mcp/exporter-audit.jsonl`). Set `AUDIT_LOG_PATH=/var/log/mysql-mcp/mcp-audit.jsonl` so it knows where to find the live JSONL file, and set `ALLOWED_HOSTS=mysql-mcp-exporter,localhost,127.0.0.1` so Prometheus and Datadog Autodiscovery scrapes pass DNS-rebinding `Host` header validation (targeting `http://mysql-mcp-exporter:3000/metrics`, never `%%host%%`). For Datadog ingestion, ensure the volume containing this file is mounted into the Datadog agent and configured via a custom `conf.yaml` to tail the JSONL file.
+| Metric | Type | Labels | Description |
+|---|---|---|---|
+| `mysql_mcp_tool_calls_total` | counter | `tool` | Total tool calls per MCP tool |
+| `mysql_mcp_tool_errors_total` | counter | `tool`, `error_type` | Total tool errors partitioned by tool and error classification (`historical` for hydrated totals) |
+| `mysql_mcp_tool_errors_by_category_total` | counter | `tool`, `category` | Total tool errors partitioned by error category |
+| `gen_ai_usage_prompt_tokens_total` | counter | `tool` | Total estimated prompt/input tokens per tool |
+| `gen_ai_usage_completion_tokens_total` | counter | `tool` | Total estimated completion/output tokens per tool |
+| `gen_ai_usage_prompt_tokens_per_call` | gauge | `tool` | Average estimated input tokens per tool call |
+| `mysql_mcp_tool_latency_ms_p50` | gauge | `tool` | P50 (median) execution latency in milliseconds |
+| `mysql_mcp_tool_latency_ms_p95` | gauge | `tool` | P95 execution latency in milliseconds |
+| `mysql_mcp_tool_latency_ms_p99` | gauge | `tool` | P99 execution latency in milliseconds |
 
-Metrics exposed include:
-- **Tool Invocations**: `mysql_mcp_tool_calls_total{tool}` (counter).
-- **Tool Errors**: `mysql_mcp_tool_errors_total{tool,error_type}` and `mysql_mcp_tool_errors_by_category_total{tool,category}` (counters). *(Note: `error_type="historical"` aggregates pre-startup JSONL totals; exclude `error_type="historical"` when summing per-error-type series to avoid 2x counting.)*
-- **Token Estimation (GenAI Semantic Conventions)**: `gen_ai_usage_prompt_tokens_total{tool}`, `gen_ai_usage_completion_tokens_total{tool}`, and `gen_ai_usage_prompt_tokens_per_call{tool}` (plus OTel instruments `gen_ai.server.request.duration`, `gen_ai.server.request.count`, and `gen_ai.server.token.usage`).
-- **Latency Percentiles**: `mysql_mcp_tool_latency_ms_p50{tool}`, `mysql_mcp_tool_latency_ms_p95{tool}`, and `mysql_mcp_tool_latency_ms_p99{tool}` (gauges).
-- **Connection Pool** *(emitted when pool slots or queries > 0)*: `mysql_mcp_pool_connections_total`, `mysql_mcp_pool_utilization_ratio`, `mysql_mcp_pool_connections_active`, `mysql_mcp_pool_connections_idle`, `mysql_mcp_pool_connections_waiting` (gauges), plus `mysql_mcp_pool_queries_total` and `mysql_mcp_pool_connection_errors_total` (counters).
-- **Resource Reads**: `mysql_mcp_resource_reads_total{resource}` and `mysql_mcp_resource_read_bytes_total{resource}` (counters).
-- **Cache Efficiency**: `mysql_mcp_cache_hits_total`, `mysql_mcp_cache_misses_total` (counters), `mysql_mcp_cache_items_total` (gauge), and `mysql_mcp_cache_evictions_total` (counter).
-- **Redis Rate Limiter Health**: `mysql_mcp_redis_rate_limit_exceeded_total`, `mysql_mcp_redis_fallback_to_memory_total` (counters), `mysql_mcp_redis_connected`, and `mysql_mcp_redis_lua_eval_latency_p95_ms` (gauges).
-- **Transport & Server Health**: `mysql_mcp_http_errors_total{status_code}`, `mysql_mcp_http_rx_bytes_total`, `mysql_mcp_http_tx_bytes_total` (counters), `mysql_mcp_uptime_seconds` (gauge), and Node.js runtime gauges (`nodejs_heap_size_used_bytes`, `nodejs_heap_size_total_bytes`, `nodejs_rss_bytes`, `nodejs_active_requests_total`, `nodejs_active_handles_total`).
+### Resources & Schema Cache (6)
 
-To verify the exporter is running correctly, use the following healthcheck:
-```yaml
-test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3000/metrics"]
+| Metric | Type | Labels | Description |
+|---|---|---|---|
+| `mysql_mcp_resource_reads_total` | counter | `resource` | Total read count per `mysql://*` resource URI |
+| `mysql_mcp_resource_read_bytes_total` | counter | `resource` | Cumulative bytes served per `mysql://*` resource URI |
+| `mysql_mcp_cache_hits_total` | counter | — | Total schema/metadata cache hits |
+| `mysql_mcp_cache_misses_total` | counter | — | Total schema/metadata cache misses |
+| `mysql_mcp_cache_items_total` | gauge | — | Current number of cached schema/metadata items |
+| `mysql_mcp_cache_evictions_total` | counter | — | Total schema/metadata cache evictions |
+
+### Redis Distributed Rate Limiter (4)
+
+| Metric | Type | Labels | Description |
+|---|---|---|---|
+| `mysql_mcp_redis_rate_limit_exceeded_total` | counter | — | Code Mode rate-limit rejections enforced by Redis |
+| `mysql_mcp_redis_fallback_to_memory_total` | counter | — | Fallback events from Redis to in-memory rate limiting |
+| `mysql_mcp_redis_connected` | gauge | — | Whether Redis rate-limiter connection is active (`1` connected, `0` disconnected) |
+| `mysql_mcp_redis_lua_eval_latency_p95_ms` | gauge | — | P95 latency of Redis Lua rate-limit script evaluation in milliseconds |
+
+### MySQL Connection Pool (7 — Conditional)
+
+Emitted dynamically whenever `totalSlots > 0 || totalQueries > 0` (live `mysql2` pool or JSONL-hydrated worker pools):
+
+| Metric | Type | Labels | Description |
+|---|---|---|---|
+| `mysql_mcp_pool_connections_total` | gauge | — | Total connection slots in the MySQL pool |
+| `mysql_mcp_pool_utilization_ratio` | gauge | — | Connection pool utilization ratio (`0.0` to `1.0`) |
+| `mysql_mcp_pool_connections_active` | gauge | — | Currently active (in-use) connections |
+| `mysql_mcp_pool_connections_idle` | gauge | — | Available idle connections |
+| `mysql_mcp_pool_connections_waiting` | gauge | — | Queries currently waiting for a pool connection |
+| `mysql_mcp_pool_queries_total` | counter | — | Cumulative queries executed through the pool |
+| `mysql_mcp_pool_connection_errors_total` | counter | — | Cumulative pool connection errors |
+
+### HTTP Transport & Node.js Runtime (9)
+
+| Metric | Type | Labels | Description |
+|---|---|---|---|
+| `mysql_mcp_http_errors_total` | counter | `status_code` | HTTP-level error responses before tool dispatch (`401`, `413`, `429`, etc.) |
+| `mysql_mcp_http_rx_bytes_total` | counter | — | Cumulative HTTP transport bytes received |
+| `mysql_mcp_http_tx_bytes_total` | counter | — | Cumulative HTTP transport bytes sent |
+| `nodejs_heap_size_used_bytes` | gauge | — | V8 heap memory currently used in bytes |
+| `nodejs_heap_size_total_bytes` | gauge | — | Total V8 heap memory allocated in bytes |
+| `nodejs_rss_bytes` | gauge | — | Node.js process Resident Set Size (RSS) in bytes |
+| `nodejs_active_requests_total` | gauge | — | Number of active libuv requests (`_getActiveRequests`) |
+| `nodejs_active_handles_total` | gauge | — | Number of active libuv handles (`_getActiveHandles`) |
+| `mysql_mcp_uptime_seconds` | gauge | — | Server uptime in seconds |
+
+---
+
+## 🤖 OpenTelemetry (`gen_ai.*`), Tokens & `SystemDb` Persistence
+
+### OpenTelemetry API Instrumentation (`tracing.ts` & `otel-instruments.ts`)
+
+`mysql-mcp` imports only `@opentelemetry/api` (scope `"mysql-mcp"`, `src/observability/tracing.ts`) and initializes three `gen_ai.*` instruments in `src/observability/metrics/otel-instruments.ts`:
+
+| Instrument | OTel Type | Unit | Description |
+|---|---|---|---|
+| `gen_ai.server.request.duration` | Histogram | `s` | MCP tool execution duration (buckets: `0.005`s – `10`s) |
+| `gen_ai.server.request.count` | Counter | `{call}` | Total MCP tool call count |
+| `gen_ai.server.token.usage` | Counter | `{token}` | Total estimated token usage across MCP tool calls |
+
+When no global `MeterProvider` is registered (for example in default CLI/exporter runs), every OTel call executes as a zero-overhead no-op. Registering an OpenTelemetry Node.js SDK exports all instruments via OTLP (`:4318` HTTP or `:4317` gRPC) using batch processors and W3C `traceparent` / `tracestate` context propagation across HTTP boundaries.
+
+### Token Estimation & `SystemDb` Sidecar
+
+- **Token Estimation**: Input and output payloads use a ~4 bytes/token heuristic recorded into Prometheus (`gen_ai_usage_*`), OpenTelemetry (`gen_ai.server.token.usage`), `mysql://metrics`, and `AuditEntry` (`tokenEstimate`, `completionTokens`).
+- **`SystemDb` SQLite Sidecar** (`src/observability/system-db.ts`): Persists durable tables alongside the audit log (`audit_logs`, `metrics_snapshots`, `cache_metrics_snapshots`, `resource_metrics_snapshots`) with an automated **5-minute prune cycle**, working alongside the JSONL incremental delta loader (`src/observability/metrics/historical/`).
+
+---
+
+## 🔍 MCP Observability Resources
+
+Agents can read real-time server diagnostics natively over `stdio` or `http` (see [Resources](Resources)):
+
+| URI | MIME Type | Scope Required | Description |
+|---|---|---|---|
+| `mysql://metrics` | `application/json` | Public / Read | In-memory summary of tool counts, errors, latency P50/P95/P99, and token usage |
+| `mysql://audit` | `application/json` | `admin` (under OAuth) | Last 100 audit entries with token summary, top tools, and backup snapshot stats |
+| `mysql://health` | `application/json` | Public / Read | Subscribable health resource (polled every 60s for `resources/subscribe`) |
+| `mysql://pool` | `application/json` | Public / Read | Live `mysql2` connection pool slot and queue statistics |
+| `mysql://status` | `application/json` | Public / Read | MySQL server global status variables |
+| `mysql://performance` | `application/json` | Public / Read | Query latency and `performance_schema` metrics |
+
+Example `mysql://metrics` read flow:
+
+```text
+Agent reads mysql://metrics  ──▶  MetricsRegistry.getSummary()  ──▶  JSON payload (calls, p50/p95/p99, tokens)
 ```
 
 ---
 
-## Visualize with Grafana
+## 🔌 Integration Guides
 
-Transform raw telemetry into actionable insights. The project's source repository includes pre-configured Grafana dashboards (`grafana/grafana:13.3.1`) for both metrics and logs.
+Turnkey, production-ready Docker Compose and dashboard templates live in the repository under [`examples/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples):
 
-- **Metrics**: Visualizes Prometheus (`prom/prometheus:v3.16.0`) metrics exposing `mysql-mcp` tool usage, `gen_ai.*` token consumption, latencies, and resource reads.
-- **Logs**: The **MySQL-MCP Logs (Loki)** dashboard visualizes the structured `mcp-audit.jsonl` stream in Loki (`grafana/loki:3.7.10`), aggregated natively by **Grafana Alloy** (`grafana/alloy:v1.22.0`).
-- **Location**: The JSON definitions for the dashboards are located in the `examples/full-observability-ecosystem/config/grafana/dashboards/` directory.
-- **Access**: Run the full ecosystem via `docker compose up -d` from the `examples/full-observability-ecosystem` directory. Grafana is then available at `http://localhost:3001` (login: `admin` / `admin`). The dashboards are pre-loaded. *(Note: After upgrading Grafana container versions, perform a browser hard refresh `Ctrl+Shift+R` if cached SPA panel chunks return `Error loading: stat`.)*
+- **Basic Single-Node**: [`examples/basic-mysql-datadog/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/basic-mysql-datadog) — Single MySQL (`mysql:9.7.1`) + `mysql-mcp-exporter` + Datadog Agent
+- **Enterprise HA Cluster**: [`examples/enterprise-ha-mysql/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/enterprise-ha-mysql) — 3-node InnoDB Cluster + MySQL Router + ProxySQL + `mysql-mcp-exporter` + Datadog Agent
+- **Full Observability Ecosystem**: [`examples/full-observability-ecosystem/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/full-observability-ecosystem) — Full HA MySQL stack + Prometheus + Grafana + Loki + Grafana Alloy + Dozzle + Adminer + Redis + Datadog
+- **Portable Datadog Dashboards**: [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/dashboards) — Importable JSON dashboards for AI Efficiency, Tool Performance, Infrastructure, MySQL Cluster Telemetry, Redis Telemetry, Logs, and Agent Execution
 
-## Token & Tool Metrics
-![Grafana Core Dashboard](assets/grafana-dashboard.png)
+### Prometheus
 
-## AI Efficiency
-![Grafana AI Efficiency Dashboard](assets/grafana-ai-dashboard.png)
+`examples/full-observability-ecosystem/config/prometheus/prometheus.yml` scrapes `mysql-mcp-exporter:3000/metrics` (`prom/prometheus:v3.16.0` on `:9090`). Ensure the target matches `ALLOWED_HOSTS` (`mysql-mcp-exporter,localhost,127.0.0.1`):
 
-## MySQL-MCP Logs (Loki)
-![Grafana Logs Dashboard](assets/grafana-logs.png)
+```yaml
+scrape_configs:
+  - job_name: 'mysql-mcp'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['mysql-mcp-exporter:3000']
+```
 
-## Grafana Alloy & Datadog Log Routing
+### Grafana
 
-When configuring Grafana Alloy and Datadog to collect logs, enforce strict routing separation and WSL2 `9p` hardening:
-- **Grafana Alloy -> Loki**: Route `/var/log/mysql-mcp/mcp-audit.jsonl` strictly to Loki (do NOT use `*` wildcards that would also ingest `exporter-audit.jsonl`). Set `sync_period = "10s"`, `tail_from_end = true`, and explicit `file_watch { min_poll_frequency = "1s" max_poll_frequency = "5s" }` to avoid rotation re-read loops across `/mnt/c` bind mounts, and give Loki `mem_limit: 512m` + `GOMEMLIMIT=400MiB` (`healthcheck: { disable: true }`).
-- **Datadog `mysql_mcp_logs.d`**: Mount `/var/log/mysql-mcp/` so Datadog tails `mcp-audit.jsonl` and `agent-issues.jsonl` with distinct `service`/`log_type` tags (omitting exporter self-audit noise).
+`examples/full-observability-ecosystem/` runs Grafana (`grafana/grafana:13.3.1`, `mem_limit: 512m`) on `http://localhost:3001` (`admin` / `admin`) with Prometheus and Loki datasources and **three auto-provisioned dashboards** (`config/grafana/dashboards/`):
 
----
+- `grafana-dashboard.json` (**MySQL-MCP Token & Tool Metrics**)
+- `grafana-ai-dashboard.json` (**MySQL-MCP AI Efficiency**)
+- `grafana-logs.json` (**MySQL-MCP Logs (Loki)**)
 
-## OpenTelemetry Guidelines
+> [!TIP]
+> After upgrading Grafana container versions, perform a hard browser refresh (`Ctrl+Shift+R`) if cached SPA panel chunks show `"Error loading: stat"`.
 
-When implementing OpenTelemetry (OTel), adhere to the following tracing and instrumentation guidelines:
-- **Semantic Conventions**: Use the standard `gen_ai.*` semantic conventions for all LLM and agentic tracing.
-- **Trace Propagation**: Ensure standard `traceparent` and `tracestate` headers are propagated across all service boundaries.
-- **OTLP Exporters**: Configure OTLP exporters over gRPC (4317) or HTTP (4318) using standard environment variables (e.g., `OTEL_TRACES_EXPORTER=otlp`) for optimal performance.
-- **Batch Processors**: Always use batch span processors to aggregate telemetry data before export, reducing network overhead.
+### Loki & Grafana Alloy (`9p` / WSL2 Hardening)
 
----
+Grafana Alloy (`grafana/alloy:v1.22.0`) forwards `/var/log/mysql-mcp/mcp-audit.jsonl` to Loki (`grafana/loki:3.7.10`):
 
-## Enable Datadog Telemetry
+- **Strict File Targeting**: Route only `/var/log/mysql-mcp/mcp-audit.jsonl`—never use `*` wildcards that ingest `exporter-audit.jsonl` self-audit noise, and never point external log tailers at `AUDIT_LOG_PATH`.
+- **WSL2 `9p` File Watch**: Configure `sync_period = "10s"`, `tail_from_end = true`, and `file_watch { min_poll_frequency = "1s" max_poll_frequency = "5s" }` in `alloy-config.alloy` to prevent rotation re-read loops on `/mnt/c` bind mounts.
+- **Loki Memory Caps**: Constrain Loki with `mem_limit: 512m` and `GOMEMLIMIT=400MiB`.
 
-For observability, the project's source repository integrates with Datadog (`gcr.io/datadoghq/agent:7.86.0`). This includes:
+### Datadog (OpenMetrics v2 & Log Ingestion)
 
-- **Autodiscovery**: The Datadog Agent automatically discovers and monitors all containers.
-- **eBPF System Probe**: Captures deep kernel-level network performance metrics.
-- **APM Tracing**: Enabled for application containers to trace requests across boundaries.
-- **Live Processes**: Tracks host and container processes.
-- **Custom Dashboards**: Pre-configured dashboards for Token and Tool Metrics, AI Efficiency, MySQL Cluster Telemetry, Redis Telemetry, Agent Execution Telemetry, Infrastructure Telemetry, and Logs (including the live **MySQL-MCP Audit Log** stream) reside in the [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/dashboards) directory.
+The [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/dashboards) directory includes portable JSON templates ready for Datadog UI, API, or `pup` import:
+`datadog-dashboard.json`, `datadog-ai-efficiency.json`, `datadog-tool-performance.json`, `datadog-infrastructure.json`, `datadog-logs.json`, `datadog-mysql.json`, and `datadog-redis.json` (plus `lib-agent-exec.json`).
 
-> [!NOTE]
-> **Audit Log Configuration**: The Audit Log widget dynamically queries `source:mysql_mcp log_type:mcp_audit` to capture detailed agent activity. By default, `mysql-mcp` intelligently omits `read` scope tool payloads (like `mysql_read_query`) to protect sensitive enterprise data and optimize bandwidth. To actively stream read queries into Datadog, simply append the `--audit-reads` argument to the server's args array in the MCP client configuration file.
+**Datadog Hardening Best Practices:**
+- **Single Scrape Source**: Use Docker Autodiscovery v2 labels (`com.datadoghq.ad.*`) OR static `conf.d` files—**never** configure both on the same containerized service.
+- **OpenMetrics Settings**: Scrape `http://mysql-mcp-exporter:3000/metrics` (with `ALLOWED_HOSTS=mysql-mcp-exporter,localhost,127.0.0.1`), setting integer `timeout: 10`, `max_returned_metrics: 10000`, and `metrics: ["mysql_mcp*", "gen_ai*", "nodejs*"]`.
+- **Log Integration**: Tail the physical file path (`/var/log/mysql-mcp/mcp-audit.jsonl` and `agent-issues.jsonl`) via `conf.d/mysql_mcp_logs.d/conf.yaml` (never `AUDIT_LOG_PATH`). Note that `read` tools (e.g., `mysql_read_query`) appear in audit streams only when `--audit-reads` is enabled. On WSL2 `/mnt/c` bind mounts without native Linux `inotify`, restart `datadog-unified` or keep JSONL files inside the WSL2 filesystem if tail handles freeze across rotation.
+- **Container & Host Settings**: Set `DD_EXTRA_PERFORMANCE_METRICS: false`, `pid: host`, `cgroup: host` (not `cgroupns_mode: host`), `mem_limit: 1536m`, and `stop_grace_period: 30s` on MySQL Router and ProxySQL containers.
+- **MySQL Shell & Counter Suffixes**: Configure `.fill(last)` for discrete status widgets, and query `.count` in Datadog for Prometheus `_total` counters.
 
-> [!NOTE]
-> **MySQL Shell Status Widget**: The `MySQL Shell Status` widget specifies `.fill(last)` behavior to ensure continuous visibility of the shell's operational state between discrete execution events.
+### Dozzle & OpenTelemetry Collector
 
-> [!NOTE]
-> **WSL2 UDP Routing**: To route UDP telemetry across the Windows-WSL boundary, use `wsl bash -c "nc -u ..."` to bridge the UDP packets.
-
-## Datadog Configuration Hardening
-
-To ensure a resilient and accurate Datadog deployment, apply the following configuration hardening measures:
-- **CLI Authentication**: Use standard API/APP keys or the `pup` / `datadog-ci` CLI to securely authenticate Datadog without exposing raw keys in logs.
-- **WSL2 Resource Limits**: In WSL2 environments, enforce strict container limits (`mem_limit: 1536m` for Datadog, `mem_limit: 512m` for Grafana, `mem_limit: 512m` + `GOMEMLIMIT=400MiB` for Loki, `stop_grace_period: 30s`, `timeout: 10` on OpenMetrics checks, `max_returned_metrics: 10000`, `metrics: ["mysql_mcp*", "gen_ai*", "nodejs*"]`).
-- **Performance Metrics**: Set `DD_EXTRA_PERFORMANCE_METRICS: false` to avoid high ingestion overhead from deprecated system profiling metrics, and anchor `DD_CONTAINER_EXCLUDE` if co-located satellite stacks run on the same Docker daemon.
-- **OpenMetrics Integrations**: Enable OpenMetrics v2 scraping against the stable Docker service URL (`http://mysql-mcp-exporter:3000/metrics`, paired with `ALLOWED_HOSTS=mysql-mcp-exporter,localhost,127.0.0.1`).
-- **Inotify Log Tailing & WSL2 Warning**: While `inotify` is recommended for native Linux environments, volume bind-mounts from Windows to WSL2 do not trigger inotify events over the 9P filesystem. In mixed host environments, run the server inside WSL2 or restart the Datadog Agent container (`docker restart datadog-unified`) if file modification events freeze.
-- **Duplicate Autodiscovery Anti-Pattern**: NEVER combine static `conf.yaml` check files with Docker Autodiscovery labels (`com.datadoghq.ad.*`) for containerized services; reserve static `conf.yaml` strictly for host-level checks to prevent duplicate check runs.
-
-## Token & Tool Metrics
-![Datadog Core Dashboard](assets/datadog-dashboard.png)
-
-## AI Efficiency
-![Datadog AI Efficiency Dashboard](assets/datadog-ai-dashboard.png)
-
-## MySQL Cluster Telemetry
-![Datadog MySQL Telemetry Dashboard](assets/datadog-mysql.png)
-
-## Redis Telemetry
-![Datadog Redis Telemetry Dashboard](assets/datadog-redis.png)
-
-## Infrastructure Templates
-
-Production-ready Docker Compose templates are provided in the [`examples/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples) directory of the repository. These templates include full Datadog observability out-of-the-box:
-
-- **Basic Template:** A lightweight, single-node MySQL (`mysql:9.7.1`) setup with `mysql-mcp-exporter` and Datadog Agent (`7.86.0`).
-- **Enterprise HA Template:** A highly-available InnoDB Cluster with MySQL Router (`9.7.1`), ProxySQL (`3.0.12`), `mysql-mcp-exporter`, and Datadog Agent (`7.86.0`).
-- **Full Observability Ecosystem:** The complete open-source observability stack (Prometheus `v3.16.0`, Grafana `13.3.1`, Loki `3.7.10`, Alloy `v1.22.0`, Dozzle `v11.5.0`, Adminer `5.5.1`, Redis `8.12.0`) along with Datadog integrations and the enterprise MySQL architecture.
-
-See the README files in those directories for quick start instructions.
-
-## Stack Resilience
-
-All observability containers (including Prometheus, Grafana Alloy, Exporter, and Datadog) are configured with `restart: unless-stopped` to gracefully survive host laptop reboots and Docker daemon restarts without manual intervention.
+- **Dozzle (`amir20/dozzle:v11.5.0`)**: Real-time container log UI (`http://localhost:8080`) configured with a persistent `dozzle-data:/data` volume so UI users and settings survive container recreations.
+- **OpenTelemetry Collector**: Accepts OTLP HTTP (`:4318`) from sidecars such as `mysql-router-telemetry` (`oven/bun:1.4.5-alpine` polling Router REST `:8443`) and processes `gen_ai.*` metrics with batch processors and W3C `traceparent` headers.
 
 ---
 
-*Configuration*: End-users should start with the templates in the `examples/` directory. The internal development test server configures the `datadog-unified` agent via `docker-compose.yml` in the `test-server/infrastructure` directory.
+## ⚙️ Configuration Reference
 
-## Monitor Logs with Dozzle
+| Flag / Setting | Environment Variable | Default | Description |
+|---|---|---|---|
+| `--metrics-export prometheus` | `MCP_METRICS_EXPORT` | _disabled_ | Enables Prometheus `/metrics` on HTTP transport or standalone stdio listener (`:3000`) |
+| `--audit-log <path>` | `AUDIT_LOG` / `AUDIT_LOG_PATH` | _disabled_ | Write target for JSONL audit + `SystemDb` sidecar (or read path when passed via `AUDIT_LOG_PATH` to `mysql-mcp-exporter`) |
+| — | `ALLOWED_HOSTS` | Loopback | Comma-separated Host header allowlist (e.g., `mysql-mcp-exporter,localhost,127.0.0.1`) |
+| `--audit-reads` | `AUDIT_READS` | `false` | Include read-scoped tool calls in the audit trail |
+| `--audit-redact` | `AUDIT_REDACT` | `true` | Redact sensitive input arguments from audit entries |
+| `--audit-backup` | `AUDIT_BACKUP` | `false` | Capture pre-mutation DDL snapshots before destructive schema operations |
+| `--audit-backup-data` | `AUDIT_BACKUP_DATA` | `false` | Include up to `100` sample rows in snapshots (up to `50 MB` limit) |
+| `--log-level <level>` | `LOG_LEVEL` | `info` | Runtime log verbosity (`debug`, `info`, `warn`, `error`) |
+| — | `MYSQL_POOL_SIZE` | Adapter default | `mysql2` connection pool size reported by pool gauges |
+| — | `REDIS_URL` | _disabled_ | Redis endpoint for distributed rate limiting (`mysql_mcp_redis_*` metrics) |
+| — | `DD_AGENT_HOST` | — | Datadog Agent host target (e.g., `host.docker.internal` or `datadog-unified`) |
 
-Streamline container log analysis and easily view and search container logs in real-time using Dozzle (`amir20/dozzle:v11.5.0`), included in the ecosystem with a persistent `dozzle-data:/data` volume so optional UI user/login settings survive container recreations.
-- **Access**: When running the test infrastructure, Dozzle is available at `http://localhost:8080`.
+See [Configuration](Configuration) for the complete server reference.
 
 ---
 
-## Explore Related Topics
+## 🔍 Troubleshooting & FAQ
 
-- [Tools](Tools)
-- [Resources](Resources)
-- [Audit Trail](Audit-Trail)
+### Why does OpenMetrics fail with `403 Forbidden` when scraping `mysql-mcp-exporter`?
+The server rejects unrecognized HTTP `Host` headers to prevent DNS-rebinding attacks. Add the Docker service name to `ALLOWED_HOSTS` (e.g., `ALLOWED_HOSTS=mysql-mcp-exporter,localhost,127.0.0.1`).
 
+### Why are my error graphs showing 2x expected counts?
+Check whether your query sums all `mysql_mcp_tool_errors_total` series without filtering `error_type`. Historical pre-startup totals re-hydrated from JSONL carry `error_type="historical"`; filter or exclude `error_type="historical"` when aggregating live error categories.
+
+### Why are `mysql_mcp_pool_*` metrics absent at startup?
+`formatPrometheus()` emits the 7 connection-pool metrics only once `totalSlots > 0 || totalQueries > 0` (either after the `mysql2` pool initializes/receives traffic or after worker pool stats are loaded from JSONL).
+
+### Why does Loki fill memory or re-read logs on WSL2?
+Ensure Grafana Alloy tails strictly `/var/log/mysql-mcp/mcp-audit.jsonl` (not `*`), enable `tail_from_end = true` + `sync_period = "10s"` + `file_watch` (`1s`–`5s`), and constrain Loki with `mem_limit: 512m` and `GOMEMLIMIT=400MiB`.
+
+---
+
+## 🔗 Related Pages
+
+- **[Audit Trail](Audit-Trail)** — 15-field JSONL schema, Split-Path exporter, `SystemDb`, and 8 DDL snapshot tools
+- **[Resources](Resources)** — `mysql://metrics`, `mysql://audit`, `mysql://health`, and subscription details
+- **[Configuration](Configuration)** — Full CLI flags and environment variable reference
+- **[HTTP Transport](HTTP-Transport)** — HTTP endpoints, SSE streaming, and Docker templates
+- **[Test Ecosystem](Test-Ecosystem)** — Full multi-node HA MySQL + observability test stack
+- **[Capacity Planning](Capacity-Planning)** — Memory sizing, connection pooling, and token budgets
+- **[Performance Tuning](Performance-Tuning)** — Query, pool, and caching optimization

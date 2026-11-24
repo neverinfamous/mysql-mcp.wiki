@@ -78,3 +78,4 @@ The server securely exposes detailed telemetry through standard MCP resources. Q
 - [Code Mode](Code-Mode) - Code Mode API documentation
 - [Schema](Schema) - Strict schema enforcement
 - [Observability](Observability) - Telemetry and monitoring setup
+- [Audit Trail](Audit-Trail) - JSONL audit logging, pre-mutation DDL snapshots, and recovery
