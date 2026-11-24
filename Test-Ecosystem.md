@@ -69,7 +69,7 @@ This test ecosystem includes the core database architecture alongside a comprehe
 │            ┌──────────────────┐           ┌──────────────┐                   │
 │            │      Dozzle      │           │   Datadog    │                   │
 │            │    Port: 8080    │           │ Ports: 8125/ │                   │
-│            └──────────────────┘           │ udp, 4318,   │                   │
+│            └──────────────────┘           │  udp, 4318   │                   │
 │                                           │              │                   │
 │                                           └──────────────┘                   │
 │            ┌──────────────────┐           ┌────────────────────────┐         │
@@ -144,6 +144,10 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 | Datadog Tool Performance | `https://app.datadoghq.com/dashboard/qwe-2un-us8` (Tool calls, errors, latency P50/P95/P99, connection pool) |
 | Datadog Infrastructure | `https://app.datadoghq.com/dashboard/hb6-7ex-vq7` (Router, ProxySQL, Node.js runtime, cluster health) |
 | Datadog Logs | `https://app.datadoghq.com/dashboard/h3a-dp2-4re` (Includes the **MySQL-MCP Audit Log** & **Error Logs**) |
+| Datadog MySQL Custom | `https://app.datadoghq.com/dashboard/4w2-tdx-wf7` (InnoDB Cluster, Group Replication queue lag, host memory treemap) |
+| Datadog Redis | `https://app.datadoghq.com/dashboard/khx-zry-d49` (Redis cache hit rate, keyspace hits/misses, latency, memory) |
+| Datadog ProxySQL | `https://app.datadoghq.com/dashboard/xij-4r3-br8` (ProxySQL hostgroup/backend health checks, connection pools) |
+| Datadog Agent Exec | `https://app.datadoghq.com/dashboard/zi7-trq-jia` (Host command execution and interceptor telemetry) |
 | Datadog MySQL Overview | `https://app.datadoghq.com/dash/integration/12/mysql---overview` |
 
 ---

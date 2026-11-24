@@ -81,7 +81,7 @@ Deploy with a highly adaptable, enterprise-ready configuration framework. Secure
         "MYSQL_DATABASE=database",
         "-e",
         "ALLOWED_IO_ROOTS=/data",
-        "neverinfamous/mysql-mcp:latest",
+        "writenotenow/mysql-mcp:latest",
         "--transport",
         "stdio"
       ]
@@ -92,7 +92,7 @@ Deploy with a highly adaptable, enterprise-ready configuration framework. Secure
 
 > [!NOTE]
 > Use `host.docker.internal` to connect to MySQL running on your host machine from Docker.
-> Docker images use the `neverinfamous` namespace. The GitHub repo uses `neverinfamous` and the NPM package uses `@neverinfamous`.
+> Docker Hub images use `writenotenow/mysql-mcp:latest`. The GitHub repo uses `neverinfamous` and the NPM package uses `@neverinfamous`.
 
 ---
 
@@ -110,7 +110,7 @@ docker run -p 3000:3000 \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
-  neverinfamous/mysql-mcp:latest \
+  writenotenow/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3000 \
@@ -137,11 +137,12 @@ docker run -p 3000:3000 \
 | Option                    | Environment Variable    | Default | Description                                         |
 | ------------------------- | ----------------------- | ------- | --------------------------------------------------- |
 | `--config`, `-c`          | -                       | `-`       | Configuration file path (.yaml or .json)            |
-| `--name`, `-n`            | -                       | `mysql-mcp` | Set the MCP server name identifier                  |
+| `--name`                  | -                       | `mysql-mcp` | Set the MCP server name identifier                  |
 | `--dump-config`           | -                       | `-`       | Dump current configuration to stdout and exit       |
-| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio or http (stateful streamable HTTP transport at /mcp, /sse, and /messages). |
+| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio or http (Streamable HTTP transport at `/mcp`, plus `/health` and optional `/metrics`). |
 | `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3000`  | HTTP port for HTTP transport. The HTTP transport inherently includes the `/metrics` endpoint. Note: The `stdio` transport can spawn a standalone background metrics server, which defaults to port 3000 but natively honors the `--port` or `PORT` configuration. (fallback alias: `PORT`) |
 | `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
+| `[ENV Only]`              | `ALLOWED_HOSTS`         | `localhost,127.0.0.1,[::1]` | Comma-separated `Host` header allowlist for HTTP DNS-rebinding protection (e.g., `mysql-mcp-exporter,localhost,127.0.0.1`). |
 | `--mysql`, `-m`           | -                       | `-`       | MySQL connection string                             |
 | `--mysql-host`            | `MYSQL_HOST`            | `localhost`       | MySQL host                                          |
 | `--mysql-port`            | `MYSQL_PORT`            | `3306`  | MySQL port                                          |
@@ -242,6 +243,7 @@ For security, use environment variables instead of connection strings:
 | Parameter            | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to (Alias: `HOST`)                 |
+| `ALLOWED_HOSTS`      | `localhost,127.0.0.1,[::1]` | Comma-separated `Host` header allowlist for HTTP DNS-rebinding protection |
 | `MYSQLMCP_PORT`      | `3000`      | HTTP port for HTTP transport. Note: The stdio metrics server defaults to port 3000 but natively honors this configuration. (fallback alias: `PORT`) |
 | `MCP_AUTH_TOKEN`     | `-`           | Simple bearer token for HTTP authentication                    |
 | `MCP_RATE_LIMIT_MAX` | `100`       | Max HTTP requests per minute per IP address. Requires REDIS_URL for distributed tracking. Falls back to in-memory. |
