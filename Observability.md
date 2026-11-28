@@ -207,7 +207,7 @@ scrape_configs:
 
 ### Grafana
 
-`examples/full-observability-ecosystem/` runs Grafana (`grafana/grafana:13.3.1`, `mem_limit: 512m`) on `http://localhost:3001` (`admin` / `admin`) with Prometheus and Loki datasources and **three auto-provisioned dashboards** (`config/grafana/dashboards/`):
+`examples/full-observability-ecosystem/` runs Grafana (`grafana/grafana:13.3.2`, `mem_limit: 512m`) on `http://localhost:3001` (`admin` / `admin`) with Prometheus and Loki datasources and **three auto-provisioned dashboards** (`config/grafana/dashboards/`):
 
 - `grafana-dashboard.json` (**MySQL-MCP Token & Tool Metrics**)
 - `grafana-ai-dashboard.json` (**MySQL-MCP AI Efficiency**)
@@ -218,7 +218,7 @@ scrape_configs:
 
 ### Loki & Grafana Alloy (`9p` / WSL2 Hardening)
 
-Grafana Alloy (`grafana/alloy:v1.22.0`) forwards `/var/log/mysql-mcp/mcp-audit.jsonl` to Loki (`grafana/loki:3.7.10`):
+Grafana Alloy (`grafana/alloy:v1.22.0`) forwards `/var/log/mysql-mcp/mcp-audit.jsonl` to Loki (`grafana/loki:3.7.11`):
 
 - **Strict File Targeting**: Route only `/var/log/mysql-mcp/mcp-audit.jsonl`—never use `*` wildcards that ingest `exporter-audit.jsonl` self-audit noise, and never point external log tailers at `AUDIT_LOG_PATH`.
 - **WSL2 `9p` File Watch**: Configure `sync_period = "10s"`, `tail_from_end = true`, and `file_watch { min_poll_frequency = "1s" max_poll_frequency = "5s" }` in `alloy-config.alloy` to prevent rotation re-read loops on `/mnt/c` bind mounts.

@@ -132,9 +132,9 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 | Prometheus | `http://localhost:9090` (`prom/prometheus:v3.16.0`) |
 | mysql-mcp-exporter | `http://localhost:3000` (`mysql-mcp-exporter:1.0.0` standalone metrics server; sets `ALLOWED_HOSTS=mysql-mcp-exporter,localhost,127.0.0.1` and `AUDIT_LOG_PATH=/var/log/mysql-mcp/mcp-audit.jsonl`. Healthcheck: `wget --spider -q http://127.0.0.1:3000/metrics`) |
 | mysql-router-telemetry | `oven/bun:1.4.5-alpine` (Background OTLP metrics scraper for MySQL Router REST `:8443` -> `:4318`) |
-| Loki | `http://localhost:3100` (`grafana/loki:3.7.10`, `mem_limit: 512m`, `GOMEMLIMIT=400MiB`) |
+| Loki | `http://localhost:3100` (`grafana/loki:3.7.11`, `mem_limit: 512m`, `GOMEMLIMIT=400MiB`) |
 | Grafana Alloy | `http://localhost:12345` (`grafana/alloy:v1.22.0` internal HTTP status; routes `mcp-audit.jsonl` strictly to Loki with `tail_from_end = true` + `file_watch`) |
-| Grafana | `http://localhost:3001` (`grafana/grafana:13.3.1`, `mem_limit: 512m`, login: `admin` / `admin`) |
+| Grafana | `http://localhost:3001` (`grafana/grafana:13.3.2`, `mem_limit: 512m`, login: `admin` / `admin`) |
 | Dozzle (Logs) | `http://localhost:8080` (`amir20/dozzle:v11.5.0`, persistent `dozzle-data:/data` volume) |
 | Adminer (DB UI) | `http://localhost:8081` (`adminer:5.5.1` — Server: `mysql-node1`, User: `root`, Pass: `root`) |
 | ProxySQL Admin | `tcp://127.0.0.1:6032` (`proxysql/proxysql:3.0.12`) |
