@@ -82,7 +82,7 @@ Centralize your security posture. Easily integrate with enterprise identity prov
 
 ### Verify Prerequisites
 
-Download Keycloak from [keycloak.org](https://www.keycloak.org/downloads) and extract it.
+Download Keycloak from [keycloak.org](https://www.keycloak.org/downloads) and extract it. These steps were reviewed against **Keycloak 26.8.2** (the current stable release); `mysql-mcp` only validates standard JWT/JWKS tokens, so it works with any recent 26.x release.
 
 > [!NOTE]
 > Windows users should use `.bat` scripts (e.g., `kc.bat`, `kcadm.bat`) instead of `.sh` and `set` or `$env:` instead of `export` for environment variable configuration.
@@ -94,7 +94,10 @@ cd keycloak-[version]/bin
 ./kc.sh start-dev --http-port 8082
 ```
 
-Wait for: `Keycloak started in X.XXs. Listening on: http://0.0.0.0:8082`
+Wait for: `Keycloak started in X.XXs. Listening on: http://localhost:8082`
+
+> [!NOTE]
+> Since Keycloak 26.6, dev mode binds to `localhost` by default (previously all interfaces). If Keycloak runs in a container or must be reachable from another machine, add `--http-host=0.0.0.0`.
 
 ### 2. Create Admin Account
 
