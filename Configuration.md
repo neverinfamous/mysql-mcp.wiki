@@ -139,6 +139,9 @@ docker run -p 3000:3000 \
 | `--config`, `-c`          | -                       | `-`       | Configuration file path (.yaml or .json)            |
 | `--name`                  | -                       | `mysql-mcp` | Set the MCP server name identifier                  |
 | `--dump-config`           | -                       | `-`       | Dump current configuration to stdout and exit       |
+| `--version`, `-v`         | -                       | `-`       | Show version number                                 |
+| `--help`, `-h`            | -                       | `-`       | Show help                                           |
+| `--json`                  | -                       | `false`   | Output CLI info/config in JSON format               |
 | `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio or http (Streamable HTTP transport at `/mcp`, plus `/health` and optional `/metrics`). |
 | `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3000`  | HTTP port for HTTP transport. The HTTP transport inherently includes the `/metrics` endpoint. Note: The `stdio` transport can spawn a standalone background metrics server, which defaults to port 3000 but natively honors the `--port` or `PORT` configuration. (fallback alias: `PORT`) |
 | `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
@@ -158,7 +161,7 @@ docker run -p 3000:3000 \
 | `--trust-proxy`           | `TRUST_PROXY`           | `false` | Trust X-Forwarded-For for client IP                 |
 | `--enable-hsts`           | `MCP_ENABLE_HSTS`       | `false` | Enable HTTP Strict Transport Security               |
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | `disabled` | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus'). *(Starts a standalone server on port 3000 in stdio mode)* |
-| `--log-level`             | `LOG_LEVEL`             | `info`  | Log level: debug, info, warn, error                 |
+| `--log-level`             | `LOG_LEVEL`             | `info`  | Log level: debug, info, notice, warning (warn), error, critical, alert, emergency |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | `-`       | Explicitly authorize filesystem boundaries *(Required when using HTTP transport; emits warning for stdio)* |
 | `--audit-log`             | `-`                     | `-`       | Write path for the server's forensic audit log file |
 | `[ENV Only]`              | `AUDIT_LOG_PATH`        | `-`       | Read-only path to audit JSONL used strictly by Prometheus metrics exporter |

@@ -191,7 +191,7 @@ Turnkey, production-ready Docker Compose and dashboard templates live in the rep
 - **Basic Single-Node**: [`examples/basic-mysql-datadog/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/basic-mysql-datadog) — Single MySQL (`mysql:26.10.0`) + `mysql-mcp-exporter` + Datadog Agent
 - **Enterprise HA Cluster**: [`examples/enterprise-ha-mysql/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/enterprise-ha-mysql) — 3-node InnoDB Cluster + MySQL Router + ProxySQL + `mysql-mcp-exporter` + Datadog Agent
 - **Full Observability Ecosystem**: [`examples/full-observability-ecosystem/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/full-observability-ecosystem) — Full HA MySQL stack + Prometheus + Grafana + Loki + Grafana Alloy + Dozzle + Adminer + Redis + Datadog
-- **Portable Datadog Dashboards**: [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/dashboards) — Importable JSON dashboards for AI Efficiency, Tool Performance, Infrastructure, MySQL Cluster Telemetry, Redis Telemetry, Logs, and Agent Execution
+- **Portable Datadog Dashboards**: [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/dashboards) — Importable JSON dashboards for AI Efficiency, Tool Performance, Infrastructure, MySQL Telemetry, Redis Telemetry, Logs, and Server Overview
 
 ### Prometheus
 
