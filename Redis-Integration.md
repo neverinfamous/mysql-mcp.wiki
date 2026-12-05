@@ -193,7 +193,7 @@ A `waitForKeyExpiry` polling utility validates the Lua script's timeout logic in
 The following application-level Redis metrics are exported via the `/metrics` endpoint:
 
 > [!NOTE]
-> **Audit Trail:** Rate-limiting rejection events are also captured in the file-based audit trail at `AUDIT_LOG_PATH` for comprehensive security analysis.
+> **Audit Trail:** Rate-limiting rejection events are also captured in the file-based audit trail configured via `--audit-log` for comprehensive security analysis.
 
 | Metric | Type | Description |
 |---|---|---|

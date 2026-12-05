@@ -25,7 +25,9 @@ Accelerate autonomous agent integrations by deploying precision **whitelist mode
         "--transport",
         "stdio",
         "--tool-filter",
-        "codemode"
+        "codemode",
+        "--audit-log",
+        "/path/to/mcp-audit.jsonl"
       ],
       "env": {
         "MYSQL_HOST": "localhost",
@@ -34,8 +36,7 @@ Accelerate autonomous agent integrations by deploying precision **whitelist mode
         "MYSQL_PASSWORD": "<YOUR_PASSWORD>",
         "MYSQL_DATABASE": "database",
         "REDIS_URL": "redis://localhost:6379",
-        "ALLOWED_IO_ROOTS": "/path/to/allowed/dir",
-        "AUDIT_LOG_PATH": "/path/to/mcp-audit.jsonl"
+        "ALLOWED_IO_ROOTS": "/path/to/allowed/dir"
       }
     }
   }
@@ -56,7 +57,9 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
         "--transport",
         "stdio",
         "--tool-filter",
-        "core,+text"
+        "core,+text",
+        "--audit-log",
+        "/path/to/mcp-audit.jsonl"
       ],
       "env": {
         "MYSQL_HOST": "localhost",
@@ -65,8 +68,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
         "MYSQL_PASSWORD": "<YOUR_PASSWORD>",
         "MYSQL_DATABASE": "database",
         "REDIS_URL": "redis://localhost:6379",
-        "ALLOWED_IO_ROOTS": "/path/to/allowed/dir",
-        "AUDIT_LOG_PATH": "/path/to/mcp-audit.jsonl"
+        "ALLOWED_IO_ROOTS": "/path/to/allowed/dir"
       }
     }
   }
@@ -98,13 +100,13 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
         "REDIS_URL=redis://host.docker.internal:6379",
         "-e",
         "ALLOWED_IO_ROOTS=/tmp/sandbox",
-        "-e",
-        "AUDIT_LOG_PATH=/tmp/mcp-audit.jsonl",
         "writenotenow/mysql-mcp:latest",
         "--transport",
         "stdio",
         "--tool-filter",
-        "codemode"
+        "codemode",
+        "--audit-log",
+        "/tmp/mcp-audit.jsonl"
       ]
     }
   }
