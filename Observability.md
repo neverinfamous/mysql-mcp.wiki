@@ -61,7 +61,7 @@ The observability pipeline consists of five coordinated layers:
 
 | Collection Mode | Endpoint / Target | Architecture Behavior | Best For |
 |---|---|---|---|
-| **HTTP Transport `GET /metrics`** | `http://<host>:3000/metrics` | Mounted natively on `NodeStreamableHTTPServerTransport` when `--metrics-export prometheus` (`MCP_METRICS_EXPORT=prometheus`) is set | Standalone HTTP/SSE & OAuth 2.1 deployments |
+| **HTTP Transport `GET /metrics`** | `http://<host>:3000/metrics` | Mounted natively on `NodeStreamableHTTPServerTransport` when `--metrics-export prometheus` (`MCP_METRICS_EXPORT=prometheus`) is set | Standalone Streamable HTTP & OAuth 2.1 deployments |
 | **Stdio + Standalone `/metrics`** | `http://127.0.0.1:3000/metrics` | Passing `--metrics-export prometheus` under `--transport stdio` spawns a background HTTP listener on port `3000` | Single-agent local `stdio` setups |
 | **Containerized `mysql-mcp-exporter` (Split-Path)** | `http://mysql-mcp-exporter:3000/metrics` | Primary IDE writes `--audit-log mcp-audit.jsonl` (with `--metrics-export` omitted/disabled to avoid port conflicts); exporter mounts the file read-only via `AUDIT_LOG_PATH` and writes its own log to `exporter-audit.jsonl` | Multi-agent IDE workflows + Docker observability stacks |
 | **MCP Resources (Any Transport)** | `mysql://metrics`, `mysql://health`, `mysql://audit` | Accessible over any MCP transport (`stdio` or `http`); `mysql://audit` requires `admin` scope when OAuth is active | Active AI agent self-diagnostics |

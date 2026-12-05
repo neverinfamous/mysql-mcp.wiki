@@ -59,7 +59,7 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 | `PROXYSQL_PASSWORD` | `admin`     | Admin password                                   |
 
 > [!NOTE]
-> ProxySQL environment variables (`PROXYSQL_HOST`, etc.) function identically across `stdio` and the SSE (Server-Sent Events) Transport Layer.
+> ProxySQL environment variables (`PROXYSQL_HOST`, etc.) function identically across `stdio` and the Streamable HTTP transport.
 
 > [!CAUTION]
 > **Change default ProxySQL admin credentials in production.** Use environment variables or secure secrets management.
