@@ -63,7 +63,7 @@ mysql.core.help();
 ```
 
 > **Note:**
-> The complete Code Mode API reference is available to agents dynamically. Gotchas and tool parameter aliases are also included. Access these via the `mysql://help` and `mysql://help/[group]` resources.
+> The complete Code Mode API reference is available to agents dynamically. Gotchas and tool parameter aliases are also included. Access these via `mysql://help` (group directory), `mysql://help/gotchas`, and `mysql://help/{group}`.
 
 ### TypeScript Types
 
