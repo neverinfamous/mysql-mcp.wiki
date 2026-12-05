@@ -144,9 +144,10 @@ Your issuer URL is: `http://localhost:8082/realms/mysql-mcp`
 
 mysql-mcp implements:
 
-- **RFC 8414** - OAuth 2.0 Authorization Server Metadata Discovery
-- **RFC 7591** - OAuth 2.0 Dynamic Client Registration
+- **RFC 8414** - OAuth 2.0 Authorization Server Metadata Discovery (enforces HTTPS except explicit local loopback dev, DNS-resolved private/reserved IP SSRF blocking, `redirect: "error"`, and 64 KiB response bounds)
+- **RFC 7591** - Metadata schema parsing (`registration_endpoint` discovery; resource server does not host a DCR endpoint)
 - **RFC 9728** - OAuth 2.0 Protected Resource Metadata
+- **JWT / JWKS Hardening** - Enforces asymmetric `algorithms`, `protectedHeader.typ` allowlisting (`jwt`, `at+jwt`, `application/at+jwt`), non-empty `sub` or `client_id`, and SSRF/redirect/size-guarded JWKS fetches via `jose.customFetch`
 
 ---
 

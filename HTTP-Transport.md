@@ -161,7 +161,7 @@ CORS is hardcoded to allow all origins (`["*"]`) in `mcp-server.ts`. This permis
 
 ### Enable Trust Proxy
 
-Enable `trustProxy` behind reverse proxies. This reads the client IP from `X-Forwarded-For`. Rate limiting and logging use the real IP.
+Enable `trustProxy` behind reverse proxies (`--trust-proxy` or `TRUST_PROXY=true`). `getClientIp()` reads the rightmost valid IP address from `X-Forwarded-For` (appended by the trusted proxy rather than attacker-supplied leftmost hops) and falls back to `req.socket.remoteAddress` if invalid. Rate limiting and logging use this validated IP.
 
 ### Enforce Distributed Rate Limiting for Resiliency
 
