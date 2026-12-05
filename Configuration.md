@@ -142,7 +142,7 @@ docker run -p 3000:3000 \
 | `--version`, `-v`         | -                       | `-`       | Show version number                                 |
 | `--help`, `-h`            | -                       | `-`       | Show help                                           |
 | `--json`                  | -                       | `false`   | Output CLI info/config in JSON format               |
-| `--transport`, `-t`       | -                       | `stdio` | Transport type: stdio or http (Streamable HTTP transport at `/mcp`, plus `/health` and optional `/metrics`). |
+| `--transport`, `-t`       | -                       | `stdio` | Transport type: `stdio` or `http` (legacy `sse` alias; Streamable HTTP transport at `/mcp`, plus `/health` and optional `/metrics`). |
 | `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3000`  | HTTP port for HTTP transport. The HTTP transport inherently includes the `/metrics` endpoint. Note: The `stdio` transport can spawn a standalone background metrics server, which defaults to port 3000 but natively honors the `--port` or `PORT` configuration. (fallback alias: `PORT`) |
 | `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
 | `[ENV Only]`              | `ALLOWED_HOSTS`         | `localhost,127.0.0.1,[::1]` | Comma-separated `Host` header allowlist for HTTP DNS-rebinding protection (e.g., `mysql-mcp-exporter,localhost,127.0.0.1`). |
