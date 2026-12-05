@@ -248,12 +248,12 @@ The [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/mai
 | Flag / Setting | Environment Variable | Default | Description |
 |---|---|---|---|
 | `--metrics-export prometheus` | `MCP_METRICS_EXPORT` | _disabled_ | Enables Prometheus `/metrics` on HTTP transport or standalone stdio listener (`:3000`) |
-| `--audit-log <path>` | `AUDIT_LOG` / `AUDIT_LOG_PATH` | _disabled_ | Write target for JSONL audit + `SystemDb` sidecar (or read path when passed via `AUDIT_LOG_PATH` to `mysql-mcp-exporter`) |
+| `--audit-log <path>` | `AUDIT_LOG_PATH` *(exporter reader only)* | _disabled_ | Write target for JSONL audit + `SystemDb` sidecar (or read path when passed via `AUDIT_LOG_PATH` to `mysql-mcp-exporter`) |
 | — | `ALLOWED_HOSTS` | Loopback | Comma-separated Host header allowlist (e.g., `mysql-mcp-exporter,localhost,127.0.0.1`) |
-| `--audit-reads` | `AUDIT_READS` | `false` | Include read-scoped tool calls in the audit trail |
-| `--audit-redact` | `AUDIT_REDACT` | `true` | Redact sensitive input arguments from audit entries |
-| `--audit-backup` | `AUDIT_BACKUP` | `false` | Capture pre-mutation DDL snapshots before destructive schema operations |
-| `--audit-backup-data` | `AUDIT_BACKUP_DATA` | `false` | Include up to `100` sample rows in snapshots (up to `50 MB` limit) |
+| `--audit-reads` | — | `false` | Include read-scoped tool calls in the audit trail |
+| `--audit-redact` | — | `false` | Redact sensitive input arguments from audit entries |
+| `--audit-backup` | — | `false` | Capture pre-mutation DDL snapshots before destructive schema operations |
+| `--audit-backup-data` | — | `false` | Include up to `100` sample rows in snapshots (up to `50 MB` limit) |
 | `--log-level <level>` | `LOG_LEVEL` | `info` | Runtime log verbosity (`debug`, `info`, `warn`, `error`) |
 | — | `MYSQL_POOL_SIZE` | Adapter default | `mysql2` connection pool size reported by pool gauges |
 | — | `REDIS_URL` | _disabled_ | Redis endpoint for distributed rate limiting (`mysql_mcp_redis_*` metrics) |

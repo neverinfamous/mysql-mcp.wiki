@@ -63,7 +63,7 @@ docker run -p 3000:3000 \
   --label tags.datadoghq.com/service=mysql-mcp \
   --label tags.datadoghq.com/version=latest \
   -v ./logs:/var/log/mysql-mcp \
-  neverinfamous/mysql-mcp:latest \
+  writenotenow/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3000 \
@@ -295,7 +295,7 @@ docker run -d \
   --label tags.datadoghq.com/version=latest \
   -v mcp-data:/data \
   -v ./logs:/var/log/mysql-mcp \
-  neverinfamous/mysql-mcp:latest \
+  writenotenow/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
   --port 3000 \
@@ -309,7 +309,7 @@ The following is a *minimal excerpt* for deploying the HTTP transport via `docke
 # Note: Always include a healthcheck when deploying HTTP transport
 services:
   mysql-mcp:
-    image: neverinfamous/mysql-mcp:latest
+    image: writenotenow/mysql-mcp:latest
     ports:
       - "3000:3000"
     command:
@@ -381,7 +381,7 @@ gcloud run deploy mysql-mcp \
 az container create \
   --resource-group myResourceGroup \
   --name mysql-mcp \
-  --image neverinfamous/mysql-mcp:latest \
+  --image writenotenow/mysql-mcp:latest \
   --ports 3000 \
   --environment-variables \
     MYSQL_HOST=... \

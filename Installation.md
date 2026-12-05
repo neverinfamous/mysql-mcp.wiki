@@ -64,7 +64,7 @@ docker run -i --rm \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
   -e ALLOWED_IO_ROOTS="/data" \
-  neverinfamous/mysql-mcp:latest \
+  writenotenow/mysql-mcp:latest \
   --transport stdio
 ```
 
@@ -73,9 +73,9 @@ docker run -i --rm \
 Achieve production-ready observability out-of-the-box. Navigate to the `examples/` directory and use the provided Docker Compose templates to deploy your AI database stack. The repository root does not contain a docker compose file.
 
 > [!NOTE]
-> The Docker image, GitHub repo, and NPM package all use the `neverinfamous` namespace.
+> The GitHub repo and NPM package use the `neverinfamous` namespace; the Docker image uses `writenotenow/mysql-mcp`.
 
-For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/neverinfamous/mysql-mcp).
+For Docker setup details, see the [Docker Hub page](https://hub.docker.com/r/writenotenow/mysql-mcp).
 
 ## 🔍 Validate Deployment
 

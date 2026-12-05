@@ -45,7 +45,7 @@ npx -y @neverinfamous/mysql-mcp --transport stdio --allowed-io-roots "/data" --m
     -e MYSQL_PASSWORD=password \
     -e MYSQL_DATABASE=database \
     -e ALLOWED_IO_ROOTS=/data \
-    neverinfamous/mysql-mcp:latest \
+    writenotenow/mysql-mcp:latest \
     --transport stdio
   ```
 
@@ -124,7 +124,7 @@ Engineered for high-throughput operations, the server delivers microsecond-level
 
 - [🔍 AI Wiki Search](https://search.adamic.tech)
 - [GitHub Repository](https://github.com/neverinfamous/mysql-mcp)
-- [Docker Hub](https://hub.docker.com/r/neverinfamous/mysql-mcp)
+- [Docker Hub](https://hub.docker.com/r/writenotenow/mysql-mcp)
 - [npm/pnpm Package](https://www.npmjs.com/package/@neverinfamous/mysql-mcp)
 - [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.neverinfamous/mysql-mcp)
 - [Changelog](https://github.com/neverinfamous/mysql-mcp/blob/main/CHANGELOG.md)
