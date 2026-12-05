@@ -227,7 +227,7 @@ Grafana Alloy (`grafana/alloy:v1.22.0`) forwards `/var/log/mysql-mcp/mcp-audit.j
 ### Datadog (OpenMetrics v2 & Log Ingestion)
 
 The [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/dashboards) directory includes portable JSON templates ready for Datadog UI, API, or `pup` import:
-`datadog-dashboard.json`, `datadog-ai-efficiency.json`, `datadog-tool-performance.json`, `datadog-infrastructure.json`, `datadog-logs.json`, `datadog-mysql.json`, and `datadog-redis.json` (plus `lib-agent-exec.json`).
+`datadog-dashboard.json`, `datadog-ai-efficiency.json`, `datadog-tool-performance.json`, `datadog-infrastructure.json`, `datadog-logs.json`, `datadog-mysql.json`, and `datadog-redis.json`.
 
 **Datadog Hardening Best Practices:**
 - **Single Scrape Source**: Use Docker Autodiscovery v2 labels (`com.datadoghq.ad.*`) OR static `conf.d` files—**never** configure both on the same containerized service.
