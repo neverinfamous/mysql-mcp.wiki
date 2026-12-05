@@ -135,10 +135,10 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 | Loki | `http://localhost:3100` (`grafana/loki:3.7.11`, `mem_limit: 512m`, `GOMEMLIMIT=400MiB`) |
 | Grafana Alloy | `http://localhost:12345` (`grafana/alloy:v1.22.0` internal HTTP status; routes `mcp-audit.jsonl` strictly to Loki with `tail_from_end = true` + `file_watch`) |
 | Grafana | `http://localhost:3001` (`grafana/grafana:13.3.2`, `mem_limit: 512m`, login: `admin` / `admin`) |
-| Dozzle (Logs) | `http://localhost:8080` (`amir20/dozzle:v11.5.0`, persistent `dozzle-data:/data` volume) |
-| Adminer (DB UI) | `http://localhost:8081` (`adminer:5.5.1` — Server: `mysql-node1`, User: `root`, Pass: `root`) |
-| ProxySQL Admin | `tcp://127.0.0.1:6032` (`proxysql/proxysql:3.0.12`) |
-| ProxySQL Data | `tcp://127.0.0.1:6033` (`proxysql/proxysql:3.0.12`) |
+| Dozzle (Logs) | `http://localhost:8080` (`amir20/dozzle:v11.6.0`, persistent `dozzle-data:/data` volume) |
+| Adminer (DB UI) | `http://localhost:8081` (`adminer:6.3.1` — Server: `mysql-node1`, User: `root`, Pass: `root`) |
+| ProxySQL Admin | `tcp://127.0.0.1:6032` (`proxysql/proxysql:3.0.13`) |
+| ProxySQL Data | `tcp://127.0.0.1:6033` (`proxysql/proxysql:3.0.13`) |
 | Redis | `tcp://localhost:6379` (`redis:8.12.0`) |
 | Datadog Dashboards (Importable JSON) | [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/dashboards) — AI Efficiency, Tool Performance, Infrastructure, Logs, MySQL Telemetry, Redis Telemetry, and Agent Execution JSON templates |
 | Datadog MySQL Overview | `https://app.datadoghq.com/dash/integration/12/mysql---overview` |
