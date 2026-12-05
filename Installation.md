@@ -96,7 +96,7 @@ First, start the server:
 ```bash
 npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
 ```
-Then, connect your client to the SSE endpoint: `http://localhost:3000/sse`.
+Then, connect your Streamable HTTP MCP client to `http://localhost:3000/mcp`.
 
 **HTTP Transport (Stateless Mode):**
 First, start the server:

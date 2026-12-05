@@ -90,12 +90,12 @@ The modern protocol utilizes SSE (stateful streaming) by default:
 | Method   | Endpoint | Purpose                                          |
 |----------|----------|--------------------------------------------------|
 | `POST`   | `/mcp`   | JSON-RPC requests (initialize, tools/list, etc.) |
-| `GET`    | `/sse`   | Server-Sent Events (SSE) connection stream       |
-| `POST`   | `/messages` | JSON-RPC requests for active SSE sessions        |
+| `GET`    | `/mcp`   | Server-Sent Events (SSE) notification stream     |
+| `DELETE` | `/mcp`   | Terminate an active MCP session                  |
 | `GET`    | `/metrics` | Prometheus metrics export (when enabled)       |
 | `GET`    | `/health`| Health check bypass endpoint                     |
 
-In **stateless mode** (`--stateless`), all continuous streaming endpoints (e.g. `/sse`, `GET /mcp`) are explicitly disabled to guarantee strict stateless execution via `POST /mcp`. `GET /mcp` returns 405 (Method Not Allowed). `DELETE /mcp` returns 204. `/sse` and `/messages` return 404. Each `POST /mcp` creates a fresh transport. It relies solely on synchronous request-response cycles. The `--stateless` flag is explicitly required to enforce this strictly stateless architecture.
+In **stateless mode** (`--stateless`), continuous streaming endpoints (`GET /mcp`) are explicitly disabled to guarantee strict stateless execution via `POST /mcp`. `GET /mcp` returns 405 (Method Not Allowed), `DELETE /mcp` returns 204, and removed legacy `/sse` and `/messages` endpoints return 404 in all modes. Each `POST /mcp` creates a fresh transport. It relies solely on synchronous request-response cycles. The `--stateless` flag is explicitly required to enforce this strictly stateless architecture.
 
 > [!WARNING]
 > **Stateless Limitations:** `--stateless` disables resource subscriptions and progress notifications. It entirely disables Server-Sent Events. Do not use this mode if your AI needs long-running task updates.

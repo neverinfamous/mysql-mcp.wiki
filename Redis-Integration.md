@@ -116,7 +116,7 @@ Each client gets an independent counter. Under the MCP SSE (Server-Sent Events) 
 | `CODEMODE_RATE_LIMIT_MAX` | `60` | Maximum Code Mode executions per client per window |
 | `MCP_RATE_LIMIT_MAX` | `100` | Maximum HTTP requests per IP address per window (SSE (Server-Sent Events) Transport Layer only) |
 | `ALLOWED_IO_ROOTS` | *(none)* | Explicitly authorize filesystem boundaries |
-| `AUDIT_LOG_PATH` | *(none)* | Path to the audit JSONL used for log ingestion (e.g., Datadog, Loki) |
+| `AUDIT_LOG_PATH` | *(none)* | Read-only path to the audit JSONL file tailed by `mysql-mcp-exporter` for Prometheus fallback metrics (not used for log writing or Datadog/Loki ingestion; configure writing via `--audit-log`) |
 
 > [!IMPORTANT]
 > The `stdio` transport is **not** subject to SSE (Server-Sent Events) Transport Layer rate limits (`MCP_RATE_LIMIT_MAX`). However, Code Mode execution (`mysql_execute_code`) is always subject to `CODEMODE_RATE_LIMIT_MAX` regardless of transport — enforced globally via Redis or locally in-memory.
