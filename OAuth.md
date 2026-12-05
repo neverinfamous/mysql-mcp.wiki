@@ -74,6 +74,9 @@ Fine-grained access with pattern scopes:
 | `db:*` | `db:mydb` | Access to specific database |
 | `table:*:*` | `table:mydb:users` | Access to specific table |
 
+> [!NOTE]
+> When `db:*` or `table:*:*` restrictions are active (without `full`/`admin`), server-wide monitoring, replication, ProxySQL, MySQL Router, InnoDB Cluster, shell, and `/metrics` endpoints are fail-closed, cross-schema stored function calls (`other_db.func()`) in SQL or `where`/`filter`/`condition` arguments require `db:<schema>`, and stateful HTTP `/mcp` sessions are bound to the authenticated principal `(sub, client_id)`.
+
 ---
 
 ## Configure Keycloak Identity Brokering
