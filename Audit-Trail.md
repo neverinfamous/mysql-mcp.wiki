@@ -85,10 +85,10 @@ Each JSONL line matches the `AuditEntry` interface (`src/audit/types.ts`):
 
 | Operation / Scope | Examples | Logged? | Notes |
 |---|---|---|---|
-| **`write`** | `mysql_write_query`, `mysql_insert`, `mysql_update`, data mutations | ✅ Always | Always captured with timing, identity, and tokens |
+| **`write`** | `mysql_write_query`, `mysql_conditional_update`, `mysql_json_insert`, `mysql_json_update`, data mutations | ✅ Always | Always captured with timing, identity, and tokens |
 | **`admin`** | `mysql_drop_table`, `mysql_drop_schema`, `mysql_repair_table`, `mysql_audit_restore_backup` | ✅ Always | Destructive DDL operations also trigger pre-mutation snapshots when `--audit-backup` is enabled |
 | **`auth` / `error`** | Auth failures and server errors | ✅ Always | Recorded with sanitized error context and `status: "error"` |
-| **`codemode`** | `mysql_execute_code` | ✅ Top-level call | Each `mysql_execute_code` execution is audited as a top-level MCP tool call by `AuditInterceptor`; individual helper calls inside the V8 isolate do not emit separate per-helper entries |
+| **`codemode`** | `mysql_execute_code` | ✅ Top-level + helpers | Each `mysql_execute_code` call and every underlying `mysql.<group>.<method>()` helper call inside the V8 isolate flows through `AuditInterceptor` with effective resolved scope |
 | **`read`** | `mysql_read_query`, `mysql_explain`, read resources | ⚡ Opt-in (`--audit-reads`) | Disabled by default to keep audit logs focused and compact |
 
 ---
