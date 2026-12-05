@@ -209,7 +209,7 @@ Sync the following JSON Dashboards via your Datadog provisioning tool (e.g., pup
 - Token & Tool Metrics
 - MySQL Cluster Telemetry
 - Redis Telemetry
-- Agent Execution Telemetry
+- Server Overview
 - Infrastructure Telemetry
 - Logs
 

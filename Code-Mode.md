@@ -41,7 +41,7 @@ Tool names strip prefixes and convert to camelCase. A key exception exists:
 
 | Tool Name | API Call | Alias |
 |-----------|----------|-------|
-| `mysql_docstore_find`     | `mysql.docstore.find(args)`        | - |
+| `mysql_doc_find`          | `mysql.docstore.find(args)`        | - |
 | `mysql_sys_host_summary`  | `mysql.sys.hostSummary()`          | - |
 
 ### Positional Shorthand

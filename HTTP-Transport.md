@@ -157,7 +157,7 @@ The HTTP transport enforces strict session lifecycle management to prevent memor
 
 ### Configure CORS
 
-CORS is hardcoded to allow all origins (`["*"]`) in `mcp-server.ts`. This permissiveness defaults to internal routing for seamless orchestrator integration. Secure CORS at the reverse proxy in production. (Note: Restricting origins via JSON config files is an advanced preview feature).
+CORS defaults to a fail-closed empty allowlist (`[]`, denying cross-origin browser requests) in `src/server/mcp-server/transport-factory.ts`. Configure explicit allowed origins via `corsOrigins` (or enforce CORS at your reverse proxy in production).
 
 ### Enable Trust Proxy
 
@@ -172,7 +172,7 @@ Default per-IP request throttling prevents abuse. The Transport Rate limiter use
 
 ### Enforce Body Size Limits
 
-The HTTP transport enforces strict body size limits through a single-layer `Content-Length` validation mechanism, rejecting oversized requests immediately.
+The HTTP transport enforces strict body size limits (`maxBodySize`) in `readBody()` (`src/transports/http/security.ts`) both upfront via `Content-Length` and continuously while streaming request chunks (protecting chunked transfer-encoded payloads).
 ---
 ## Engineer Your Enterprise Configuration
 
