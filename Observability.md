@@ -67,7 +67,7 @@ The observability pipeline consists of five coordinated layers:
 | **MCP Resources (Any Transport)** | `mysql://metrics`, `mysql://health`, `mysql://audit` | Accessible over any MCP transport (`stdio` or `http`); `mysql://audit` requires `admin` scope when OAuth is active | Active AI agent self-diagnostics |
 
 > [!IMPORTANT]
-> **Exporter Split-Path Rule:** When running the Docker `mysql-mcp-exporter` service on port `3000`, disable native `--metrics-export` on your primary `stdio` instance if both bind host port `3000`, set `AUDIT_LOG_PATH=/var/log/mysql-mcp/mcp-audit.jsonl` strictly on the exporter container, set `--audit-log /var/log/mysql-mcp/exporter-audit.jsonl` for the exporter's own log, and configure `ALLOWED_HOSTS=mysql-mcp-exporter,localhost,127.0.0.1` so `Host` header validation accepts Docker service-name scrapes. Verify health via `wget --spider -q http://127.0.0.1:3000/metrics`.
+> **Exporter Split-Path Rule:** When running the Docker `mysql-mcp-exporter` service on port `3000`, disable native `--metrics-export` on your primary `stdio` instance if both bind host port `3000`, set `AUDIT_LOG_PATH=/var/log/mysql-mcp/mcp-audit.jsonl` strictly on the exporter container, set `--audit-log /var/log/mysql-mcp/exporter-audit.jsonl` for the exporter's own log, set `MCP_ALLOW_UNAUTHENTICATED_HTTP=1` for containerized non-loopback `0.0.0.0` unauthenticated scrapes, and configure `ALLOWED_HOSTS=mysql-mcp-exporter,localhost,127.0.0.1` so `Host` header validation accepts Docker service-name scrapes. Verify health via `wget --spider -q http://127.0.0.1:3000/metrics`.
 
 ---
 
@@ -250,6 +250,7 @@ The [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/mai
 | `--metrics-export prometheus` | `MCP_METRICS_EXPORT` | _disabled_ | Enables Prometheus `/metrics` on HTTP transport or standalone stdio listener (`:3000`) |
 | `--audit-log <path>` | `AUDIT_LOG_PATH` *(exporter reader only)* | _disabled_ | Write target for JSONL audit + `SystemDb` sidecar (or read path when passed via `AUDIT_LOG_PATH` to `mysql-mcp-exporter`) |
 | — | `ALLOWED_HOSTS` | Loopback | Comma-separated Host header allowlist (e.g., `mysql-mcp-exporter,localhost,127.0.0.1`) |
+| — | `MCP_ALLOW_UNAUTHENTICATED_HTTP` | `false` (unset) | Opt-in (`1`) required when binding HTTP transport to non-loopback `0.0.0.0` without `--auth-token`/`--oauth-enabled` (e.g., containerized `mysql-mcp-exporter`) |
 | `--audit-reads` | — | `false` | Include read-scoped tool calls in the audit trail |
 | `--audit-redact` | — | `false` | Redact sensitive input arguments from audit entries |
 | `--audit-backup` | — | `false` | Capture pre-mutation DDL snapshots before destructive schema operations |

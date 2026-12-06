@@ -348,14 +348,14 @@ services:
     volumes:
       - mcp-data:/data
   mysql:
-    image: mysql:latest
+    image: mysql:26.10.0
     environment:
       MYSQL_ROOT_PASSWORD: password
       MYSQL_DATABASE: database
     volumes:
       - mysql-data:/var/lib/mysql
   redis:
-    image: redis:latest
+    image: redis:8.12.0
     ports:
       - "6379:6379"
 volumes:
