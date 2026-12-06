@@ -26,7 +26,7 @@ mysql-mcp --audit-log ./logs/mcp-audit.jsonl --audit-reads
 | `--audit-log <path>` | _disabled_ | JSONL audit log path (also creates a local `SystemDb` SQLite sidecar), or `stderr` for container streaming |
 | `--audit-reads` | `false` | Include read-scoped tool calls in the audit trail |
 | `--audit-redact` | `false` | Automatically sanitize/omit sensitive parameters from entries |
-| `--audit-log-max-size <bytes>` | `10485760` (10 MB) | Max JSONL log file size before automatic rotation (`0` disables rotation) |
+| `--audit-log-max-size <bytes>` | `10485760` (10 MB) | Max JSONL log file size before automatic rotation (`0` disables rotation); `AuditLogger` enforces `O_NOFOLLOW`/`lstat` symlink checks and a `48 KiB` JSONL line cap (`32 KiB` args cap) strictly below `TAIL_READ_BYTES` (`64 KiB`) |
 | `--audit-backup` | `false` | Capture `.snapshot.json.gz` DDL backups before destructive DDL operations |
 | `--audit-backup-data` | `false` | Capture up to `100` sample rows alongside DDL in snapshots |
 | `--audit-backup-max-size <bytes>` | `52428800` (50 MB) | Max table size eligible for data capture (oversized tables receive DDL-only snapshots) |

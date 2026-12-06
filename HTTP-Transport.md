@@ -154,6 +154,7 @@ The HTTP transport enforces strict session lifecycle management to prevent memor
 - **Idle TTL:** Defaults to 30 minutes (30min idle). The server terminates idle sessions.
 - **Absolute TTL:** Defaults to 24 hours (24hr absolute). Hard limit for any session duration.
 - **Reaper Interval:** Hardcoded 1-minute sweep. A background sweep cleans up orphaned sessions. In-flight requests protect active sessions from early termination.
+- **Session & Subscription Quotas:** `SessionManager` enforces `MAX_SESSIONS = 1000` global and `MAX_SESSIONS_PER_PRINCIPAL = 50` per `(sub, client_id)` principal, while `SubscriptionManager` caps `resources/subscribe` at `64` URIs/session (`4096` total) with `{1,64}` identifier bounds.
 
 ### Configure CORS
 
