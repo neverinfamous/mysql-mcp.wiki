@@ -246,6 +246,7 @@ For security, use environment variables instead of connection strings:
 | Parameter            | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `MCP_HOST`           | `localhost` | Host to bind HTTP transport to (Alias: `HOST`)                 |
+| `MCP_ALLOW_UNAUTHENTICATED_HTTP` | `false` | Allow unauthenticated non-loopback HTTP/metrics binds (`1` or `true`) |
 | `ALLOWED_HOSTS`      | `localhost,127.0.0.1,[::1]` | Comma-separated `Host` header allowlist for HTTP DNS-rebinding protection |
 | `MYSQLMCP_PORT`      | `3000`      | HTTP port for HTTP transport. Note: The stdio metrics server defaults to port 3000 but natively honors this configuration. (fallback alias: `PORT`) |
 | `MCP_AUTH_TOKEN`     | `-`           | Simple bearer token for HTTP authentication                    |
@@ -297,7 +298,7 @@ Fine-tune your deployment for peak performance by configuring these enterprise-g
 | Parameter                   | Default  | Description                                                               |
 | --------------------------- | -------- | ------------------------------------------------------------------------- |
 | `METADATA_CACHE_TTL_MS`     | `30000`  | Cache TTL for schema metadata (ms)                                        |
-| `LOG_LEVEL`                 | `info`   | Log verbosity: `debug`, `info`, `warn`, `error`                           |
+| `LOG_LEVEL`                 | `info`   | Log verbosity: `debug`, `info`, `notice`, `warning` (`warn`), `error`, `critical`, `alert`, `emergency` |
 | `--stateless`               | `false`  | Enable stateless HTTP mode for serverless and auto-scaling cloud deployments. *Note: CLI-only flag, cannot be set via env.* |
 | `CODEMODE_ISOLATION`        | `isolate` | Sandbox mode (only native `isolate` is supported)                        |
 

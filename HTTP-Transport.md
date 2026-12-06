@@ -40,6 +40,7 @@
 
 > [!IMPORTANT]
 > You must set `--allowed-io-roots` to explicitly authorize filesystem access for backup/export tools, not codemode. It is strictly required for HTTP transport (will fail to start), but only emits a warning for `stdio` (filesystem tools will be blocked, but the server will start).
+> Binding HTTP or Prometheus `/metrics` to a non-loopback host (`0.0.0.0` or a LAN IP) without `--auth-token` or `--oauth-enabled` fails closed unless `MCP_ALLOW_UNAUTHENTICATED_HTTP=1` is explicitly set.
 
 ### Local Installation
 ```bash
