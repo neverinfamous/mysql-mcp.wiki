@@ -18,7 +18,8 @@ Accelerate your path to production with infinitely scalable deployment options e
 
 Support integration with adaptable, enterprise-ready deployment architectures.
 
-> **Note:** Connection configuration is supported both via the CLI flag (`--mysql`) and Environment Variables.
+> [!NOTE]
+> Connection configuration is supported both via the CLI flag (`--mysql`) and Environment Variables.
 
 ### 🚀 Quick Start via NPX (Recommended)
 
@@ -94,14 +95,14 @@ echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":
 **HTTP Transport (Streamable Mode):**
 First, start the server:
 ```bash
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 127.0.0.1 --port 3000 --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
 ```
 Then, connect your Streamable HTTP MCP client to `http://localhost:3000/mcp`.
 
 **HTTP Transport (Stateless Mode):**
 First, start the server:
 ```bash
-npx -y @neverinfamous/mysql-mcp --transport http --stateless --server-host 0.0.0.0 --port 3000 --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --stateless --server-host 127.0.0.1 --port 3000 --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
 ```
 Then, initialize the session:
 ```bash

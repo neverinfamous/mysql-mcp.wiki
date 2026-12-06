@@ -7,6 +7,7 @@
 ## Comprehensive API Access
 
 Execute hyper-complex database operations securely within an impenetrable V8 sandbox. Code Mode minimizes network latency and eliminates redundant context roundtrips by consolidating multiple queries into a single, high-performance execution.
+
 ---
 
 ## ⚡ Minimize Network Latency
@@ -62,7 +63,7 @@ mysql.help();
 mysql.core.help();
 ```
 
-> **Note:**
+> [!NOTE]
 > The complete Code Mode API reference is available to agents dynamically. Gotchas and tool parameter aliases are also included. Access these via `mysql://help` (group directory), `mysql://help/gotchas`, and `mysql://help/{group}`.
 
 ### TypeScript Types
@@ -101,11 +102,13 @@ Optimize AI ROI and reduce LLM inference costs. Code Mode streamlines execution 
 >
 > MCP clients automatically receive server instructions during initialization. Your client might lack native MCP instruction support. If so, point your agents to the `AGENT_README.md` or `SKILL.md` file. This ensures optimal Code Mode usage.
 
-> **Telemetry Note:** When using HTTP transport and the `--metrics-export` flag, metrics are exported via the Prometheus `/metrics` endpoint. This includes token usage, execution times, and sandbox telemetry. Include `gen_ai.*` semantic telemetry conventions to properly track system prompts and token metrics across traces. Code Mode latency metrics will automatically reflect V8 sandbox overhead.
+> **Telemetry Note:** When using HTTP transport with `--metrics-export prometheus` (or `MCP_METRICS_EXPORT=prometheus`), metrics are exported via the Prometheus `/metrics` endpoint. This includes token usage, execution times, and sandbox telemetry. Include `gen_ai.*` semantic telemetry conventions to properly track system prompts and token metrics across traces. Code Mode latency metrics will automatically reflect V8 sandbox overhead.
+
 ---
 ## Intelligent Presets
 
 The system automatically includes Code Mode dynamically in all custom whitelists and curated presets unless explicitly excluded with `-codemode`.
+
 ---
 ## Deploying Code Mode Only
 
@@ -141,6 +144,7 @@ Streamline your AI integrations by deploying Code Mode exclusively. This unified
 }
 ```
 This streamlines the interface by exposing exclusively the mysql_execute_code capability. Agents seamlessly write JavaScript against our strictly typed mysql.* SDK, delivering exactly the required data in a single execution.
+
 ---
 ## Explore Related Topics
 

@@ -44,8 +44,8 @@
 
 ### Local Installation
 ```bash
-# Local installation
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+# Local installation (loopback)
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 127.0.0.1 --port 3000 --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 ### Docker
 
@@ -56,6 +56,7 @@ docker run -p 3000:3000 \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
+  -e MCP_AUTH_TOKEN=your-secret-token \
   -e REDIS_URL=redis://host.docker.internal:6379 \
   -e MCP_RATE_LIMIT_MAX=100 \
   -e CODEMODE_RATE_LIMIT_MAX=60 \
@@ -76,7 +77,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 ```
 ### Stateless Mode
 ```bash
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --stateless --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 127.0.0.1 --port 3000 --stateless --allowed-io-roots /data --mysql mysql://user:password@localhost:3306/database
 ```
 
 ---
@@ -185,6 +186,8 @@ For production deployments, use a structured `.env` file following fleet groupin
 # Server
 MYSQLMCP_PORT=3000
 MCP_HOST=0.0.0.0
+MCP_AUTH_TOKEN=your-secure-auth-token
+ALLOWED_HOSTS=localhost,127.0.0.1
 TRUST_PROXY=false
 REDIS_URL=redis://localhost:6379
 MCP_RATE_LIMIT_MAX=100
@@ -206,7 +209,9 @@ MYSQL_DATABASE=production
 |----------|----------------------|---------|-------------|
 | `--transport`, `-t` | `-` | `stdio` | Transport type (`stdio` or `http`) |
 | `--port`, `-p` | `MYSQLMCP_PORT`, `PORT` | `3000` | HTTP server port |
-| `--server-host` | `MCP_HOST` | `localhost` | Host to bind HTTP transport to (Alias: HOST) |
+| `--server-host` | `MCP_HOST` | `localhost` | Host to bind HTTP transport to (Alias: `HOST`) |
+| `[ENV Only]` | `ALLOWED_HOSTS` | `localhost,127.0.0.1,[::1]` | Comma-separated `Host` header allowlist for DNS-rebinding protection |
+| `[ENV Only]` | `MCP_ALLOW_UNAUTHENTICATED_HTTP` | `false` | Allow unauthenticated non-loopback HTTP/metrics binds (`1` or `true`) |
 | `--mysql`, `-m` | `-` | `-` | MySQL connection string |
 | `--auth-token` | `MCP_AUTH_TOKEN` | `-` | Simple bearer token for HTTP auth |
 | `--stateless` | `-` | `false` | Enable strictly stateless HTTP transport (disables sessions to support serverless scaling). *Note: CLI-only flag, no direct env var equivalent.* |
@@ -216,7 +221,7 @@ MYSQL_DATABASE=production
 | `--allowed-io-roots` | `ALLOWED_IO_ROOTS` | `-` | Explicitly authorize filesystem boundaries (Required for HTTP Transport; emits warning for stdio) |
 | `--oauth-enabled`, `-o` | `OAUTH_ENABLED` | `false` | Enabling OAuth 2.1 authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `--oauth-issuer` | `OAUTH_ISSUER` | `-` | OAuth issuer URL |
-| `--oauth-audience` | `OAUTH_AUDIENCE` | `mysql-mcp-client` | OAuth audience |
+| `--oauth-audience` | `OAUTH_AUDIENCE` | `-` | OAuth audience (required when OAuth is enabled, e.g., `mysql-mcp-client`) |
 | `--oauth-jwks-uri` | `OAUTH_JWKS_URI` | `-` | JWKS URI (auto-discovered) |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | `60` | Clock tolerance in seconds |
 | `--audit-log` | `-` | `-` | Path to the audit log file (enables forensic logging) |
@@ -230,7 +235,7 @@ MYSQL_DATABASE=production
 | `--pool-size` | `MYSQL_POOL_SIZE` | `10` | Maximum connection pool size |
 | `--pool-timeout` | `-` | `30000` | Connection pool timeout in ms |
 | `--pool-queue-limit` | `-` | `0` | Connection pool queue limit |
-| `[ENV Only]` | `CODEMODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
+| `[ENV Only]` | `CODEMODE_MAX_RESULT_SIZE` | `102400` | Max Code Mode result payload in bytes (default 100KB; positive integer) |
 | `[ENV Only]` | `CODEMODE_ISOLATION` | `isolate` | Sandbox mode (only native `isolate` is supported) |
 | `[ENV Only]` | `REDIS_URL` | `-` | Redis connection URL (used for rate limiting) |
 | `[ENV Only]` | `MCP_RATE_LIMIT_MAX` | `100` | Custom HTTP request rate limit |
@@ -262,14 +267,14 @@ See the [OAuth](OAuth) page for complete setup instructions.
 Test your HTTP server with MCP Inspector:
 ```bash
 # Start the server
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots /data --mysql mysql://...
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 127.0.0.1 --port 3000 --allowed-io-roots /data --mysql mysql://...
 # In another terminal, connect Inspector
 npx -y @modelcontextprotocol/inspector http://localhost:3000/mcp
 ```
 ### Health Check
 ```bash
 wget --spider -q http://127.0.0.1:3000/health || exit 1
-# {"status":"healthy","timestamp":"<ISO-8601-Timestamp>"}
+# {"status":"healthy","timestamp":"<ISO-8601-Timestamp>","oauthEnabled":false,"activeSessions":0}
 ```
 
 > [!TIP]
@@ -288,6 +293,7 @@ docker run -d \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
+  -e MCP_AUTH_TOKEN=your-secret-token \
   -e REDIS_URL=redis://host.docker.internal:6379 \
   -e MCP_RATE_LIMIT_MAX=100 \
   -e CODEMODE_RATE_LIMIT_MAX=60 \
@@ -327,6 +333,7 @@ services:
       - mysql://user:password@mysql:3306/database
     environment:
       - MYSQL_POOL_SIZE=20
+      - MCP_AUTH_TOKEN=your-secret-token
       - REDIS_URL=redis://redis:6379
       - MCP_RATE_LIMIT_MAX=100
       - CODEMODE_RATE_LIMIT_MAX=60
@@ -341,14 +348,14 @@ services:
     volumes:
       - mcp-data:/data
   mysql:
-    image: mysql:26.10.0
+    image: mysql:latest
     environment:
       MYSQL_ROOT_PASSWORD: password
       MYSQL_DATABASE: database
     volumes:
       - mysql-data:/var/lib/mysql
   redis:
-    image: redis:8.12.0
+    image: redis:latest
     ports:
       - "6379:6379"
 volumes:
@@ -375,7 +382,7 @@ gcloud builds submit --tag gcr.io/PROJECT_ID/mysql-mcp
 gcloud run deploy mysql-mcp \
   --image gcr.io/PROJECT_ID/mysql-mcp \
   --port 3000 \
-  --set-env-vars MYSQL_HOST=...,MYSQL_USER=...,MYSQL_PASSWORD=... \
+  --set-env-vars MYSQL_HOST=...,MYSQL_USER=...,MYSQL_PASSWORD=...,MCP_AUTH_TOKEN=... \
   --args="--transport","http","--server-host","0.0.0.0","--port","3000","--allowed-io-roots","/data","--stateless"
 ```
 ### Azure Container Instances
@@ -389,6 +396,7 @@ az container create \
     MYSQL_HOST=... \
     MYSQL_USER=... \
     MYSQL_PASSWORD=... \
+    MCP_AUTH_TOKEN=... \
   --command-line "--transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots /data --stateless"
 ```
 

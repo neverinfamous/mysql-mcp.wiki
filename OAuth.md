@@ -37,10 +37,8 @@ export MYSQL_DATABASE=database
 npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "/data"
 ```
 
-> **Note:** The `--mysql <uri>` argument is supported in addition to environment variables.
-
 > [!NOTE]
-> Global install users can substitute `npx -y @neverinfamous/mysql-mcp` with `mysql-mcp`.
+> The `--mysql <uri>` argument is supported in addition to environment variables. Global install users can substitute `npx -y @neverinfamous/mysql-mcp` with `mysql-mcp`.
 
 ---
 
@@ -63,7 +61,7 @@ npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 30
 | `write` | Data modification | Data modification operations (e.g., writing data, transactions, document store, and vector embeddings) |
 | `admin` | Administrative operations | Administrative operations (e.g., database management, code mode execution, shell utilities, and security roles) |
 
-**Note:** The scope mapping table above is illustrative and omits major meta-groups (e.g., `spatial`, `optimization`, `sysschema`). To maintain a strict security boundary, highly privileged operations like Code Mode (`mysql_execute_code`) and the `shell` group explicitly require the `admin` scope.
+**Note:** The scope mapping table above is illustrative and omits additional tool groups (e.g., `spatial`, `optimization`, `sysschema`). To maintain a strict security boundary, highly privileged operations like Code Mode (`mysql_execute_code`) and the `shell` group explicitly require the `admin` scope.
 
 ### Pattern Scopes
 
@@ -85,7 +83,7 @@ Centralize your security posture. Easily integrate with enterprise identity prov
 
 ### Verify Prerequisites
 
-Download Keycloak from [keycloak.org](https://www.keycloak.org/downloads) and extract it. These steps were reviewed against **Keycloak 26.8.2** (the current stable release); `mysql-mcp` only validates standard JWT/JWKS tokens, so it works with any recent 26.x release.
+Download Keycloak from [keycloak.org](https://www.keycloak.org/downloads) and extract it. `mysql-mcp` validates standard JWT/JWKS tokens, so these steps work with any recent **Keycloak 26.x+** release.
 
 > [!NOTE]
 > Windows users should use `.bat` scripts (e.g., `kc.bat`, `kcadm.bat`) instead of `.sh` and `set` or `$env:` instead of `export` for environment variable configuration.

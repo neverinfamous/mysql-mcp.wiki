@@ -13,7 +13,7 @@
 ---
 ## Shell Management Capabilities
 
-Empower your AI agents to seamlessly orchestrate complex database migrations, execute high-speed parallel imports, and securely manage comprehensive instance dumps. The server provides robust, enterprise-grade tools for MySQL Shell management. Leverage the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context. MySQL Shell tools are conditionally loaded only when the `mysqlsh` binary is locally accessible. (Note: MySQL Router tools operate via its REST API and do not require a local binary).
+Empower your AI agents to seamlessly orchestrate complex database migrations, execute high-speed parallel imports, and securely manage comprehensive instance dumps. The server provides robust, enterprise-grade tools for MySQL Shell management. Leverage the native MCP discovery mechanism or use the `mysql_tool_index` prompt to dump the complete tool catalog and identify the available tools within your context. MySQL Shell tools are always registered (unless excluded via `--tool-filter`), and require either a local `mysqlsh` binary (`PATH` or `MYSQLSH_PATH`) or `MYSQLSH_DOCKER_CONTAINER` at execution time. (Note: MySQL Router tools operate via its REST API and do not require a local binary).
 
 **Prominent Examples:**
 - `mysqlsh_version`: Get MySQL Shell version and installation status.
@@ -21,7 +21,7 @@ Empower your AI agents to seamlessly orchestrate complex database migrations, ex
 - `mysqlsh_load_dump`: Load MySQL Shell dump.
 
 > [!TIP]
-> Use the `mysql_setup_shell` prompt to securely configure and test MySQL Shell integrations. Note: The `mysqlsh` binary must be explicitly available in your system `PATH` for the prompt and integration to function correctly.
+> Use the `mysql_setup_shell` prompt to securely configure and test MySQL Shell integrations. Ensure `mysqlsh` is available in `PATH`, configured via `MYSQLSH_PATH`, or backed by `MYSQLSH_DOCKER_CONTAINER`.
 
 ---
 ## Enforce Tool Requirements
@@ -33,7 +33,7 @@ Empower your AI agents to seamlessly orchestrate complex database migrations, ex
 | `mysqlsh_load_dump` / `mysqlsh_import_table` | Requires `local_infile=ON` in MySQL Server config. Use `SET GLOBAL local_infile = 1;` or configure it in `my.cnf`. |
 | `mysqlsh_check_upgrade` | User needs RELOAD, PROCESS, SELECT privileges |
 | `mysqlsh_dump_*` / `mysqlsh_load_dump` | Shell version should match server version |
-| `mysqlsh_*` | Operates under standard execution boundaries. When OAuth is enabled, the shell tools require the `admin` scope. |
+| `mysqlsh_*` | Operates under standard execution boundaries. When OAuth is enabled, `mysqlsh_version` and `mysqlsh_check_upgrade` require `read`, `mysqlsh_import_json` and `mysqlsh_import_table` require `write`, and dump/export/load/script tools require `admin`. |
 
 ---
 ## Establish Operational Baselines
@@ -65,10 +65,12 @@ mysqlsh --uri root@localhost:33060 --sql -e "SELECT 1"
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `MYSQLSH_PATH` | `mysqlsh` | Path to MySQL Shell binary |
-| `MYSQLSH_HOST` | `localhost` | Default MySQL Shell host |
-| `MYSQLSH_XPORT` | `33060` | X Protocol port for MySQL Shell |
+| `MYSQLSH_HOST` | `MYSQL_HOST ?? "localhost"` | Default MySQL Shell host |
+| `MYSQLSH_PORT` | `MYSQL_PORT ?? "3306"` | Default MySQL Shell classic port |
+| `MYSQLSH_XPORT` | `33060` (or port-mapped) | X Protocol port (`MYSQLSH_XPORT ?? DEFAULT_XPORT_BY_PORT[port] ?? "33060"`, e.g. `3307→33061`, `6446→6448`) |
 | `MYSQLSH_DOCKER_CONTAINER` | `-` | Docker container name if running shell in container |
-| `MYSQLSH_WORK_DIR` | `-` | Working directory for dump/load operations |
+| `MYSQLSH_WORK_DIR` | `process.cwd()` | Working directory for dump/load operations |
+| `MYSQLSH_SCRATCH_DIR` | `-` | Host scratch directory for Docker volume mapping / large inline scripts |
 | `MYSQLSH_TIMEOUT` | `300000` | Command timeout in milliseconds (5 min) |
 
 > [!WARNING]

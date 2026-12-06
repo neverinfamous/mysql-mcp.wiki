@@ -92,7 +92,7 @@ Dynamic discoverability prompt that dumps the complete list of available tools t
 The setup prompts provide step-by-step guides for advanced MySQL features. Examples include, but are not limited to:
 - **Router (`mysql_setup_router`)**: Configure MySQL Router REST API endpoints and integrate with InnoDB Cluster.
 - **ProxySQL (`mysql_setup_proxysql`)**: Deploy transparent query routing, multiplexing, and traffic distribution.
-- **Observability (`mysql_setup_observability`)**: Establish comprehensive Datadog telemetry, including continuous audit log streams, APM tracing, and proactive metric dashboards.
+- **Observability (`mysql_setup_observability`)**: Establish comprehensive observability across Prometheus, Grafana Alloy, Loki, OpenTelemetry, and Datadog, including continuous audit log streams, tracing, and proactive metric dashboards.
 - **Replication (`mysql_setup_replication`)**: Initialize source/replica architectures, measure lag, and handle failover.
 - **Shell (`mysql_setup_shell`)**: Leverage MySQL Shell utilities for reliable schema dumps and parallel imports.
 - **Cluster (`mysql_setup_cluster`)**: InnoDB Cluster and Group Replication setup

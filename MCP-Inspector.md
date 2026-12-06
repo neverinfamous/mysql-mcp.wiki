@@ -28,7 +28,7 @@ However, the optional `--stateless` flag disables SSE, enabling the MCP stateles
 
 ```bash
 # Start the HTTP server in one terminal:
-npx -y @neverinfamous/mysql-mcp --transport http --stateless --server-host 0.0.0.0 --port 3000 --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
+npx -y @neverinfamous/mysql-mcp --transport http --stateless --server-host 127.0.0.1 --port 3000 --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
 
 # In a separate terminal, test the unified POST endpoint using curl:
 curl -X POST http://localhost:3000/mcp \
@@ -100,7 +100,8 @@ docker run --rm -p 5173:5173 ghcr.io/modelcontextprotocol/inspector:latest
 > When testing the stateless HTTP Transport endpoints manually, direct your requests to the `/mcp` path.
 
 ---
-### Accelerate Source Builds (Advanced)
+
+## Accelerate Source Builds (Advanced)
 
 If you are developing the server locally, run the inspector directly against your build:
 ```bash

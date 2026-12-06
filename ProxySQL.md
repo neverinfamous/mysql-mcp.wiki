@@ -24,13 +24,9 @@ Master database traffic orchestration at enterprise scale. The server provides a
 - `proxysql_process_list`: Get active sessions.
 
 > [!NOTE]
-> **Database Privileges:** ProxySQL tools enforce security via tool filtering: the `read` scope for status and monitoring tools, and the `admin` scope for command and configuration tools.
+> **Database Privileges:** ProxySQL tools enforce security via OAuth 2.1 scopes: the `read` scope for status and monitoring tools, and the `admin` scope for command and configuration tools.
 
-> [!TIP]
-> **Performance:** ProxySQL operations are comprehensively benchmarked via the E2E ecosystem payload contracts to guarantee deterministic routing validation.
-
-> [!TIP]
-> **See [Tools](Tools) for global token optimization parameters.**
+**Performance & Token Optimization:** ProxySQL operations are benchmarked via the E2E ecosystem payload contracts to guarantee deterministic routing validation. See [Tools](Tools) for global token optimization parameters.
 
 ---
 
@@ -58,17 +54,10 @@ mysql -h127.0.0.1 -P6032 -uadmin -padmin
 | `PROXYSQL_USER`     | `admin`     | Admin username (Note: `admin` is the local admin, while `radmin` is the remote Datadog monitoring user) |
 | `PROXYSQL_PASSWORD` | `admin`     | Admin password                                   |
 
-> [!NOTE]
-> ProxySQL environment variables (`PROXYSQL_HOST`, etc.) function identically across `stdio` and the Streamable HTTP transport.
+ProxySQL environment variables (`PROXYSQL_HOST`, etc.) function identically across `stdio` and the Streamable HTTP transport. Use the `mysql_setup_proxysql` prompt as an integrated way to initialize configurations, and configure `MYSQL_PORT` to use the ProxySQL data port (typically `6033`; e.g., `3306` standalone, `3307` test cluster, `6033` proxysql) when routing data traffic.
 
 > [!CAUTION]
 > **Change default ProxySQL admin credentials in production.** Use environment variables or secure secrets management.
-
-> [!TIP]
-> Use the `mysql_setup_proxysql` prompt as an integrated way to initialize configurations.
-
-> [!NOTE]
-> **Agent Routing:** To dynamically route data traffic, agents should configure the `MYSQL_PORT` to use the ProxySQL data port (typically `6033`). *(Example port topology: 3306 standalone, 3307 test cluster, 6033 proxysql)*
 
 ---
 

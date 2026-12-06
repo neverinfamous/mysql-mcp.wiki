@@ -188,14 +188,14 @@ Agent reads mysql://metrics  ──▶  MetricsRegistry.getSummary()  ──▶ 
 
 Turnkey, production-ready Docker Compose and dashboard templates live in the repository under [`examples/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples):
 
-- **Basic Single-Node**: [`examples/basic-mysql-datadog/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/basic-mysql-datadog) — Single MySQL (`mysql:26.10.0`) + `mysql-mcp-exporter` + Datadog Agent
+- **Basic Single-Node**: [`examples/basic-mysql-datadog/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/basic-mysql-datadog) — Single MySQL + `mysql-mcp-exporter` + Datadog Agent
 - **Enterprise HA Cluster**: [`examples/enterprise-ha-mysql/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/enterprise-ha-mysql) — 3-node InnoDB Cluster + MySQL Router + ProxySQL + `mysql-mcp-exporter` + Datadog Agent
 - **Full Observability Ecosystem**: [`examples/full-observability-ecosystem/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/full-observability-ecosystem) — Full HA MySQL stack + Prometheus + Grafana + Loki + Grafana Alloy + Dozzle + Adminer + Redis + Datadog
 - **Portable Datadog Dashboards**: [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/main/examples/dashboards) — Importable JSON dashboards for AI Efficiency, Tool Performance, Infrastructure, MySQL Telemetry, Redis Telemetry, Logs, and Server Overview
 
 ### Prometheus
 
-`examples/full-observability-ecosystem/config/prometheus/prometheus.yml` scrapes `mysql-mcp-exporter:3000/metrics` (`prom/prometheus:v3.16.0` on `:9090`). Ensure the target matches `ALLOWED_HOSTS` (`mysql-mcp-exporter,localhost,127.0.0.1`):
+`examples/full-observability-ecosystem/config/prometheus/prometheus.yml` scrapes `mysql-mcp-exporter:3000/metrics` (Prometheus on `:9090`; see `examples/full-observability-ecosystem/docker-compose.yml` for pinned image tags). Ensure the target matches `ALLOWED_HOSTS` (`mysql-mcp-exporter,localhost,127.0.0.1`):
 
 ```yaml
 scrape_configs:
@@ -207,7 +207,7 @@ scrape_configs:
 
 ### Grafana
 
-`examples/full-observability-ecosystem/` runs Grafana (`grafana/grafana:13.3.2`, `mem_limit: 512m`) on `http://localhost:3001` (`admin` / `admin`) with Prometheus and Loki datasources and **three auto-provisioned dashboards** (`config/grafana/dashboards/`):
+`examples/full-observability-ecosystem/` runs Grafana (`mem_limit: 512m`) on `http://localhost:3001` (`admin` / `admin`) with Prometheus and Loki datasources and **three auto-provisioned dashboards** (`config/grafana/dashboards/`):
 
 - `grafana-dashboard.json` (**MySQL-MCP Token & Tool Metrics**)
 - `grafana-ai-dashboard.json` (**MySQL-MCP AI Efficiency**)
@@ -218,7 +218,7 @@ scrape_configs:
 
 ### Loki & Grafana Alloy (`9p` / WSL2 Hardening)
 
-Grafana Alloy (`grafana/alloy:v1.22.0`) forwards `/var/log/mysql-mcp/mcp-audit.jsonl` to Loki (`grafana/loki:3.7.11`):
+Grafana Alloy forwards `/var/log/mysql-mcp/mcp-audit.jsonl` to Loki:
 
 - **Strict File Targeting**: Route only `/var/log/mysql-mcp/mcp-audit.jsonl`—never use `*` wildcards that ingest `exporter-audit.jsonl` self-audit noise, and never point external log tailers at `AUDIT_LOG_PATH`.
 - **WSL2 `9p` File Watch**: Configure `sync_period = "10s"`, `tail_from_end = true`, and `file_watch { min_poll_frequency = "1s" max_poll_frequency = "5s" }` in `alloy-config.alloy` to prevent rotation re-read loops on `/mnt/c` bind mounts.
@@ -238,8 +238,8 @@ The [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/mai
 
 ### Dozzle & OpenTelemetry Collector
 
-- **Dozzle (`amir20/dozzle:v11.6.0`)**: Real-time container log UI (`http://localhost:8080`) configured with a persistent `dozzle-data:/data` volume so UI users and settings survive container recreations.
-- **OpenTelemetry Collector**: Accepts OTLP HTTP (`:4318`) from sidecars such as `mysql-router-telemetry` (`oven/bun:1.4.5-alpine` polling Router REST `:8443`) and processes `gen_ai.*` metrics with batch processors and W3C `traceparent` headers.
+- **Dozzle**: Real-time container log UI (`http://localhost:8080`) configured with a persistent `dozzle-data:/data` volume so UI users and settings survive container recreations.
+- **OpenTelemetry Collector**: Accepts OTLP HTTP (`:4318`) from sidecars such as `mysql-router-telemetry` (Bun sidecar polling Router REST `:8443`) and processes `gen_ai.*` metrics with batch processors and W3C `traceparent` headers.
 
 ---
 
@@ -254,8 +254,8 @@ The [`examples/dashboards/`](https://github.com/neverinfamous/mysql-mcp/tree/mai
 | `--audit-redact` | — | `false` | Redact sensitive input arguments from audit entries |
 | `--audit-backup` | — | `false` | Capture pre-mutation DDL snapshots before destructive schema operations |
 | `--audit-backup-data` | — | `false` | Include up to `100` sample rows in snapshots (up to `50 MB` limit) |
-| `--log-level <level>` | `LOG_LEVEL` | `info` | Runtime log verbosity (`debug`, `info`, `warn`, `error`) |
-| — | `MYSQL_POOL_SIZE` | Adapter default | `mysql2` connection pool size reported by pool gauges |
+| `--log-level <level>` | `LOG_LEVEL` | `info` | Runtime log verbosity (`debug`, `info`, `notice`, `warning` / `warn`, `error`, `critical`, `alert`, `emergency`) |
+| `--pool-size <n>` | `MYSQL_POOL_SIZE` | `10` | `mysql2` connection pool size reported by pool gauges |
 | — | `REDIS_URL` | _disabled_ | Redis endpoint for distributed rate limiting (`mysql_mcp_redis_*` metrics) |
 | — | `DD_AGENT_HOST` | — | Datadog Agent host target (e.g., `host.docker.internal` or `datadog-unified`) |
 

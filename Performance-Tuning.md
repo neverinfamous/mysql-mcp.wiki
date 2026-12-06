@@ -16,7 +16,7 @@ Maximize agent responsiveness and database throughput by fine-tuning the underly
 | --- | --- | --- | --- | --- |
 | `connectionLimit` | `--pool-size` | `MYSQL_POOL_SIZE` | 10 | Max simultaneous connections |
 | `acquireTimeout` | `--pool-timeout` | *(CLI / Config only)* | 30000 | How long to wait for a free connection |
-| `queueLimit` | `--pool-queue-limit` | *(CLI / Config only)* | 0 (∞) | Max requests waiting in queue |
+| `queueLimit` | `--pool-queue-limit` | *(CLI / Config only)* | 0 (∞; programmatic default: 100) | Max requests waiting in queue |
 
 > [!NOTE]
 > For execution limits, please note that `MYSQLSH_TIMEOUT` applies to shell operations. The server utilizes a configurable HTTP request timeout (defaults to 120s).
@@ -35,7 +35,7 @@ Configuring `REDIS_URL` synchronizes rate limits across the HTTP Transport layer
 This distributed rate limiting strategy acts as an essential safeguard for critical database resources, ensuring balanced compute access and ensuring platform stability in multi-agent environments.
 
 > [!TIP]
-> **Monitor Redis Performance:** To visualize cache hit rates, query latencies, and blocked clients for the rate-limiting subsystem, see the **Redis Telemetry** Datadog dashboard documented in [Observability](Observability#enable-datadog-telemetry). For a comprehensive guide to the Redis rate limiting architecture, fallback behavior, and test isolation, see [Redis Integration](Redis-Integration).
+> **Monitor Redis Performance:** To visualize cache hit rates, query latencies, and blocked clients for the rate-limiting subsystem, see the **Redis Telemetry** Datadog dashboard documented in [Observability](Observability#datadog-openmetrics-v2--log-ingestion). For a comprehensive guide to the Redis rate limiting architecture, fallback behavior, and test isolation, see [Redis Integration](Redis-Integration).
 
 ## Contextual Tool Filtering
 

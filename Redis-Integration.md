@@ -14,7 +14,7 @@ Master the Redis architecture to guarantee a resilient, enterprise-grade system 
 |---|---|
 | **Client library** | node-redis client |
 | **Connection model** | Single client, `disableOfflineQueue: true` |
-| **Key pattern** | `codemode:rl:${clientId}` |
+| **Key pattern** | `codemode:rl:${clientId}`, `http:rl:${ipAddress}` |
 | **Data structures** | Simple strings holding integer counters |
 | **Pub/Sub / Streams** | Not used |
 
@@ -53,7 +53,7 @@ The `CodeModeSecurityManager` establishes a single Redis connection on startup i
 
 If the Redis client throws an error during a rate limit check (network timeout, connection refused, etc.), the system:
 
-1. **Logs the failure** as a structured warning
+1. **Logs the failure** as a structured error (`logger.error`)
 2. **Falls through** to the in-memory `Map`-based rate limiter
 3. **Continues enforcing limits** locally without interruption
 4. **Emits a `mysql_mcp_redis_fallback_to_memory_total` metric** for monitoring
@@ -229,7 +229,7 @@ To integrate successfully, ensure your OpenTelemetry configuration adheres to th
 - Ensure standard `traceparent` and `tracestate` headers are propagated across all service boundaries.
 - Utilize a batch span processor for optimal export performance.
 
-See [Observability](Observability#enable-datadog-telemetry) for dashboard setup instructions.
+See [Observability](Observability#datadog-openmetrics-v2--log-ingestion) for dashboard setup instructions.
 
 ### Key Metrics to Watch
 
@@ -247,7 +247,7 @@ See [Observability](Observability#enable-datadog-telemetry) for dashboard setup 
 
 ### Redis Unreachable
 
-**Symptom**: Warning logs: `Redis rate limit error, falling back to memory`
+**Symptom**: Error logs: `Redis rate limit error, falling back to memory`
 
 **Resolution**:
 1. Verify Redis is running: `docker ps | grep redis`

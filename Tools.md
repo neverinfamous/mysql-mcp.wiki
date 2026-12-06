@@ -22,7 +22,7 @@
 
 Leverage context-aware presets to instantly deploy highly specialized, precision toolchains tailored for complex database operations. 
 
-[View Predefined Bundles in Tool Filtering](Tool-Filtering#accelerate-with-predefined-bundles)
+[View Predefined Bundles in Tool Filtering](Tool-Filtering#-accelerate-with-predefined-bundles)
 
 ---
 
@@ -52,7 +52,7 @@ Leverage context-aware presets to instantly deploy highly specialized, precision
 | `mysql_transaction_begin`  | Start a new transaction (BEGIN)            |
 | `mysql_transaction_commit` | Commit the current transaction             |
 | `mysql_transaction_rollback` | Rollback the current transaction           |
-| `mysql_transaction_savepoint`| Create or rollback to savepoints           |
+| `mysql_transaction_savepoint`| Create a transaction savepoint             |
 
 
 

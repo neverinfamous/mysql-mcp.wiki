@@ -101,15 +101,16 @@ Deploy with a highly adaptable, enterprise-ready configuration framework. Secure
 Accelerate enterprise scalability and orchestrate seamless horizontal growth by deploying mysql-mcp as a robust HTTP server for remote cloud deployments:
 
 ```bash
-# Local installation
-npx -y @neverinfamous/mysql-mcp --transport http --server-host 0.0.0.0 --port 3000 --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
+# Local installation (loopback)
+npx -y @neverinfamous/mysql-mcp --transport http --server-host 127.0.0.1 --port 3000 --allowed-io-roots "/data" --mysql mysql://user:password@localhost:3306/database
 
-# Docker with port mapping
+# Docker with port mapping (non-loopback requires auth or MCP_ALLOW_UNAUTHENTICATED_HTTP=1)
 docker run -p 3000:3000 \
   -e MYSQL_HOST=host.docker.internal \
   -e MYSQL_USER=user \
   -e MYSQL_PASSWORD=password \
   -e MYSQL_DATABASE=database \
+  -e MCP_AUTH_TOKEN=your-secret-token \
   writenotenow/mysql-mcp:latest \
   --transport http \
   --server-host 0.0.0.0 \
@@ -144,7 +145,8 @@ docker run -p 3000:3000 \
 | `--json`                  | -                       | `false`   | Output CLI info/config in JSON format               |
 | `--transport`, `-t`       | -                       | `stdio` | Transport type: `stdio` or `http` (legacy `sse` alias; Streamable HTTP transport at `/mcp`, plus `/health` and optional `/metrics`). |
 | `--port`, `-p`            | `MYSQLMCP_PORT`, `PORT` | `3000`  | HTTP port for HTTP transport. The HTTP transport inherently includes the `/metrics` endpoint. Note: The `stdio` transport can spawn a standalone background metrics server, which defaults to port 3000 but natively honors the `--port` or `PORT` configuration. (fallback alias: `PORT`) |
-| `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: HOST)        |
+| `--server-host`           | `MCP_HOST`              | `localhost` | Host to bind HTTP transport to (Alias: `HOST`)      |
+| `[ENV Only]`              | `MCP_ALLOW_UNAUTHENTICATED_HTTP` | `false` | Allow unauthenticated non-loopback HTTP/metrics binds (`1` or `true`) |
 | `[ENV Only]`              | `ALLOWED_HOSTS`         | `localhost,127.0.0.1,[::1]` | Comma-separated `Host` header allowlist for HTTP DNS-rebinding protection (e.g., `mysql-mcp-exporter,localhost,127.0.0.1`). |
 | `--mysql`, `-m`           | -                       | `-`       | MySQL connection string                             |
 | `--mysql-host`            | `MYSQL_HOST`            | `localhost`       | MySQL host                                          |
@@ -176,19 +178,19 @@ docker run -p 3000:3000 \
 | `[ENV Only]`              | `MYSQL_ROUTER_USER`     | `-`       | Username for MySQL Router REST API                  |
 | `[ENV Only]`              | `MYSQL_ROUTER_PASSWORD` | `-`       | Password for MySQL Router REST API                  |
 | `[ENV Only]`              | `MYSQL_ROUTER_INSECURE` | `false` | Allow insecure connections to MySQL Router          |
-| `[ENV Only]`              | `PROXYSQL_HOST`         | `127.0.0.1` | ProxySQL admin interface hostname                   |
+| `[ENV Only]`              | `PROXYSQL_HOST`         | `localhost` | ProxySQL admin interface hostname                   |
 | `[ENV Only]`              | `PROXYSQL_PORT`         | `6032`  | ProxySQL admin interface port                       |
 | `[ENV Only]`              | `PROXYSQL_USER`         | `admin` | ProxySQL admin username                             |
 | `[ENV Only]`              | `PROXYSQL_PASSWORD`     | `admin` | ProxySQL admin password                             |
-| `[ENV Only]`              | `MYSQLSH_PATH`          | `-`       | Path to mysqlsh executable                          |
+| `[ENV Only]`              | `MYSQLSH_PATH`          | `mysqlsh` | Path to mysqlsh executable                          |
 | `[ENV Only]`              | `MYSQLSH_HOST`          | `localhost` | Default MySQL Shell host                                       |
 | `[ENV Only]`              | `MYSQLSH_DOCKER_CONTAINER`| `-`       | Docker container name if running shell in container            |
 | `[ENV Only]`              | `MYSQLSH_WORK_DIR`      | `-`         | Working directory for dump/load operations                     |
 | `[ENV Only]`              | `MYSQLSH_TIMEOUT`       | `300000`  | Command timeout in milliseconds (5 min)                        |
-| `[ENV Only]`              | `MYSQLSH_XPORT`         | `33060` | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
+| `[ENV Only]`              | `MYSQLSH_XPORT`         | `33060` | X Protocol port (fallback alias: `MYSQL_XPORT`; for `mysqlsh_import_json` and docstore tools) |
 | `--oauth-enabled`, `-o`   | `OAUTH_ENABLED`         | `false` | Enable OAuth 2.1 authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
-| `--oauth-issuer`          | `OAUTH_ISSUER`          | `-`       | OAuth issuer URL |
-| `--oauth-audience`        | `OAUTH_AUDIENCE`        | `mysql-mcp-client` | OAuth audience                                      |
+| `--oauth-issuer`          | `OAUTH_ISSUER`          | `-`       | OAuth issuer URL (required when OAuth is enabled) |
+| `--oauth-audience`        | `OAUTH_AUDIENCE`        | `-`       | OAuth audience (required when OAuth is enabled, e.g., `mysql-mcp-client`) |
 | `--oauth-jwks-uri`        | `OAUTH_JWKS_URI`        | `-`       | JWKS URI (auto-discovered)                          |
 | `--oauth-clock-tolerance` | `OAUTH_CLOCK_TOLERANCE` | `60`    | Clock tolerance in seconds                          |
 | `[ENV Only]`              | `CODEMODE_ISOLATION`    | `isolate` | Sandbox mode (only native `isolate` is supported)   |
@@ -261,18 +263,18 @@ For security, use environment variables instead of connection strings:
 | `MYSQL_ROUTER_USER`  | `-`           | Username for MySQL Router REST API                             |
 | `MYSQL_ROUTER_PASSWORD` | `-`        | Password for MySQL Router REST API                             |
 | `MYSQL_ROUTER_INSECURE` | `false`  | Allow insecure connections to MySQL Router                     |
-| `PROXYSQL_HOST`      | `127.0.0.1` | ProxySQL admin interface hostname                              |
+| `PROXYSQL_HOST`      | `localhost` | ProxySQL admin interface hostname                              |
 | `PROXYSQL_PORT`      | `6032`      | ProxySQL admin interface port                                  |
 | `PROXYSQL_USER`      | `admin`     | ProxySQL admin username                                        |
 | `PROXYSQL_PASSWORD`  | `admin`     | ProxySQL admin password                                        |
-| `MYSQLSH_PATH`       | `-`           | Path to mysqlsh executable                                     |
-| `MYSQLSH_XPORT`      | `33060`     | X Protocol port (for `mysqlsh_import_json` and docstore tools in mysql-ecosystem) |
+| `MYSQLSH_PATH`       | `mysqlsh`   | Path to mysqlsh executable                                     |
+| `MYSQLSH_XPORT`      | `33060`     | X Protocol port (fallback alias: `MYSQL_XPORT`; for `mysqlsh_import_json` and docstore tools) |
 | `MYSQLSH_HOST`       | `localhost` | Default MySQL Shell host                                       |
 | `MYSQLSH_DOCKER_CONTAINER`| `-`    | Docker container name if running shell in container            |
 | `MYSQLSH_WORK_DIR`   | `-`         | Working directory for dump/load operations                     |
 | `MYSQLSH_TIMEOUT`    | `300000`    | Command timeout in milliseconds (5 min)                        |
 | `ALLOWED_IO_ROOTS`   | `-`            | Explicitly authorize filesystem boundaries *(Required when using HTTP transport; emits warning for stdio)* |
-| `CODEMODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (default 100KB, up to 100MB limit) |
+| `CODEMODE_MAX_RESULT_SIZE` | `102400`   | Max Code Mode result payload in bytes (default 100KB; positive integer) |
 
 #### Audit Trail
 | Parameter            | Default     | Description                                                    |
@@ -284,8 +286,8 @@ For security, use environment variables instead of connection strings:
 | Parameter            | Default     | Description                                                    |
 | -------------------- | ----------- | -------------------------------------------------------------- |
 | `OAUTH_ENABLED`      | `false`     | Enable OAuth 2.1 authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
-| `OAUTH_ISSUER`       | `-` | OAuth issuer URL                   |
-| `OAUTH_AUDIENCE`     | `mysql-mcp-client` | OAuth audience                                                 |
+| `OAUTH_ISSUER`       | `-` | OAuth issuer URL (required when OAuth is enabled) |
+| `OAUTH_AUDIENCE`     | `-` | OAuth audience (required when OAuth is enabled, e.g., `mysql-mcp-client`) |
 | `OAUTH_JWKS_URI`     | `-`           | JWKS URI (auto-discovered)                                     |
 | `OAUTH_CLOCK_TOLERANCE` | `60`       | Clock tolerance in seconds                                     |
 

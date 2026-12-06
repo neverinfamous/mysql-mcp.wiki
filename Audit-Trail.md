@@ -6,7 +6,7 @@
 
 ## ⚡ Overview & Quick Start
 
-Enable audit logging and optional pre-mutation backups using CLI flags or environment variables:
+Enable audit logging and optional pre-mutation backups using CLI flags:
 
 ```bash
 # Enable JSONL + SystemDb audit logging
@@ -19,7 +19,7 @@ mysql-mcp --audit-log ./logs/mcp-audit.jsonl --audit-backup --audit-backup-data
 mysql-mcp --audit-log ./logs/mcp-audit.jsonl --audit-reads
 ```
 
-### CLI Flags & Environment Variables
+### CLI Flags
 
 | CLI Flag | Default | Description |
 |---|---|---|
@@ -117,7 +117,7 @@ Query and filter historical audit entries directly via the `mysql_audit_search` 
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `search` (aliases: `query`, `sql`) | `string` | — | Fuzzy text search across `tool`, `category`, `error`, and `args` |
+| `search` (aliases: `query`, `sql`) | `string` | — | Fuzzy text search across `tool`, `error`, and `args` |
 | `tool` | `string` | — | Filter by exact MCP tool name |
 | `category` | `string` | — | Filter by category (`read`, `write`, `admin`, etc.) |
 | `success` | `boolean` | — | Filter by execution outcome |
@@ -169,7 +169,7 @@ When `--audit-backup` is enabled, `BackupManager` automatically captures compres
 | Tool | Required Scope | Group | Description |
 |---|---|---|---|
 | `mysql_audit_search` | `admin` | `admin` | Search and filter structured audit history (default `limit: 5`) |
-| `mysql_audit_list_backups` | `read` | `backup` | List up to latest snapshots (filter optionally by `table`) |
+| `mysql_audit_list_backups` | `read` | `backup` | List latest snapshots (default `limit: 5`, max `100`; optionally filter by `target` / `table`) |
 | `mysql_audit_diff_backup` | `read` | `backup` | Compare a snapshot against live database DDL (requires `.snapshot.json.gz` `filename`) |
 | `mysql_audit_restore_backup` | `admin` | `backup` | Restore DDL (and optional `includeData: true`) from `filename`; supports `dryRun: true` preview |
 

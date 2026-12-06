@@ -5,7 +5,7 @@
 
 ## 1. 🛜 Optimize Connection Pooling
 
-- **Connection lifecycle:** The database driver keeps idle connections alive. There is no idle timeout in the pool. Connections persist until the server process exits or MySQL closes them via `wait_timeout`. Configure with `--pool-size` (default 10), and the `--pool-timeout` (default 30000 ms) and `--pool-queue-limit` (default 0 for unlimited) CLI flags to manage connection backlogs.
+- **Connection lifecycle:** The database driver keeps idle connections alive. There is no idle timeout enabled by default. Connections persist until the server process exits or MySQL closes them via `wait_timeout`. Configure with `--pool-size` (default 10), and the `--pool-timeout` (default 30000 ms) and `--pool-queue-limit` (default 0 for unlimited) CLI flags to manage connection backlogs.
 
 > [!TIP]
 > Set `--pool-size` based on concurrent AI tool calls. The pool size is fully configurable for your single-agent or multi-agent setup.

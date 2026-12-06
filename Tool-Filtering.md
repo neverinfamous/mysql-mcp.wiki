@@ -123,7 +123,7 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
 > **Code Mode Inclusion:** Code Mode is structurally included in all predefined bundles by default. When using a custom group whitelist, `codemode` is automatically injected dynamically into the resulting toolset to ensure advanced autonomous capabilities remain available by default. If you require a strict minimal footprint, explicitly using `-codemode` disables it, whereas explicitly defining `"codemode"` as the ONLY argument isolates it as the exclusive group.
 
 1. **Whitelist Mode (Recommended):** Precision control for optimal context window efficiency. Enforce strict capability boundaries by starting with a curated preset or standalone `group`.
-   - `group` → Specify a group without a preset. Only tools in that group are enabled.
+   - `group` → Specify a group without a preset. Only tools in that group are enabled (plus auto-injected `codemode` unless `-codemode` is appended).
    - `starter` → Enables core, transactions, json, and text tools (codemode is auto-injected).
    - `core,+text` → Enables core AND text tools.
 
@@ -135,16 +135,16 @@ Combine groups using the `+` prefix to build focused capabilities. For example, 
 | Prefix | Target | Example | Effect |
 |--------|--------|---------|--------|
 | `+` (or none) | Preset | `starter` | **Base Preset:** Enable ONLY this preset as the foundation |
-| (none) | Tool | `mysql_read_query` | **Exclusive Whitelist:** Enable ONLY this tool |
+| (none) | Tool | `mysql_read_query` | **Exclusive Whitelist:** Enable ONLY this tool (plus auto-injected `codemode` unless `-codemode` is appended) |
 | `-` | Group | `-json` | Disable tools in that specific group |
-| (none) | Group | `text` | **Exclusive Whitelist:** Enable ONLY tools in this group (when used in isolation) |
+| (none) | Group | `text` | **Exclusive Whitelist:** Enable ONLY tools in this group (when used in isolation; plus auto-injected `codemode` unless `-codemode` is appended) |
 | `+` | Group | `+text` | **Context-Aware Modifier:** Append tools from this group to the active selection |
 | `-` | Tool | `-mysql_drop_table` | Disable one specific tool |
 | `+` | Tool | `+mysql_create_index` | Enable one specific tool |
 
 ### 🛠️ Custom Toolchains
 
-List individual tool names (without `+` prefix) to create a fully custom whitelist. This enables only your specified tools:
+List individual tool names (without `+` prefix) to create a fully custom whitelist. This enables only your specified tools (plus auto-injected `codemode` unless `-codemode` is appended):
 
 ```bash
 # Enable specific tools (whitelist mode)

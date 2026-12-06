@@ -28,8 +28,7 @@ Empower your agents with intelligent traffic management. The server provides a r
 > [!NOTE]
 > ⚠️ = Requires InnoDB Cluster. The `mysql_router_pool_status` tool requires no cluster and operates independently only when using standalone file-based authentication.
 
-> [!TIP]
-> Use the `mysql_setup_router` prompt to securely configure and test MySQL Router REST API integrations.
+Use the `mysql_setup_router` prompt to securely configure and test MySQL Router REST API integrations.
 
 **Note:** All Router tools operate safely under the `read` OAuth scope and benefit from strict Zod schema validation (e.g., `safeParse`, `z.infer`) to ensure payload safety.
 
@@ -139,6 +138,8 @@ Secure MySQL Router operations using OAuth validation. See the [Authorization & 
 > [!NOTE]
 > Global install users can replace `"command": "npx"` with `"command": "mysql-mcp"` and remove the npx-related arguments ("-y", "@neverinfamous/mysql-mcp") from the "args" array.
 
+Keep credentials out of version control:
+
 > [!WARNING]
 > If plaintext credentials (like `MYSQL_ROUTER_PASSWORD`) are kept in the `mcp.json` config file, that file MUST be strictly excluded from version control.
 
@@ -190,7 +191,7 @@ This exposes only the Router management tools.
 **Cause:** Authentication failed. This usually means the InnoDB Cluster is not running.
 
 **Solutions:**
-1. Start the InnoDB Cluster: `docker compose -f innodb-cluster.yml up -d`
+1. Start the InnoDB Cluster: `docker compose -f examples/enterprise-ha-mysql/docker-compose.yml up -d`
 2. Reboot cluster from outage if needed: `dba.rebootClusterFromCompleteOutage()`
 3. Restart Router to reconnect: `docker restart mysql-router`
 4. Verify credentials match the `router_rest_accounts` table
