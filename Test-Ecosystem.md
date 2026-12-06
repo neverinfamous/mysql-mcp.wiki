@@ -110,6 +110,7 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 
 | Property | Value |
 |---|---|
+| Image | `mysql:26.10.0` |
 | Primary (R/W) | `tcp://localhost:3307` (Classic), `tcp://localhost:33061` (X-Protocol) |
 | Read Replicas (R/O) | `tcp://localhost:3308`, `tcp://localhost:3309` (Classic), `tcp://localhost:33062`, `tcp://localhost:33063` (X-Protocol) |
 | Async Replica (R/O) | `tcp://localhost:3310` (Classic), `tcp://localhost:33064` (X-Protocol) |
@@ -119,6 +120,7 @@ All containers in the ecosystem are configured with `restart: unless-stopped` to
 ### 🚦 MySQL Router
 | Property | Value |
 |---|---|
+| Image | `container-registry.oracle.com/mysql/community-router:26.10.0` |
 | REST API URL | `https://localhost:8443` |
 | REST API User | `rest_api` |
 | REST API Password | `router_api` |
