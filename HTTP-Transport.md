@@ -355,7 +355,7 @@ services:
     volumes:
       - mysql-data:/var/lib/mysql
   redis:
-    image: redis:8.12.1
+    image: redis:8.12.2
     ports:
       - "6379:6379"
 volumes:
