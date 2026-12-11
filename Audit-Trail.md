@@ -130,7 +130,7 @@ Query and filter historical audit entries directly via the `mysql_audit_search` 
 
 ## 💾 Storage, Rotation & Split-Path Exporter Architecture
 
-`AuditLogger` (`src/audit/logger.ts`) uses an async-buffered writer (`50`-entry high-water mark, `100ms` flush interval, `64 KB` bounded tail-read) paired with an isolated SQLite retry queue (`MAX_SQLITE_RETRY_LINES = 500`):
+`AuditLogger` (`src/audit/logger.ts`) uses an async-buffered writer (`250`-entry high-water mark, `100ms` flush interval, `64 KB` bounded tail-read) paired with an isolated SQLite retry queue (`MAX_SQLITE_RETRY_LINES = 500`):
 
 - **Size-Based JSONL Rotation**: Automatically rotates when the JSONL log reaches `10 MB` (`DEFAULT_AUDIT_LOG_MAX_SIZE_BYTES`, configurable via `--audit-log-max-size`).
 - **`SystemDb` Sidecar** (`src/observability/system-db.ts`): Persists structured rows into SQLite `audit_logs` alongside `metrics_snapshots`, `cache_metrics_snapshots`, and `resource_metrics_snapshots` with an automated 5-minute prune cycle.
