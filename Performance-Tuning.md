@@ -109,12 +109,14 @@ Our internal benchmarks consistently demonstrate sub-millisecond overhead on cri
 | Metric | Performance Range (Reference) |
 | ------ | ----------- |
 | `parseToolFilter` | High-throughput operational baseline |
-| `CodeModeSandbox.create` cold start | Sub-millisecond overhead |
+| `CodeModeSandbox.create()` wrapper allocation | Sub-millisecond overhead |
+| `CodeModeSandbox.prepareWarm()` isolate+context cold start | Low-millisecond `isolated-vm` cold start (~2.6 ms) |
 | Sandbox dispose | Sub-millisecond overhead |
-| `SandboxPool` init | Low-millisecond `isolated-vm` warm-up (~5 ms for 2 isolates) |
+| `SandboxPool` init (`minInstances=2`) | Low-millisecond `isolated-vm` warm-up (~4.5 ms for 2 isolates) |
+| Pre-warmed `SandboxPool` execute (live `MysqlApi`) | ~3.9 ms mean (`~270 ops/sec`) |
 | `Set.has` tool check | Sub-millisecond overhead |
 | `Map.get` reverse lookup | Sub-millisecond overhead |
-| `Map.get` URI match | Sub-millisecond overhead |
+| `resource handler dispatch (mysql://pool)` | Sub-millisecond overhead |
 | `validateCode` safe short | High-throughput operational baseline |
 | `validateCode` blocked | High-throughput operational baseline |
 | `checkRateLimit` | High-throughput operational baseline |
