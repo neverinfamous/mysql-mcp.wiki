@@ -163,6 +163,7 @@ docker run -p 3000:3000 \
 | `--trust-proxy`           | `TRUST_PROXY`           | `false` | Trust X-Forwarded-For for client IP                 |
 | `--enable-hsts`           | `MCP_ENABLE_HSTS`       | `false` | Enable HTTP Strict Transport Security               |
 | `--metrics-export`        | `MCP_METRICS_EXPORT`    | `disabled` | Enable Prometheus format metrics endpoint (requires a string provider, e.g., 'prometheus'). *(Starts a standalone server on port 3000 in stdio mode)* |
+| `--opentelemetry`         | `MCP_OPENTELEMETRY`     | `false` | Enable experimental MCP SDK OpenTelemetry spans, `mcp.server.operation.duration` metrics, and `_meta` trace-context propagation (also configurable via `openTelemetry: true` in JSON/YAML config) |
 | `--log-level`             | `LOG_LEVEL`             | `info`  | Log level: debug, info, notice, warning (warn), error, critical, alert, emergency |
 | `--allowed-io-roots`      | `ALLOWED_IO_ROOTS`      | `-`       | Explicitly authorize filesystem boundaries *(Required when using HTTP transport; emits warning for stdio)* |
 | `--audit-log`             | `-`                     | `-`       | Write path for the server's forensic audit log file |
@@ -258,6 +259,7 @@ For security, use environment variables instead of connection strings:
 | `TRUST_PROXY`        | `false`     | Trust X-Forwarded-For for client IP                            |
 | `MCP_ENABLE_HSTS`    | `false`     | Enable HTTP Strict Transport Security                          |
 | `MCP_METRICS_EXPORT` | `disabled`     | Enable Prometheus format metrics endpoint `/metrics` (requires a string provider, e.g., 'prometheus'). *(Starts a standalone server on port 3000 in stdio mode)* |
+| `MCP_OPENTELEMETRY`  | `false`        | Enable experimental MCP SDK OpenTelemetry spans, `mcp.server.operation.duration` metrics, and `_meta` trace-context propagation (`true`/`false`/`1`/`0`, fail-closed) |
 | `MYSQL_ROUTER_URL`   | `https://localhost:8443` | URL for MySQL Router REST API                                  |
 | `MYSQL_ROUTER_API_VERSION` | `/api/20190715` | MySQL Router REST API path structure (e.g., `/api/20190715`), not a software version |
 | `MYSQL_ROUTER_USER`  | `-`           | Username for MySQL Router REST API                             |

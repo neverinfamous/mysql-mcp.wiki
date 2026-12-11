@@ -218,6 +218,7 @@ MYSQL_DATABASE=production
 | `--trust-proxy` | `TRUST_PROXY` | `false` | Trust X-Forwarded-For for client IP |
 | `--enable-hsts` | `MCP_ENABLE_HSTS` | `false` | Enable HTTP Strict Transport Security |
 | `--metrics-export` | `MCP_METRICS_EXPORT` | `disabled` | Enable Prometheus metrics endpoint `/metrics` (requires a string provider, e.g., `prometheus`) |
+| `--opentelemetry` | `MCP_OPENTELEMETRY` | `false` | Enable experimental MCP SDK OpenTelemetry spans, `mcp.server.operation.duration` metrics, and `_meta` trace-context propagation |
 | `--allowed-io-roots` | `ALLOWED_IO_ROOTS` | `-` | Explicitly authorize filesystem boundaries (Required for HTTP Transport; emits warning for stdio) |
 | `--oauth-enabled`, `-o` | `OAUTH_ENABLED` | `false` | Enabling OAuth 2.1 authentication (Enterprise Identity Providers like Okta, Auth0, etc.) |
 | `--oauth-issuer` | `OAUTH_ISSUER` | `-` | OAuth issuer URL |
