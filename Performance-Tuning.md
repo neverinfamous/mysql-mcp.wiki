@@ -111,7 +111,7 @@ Our internal benchmarks consistently demonstrate sub-millisecond overhead on cri
 | `parseToolFilter` | High-throughput operational baseline |
 | `CodeModeSandbox.create` cold start | Sub-millisecond overhead |
 | Sandbox dispose | Sub-millisecond overhead |
-| `SandboxPool` init | High-throughput operational baseline |
+| `SandboxPool` init | Low-millisecond `isolated-vm` warm-up (~5 ms for 2 isolates) |
 | `Set.has` tool check | Sub-millisecond overhead |
 | `Map.get` reverse lookup | Sub-millisecond overhead |
 | `Map.get` URI match | Sub-millisecond overhead |
@@ -119,7 +119,7 @@ Our internal benchmarks consistently demonstrate sub-millisecond overhead on cri
 | `validateCode` blocked | High-throughput operational baseline |
 | `checkRateLimit` | High-throughput operational baseline |
 | `sanitizeResult` small payload | Sub-millisecond overhead |
-| `prompt` schema parse | Sub-millisecond overhead |
+| Parameter preprocessors & live prompt handlers | Sub-millisecond overhead |
 
 Clone the source repository and run `pnpm run bench` locally to generate precise, up-to-date results on your bespoke hardware configuration.
 
